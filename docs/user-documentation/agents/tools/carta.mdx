@@ -25,10 +25,10 @@ Only workspace admins can connect Carta.
     Go to **Spaces** > **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Carta">
-    Select **Carta**. Its server URL is already filled in.
+    Select **Carta**, then click **Next**.
   </Step>
   <Step title="Sign in">
-    Choose a **Shared account** that everyone uses, or let each person connect their **Personal account**. Then sign in with your Carta account.
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Carta account.
   </Step>
 </Steps>
 
@@ -49,9 +49,10 @@ Only workspace admins can connect Carta.
 By default, all Carta tools run without asking (**Never ask**), except `set_context`, which uses **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Carta** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
-- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
+
+Tools that Carta adds later start at **High** until an admin changes them.
 
 ## Related
 
@@ -62,7 +63,7 @@ By default, all Carta tools run without asking (**Never ask**), except `set_cont
   <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
     How each connection type works for tools.
   </Card>
-  <Card title="Managing Tools" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
     Add tools to your workspace and choose who can use them.
   </Card>
 </CardGroup>
