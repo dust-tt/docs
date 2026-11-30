@@ -59,3 +59,4 @@ Wake-ups agent executions are billed normally against the wake-up's user quota.
 * Agents can set up at most one wake-up per conversation. This is not really a restriction as the agent will be able to set up subsequent wake-ups once the current one gets triggered.
 * Wake-ups based on a schedule are executed at most 32 times. This restrictions is exposed to the agent and the agent is warned when executed for the last time so that it can decide to set up a new wake-up as needed.
 * Wake-ups scheduling is high-stake and require user confirmation to prevent uncontrolled blow-out usage.
+* Archiving a Pod cancels the active wake-ups in its conversations. They stay canceled if you unarchive the Pod. See [Archive a Pod](/docs/user-documentation/pods/members-and-roles#archive-a-pod).
