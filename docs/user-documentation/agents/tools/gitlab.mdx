@@ -12,7 +12,7 @@ GitLab maintains the list of actions, and it can change at any time. See [GitLab
 ## Before you start
 
 - **In Dust:** you need to be an admin to connect GitLab.
-- **In GitLab:** a GitLab administrator must first allow access to the MCP server, for your top-level group on GitLab.com, or for the instance on GitLab Self-Managed and GitLab Dedicated. Self-Managed and Dedicated instances must run GitLab 18.6 or later, 19.5 or later recommended, and be reachable over HTTPS.
+- **In GitLab:** a GitLab administrator must first allow access to the MCP server, for your top-level group on GitLab.com, or for the instance on GitLab Self-Managed and GitLab Dedicated. Self-Managed and Dedicated instances must run GitLab 18.6 or later, 19.5 or later recommended, and be reachable over HTTPS. Dynamic client registration must stay turned on for the instance, or the connection fails.
 
 ## Connect GitLab
 
@@ -25,7 +25,7 @@ Only workspace admins can connect GitLab.
     Go to **Spaces** > **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick GitLab">
-    Select **GitLab Cloud** for GitLab.com, or **GitLab Self-Managed** for GitLab Self-Managed and GitLab Dedicated, then click **Next**. For **GitLab Self-Managed**, enter your instance's MCP server URL, like `https://gitlab.example.com/api/v4/mcp`.
+    For GitLab.com, select **GitLab Cloud**, then click **Next**. For GitLab Self-Managed and GitLab Dedicated, select **GitLab Self-Managed**, enter your instance's MCP server URL in **URL**, like `https://gitlab.example.com/api/v4/mcp`, then click **Next**.
   </Step>
   <Step title="Sign in">
     Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your GitLab account.
@@ -46,7 +46,7 @@ Only workspace admins can connect GitLab.
   </Step>
 </Steps>
 
-By default, tools that search and read data run without asking (**Never ask**). Tools that create or update merge requests, reviews, comments, work items, branches, commits, forks, and pipelines, accept merge requests, or start GitLab Duo sessions ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **GitLab Cloud** (or **GitLab Self-Managed**) > **Tools & stakes**:
+By default, tools that search and read data run without asking (**Never ask**). Tools that create or update merge requests, reviews, comments, work items, branches, commits, forks, and pipelines, link work items, accept merge requests, or start or continue GitLab Duo sessions ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **GitLab Cloud** (or **GitLab Self-Managed**) > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.
