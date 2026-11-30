@@ -1,0 +1,69 @@
+---
+title: "Bright Data"
+description: "Let your agents search the web, scrape webpages, and run Bright Data scrapers for more than 1,200 sites."
+---
+
+With the Bright Data tool, your agents can search the web, scrape webpages even behind bot detection or CAPTCHA, and run pre-built scrapers for more than 1,200 sites. Bright Data builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Bright Data
+
+Bright Data maintains the list of actions, and it can change at any time. See [Bright Data's MCP server documentation](https://docs.brightdata.com/products/mcp-server/overview) for the current list. The tools listed in **Spaces** > **Tools** > **Bright Data** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Bright Data.
+- **In Bright Data:** you need a Bright Data account. Requests use credits from your account, with 5,000 free requests per month shared across the account, and scraper runs are billed per record.
+
+## Connect Bright Data
+
+<Info>
+Only workspace admins can connect Bright Data.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Bright Data">
+    Select **Bright Data**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Bright Data account.
+  </Step>
+</Steps>
+
+## Add Bright Data to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Bright Data**.
+  </Step>
+  <Step title="Say what to collect">
+    In the instructions, name the sites or searches the agent should use, and when it may run scrapers.
+  </Step>
+</Steps>
+
+By default, tools that search and scrape the web run without asking (**Never ask**). `run_scraper` and `refresh_scrapers` ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Bright Data** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Bright Data adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

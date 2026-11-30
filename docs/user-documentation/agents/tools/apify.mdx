@@ -1,0 +1,69 @@
+---
+title: "Apify"
+description: "Let your agents find and run Apify Actors, read their outputs, and browse Apify storage."
+---
+
+With the Apify tool, your agents can find and run Apify Actors, which are web scrapers and automations, read their outputs, and browse Apify storage. Apify builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Apify
+
+Apify maintains the list of actions, and it can change at any time. See [Apify's MCP server documentation](https://docs.apify.com/platform/integrations/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Apify** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Apify.
+- **In Apify:** you need an Apify account to sign in with.
+
+## Connect Apify
+
+<Info>
+Only workspace admins can connect Apify.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Apify">
+    Select **Apify**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Apify account.
+  </Step>
+</Steps>
+
+## Add Apify to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Apify**.
+  </Step>
+  <Step title="Say what to run">
+    In the instructions, name the Actors the agent should use, and what to do with their outputs.
+  </Step>
+</Steps>
+
+By default, tools that search Actors and read runs, datasets, and documentation run without asking (**Never ask**). Tools that run or stop Actors, including `apify--rag-web-browser`, use **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Apify** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Apify adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

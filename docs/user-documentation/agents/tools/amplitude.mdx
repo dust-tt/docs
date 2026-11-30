@@ -1,0 +1,69 @@
+---
+title: "Amplitude"
+description: "Let your agents query Amplitude product analytics, and create charts, dashboards, experiments, and cohorts."
+---
+
+With the Amplitude tool, your agents can search and query product analytics, and create charts, dashboards, notebooks, experiments, and cohorts. Amplitude builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Amplitude
+
+Amplitude maintains the list of actions, and it can change at any time. See [Amplitude's MCP server documentation](https://amplitude.com/docs/amplitude-ai/amplitude-mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Amplitude** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Amplitude.
+- **In Amplitude:** you need an Amplitude account. Your agents can reach the projects you can already view. Amplitude admins can turn off MCP access for the whole organization in **Settings** > **Content Access** > **MCP**.
+
+## Connect Amplitude
+
+<Info>
+Only workspace admins can connect Amplitude.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Amplitude">
+    Select **Amplitude** for the US region, or **Amplitude Europe** for the EU region, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Amplitude account.
+  </Step>
+</Steps>
+
+## Add Amplitude to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Amplitude**.
+  </Step>
+  <Step title="Say what to measure">
+    In the instructions, name the projects, events, or charts the agent should use.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**). Tools that work with dashboards, notebooks, comments, cohorts, chart monitors, experiments, and metrics use **Low**. Tools that share content, or create or change feature flags, events, properties, and the taxonomy, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Amplitude** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Amplitude adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

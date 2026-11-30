@@ -1,0 +1,69 @@
+---
+title: "Contentful"
+description: "Let your agents search, create, update, and publish Contentful entries, assets, and content types."
+---
+
+With the Contentful tool, your agents can search, create, update, and publish entries, assets, content types, releases, locales, and taxonomies. Contentful builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Contentful
+
+Contentful maintains the list of actions, and it can change at any time. See [Contentful's MCP server documentation](https://www.contentful.com/developers/docs/tools/mcp-server/) for the current list. The tools listed in **Spaces** > **Tools** > **Contentful** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Contentful.
+- **In Contentful:** a space admin must first install the Contentful MCP app in each space and environment you want to use, and choose which tools it allows there. When you sign in, you pick the spaces and environments Dust can access.
+
+## Connect Contentful
+
+<Info>
+Only workspace admins can connect Contentful.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Contentful">
+    Select **Contentful** if your organization uses app.contentful.com, or **Contentful (Europe)** if it uses app.eu.contentful.com, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Contentful and pick the spaces and environments Dust can access.
+  </Step>
+</Steps>
+
+## Add Contentful to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Contentful**.
+  </Step>
+  <Step title="Say what to manage">
+    In the instructions, name the spaces, content types, or locales the agent should work on, and when it may publish.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**). Tools that create, update, or archive content use **Low**. Tools that publish, unpublish, schedule, or delete content, or run AI actions, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Contentful** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Contentful adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
