@@ -8,6 +8,8 @@ description: "New updates and improvements to Dust"
 
 The Zendesk connector no longer relies on Zendesk's incremental and bulk endpoints. Zendesk deprecates them on December 10, 2026, so this change was necessary to keep your Zendesk data syncing to Dust after that date.
 
+Two things change. First, Zendesk archives tickets that have been closed for more than 120 days, and these can't be listed anymore. When you set up or resync a connection, closed tickets older than 120 days are not synced, even with a longer retention period. Tickets already in Dust are kept. Second, Zendesk keeps deleted tickets for 30 days only. If a connection is paused for longer, tickets deleted in the meantime stay in Dust until they fall outside the retention period.
+
 No action is required. The update is already live for every workspace using the [Zendesk connector](/docs/user-documentation/admins/connections-management/zendesk).
 
 </Update>
