@@ -1,0 +1,69 @@
+---
+title: "Lemlist"
+description: "Let your agents find leads, build and run Lemlist outreach campaigns, and read campaign stats and inbox conversations."
+---
+
+With the Lemlist tool, your agents can find leads, create and update outreach campaigns and sequences, enrich contacts, and read campaign stats and inbox conversations. Lemlist builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Lemlist
+
+Lemlist maintains the list of actions, and it can change at any time. See [Lemlist's MCP server documentation](https://help.lemlist.com/en/articles/13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key) for the current list. The tools listed in **Spaces** > **Tools** > **Lemlist** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Lemlist.
+- **In Lemlist:** you need a Lemlist account with access to the team you want to connect. You pick the team when you sign in.
+
+## Connect Lemlist
+
+<Info>
+Only workspace admins can connect Lemlist.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Lemlist">
+    Select **Lemlist**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default: Lemlist doesn't support **Shared account**, so each member signs in with their own Lemlist account. Click **Setup connection**, then sign in with your Lemlist account.
+  </Step>
+</Steps>
+
+## Add Lemlist to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Lemlist**.
+  </Step>
+  <Step title="Say what to run">
+    In the instructions, say which campaigns or lead lists the agent should work on, and when it may send messages or change campaigns.
+  </Step>
+</Steps>
+
+By default, tools that read campaigns, leads, stats, inbox conversations, and settings run without asking (**Never ask**). All other tools use **Low**, including the ones that create campaigns, add or enrich leads, send messages, change campaign state, or delete items. Admins can change the level of each tool in **Spaces** > **Tools** > **Lemlist** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Lemlist adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

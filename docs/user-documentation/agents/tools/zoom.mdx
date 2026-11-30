@@ -1,0 +1,69 @@
+---
+title: "Zoom"
+description: "Let your agents schedule and manage Zoom meetings, and read cloud recordings, AI summaries, and transcripts."
+---
+
+With the Zoom tool, your agents can schedule, update, and delete meetings, and read cloud recordings, AI summaries, transcripts, and other meeting assets. Zoom builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Zoom
+
+Zoom maintains the list of actions, and it can change at any time. See [Zoom's MCP server documentation](https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/) for the current list. The tools listed in **Spaces** > **Tools** > **Zoom** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Zoom.
+- **In Zoom:** Zoom doesn't support automatic OAuth setup. A Zoom admin or developer must first create a General app in the Zoom App Marketplace, in **Develop** > **Build app** > **General app**, and add the scopes for the Zoom MCP tools you want to use. You need the app's client ID and client secret, from **Basic Information** > **App Credentials**, and licenses for the Zoom products your agents use.
+
+## Connect Zoom
+
+<Info>
+Only workspace admins can connect Zoom.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Zoom">
+    Select **Zoom**. Copy the redirect URI that Dust shows, and add it to your Zoom app's OAuth redirect URL and OAuth allow list.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Enter your Zoom app's **OAuth Client ID** and **OAuth Client Secret**, click **Setup connection**, then sign in with your Zoom account.
+  </Step>
+</Steps>
+
+## Add Zoom to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Zoom**.
+  </Step>
+  <Step title="Say what to do with meetings">
+    In the instructions, say which meetings the agent should look at or schedule, and when it may change or delete them.
+  </Step>
+</Steps>
+
+By default, tools that search meetings and read recordings and meeting assets run without asking (**Never ask**). The tool that creates meetings uses **Low**. Tools that update or delete meetings, or run write actions (`capabilities_invoke_write`), ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Zoom** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Zoom adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

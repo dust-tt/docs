@@ -1,0 +1,69 @@
+---
+title: "Guru"
+description: "Let your agents search Guru and get answers from your knowledge base, and create or update cards."
+---
+
+With the Guru tool, your agents can search your Guru knowledge base, get answers from your Knowledge Agents, read cards, and create drafts or update cards. Guru builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Guru
+
+Guru maintains the list of actions, and it can change at any time. See [Guru's MCP server documentation](https://help.getguru.com/docs/connecting-gurus-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Guru** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Guru.
+- **In Guru:** you need a Guru account. Every tool call respects your Guru permissions: your agents can't reach a collection or card you can't access in Guru.
+
+## Connect Guru
+
+<Info>
+Only workspace admins can connect Guru.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Guru">
+    Select **Guru**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Guru account.
+  </Step>
+</Steps>
+
+## Add Guru to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Guru**.
+  </Step>
+  <Step title="Say what to look up">
+    In the instructions, say which topics or Knowledge Agents the agent should use, and when it may draft or update cards.
+  </Step>
+</Steps>
+
+By default, tools that search, answer questions, and read cards run without asking (**Never ask**). Tools that create drafts or update cards use **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Guru** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Guru adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

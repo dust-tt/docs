@@ -1,0 +1,69 @@
+---
+title: "Praiz"
+description: "Let your agents search and read your Praiz meetings, calls, and transcripts."
+---
+
+With the Praiz tool, your agents can search and read your meetings, calls, transcripts, comments, and agent outputs, and explore your Praiz workspace. Praiz builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Praiz
+
+Praiz maintains the list of actions, and it can change at any time. See [Praiz's MCP server documentation](https://docs.praiz.io/query-and-analyze/mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Praiz** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Praiz.
+- **In Praiz:** you need a Praiz account. Your agents only see the calls you can see in Praiz, in the workspace you pick when you sign in.
+
+## Connect Praiz
+
+<Info>
+Only workspace admins can connect Praiz.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Praiz">
+    Select **Praiz**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Praiz account.
+  </Step>
+</Steps>
+
+## Add Praiz to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Praiz**.
+  </Step>
+  <Step title="Say which calls to use">
+    In the instructions, say which calls the agent should search, like a team, a deal, or a period, and what to pull from them.
+  </Step>
+</Steps>
+
+By default, all Praiz tools run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Praiz** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Praiz adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
