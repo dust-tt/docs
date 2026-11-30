@@ -46,7 +46,7 @@ Only workspace admins can connect Qonto.
   </Step>
 </Steps>
 
-By default, tools that read and export data run without asking (**Never ask**). Tools that create, change, send, or delete cards, clients, invoices, quotes, credit notes, products, payment links, attachments, members, or teams, request transfers, or approve or decline requests ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Qonto** > **Tools & stakes**:
+By default, tools that read and export data run without asking (**Never ask**), except the tool that reveals card details (`get_card_iframe_url`), which asks for approval every time (**High**). Tools that create, change, send, or delete cards, clients, invoices, quotes, credit notes, products, payment links, attachments, reminders, cash flow categories, members, or teams, request transfers, or approve or decline requests also use **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Qonto** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.
