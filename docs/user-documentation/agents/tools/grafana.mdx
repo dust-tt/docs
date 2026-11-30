@@ -1,0 +1,68 @@
+---
+title: "Grafana"
+description: "Let your agents query Grafana Cloud metrics, logs, and traces, and read dashboards and incidents."
+---
+
+With the Grafana tool, your agents can query metrics, logs, and traces, and read dashboards and incidents in Grafana Cloud. Grafana builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Grafana
+
+Grafana maintains the list of actions, and it can change at any time. See [Grafana's MCP server documentation](https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/) for the current list. The tools listed in **Spaces** > **Tools** > **Grafana** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Grafana.
+- **In Grafana:** you need the **Assistant Cloud MCP User** role, and Grafana Assistant must be turned on for your stack. Connecting counts toward Grafana Assistant billing.
+
+## Connect Grafana
+
+<Info>
+Only workspace admins can connect Grafana.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Grafana">
+    Select **Grafana**. Its server URL is already filled in.
+  </Step>
+  <Step title="Sign in">
+    Choose a **Shared account** that everyone uses, or let each person connect their **Personal account**. Then sign in to Grafana Cloud, authorize your stack, and choose only the access your agents need.
+  </Step>
+</Steps>
+
+## Add Grafana to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Grafana**.
+  </Step>
+  <Step title="Say what to look at">
+    In the instructions, name the dashboards, data sources, or services the agent should check, and when it may create incidents or annotations.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**) or with a confirmation users can turn off (**Low**). Most tools that change Grafana, like `update_dashboard` or `create_incident`, ask for approval every time (**High**). So does `query_sql`, because raw SQL queries can change data. Admins can change the level of each tool in **Spaces** > **Tools** > **Grafana** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Managing Tools" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

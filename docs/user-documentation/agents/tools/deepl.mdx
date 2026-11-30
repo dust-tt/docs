@@ -1,0 +1,68 @@
+---
+title: "DeepL"
+description: "Let your agents translate text and documents, rephrase and correct writing, and manage DeepL glossaries."
+---
+
+With the DeepL tool, your agents can translate text and documents, rephrase and correct writing, and manage glossaries and style rules. DeepL builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in DeepL
+
+DeepL maintains the list of actions, and it can change at any time. See [DeepL's MCP server documentation](https://developers.deepl.com/docs/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **DeepL** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect DeepL.
+- **In DeepL:** you need a DeepL account to sign in with. Glossary and style rule tools aren't available on DeepL Free.
+
+## Connect DeepL
+
+<Info>
+Only workspace admins can connect DeepL.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick DeepL">
+    Select **DeepL**. Its server URL is already filled in.
+  </Step>
+  <Step title="Sign in">
+    Choose a **Shared account** that everyone uses, or let each person connect their **Personal account**. Then sign in with your DeepL account.
+  </Step>
+</Steps>
+
+## Add DeepL to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **DeepL**.
+  </Step>
+  <Step title="Say how to translate">
+    In the instructions, give the target languages, and the glossaries or style rules the agent should use.
+  </Step>
+</Steps>
+
+By default, tools that translate, rephrase, correct, or read data run without asking (**Never ask**). Tools that create or rename glossaries, update glossary entries, or create style rule sets and custom instructions use **Low**. Tools that delete or replace them, or update style rule sets and custom instructions, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **DeepL** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Managing Tools" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
