@@ -1,0 +1,72 @@
+---
+title: "Intercom"
+description: "Let your agents search Intercom conversations and contacts, and read their details."
+---
+
+With the Intercom tool, your agents can search conversations and contacts, and read the details of customer interactions. Intercom builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Intercom
+
+Intercom maintains the list of actions, and it can change at any time. See [Intercom's MCP server documentation](https://developers.intercom.com/docs/guides/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Intercom** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Intercom.
+- **In Intercom:** your Intercom workspace must be hosted in the US, on `app.intercom.com`. The Intercom tool doesn't connect to workspaces hosted in other regions.
+
+## Connect Intercom
+
+<Info>
+Only workspace admins can connect Intercom.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Intercom">
+    Select **Intercom**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Intercom account.
+  </Step>
+</Steps>
+
+## Add Intercom to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Intercom**.
+  </Step>
+  <Step title="Say what to look for">
+    In the instructions, say which conversations or contacts the agent should search, like a period, a topic, or a customer.
+  </Step>
+</Steps>
+
+By default, all Intercom tools run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Intercom** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Intercom adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+  <Card title="Intercom" href="/docs/user-documentation/admins/connections-management/intercom">
+    Sync Intercom conversations and help center articles as knowledge.
+  </Card>
+</CardGroup>

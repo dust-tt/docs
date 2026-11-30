@@ -1,0 +1,69 @@
+---
+title: "Fireflies"
+description: "Let your agents search Fireflies meeting transcripts and summaries, and manage meeting sharing and privacy."
+---
+
+With the Fireflies tool, your agents can search meeting transcripts and summaries, read meeting analytics, and manage meeting sharing, privacy, channels, and soundbites. Fireflies builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Fireflies
+
+Fireflies maintains the list of actions, and it can change at any time. See [Fireflies's MCP server documentation](https://docs.fireflies.ai/getting-started/mcp-configuration) for the current list. The tools listed in **Spaces** > **Tools** > **Fireflies** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Fireflies.
+- **In Fireflies:** you need an active Fireflies account to sign in with.
+
+## Connect Fireflies
+
+<Info>
+Only workspace admins can connect Fireflies.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Fireflies">
+    Select **Fireflies**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Fireflies account.
+  </Step>
+</Steps>
+
+## Add Fireflies to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Fireflies**.
+  </Step>
+  <Step title="Say which meetings to use">
+    In the instructions, say which meetings the agent should search, like a team, a client, or a period, and what to pull from them.
+  </Step>
+</Steps>
+
+By default, tools that search and read meetings run without asking (**Never ask**). Tools that share meetings, revoke access, change privacy, rename or move meetings, or create soundbites ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Fireflies** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Fireflies adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

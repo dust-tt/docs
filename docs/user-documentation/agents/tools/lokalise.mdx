@@ -1,0 +1,69 @@
+---
+title: "Lokalise"
+description: "Let your agents manage Lokalise localization projects, keys, tasks, glossary terms, screenshots, and files."
+---
+
+With the Lokalise tool, your agents can manage localization projects, languages, contributors, tasks, keys, glossary terms, translation orders, screenshots, and files. Lokalise builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Lokalise
+
+Lokalise maintains the list of actions, and it can change at any time. See [Lokalise's MCP server documentation](https://docs.lokalise.com/en/articles/13547066-setting-up-and-using-the-lokalise-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Lokalise** (or **Lokalise Software Development**) are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Lokalise.
+- **In Lokalise:** your team needs Lokalise Expert on a plan with API access. The Lokalise MCP server is in beta and isn't available in Lokalise Vantage. Your agents can only read and change what your Lokalise contributor role already allows.
+
+## Connect Lokalise
+
+<Info>
+Only workspace admins can connect Lokalise.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Lokalise">
+    Select **Lokalise** for project management work, or **Lokalise Software Development** for developer work like keys, screenshots, and file downloads, then click **Next**. To use both, connect each one.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Lokalise account and grant the requested scopes.
+  </Step>
+</Steps>
+
+## Add Lokalise to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Lokalise** or **Lokalise Software Development**.
+  </Step>
+  <Step title="Say what to localize">
+    In the instructions, name the projects and languages the agent should work on, and when it may create tasks or upload files.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**), including file downloads in **Lokalise Software Development**. Tools that create or update keys, glossary terms, and screenshots, or update tasks, use **Low**. Tools that create projects, tasks, or translation orders, add contributors or languages, upload files, update keys in bulk, or delete screenshots ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Lokalise** (or **Lokalise Software Development**) > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Lokalise adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
