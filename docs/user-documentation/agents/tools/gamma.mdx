@@ -1,0 +1,69 @@
+---
+title: "Gamma"
+description: "Let your agents create Gamma presentations and other gammas, and read the ones in your workspace."
+---
+
+With the Gamma tool, your agents can create presentations and other gammas from a prompt or a template, and browse and read the gammas in your workspace. Gamma builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Gamma
+
+Gamma maintains the list of actions, and it can change at any time. See [Gamma's MCP server documentation](https://developers.gamma.app/mcp/gamma-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Gamma** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Gamma.
+- **In Gamma:** you need a Gamma account on any plan. Generations charge Gamma credits to your workspace, and reading gammas doesn't.
+
+## Connect Gamma
+
+<Info>
+Only workspace admins can connect Gamma.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Gamma">
+    Select **Gamma**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Gamma account.
+  </Step>
+</Steps>
+
+## Add Gamma to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Gamma**.
+  </Step>
+  <Step title="Say what to create">
+    In the instructions, describe the gammas the agent should create, like the format, audience, and tone, or the template and theme to use.
+  </Step>
+</Steps>
+
+By default, tools that read gammas, themes, and folders run without asking (**Never ask**). Tools that generate gammas, from scratch or from a template, use **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Gamma** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Gamma adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

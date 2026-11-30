@@ -1,0 +1,69 @@
+---
+title: "FullEnrich"
+description: "Let your agents search B2B contacts and companies in FullEnrich, enrich contacts with emails and phone numbers, and export results."
+---
+
+With the FullEnrich tool, your agents can search B2B contacts and companies, enrich contacts with work emails and phone numbers, and export results as CSV files. FullEnrich builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in FullEnrich
+
+FullEnrich maintains the list of actions, and it can change at any time. See [FullEnrich's MCP server documentation](https://help.fullenrich.com/en/articles/14190120-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **FullEnrich** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect FullEnrich.
+- **In FullEnrich:** you need a FullEnrich account. Enrichment and exports use FullEnrich credits, while previews of the first 10 search results are free. Workspace owners and admins can set a monthly credit limit for each member in **Settings** > **Credit Usage & Limits**.
+
+## Connect FullEnrich
+
+<Info>
+Only workspace admins can connect FullEnrich.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick FullEnrich">
+    Select **FullEnrich**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your FullEnrich account.
+  </Step>
+</Steps>
+
+## Add FullEnrich to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **FullEnrich**.
+  </Step>
+  <Step title="Say who to find">
+    In the instructions, describe the roles, companies, or industries the agent should search, and when it may spend credits on enrichment.
+  </Step>
+</Steps>
+
+By default, tools that search and read data run without asking (**Never ask**). The tool that exports enrichment results uses **Low**. Tools that enrich contacts, or export contacts and companies, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **FullEnrich** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that FullEnrich adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

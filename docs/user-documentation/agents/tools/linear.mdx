@@ -1,0 +1,69 @@
+---
+title: "Linear"
+description: "Let your agents search and read Linear issues and projects, and create or update issues, projects, and comments."
+---
+
+With the Linear tool, your agents can search and read issues, projects, teams, and documents, and create or update issues, projects, and comments. Linear builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Linear
+
+Linear maintains the list of actions, and it can change at any time. See [Linear's MCP server documentation](https://linear.app/docs/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Linear** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Linear.
+- **In Linear:** you need a Linear account. When you sign in, you can give the connection access to all the teams you can access, or only some of them.
+
+## Connect Linear
+
+<Info>
+Only workspace admins can connect Linear.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Linear">
+    Select **Linear**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Linear account.
+  </Step>
+</Steps>
+
+## Add Linear to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Linear**.
+  </Step>
+  <Step title="Say what to track">
+    In the instructions, name the teams or projects the agent should use, and when it may create or update issues.
+  </Step>
+</Steps>
+
+By default, tools that read issues, projects, comments, teams, and users run without asking (**Never ask**). Tools that create or update issues, projects, and comments ask for approval every time (**High**), and so do the tools that read Linear documents (`get_document`, `list_documents`). Admins can change the level of each tool in **Spaces** > **Tools** > **Linear** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Linear adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
