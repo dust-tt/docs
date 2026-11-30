@@ -1,0 +1,69 @@
+---
+title: "Birdie"
+description: "Let your agents search Birdie screen recordings and read their transcripts, logs, and repro steps."
+---
+
+With the Birdie tool, your agents can search screen recordings and read their transcripts, console logs, network requests, repro steps, and frames. Birdie builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Birdie
+
+Birdie maintains the list of actions, and it can change at any time. See [Birdie's MCP server documentation](https://docs.birdie.so/birdie-docs/mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Birdie** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Birdie.
+- **In Birdie:** you need a Birdie account. Your agents can reach the recordings you can already see in Birdie.
+
+## Connect Birdie
+
+<Info>
+Only workspace admins can connect Birdie.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Birdie">
+    Select **Birdie**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Birdie account.
+  </Step>
+</Steps>
+
+## Add Birdie to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Birdie**.
+  </Step>
+  <Step title="Say what to look for">
+    In the instructions, say which recordings the agent should search, and what to pull from them, like repro steps or console errors.
+  </Step>
+</Steps>
+
+By default, all Birdie tools run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Birdie** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Birdie adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

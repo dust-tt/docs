@@ -1,0 +1,69 @@
+---
+title: "ClickUp"
+description: "Let your agents search and manage ClickUp tasks, comments, time tracking, lists, Docs, and Chat."
+---
+
+With the ClickUp tool, your agents can search and manage tasks, comments, time tracking, lists, folders, Docs, and Chat. ClickUp builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in ClickUp
+
+ClickUp maintains the list of actions, and it can change at any time. See [ClickUp's MCP server documentation](https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **ClickUp** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect ClickUp.
+- **In ClickUp:** you need a ClickUp account. When you sign in, you choose the ClickUp workspace to connect.
+
+## Connect ClickUp
+
+<Info>
+Only workspace admins can connect ClickUp.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick ClickUp">
+    Select **ClickUp**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your ClickUp account and choose the workspace to connect.
+  </Step>
+</Steps>
+
+## Add ClickUp to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **ClickUp**.
+  </Step>
+  <Step title="Say where to work">
+    In the instructions, name the spaces, lists, or Docs the agent should use, and when it may create or update tasks.
+  </Step>
+</Steps>
+
+By default, tools that search and read data run without asking (**Never ask**). Tools that create or update tasks, lists, folders, Docs, and time entries use **Low**. Tools that delete tasks, create or update tasks in bulk, remove links or dependencies, post task comments, or send Chat messages ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **ClickUp** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that ClickUp adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

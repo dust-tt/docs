@@ -1,0 +1,69 @@
+---
+title: "Aircall"
+description: "Let your agents search Aircall calls and read their transcripts, summaries, and evaluations."
+---
+
+With the Aircall tool, your agents can search calls and read their transcripts, summaries, sentiment, topics, action items, and evaluations. Aircall builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Aircall
+
+Aircall maintains the list of actions, and it can change at any time. See [Aircall's MCP server documentation](https://support.aircall.io/en-gb/articles/39677926959517) for the current list. The tools listed in **Spaces** > **Tools** > **Aircall** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Aircall.
+- **In Aircall:** sign in with an Aircall user who can create API keys. The Aircall MCP server is in beta, so your Aircall Account Manager must enroll your account. Transcripts, summaries, sentiment, and other conversation intelligence need the Aircall AI add-on, and AI Assist Pro results and scorecards need the AI Assist Pro license.
+
+## Connect Aircall
+
+<Info>
+Only workspace admins can connect Aircall.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Aircall">
+    Select **Aircall**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Aircall account.
+  </Step>
+</Steps>
+
+## Add Aircall to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Aircall**.
+  </Step>
+  <Step title="Say what to look for">
+    In the instructions, say which calls the agent should search, like a team, a period, or a topic, and what to pull from them.
+  </Step>
+</Steps>
+
+By default, all Aircall tools run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Aircall** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Aircall adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

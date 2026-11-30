@@ -1,0 +1,69 @@
+---
+title: "Airbyte"
+description: "Let your agents manage Airbyte Cloud connectors, connections, and syncs, and query the data they sync."
+---
+
+With the Airbyte tool, your agents can deploy and manage Airbyte Cloud connectors, connections, and sync jobs, and query the data synced through them. Airbyte builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Airbyte
+
+Airbyte maintains the list of actions, and it can change at any time. See [Airbyte's MCP server documentation](https://docs.airbyte.com/platform/airbyte-mcp/install) for the current list. The tools listed in **Spaces** > **Tools** > **Airbyte** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Airbyte.
+- **In Airbyte:** you need an Airbyte Cloud account, and your organization must be enrolled in the Airbyte MCP beta. For tools that read data through connectors, an organization admin must turn on the context layer.
+
+## Connect Airbyte
+
+<Info>
+Only workspace admins can connect Airbyte.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Airbyte">
+    Select **Airbyte**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Airbyte Cloud account.
+  </Step>
+</Steps>
+
+## Add Airbyte to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Airbyte**.
+  </Step>
+  <Step title="Say what to manage">
+    In the instructions, name the workspaces, connections, or streams the agent should work on, and when it may run syncs.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**). Tools that change Airbyte, like `deploy_connector_to_cloud`, `create_connection_on_cloud`, or `run_cloud_sync`, ask for approval every time (**High**). `execute_external_api_query` also uses **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Airbyte** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Airbyte adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
