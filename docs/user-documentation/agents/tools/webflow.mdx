@@ -1,0 +1,69 @@
+---
+title: "Webflow"
+description: "Let your agents build and edit Webflow pages, manage CMS collections, assets, and forms, read analytics, and publish sites."
+---
+
+With the Webflow tool, your agents can build and edit pages, elements, styles, and components, manage CMS collections, assets, and forms, read site analytics, and publish sites. Webflow builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Webflow
+
+Webflow maintains the list of actions, and it can change at any time. See [Webflow's MCP server documentation](https://developers.webflow.com/mcp/reference/overview) for the current list. The tools listed in **Spaces** > **Tools** > **Webflow** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Webflow.
+- **In Webflow:** each connection reaches one Webflow workspace, picked when you sign in. Some tools need specific plans or add-ons: Enterprise for page branches and redirects, and Webflow Analyze for analytics.
+
+## Connect Webflow
+
+<Info>
+Only workspace admins can connect Webflow.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Webflow">
+    Select **Webflow**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Webflow account.
+  </Step>
+</Steps>
+
+## Add Webflow to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Webflow**.
+  </Step>
+  <Step title="Say which site to work on">
+    In the instructions, name the site the agent should work on, and when it may change content or publish.
+  </Step>
+</Steps>
+
+By default, tools that ask Webflow AI, read guides, analyze data, preview assets, or take element snapshots run without asking (**Never ask**). All other tools, which read and change sites, pages, CMS collections, assets, styles, components, and elements, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Webflow** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Webflow adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

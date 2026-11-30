@@ -1,0 +1,69 @@
+---
+title: "Paddle"
+description: "Let your agents read and manage Paddle pricing, billing, subscriptions, and reports."
+---
+
+With the Paddle tool, your agents can find Paddle API methods and run them to read and manage pricing, billing, subscriptions, customers, and reports in your live Paddle account. Paddle builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Paddle
+
+Paddle maintains the list of actions, and it can change at any time. See [Paddle's MCP server documentation](https://developer.paddle.com/sdks/ai/paddle-mcp/) for the current list. The tools listed in **Spaces** > **Tools** > **Paddle** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Paddle.
+- **In Paddle:** the Paddle tool connects to your live account. The connection starts with read access to what your Paddle role allows. To let your agents make changes, grant write access in **Paddle** > **Connectors** > **MCPs**.
+
+## Connect Paddle
+
+<Info>
+Only workspace admins can connect Paddle.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Paddle">
+    Select **Paddle**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Paddle account.
+  </Step>
+</Steps>
+
+## Add Paddle to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Paddle**.
+  </Step>
+  <Step title="Say what to manage">
+    In the instructions, say what the agent should look at, like subscriptions, transactions, or reports, and when it may change prices or subscriptions.
+  </Step>
+</Steps>
+
+By default, the tool that searches Paddle API methods (`search`) runs without asking (**Never ask**). The tool that reports a missing capability to Paddle (`report_missing_tool`) uses **Low**. The tool that runs API calls (`execute`) asks for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Paddle** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Paddle adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

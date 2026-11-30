@@ -1,0 +1,69 @@
+---
+title: "PandaDoc"
+description: "Let your agents create, edit, send, and track PandaDoc documents, and manage templates, recipients, contacts, and catalog items."
+---
+
+With the PandaDoc tool, your agents can create, edit, send, and track documents, and manage templates, recipients, contacts, and product catalog items. PandaDoc builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in PandaDoc
+
+PandaDoc maintains the list of actions, and it can change at any time. See [PandaDoc's MCP server documentation](https://developers.pandadoc.com/docs/getting-started-with-mcp) for the current list. The tools listed in **Spaces** > **Tools** > **PandaDoc** (or **PandaDoc (Europe)**) are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect PandaDoc.
+- **In PandaDoc:** you need a PandaDoc account. Sign-in fails if the server region doesn't match the region of your account.
+
+## Connect PandaDoc
+
+<Info>
+Only workspace admins can connect PandaDoc.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick PandaDoc">
+    Select **PandaDoc** if you sign in to PandaDoc at app.pandadoc.com, or **PandaDoc (Europe)** if you sign in at app.pandadoc.eu, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your PandaDoc account.
+  </Step>
+</Steps>
+
+## Add PandaDoc to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **PandaDoc** or **PandaDoc (Europe)**.
+  </Step>
+  <Step title="Say what to prepare">
+    In the instructions, name the templates the agent should use, and when it may send documents or reminders to recipients.
+  </Step>
+</Steps>
+
+By default, tools that read and search documents, templates, contacts, and catalog items run without asking (**Never ask**). Tools that create, update, send, or archive documents, change recipients, manage templates and catalog items, or update quotes ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **PandaDoc** (or **PandaDoc (Europe)**) > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that PandaDoc adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

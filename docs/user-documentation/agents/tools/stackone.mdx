@@ -1,0 +1,69 @@
+---
+title: "StackOne"
+description: "Let your agents run actions across the HR, ATS, CRM, finance, and IT systems linked to your StackOne account."
+---
+
+With the StackOne tool, your agents can find and run actions across the HR, ATS, CRM, finance, and IT systems linked to StackOne, like Workday, Greenhouse, Salesforce, or NetSuite. StackOne builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in StackOne
+
+StackOne maintains the list of actions, and it can change at any time. See [StackOne's MCP server documentation](https://docs.stackone.com/ai-platforms/mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **StackOne** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect StackOne.
+- **In StackOne:** you need a StackOne account with Linked Accounts for the systems your agents should use. When you sign in, you choose which Linked Accounts and actions the connection can reach.
+
+## Connect StackOne
+
+<Info>
+Only workspace admins can connect StackOne.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick StackOne">
+    Select **StackOne**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your StackOne account.
+  </Step>
+</Steps>
+
+## Add StackOne to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **StackOne**.
+  </Step>
+  <Step title="Say which systems to use">
+    In the instructions, name the systems the agent should work with, and when it may run actions that change data.
+  </Step>
+</Steps>
+
+By default, the tools that list your Linked Accounts and search actions run without asking (**Never ask**). The tool that runs an action (`stackone_execute_action`) asks for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **StackOne** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that StackOne adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

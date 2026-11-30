@@ -1,0 +1,69 @@
+---
+title: "Qobra"
+description: "Let your agents read your Qobra sales compensation data: plans, quotas, statements, payouts, reports, and dashboards."
+---
+
+With the Qobra tool, your agents can read your sales compensation data: commission plans, quotas, statements, payouts, reports, and dashboards. Qobra builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Qobra
+
+Qobra maintains the list of actions, and it can change at any time. See [Qobra's MCP server documentation](https://docs.qobra.co/mcp_documentation/introduction) for the current list. The tools listed in **Spaces** > **Tools** > **Qobra** (or **Qobra US**) are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Qobra.
+- **In Qobra:** a Qobra admin must first turn on the MCP server for your company in **Your account** > **Settings** > **AI** > **MCP**. Your agents only see what your Qobra role allows.
+
+## Connect Qobra
+
+<Info>
+Only workspace admins can connect Qobra.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Qobra">
+    Select **Qobra** if your Qobra account is hosted in the EU, or **Qobra US** if it's hosted in the US, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Qobra account.
+  </Step>
+</Steps>
+
+## Add Qobra to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Qobra** or **Qobra US**.
+  </Step>
+  <Step title="Say what to explain">
+    In the instructions, say which plans, teams, or periods the agent should look at, and what it should explain, like payouts or quota attainment.
+  </Step>
+</Steps>
+
+By default, tools that read compensation data run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Qobra** (or **Qobra US**) > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Qobra adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

@@ -1,0 +1,69 @@
+---
+title: "Modjo"
+description: "Let your agents search and analyze Modjo sales calls, deals, accounts, contacts, and transcripts."
+---
+
+With the Modjo tool, your agents can search and analyze your sales calls, deals, accounts, contacts, emails, and transcripts, and ask Modjo's AI questions about a call, a deal, or an account. Modjo builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Modjo
+
+Modjo maintains the list of actions, and it can change at any time. See [Modjo's MCP server documentation](https://help.modjo.ai/en/articles/15459539-set-up-and-use-the-modjo-mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Modjo** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Modjo.
+- **In Modjo:** you need a Modjo account. Your agents only see the calls, deals, and accounts that your Modjo permissions allow.
+
+## Connect Modjo
+
+<Info>
+Only workspace admins can connect Modjo.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Modjo">
+    Select **Modjo**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Modjo account.
+  </Step>
+</Steps>
+
+## Add Modjo to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Modjo**.
+  </Step>
+  <Step title="Say what to analyze">
+    In the instructions, say which calls, deals, or accounts the agent should look at, and what to pull from them, like next steps or risks.
+  </Step>
+</Steps>
+
+By default, all Modjo tools run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Modjo** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Modjo adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
