@@ -7,7 +7,7 @@ With the Contentful tool, your agents can search, create, update, and publish en
 
 ## What your agent can do in Contentful
 
-Contentful maintains the list of actions, and it can change at any time. See [Contentful's MCP server documentation](https://www.contentful.com/developers/docs/tools/mcp-server/) for the current list. The tools listed in **Spaces** > **Tools** > **Contentful** are the ones your agents can use.
+Contentful maintains the list of actions, and it can change at any time. See [Contentful's MCP server documentation](https://www.contentful.com/developers/docs/tools/mcp-server/) for the current list. The tools listed in **Spaces** > **Tools** > **Contentful** (or **Contentful (Europe)**) are the ones your agents can use.
 
 ## Before you start
 
@@ -39,14 +39,14 @@ Only workspace admins can connect Contentful.
     Create an agent, or open one you can edit.
   </Step>
   <Step title="Add the tool">
-    In **Capabilities and knowledge**, click **Add capabilities** and select **Contentful**.
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Contentful** or **Contentful (Europe)**.
   </Step>
   <Step title="Say what to manage">
     In the instructions, name the spaces, content types, or locales the agent should work on, and when it may publish.
   </Step>
 </Steps>
 
-By default, tools that read data run without asking (**Never ask**). Tools that create, update, or archive content use **Low**. Tools that publish, unpublish, schedule, or delete content, or run AI actions, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Contentful** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**). Tools that create, update, or archive content use **Low**, and so do the tools that publish or unpublish AI actions. Tools that publish, unpublish, or schedule entries, assets, content types, and releases ask for approval every time (**High**). So do tools that delete anything, like entries, content types, environments, locales, AI actions, or taxonomy concepts, plus `invoke_ai_action` and `omit_content_type_field`. Admins can change the level of each tool in **Spaces** > **Tools** > **Contentful** (or **Contentful (Europe)**) > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

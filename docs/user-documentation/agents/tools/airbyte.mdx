@@ -46,7 +46,7 @@ Only workspace admins can connect Airbyte.
   </Step>
 </Steps>
 
-By default, tools that read data run without asking (**Never ask**). Tools that change Airbyte, like `deploy_connector_to_cloud`, `create_connection_on_cloud`, or `run_cloud_sync`, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Airbyte** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**). Tools that change Airbyte, like `deploy_connector_to_cloud`, `create_connection_on_cloud`, or `run_cloud_sync`, ask for approval every time (**High**). `execute_external_api_query` also uses **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Airbyte** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.
