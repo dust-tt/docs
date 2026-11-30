@@ -28,7 +28,7 @@ Only workspace admins can connect Zoom.
     Select **Zoom**. Copy the redirect URI that Dust shows, and add it to your Zoom app's OAuth redirect URL and OAuth allow list.
   </Step>
   <Step title="Sign in">
-    Keep **Personal accounts**, selected by default, or pick **Shared account**. Enter your Zoom app's **OAuth Client ID** and **OAuth Client Secret**, click **Setup connection**, then sign in with your Zoom account.
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Enter your Zoom app's **OAuth Client ID** and **OAuth Client Secret**, click **Setup connection**, then sign in with your Zoom account. With **Personal accounts**, sign in with a dedicated Zoom service account, not your own: Zoom keeps one valid authorization per account and app, so connecting your own account later breaks the workspace connection.
   </Step>
 </Steps>
 
@@ -46,13 +46,20 @@ Only workspace admins can connect Zoom.
   </Step>
 </Steps>
 
-By default, tools that search meetings and read recordings and meeting assets run without asking (**Never ask**). The tool that creates meetings uses **Low**. Tools that update or delete meetings, or run write actions (`capabilities_invoke_write`), ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Zoom** > **Tools & stakes**:
+By default, tools that search meetings, discover capabilities, and read recordings, meeting assets, or other Zoom data run without asking (**Never ask**). The tool that creates meetings uses **Low**. Tools that update or delete meetings, or run write actions (`capabilities_invoke_write`), ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Zoom** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
 
 Tools that Zoom adds later start at **High** until an admin changes them.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| --- | --- |
+| Zoom shows as connected, but every call fails with "Error establishing connection to remote MCP server". | The workspace connection was likely made with a Zoom account that someone later connected again as a personal account. Zoom only keeps the latest authorization, so the first one stopped working. Set up the Zoom connection again with a dedicated Zoom service account, then have each member connect their own Zoom account. |
+| Your agents can read meetings but can't create them. | Your Zoom app doesn't have the scopes to create meetings. A Zoom admin must add them to the app, then you disconnect and reconnect Zoom in Dust. |
 
 ## Related
 
