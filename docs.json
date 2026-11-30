@@ -281,11 +281,24 @@
                   "docs/user-documentation/agents/tools/lokalise",
                   "docs/user-documentation/agents/tools/miro",
                   "docs/user-documentation/agents/tools/mobbin",
+                  "docs/user-documentation/agents/tools/modjo",
+                  "docs/user-documentation/agents/tools/n8n",
                   "docs/user-documentation/agents/tools/netsuite",
                   "docs/user-documentation/agents/tools/notion",
+                  "docs/user-documentation/agents/tools/paddle",
+                  "docs/user-documentation/agents/tools/pandadoc",
                   "docs/user-documentation/agents/tools/power-bi",
+                  "docs/user-documentation/agents/tools/qobra",
+                  "docs/user-documentation/agents/tools/qonto",
                   "docs/user-documentation/agents/tools/semrush",
-                  "docs/user-documentation/agents/tools/swarmia"
+                  "docs/user-documentation/agents/tools/siit",
+                  "docs/user-documentation/agents/tools/spendesk",
+                  "docs/user-documentation/agents/tools/stackone",
+                  "docs/user-documentation/agents/tools/supabase",
+                  "docs/user-documentation/agents/tools/superhuman-docs",
+                  "docs/user-documentation/agents/tools/swarmia",
+                  "docs/user-documentation/agents/tools/webflow",
+                  "docs/user-documentation/agents/tools/youtrust"
                 ]
               }
             ]

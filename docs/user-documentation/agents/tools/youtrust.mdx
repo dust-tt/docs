@@ -1,0 +1,69 @@
+---
+title: "Youtrust"
+description: "Let your agents search Youtrust signature requests and templates, create drafts from templates, and send them to signers."
+---
+
+With the Youtrust tool, your agents can search signature requests and templates, follow a request's activity, create draft requests from templates, and send them to signers. Youtrust builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Youtrust
+
+Youtrust maintains the list of actions, and it can change at any time. See [Youtrust's MCP server documentation](https://help.youtrust.com/en/articles/673715-connect-youtrust-to-your-ai-agent) for the current list. The tools listed in **Spaces** > **Tools** > **Youtrust** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Youtrust.
+- **In Youtrust:** you need a Youtrust account, on any plan or role. Organizations can send up to 100 signature requests a month through the AI connector, and 20 an hour on a free trial.
+
+## Connect Youtrust
+
+<Info>
+Only workspace admins can connect Youtrust.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Youtrust">
+    Select **Youtrust**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Youtrust account.
+  </Step>
+</Steps>
+
+## Add Youtrust to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Youtrust**.
+  </Step>
+  <Step title="Say what to send">
+    In the instructions, name the templates the agent should use, and whether it should send requests or leave them as drafts for review.
+  </Step>
+</Steps>
+
+By default, tools that search signature requests and templates, and read activity, run without asking (**Never ask**). The tool that creates a draft request from a template uses **Low**. The tool that sends a request to signers asks for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Youtrust** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Youtrust adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

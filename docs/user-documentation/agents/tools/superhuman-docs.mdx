@@ -1,0 +1,69 @@
+---
+title: "Superhuman Docs"
+description: "Let your agents search, read, and edit Superhuman Docs (formerly Coda) docs, pages, tables, and comments."
+---
+
+With the Superhuman Docs tool, your agents can search, read, and edit docs, pages, tables, comments, and formulas in Superhuman Docs, formerly Coda. Superhuman Docs builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Superhuman Docs
+
+Superhuman Docs maintains the list of actions, and it can change at any time. See [Superhuman Docs' MCP server documentation](https://help.superhuman.com/hc/en-us/articles/46210076980365-Connect-to-the-Superhuman-Docs-MCP) for the current list. The tools listed in **Spaces** > **Tools** > **Superhuman Docs** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Superhuman Docs.
+- **In Superhuman Docs:** you need a Superhuman or Coda account. What your agents can do depends on your role in each doc. Editors, and Doc Makers on free plans, are limited to 30 requests a week, up to 60 a month.
+
+## Connect Superhuman Docs
+
+<Info>
+Only workspace admins can connect Superhuman Docs.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Superhuman Docs">
+    Select **Superhuman Docs**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Superhuman or Coda account.
+  </Step>
+</Steps>
+
+## Add Superhuman Docs to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Superhuman Docs**.
+  </Step>
+  <Step title="Say which docs to use">
+    In the instructions, name the docs or pages the agent should work in, and when it may edit pages or tables.
+  </Step>
+</Steps>
+
+By default, tools that search and read docs, pages, tables, and controls, or run formulas, run without asking (**Never ask**). Tools that create, edit, or delete docs, pages, tables, rows, views, controls, and comments, or mark notifications as read, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Superhuman Docs** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Superhuman Docs adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

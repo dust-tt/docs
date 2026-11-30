@@ -1,0 +1,72 @@
+---
+title: "n8n"
+description: "Let your agents search, run, and build n8n workflows, and manage data tables and AI agents on your n8n instance."
+---
+
+With the n8n tool, your agents can search, run, and build workflows, and manage data tables, folders, and AI agents on your n8n instance. n8n builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in n8n
+
+n8n maintains the list of actions, and it can change at any time. See [n8n's MCP server documentation](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **n8n** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect n8n.
+- **In n8n:** an instance owner or admin must first turn on instance-level MCP. Each workflow or agent must then be made available in MCP before your agents can use it. The instance must be reachable over HTTPS.
+
+## Connect n8n
+
+<Info>
+Only workspace admins can connect n8n.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick n8n">
+    Select **n8n**, enter your instance's MCP server URL in **URL**, then click **Next**. You can find the URL in n8n under **Settings** > **Instance-level MCP**, like `https://your-instance.app.n8n.cloud/mcp-server/http`.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your n8n account.
+  </Step>
+</Steps>
+
+## Add n8n to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **n8n**.
+  </Step>
+  <Step title="Say which workflows to use">
+    In the instructions, name the workflows the agent should run, and when it may create, change, or publish workflows.
+  </Step>
+</Steps>
+
+By default, tools that search, read, and validate workflows, executions, data tables, nodes, and agents run without asking (**Never ask**). Tools that run, test, create, update, publish, or archive workflows, change data tables or folders, install community nodes, or create, change, call, or delete agents ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **n8n** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that n8n adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+  <Card title="n8n" href="/docs/user-documentation/agents/integrations/n8n">
+    Trigger Dust agents from your n8n workflows with the Dust node.
+  </Card>
+</CardGroup>

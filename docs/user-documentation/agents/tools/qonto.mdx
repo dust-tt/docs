@@ -1,0 +1,69 @@
+---
+title: "Qonto"
+description: "Let your agents read Qonto business banking data, and manage cards, invoices, quotes, clients, and payment links."
+---
+
+With the Qonto tool, your agents can read transactions, statements, cards, and invoices, and manage cards, clients, client invoices, quotes, credit notes, products, and payment links. Qonto builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Qonto
+
+Qonto maintains the list of actions, and it can change at any time. See [Qonto's MCP server documentation](https://docs.qonto.com/mcp/overview) for the current list. The tools listed in **Spaces** > **Tools** > **Qonto** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Qonto.
+- **In Qonto:** owners, admins, and accountants can connect by default. Managers and employees can connect once an owner or admin turns on Qonto MCP for the organization. Each connection reaches one Qonto organization, and your agents can only do what your role and price plan allow.
+
+## Connect Qonto
+
+<Info>
+Only workspace admins can connect Qonto.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Qonto">
+    Select **Qonto**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Qonto account.
+  </Step>
+</Steps>
+
+## Add Qonto to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Qonto**.
+  </Step>
+  <Step title="Say what to handle">
+    In the instructions, say what the agent should look at, like transactions or invoices, and when it may create, send, or change anything.
+  </Step>
+</Steps>
+
+By default, tools that read and export data run without asking (**Never ask**), except the tool that reveals card details (`get_card_iframe_url`), which asks for approval every time (**High**). Tools that create, change, send, or delete cards, clients, invoices, quotes, credit notes, products, payment links, attachments, reminders, cash flow categories, members, or teams, request transfers, or approve or decline requests also use **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Qonto** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Qonto adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

@@ -1,0 +1,69 @@
+---
+title: "Siit"
+description: "Let your agents run your Siit IT and HR service desk: requests, people, applications, equipment, services, articles, and workflows."
+---
+
+With the Siit tool, your agents can work in your internal IT and HR service desk: requests, people, applications and equipment, services, knowledge base articles, workflows, and app access approvals. Siit builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Siit
+
+Siit maintains the list of actions, and it can change at any time. See [Siit's MCP server documentation](https://docs.siit.io/integrations/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Siit** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Siit.
+- **In Siit:** the **Public API** permission must be turned on for your role in **Settings** > **Roles & permissions**. Your agents can only read and change what you can already see and do in the Siit admin dashboard.
+
+## Connect Siit
+
+<Info>
+Only workspace admins can connect Siit.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Siit">
+    Select **Siit**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Siit account.
+  </Step>
+</Steps>
+
+## Add Siit to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Siit**.
+  </Step>
+  <Step title="Say what to handle">
+    In the instructions, say which requests or teams the agent should work on, and when it may message requesters, archive items, or approve access.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**). Tools that create or update requests, notes, people, services, applications, equipment, and articles, or group requests, use **Low**. Tools that manage app access roles, approve or reject access requests, send messages on requests, change the status of grouped requests or disband them, merge people, archive items, delete service form inputs, publish or unpublish articles, or create or update workflows ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Siit** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Siit adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
