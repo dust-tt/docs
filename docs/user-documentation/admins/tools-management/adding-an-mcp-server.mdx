@@ -67,6 +67,20 @@ The **Static OAuth** option is used in the most secure scenarios where a custom 
 
 The process is slightly different from platform to platform, please refer to the vendor's documentation
 
+#### OAuth parameters and token refresh
+
+If you run your own OAuth server for an MCP server, this is what Dust sends to it.
+
+Dust always uses Proof Key for Code Exchange (PKCE) with the `S256` method, in both **Automatic** and **Static OAuth**.
+
+With **Automatic**, Dust reads your server's metadata to decide what to send:
+- If your MCP server publishes OAuth protected resource metadata, Dust sends its `resource` value as the `resource` parameter (RFC 8707).
+- If your metadata lists `offline_access` in `scopes_supported`, Dust requests it.
+
+With **Static OAuth**, you set these yourself. Add `offline_access` to **OAuth Scope(s)** if your server needs it to issue refresh tokens. If your server issues tokens for a specific audience, enter the resource identifier in **OAuth Resource / Audience**.
+
+When your server returns a refresh token, Dust stores it. Dust then gets a new access token before the current one expires, so users don't have to reconnect. Without a refresh token, Dust can't renew the access token.
+
 ### If automatic setup fails
 
 **Automatic** setup only works if the MCP server supports CIMD or lets Dust register itself as an OAuth app. When it supports neither, Dust shows one of these errors:
