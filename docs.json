@@ -203,18 +203,11 @@
             "group": "Tools",
             "root": "docs/user-documentation/agents/tools/index",
             "pages": [
-              "docs/user-documentation/agents/tools/preconfigured-mcp-servers",
-              "docs/user-documentation/agents/tools/airtable",
               "docs/user-documentation/agents/tools/agent-memory",
-              "docs/user-documentation/agents/tools/asana",
               "docs/user-documentation/agents/tools/ashby",
-              "docs/user-documentation/agents/tools/attio",
-              "docs/user-documentation/agents/tools/bigquery",
-              "docs/user-documentation/agents/tools/canva",
               "docs/user-documentation/agents/tools/clari-copilot",
               "docs/user-documentation/agents/tools/confluence",
               "docs/user-documentation/agents/tools/cursor-cloud-agents",
-              "docs/user-documentation/agents/tools/databricks",
               "docs/user-documentation/agents/tools/fathom",
               "docs/user-documentation/agents/tools/gong",
               "docs/user-documentation/agents/tools/freshservice",
@@ -234,11 +227,7 @@
               "docs/user-documentation/agents/tools/microsoft-teams",
               "docs/user-documentation/agents/tools/microsoft-excel",
               "docs/user-documentation/agents/tools/microsoft-sharepoint-pages",
-              "docs/user-documentation/agents/tools/miro",
               "docs/user-documentation/agents/tools/monday-com",
-              "docs/user-documentation/agents/tools/netsuite",
-              "docs/user-documentation/agents/tools/notion",
-              "docs/user-documentation/agents/tools/power-bi",
               "docs/user-documentation/agents/tools/productboard",
               "docs/user-documentation/agents/tools/slack-tools",
               "docs/user-documentation/agents/tools/slack-bot",
@@ -247,7 +236,6 @@
               "docs/user-documentation/agents/tools/vanta",
               "docs/user-documentation/agents/tools/voice-and-sound-generation",
               "docs/user-documentation/agents/tools/salesloft",
-              "docs/user-documentation/agents/tools/semrush",
               "docs/user-documentation/agents/tools/servicenow",
               "docs/user-documentation/agents/tools/slab",
               "docs/user-documentation/agents/tools/snowflake",
@@ -256,7 +244,28 @@
               "docs/user-documentation/agents/tools/web-search-and-browse",
               "docs/user-documentation/agents/tools/zendesk",
               "docs/user-documentation/agents/tools/wake-ups",
-              "docs/user-documentation/agents/tools/computer"
+              "docs/user-documentation/agents/tools/computer",
+              {
+                "group": "Third-party MCPs",
+                "pages": [
+                  "docs/user-documentation/agents/tools/preconfigured-mcp-servers",
+                  "docs/user-documentation/agents/tools/airtable",
+                  "docs/user-documentation/agents/tools/asana",
+                  "docs/user-documentation/agents/tools/attio",
+                  "docs/user-documentation/agents/tools/bigquery",
+                  "docs/user-documentation/agents/tools/canva",
+                  "docs/user-documentation/agents/tools/carta",
+                  "docs/user-documentation/agents/tools/databricks",
+                  "docs/user-documentation/agents/tools/deepl",
+                  "docs/user-documentation/agents/tools/grafana",
+                  "docs/user-documentation/agents/tools/miro",
+                  "docs/user-documentation/agents/tools/netsuite",
+                  "docs/user-documentation/agents/tools/notion",
+                  "docs/user-documentation/agents/tools/power-bi",
+                  "docs/user-documentation/agents/tools/semrush",
+                  "docs/user-documentation/agents/tools/swarmia"
+                ]
+              }
             ]
           },
           {

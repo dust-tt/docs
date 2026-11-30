@@ -1,0 +1,69 @@
+---
+title: "Swarmia"
+description: "Let your agents query Swarmia engineering metrics, such as DORA metrics and pull request cycle time."
+---
+
+With the Swarmia tool, your agents can query engineering metrics like DORA metrics and pull request cycle time, AI tool adoption, key metrics, and your saved Explore views. Swarmia builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Swarmia
+
+Swarmia maintains the list of actions, and it can change at any time. See [Swarmia's MCP server documentation](https://help.swarmia.com/settings/integrations/mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Swarmia** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Swarmia.
+- **In Swarmia:** you need a Swarmia account to sign in with.
+
+## Connect Swarmia
+
+<Info>
+Only workspace admins can connect Swarmia.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Swarmia">
+    Select **Swarmia**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Swarmia account.
+  </Step>
+</Steps>
+
+## Add Swarmia to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Swarmia**.
+  </Step>
+  <Step title="Say what to measure">
+    In the instructions, name the teams, metrics, or saved Explore views the agent should use.
+  </Step>
+</Steps>
+
+By default, all Swarmia tools run without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Swarmia** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Swarmia adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
