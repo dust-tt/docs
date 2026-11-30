@@ -1,0 +1,63 @@
+---
+title: "Stripe"
+description: "Let your agents read and manage Stripe customers, payments, subscriptions, invoices, and products."
+---
+
+With the Stripe tool, your agents can read and manage customers, products, prices, invoices, payment links, subscriptions, refunds, and disputes, and search the Stripe docs. Stripe builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Stripe
+
+Stripe maintains the list of actions, and it can change at any time. See [Stripe's MCP server documentation](https://docs.stripe.com/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Stripe** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Stripe.
+- **In Stripe:** create a restricted API key with only the permissions your agents need. Stripe recommends agent API keys: from January 11, 2027, its MCP server stops accepting full-access secret keys and restricted keys that aren't agent keys.
+
+## Connect Stripe
+
+<Info>
+Only workspace admins can connect Stripe.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Stripe">
+    Select **Stripe**. Under **Authentication**, paste your key in the **Stripe API key** field, then click **Save**. Everyone who uses Stripe in your workspace goes through this key.
+  </Step>
+</Steps>
+
+## Add Stripe to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Stripe**.
+  </Step>
+  <Step title="Say what to manage">
+    In the instructions, say what the agent should look at, like customers, invoices, or subscriptions, and when it may create, refund, or cancel anything.
+  </Step>
+</Steps>
+
+By default, the tool that searches the Stripe docs runs without asking (**Never ask**). Tools that list customers, products, prices, invoices, payment intents, subscriptions, coupons, and disputes, or read account info, use **Low**. Tools that create or change customers, products, prices, payment links, invoices, coupons, subscriptions, refunds, and disputes, or read your balance (`retrieve_balance`), ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Stripe** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Stripe adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
