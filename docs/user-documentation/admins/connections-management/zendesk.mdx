@@ -44,6 +44,12 @@ By default, we synchronize only the tickets meeting all the following conditions
 * were last updated **in the past 180 days.**
 * are **solved** or **closed**.
 
+<Info>
+**Archived tickets**
+
+Zendesk archives tickets that have been closed for more than 120 days, and archived tickets can't be listed through the Zendesk API. When you first set up the connection or resync it, closed tickets older than 120 days are not synced, even if your retention period is longer. Tickets already synced before they were archived stay in Dust until they fall outside the retention period.
+</Info>
+
 ### Sync Options
 
 These options can be turned on in **Spaces** > **Connections** > **Zendesk** > **Manage**.
@@ -63,7 +69,7 @@ Enable this option to prevent customer names and email addresses from being sync
 
 #### Data Retention Period
 
-Set the retention period in days. Tickets older than the configured period will not be synced with Dust and will be cleaned on a daily basis. The default retention period is 120 days.
+Set the retention period in days. Tickets older than the configured period will not be synced with Dust and will be cleaned on a daily basis. The default retention period is 180 days. Closed tickets older than 120 days can't be synced the first time, see [Archived tickets](#tickets-synced-in-a-brand).
 
 ***
 
@@ -125,6 +131,8 @@ We synchronize the following in a ticket:
 If you select a **Brand** or only it’s **Tickets** we immediately launch an action to sync the added data. This can take up to a few minutes to complete, depending on the amount of tickets to process.
 
 When a new ticket is solved or deleted in a Brand you’ve selected, it takes up to 30 min to be synced with Dust.
+
+Zendesk keeps deleted tickets for 30 days only. If the connection is paused for longer, the tickets deleted in the meantime are not removed from Dust right away: they are cleaned once they fall outside the retention period.
 
 Outdated tickets (older than the retention period) and tickets that were unselected in the UI are cleaned on a daily basis.
 
