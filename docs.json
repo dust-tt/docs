@@ -247,8 +247,8 @@
               "docs/user-documentation/agents/tools/computer",
               {
                 "group": "Third-party MCPs",
+                "root": "docs/user-documentation/agents/tools/preconfigured-mcp-servers",
                 "pages": [
-                  "docs/user-documentation/agents/tools/preconfigured-mcp-servers",
                   "docs/user-documentation/agents/tools/adomik",
                   "docs/user-documentation/agents/tools/ahrefs",
                   "docs/user-documentation/agents/tools/airbyte",
