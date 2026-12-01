@@ -5,21 +5,21 @@ description: "Let an agent come back to a conversation later, once or on a repea
 
 Wake-ups let an agent come back to a conversation later and keep working, once at a set time or on a repeating schedule. Use them for repeated tasks, like updating a Frame every Monday morning, or to check later for an answer someone gives on Slack.
 
-## What your agent can do
+## What your agent can do with Wake-ups
 
-| Tool | What it does | Approval |
+| Action | What it does | Changes data |
 | --- | --- | --- |
-| Schedule a wake-up | Sets a wake-up for a date and time, or on a repeating schedule, with the message the agent reads when it wakes up. | **Low** on plans billed in credits, **High** on other plans |
-| List wake-ups | Shows the wake-up set in the conversation and when it runs next. | **Never ask** |
-| Cancel a wake-up | Cancels the wake-up set in the conversation. | **Never ask** |
+| Schedule a wake-up | Sets a wake-up for a date and time, or on a repeating schedule, with the message the agent reads when it wakes up. | Yes |
+| List wake-ups | Lists the conversation's wake-ups, active and past, with their schedule, status, and reason. | No |
+| Cancel a wake-up | Cancels the active wake-up. | Yes |
 
-Wake-ups isn't listed in **Spaces** > **Tools**, so admins can't change these levels.
+The list in Dust is the source of truth: it can change before this page does.
 
 Once a wake-up is set, it shows above the message box, and the conversation shows in the sidebar. When it runs, the agent works with the access of the person whose message set it.
 
 ## Add Wake-ups to an agent
 
-Agents can find Wake-ups on their own when a task needs it, so you don't have to add it. To make sure an agent always has it:
+@dust and agents with the [Discover Tools](/docs/user-documentation/agents/discover-tools) skill find Wake-ups on their own when a task needs it. For other agents, add it:
 
 <Steps>
   <Step title="Open your agent in the Agent Builder">
@@ -32,6 +32,18 @@ Agents can find Wake-ups on their own when a task needs it, so you don't have to
 
 To use Wake-ups in one conversation only, add it from the message box with [JIT tools](/docs/user-documentation/agents/tools/jit-tools).
 
+Scheduling a wake-up is set to **Low** on credit-priced plans and **High** on legacy plans. Listing and canceling wake-ups are set to **Never ask**. Wake-ups isn't listed in **Spaces** > **Tools**, so admins can't change these levels.
+
+## Example instructions
+
+```text
+Every Monday at 9am, update the sales Frame in this conversation with last week's numbers.
+```
+
+```text
+If the reviewer hasn't answered on Slack, check again tomorrow morning and remind me.
+```
+
 ## Limits
 
 - **One at a time:** a conversation can have one active wake-up.
@@ -43,11 +55,11 @@ To use Wake-ups in one conversation only, add it from the message box with [JIT 
 
 ## Troubleshooting
 
-| Problem | Cause | Fix |
-| --- | --- | --- |
-| The agent says the conversation already has an active wake-up | A conversation can only have one active wake-up. | Ask the agent to cancel the current wake-up, then set the new one. |
-| You see "You cannot send a message to an agent awaiting a wake-up set by another user" | Another person set the active wake-up in this conversation. | Ask them to cancel it, or start a new conversation. |
-| The agent can't set a wake-up for a later date | One-time wake-ups can't be set more than 31 days ahead. | Pick a date within 31 days, or ask for a repeating wake-up instead. |
+| Error or symptom | What to do |
+| --- | --- |
+| The agent says the conversation already has an active wake-up | Ask the agent to cancel the current wake-up, then set the new one. |
+| You see "You cannot send a message to an agent awaiting a wake-up set by another user" | Another person set the active wake-up in this conversation. Ask them to cancel it, or start a new conversation. |
+| The agent can't set a wake-up more than 31 days ahead | Pick a date within 31 days, or ask for a repeating wake-up instead. |
 
 ## Related
 
@@ -58,7 +70,7 @@ To use Wake-ups in one conversation only, add it from the message box with [JIT 
   <Card title="JIT tools" href="/docs/user-documentation/agents/tools/jit-tools">
     Add a tool to one conversation from the message box.
   </Card>
-  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
-    How tools and models use credits.
+  <Card title="Discover Tools" href="/docs/user-documentation/agents/discover-tools">
+    Let agents find and turn on the tools a task needs.
   </Card>
 </CardGroup>

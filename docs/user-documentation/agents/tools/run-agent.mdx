@@ -5,14 +5,16 @@ description: "Let one agent call another agent to handle part of a task, in the 
 
 Run agent lets an agent call another agent, the sub-agent, to handle part of a task. Use it to split work between specialized agents, like a coordinator that asks a research agent for facts before it writes the answer.
 
-## What your agent can do
+## What your agent can do with Run agent
 
 When you add Run agent, you pick the sub-agent and how it works with the main agent.
 
 | Mode | What happens |
 | --- | --- |
 | **Agent runs in the background** | The default. The main agent sends a request to the sub-agent, waits for its answer, and uses it in its own reply. The sub-agent works in a separate conversation with a fresh context, which helps on long tasks, and the main agent can share files from the conversation with it. |
-| **Agent responds in conversation** | The main agent hands the conversation over to the sub-agent, which replies directly in the conversation. |
+| **Agent responds in conversation** | The main agent hands the conversation over to the sub-agent, which replies directly in the conversation. The main agent stops there and doesn't come back to the rest of the request, so use **Agent runs in the background** when it needs to keep working after the sub-agent answers. |
+
+The list in Dust is the source of truth: it can change before this page does.
 
 To see what the sub-agent did, open the tool's details in the conversation: they show the request, the answer, and a link to the sub-agent's conversation.
 
@@ -29,27 +31,37 @@ To see what the sub-agent did, open the tool's details in the conversation: they
     Select the agent to call, then choose **Agent runs in the background** or **Agent responds in conversation**.
   </Step>
   <Step title="Say when to call it">
-    In the instructions, say when to call the sub-agent and what to ask it, for example: "For pricing questions, ask @pricing-expert and use its answer."
+    In the instructions, say when to call the sub-agent and what to send it.
   </Step>
 </Steps>
 
 To let an agent call several sub-agents, add Run agent once for each of them.
 
-## Approval
-
 Run agent is set to **Never ask** by default: the main agent calls the sub-agent without asking for approval. Run agent isn't listed in **Spaces** > **Tools**, so admins can't change this level.
+
+## Example instructions
+
+```text
+For any pricing question, send the customer's plan and question to @pricing-expert, then use its answer in your reply.
+```
+
+```text
+When I ask for a market analysis, first ask @research-agent for the latest facts, then write the analysis from its answer.
+```
 
 ## Limits
 
-- **Depth:** a sub-agent can call its own sub-agents, up to 4 levels deep.
+- **Depth:** a sub-agent can call its own sub-agents, up to 3 levels of sub-agents below the main agent.
 - **Credits:** each call costs 1 credit, and the sub-agent's own work uses credits too, like any agent. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
 
 ## Troubleshooting
 
-| Problem | Cause | Fix |
-| --- | --- | --- |
-| The agent says the sub-agent isn't available | The person using the main agent can't use the sub-agent, or can't access one of its Spaces. | Ask an admin to give them access to the sub-agent and its Spaces, or pick another sub-agent. |
-| The agent says the sub-agent is archived | The sub-agent was archived after you added it. | Open the main agent in the Agent Builder and pick another sub-agent. |
+| Error or symptom | What to do |
+| --- | --- |
+| The main agent stops after the sub-agent answers | The tool uses **Agent responds in conversation**, which hands the conversation over to the sub-agent. Switch it to **Agent runs in the background**. |
+| The agent says the sub-agent isn't available | The person using the main agent can't use the sub-agent, or can't access one of its Spaces. Ask an admin to give them access to the sub-agent and its Spaces, or pick another sub-agent. |
+| The agent says the sub-agent is archived | Open the main agent in the Agent Builder and pick another sub-agent. |
+| Saving an agent fails after you edit it | Check whether the agent has an older Run agent tool with no sub-agent selected. Remove it, or pick a sub-agent. |
 
 ## Related
 

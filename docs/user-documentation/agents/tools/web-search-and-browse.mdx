@@ -5,14 +5,14 @@ description: "Let your agents search the web and read web pages, with screenshot
 
 Web Search & Browse lets an agent search the web and read web pages, then answer with links to its sources. Add it when your agent needs information that isn't in your company data, like news, public documentation, or a competitor's website.
 
-## What your agent can do
+## What your agent can do with Web Search & Browse
 
-| Tool | What it does |
-| --- | --- |
-| Web search | Searches the web and returns the top results with their links. To get results from one site only, ask for `site:`, for example: "Use only results from site:docs.dust.tt." |
-| Browse | Reads up to 16 web pages at once and returns their text. It can also take a screenshot of the visible part of a page or of the full page, and list the links on a page. |
+| Action | What it does | Changes data |
+| --- | --- | --- |
+| Web search | Searches the web and returns the top results with their links. To get results from one site only, ask for `site:`, for example "Use only results from site:docs.dust.tt." | No |
+| Browse | Reads up to 16 web pages at once and returns their text. It can also take a screenshot of the visible part of a page or of the full page, and list the links on a page. | No |
 
-Both tools are set to **Never ask** by default: the agent searches and reads pages without asking for approval. Web Search & Browse isn't listed in **Spaces** > **Tools**, so admins can't change this level.
+The list in Dust is the source of truth: it can change before this page does.
 
 ## Add Web Search & Browse to an agent
 
@@ -24,9 +24,21 @@ Both tools are set to **Never ask** by default: the agent searches and reads pag
     In **Capabilities and knowledge**, click **Add capabilities** and select **Web search browse**.
   </Step>
   <Step title="Say when to use it">
-    In the instructions, say when the agent should search the web, for example: "Check the vendor's public docs before you answer."
+    In the instructions, say when the agent should search the web.
   </Step>
 </Steps>
+
+Both actions are set to **Never ask** by default: the agent searches and reads pages without asking for approval. Web Search & Browse isn't listed in **Spaces** > **Tools**, so admins can't change this level.
+
+## Example instructions
+
+```text
+Before you answer a question about a vendor, search its public documentation and link the pages you used.
+```
+
+```text
+For questions about Dust, use only results from site:docs.dust.tt and quote the page you relied on.
+```
 
 ## Limits
 
@@ -35,10 +47,10 @@ Both tools are set to **Never ask** by default: the agent searches and reads pag
 
 ## Troubleshooting
 
-| Problem | Cause | Fix |
-| --- | --- | --- |
-| The agent can't read a page | The page needs a sign-in. | Copy the page content into the conversation, or upload the page as a file. |
-| The agent gets a challenge page instead of the content | The site uses bot protection, such as Cloudflare. | If you control the site, see [Websites behind bot protection](/docs/user-documentation/data-sources/websites#websites-behind-bot-protection). Otherwise, copy the page content into the conversation. |
+| Error or symptom | What to do |
+| --- | --- |
+| The agent can't read a page that needs a sign-in | Copy the page content into the conversation, or upload the page as a file. |
+| The agent gets a challenge page instead of the content | The site uses bot protection, such as Cloudflare. If you control the site, see [Websites behind bot protection](/docs/user-documentation/data-sources/websites#websites-behind-bot-protection). Otherwise, copy the page content into the conversation. |
 
 ## Related
 
