@@ -1,32 +1,80 @@
 ---
 title: "Agent Memory"
+description: "Let an agent remember your preferences and context from one conversation to the next."
 ---
 
+Agent memory lets an agent save what it learns about you, like your role or how you like answers formatted, and use it in later conversations. Your memories are private to you and kept separately for each agent.
 
-## Overview
+## What your agent can do with Agent memory
 
-The memory tool enables agents to accumulate and retain information about users across conversations. This allows agents to provide more personalized experiences, adapt to user preferences, and improve task management over time.
+| Action | What it does | Changes data |
+| --- | --- | --- |
+| Retrieve memories | Reads what the agent remembers about you. | No |
+| Record entries | Saves new preferences, facts, or notes. | Yes |
+| Edit entries | Updates an entry that should say something different. | Yes |
+| Erase entries | Deletes entries that are out of date, or that you ask it to forget. | Yes |
+| Compact memory | Merges duplicate entries and shortens long ones. | Yes |
 
-Memory enables agents to:
+The list in Dust is the source of truth: it can change before this page does.
 
-- Personalize responses based on your preferences and context.
-- Maintain continuity across multiple conversation session.
-- Adapt and improve through learning from past interactions.
+The agent decides what is worth saving. You can also ask it directly, for example "Remember that I work in the marketing team" or "Forget my old manager's name."
 
-Adding memory to an agent requires no setup. Open the agent builder, navigate to the Tools section, select the Memory tool from the available options, and save your agent configuration.
+## Add Agent memory to an agent
 
-**Saving new memories**\
-The agent automatically decides what information is worth remembering and creates memory items during conversations. You can also explicitly ask the agent to remember specific information by saying things like "Remember that I prefer morning meetings" or "Please note that I work in the marketing department."
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Agent memory**. It needs no configuration.
+  </Step>
+  <Step title="Say what to remember">
+    In the instructions, say what kind of information the agent should save, and what it should leave out.
+  </Step>
+</Steps>
 
-**Accessing memories**\
-The agent intelligently retrieves memories when relevant to the conversation. Memory access is contextual and happens automatically when the agent determines that stored information would be helpful for providing a better response.
+Every Agent memory action is set to **Never ask** by default: the agent reads and saves memories without asking for approval. Agent memory isn't listed in **Spaces** > **Tools**, so admins can't change this level.
 
-**Viewing memories**\
-Access your memories through the agent details drawer by clicking on the agent name or avatar, then navigating to the Memory tab where you can browse your stored memories.
+## See and delete your memories
 
-**Deleting memories**\
-Remove unwanted memories by opening the Memory tab in the agent details, finding the memory item you want to delete, and clicking the delete button next to the item. Deleted memories cannot be recovered, so delete carefully.
+<Steps>
+  <Step title="Open the agent details">
+    Click the agent's name or avatar.
+  </Step>
+  <Step title="Open the Memory tab">
+    Go to **Memory**. Under **Saved memories**, you see the personal details this agent remembers from your conversations. The tab only shows for agents that have Agent memory.
+  </Step>
+  <Step title="Delete a memory">
+    Click the delete button next to a memory, then confirm. You can't recover a deleted memory.
+  </Step>
+</Steps>
 
-## Privacy & Data
+## Example instructions
 
-Memories are private to each user and only you can view and manage your memories with each agent. Memories persist until manually deleted, and each agent maintains separate memory spaces for complete isolation of your data.
+```text
+Remember my role, my team, and how I like answers formatted. Don't save passwords, customer data, or anything I share about other people.
+```
+
+```text
+Before you answer, check what you remember about me and adapt your answer. When I correct you, update your memory.
+```
+
+## Limits
+
+- **Size:** your memory with each agent holds up to 16,384 characters. When it's full, the agent removes the entries updated least recently to make room.
+- **Signed-in users only:** when an agent runs without a user, for example through an API key, it can't read or save memories.
+- **Credits:** Agent memory actions don't use credits. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+  <Card title="Why doesn't the agent remember what I said earlier in a conversation?" href="/docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-doesnt-the-agent-remember-what-i-said-earlier-in-a-conversation">
+    How agents keep context within a conversation.
+  </Card>
+  <Card title="How to write effective instructions" href="/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions">
+    Tell your agent what to remember and what to leave out.
+  </Card>
+</CardGroup>

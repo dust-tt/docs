@@ -1,7 +1,9 @@
 ---
 title: "Slack tools"
+description: "Let your agents search, read, and post in Slack with your own Slack account."
 ---
 
+Slack tools let your agents search Slack messages, post messages, and read workspace information with your personal Slack credentials. Everything an agent does appears as if you did it yourself.
 
 <Danger>
 **Warning**
@@ -10,34 +12,28 @@ On May 29, 2025, Slack implemented significant API and policy changes that affec
 - Marketplace requirement: commercial apps must be listed on the Slack Marketplace to maintain full API access.
 - Rate limiting: non‑Marketplace and shared apps face drastically reduced limits on key endpoints.
 - Data indexing restrictions: Slack's updated terms prohibit bulk data indexing and enterprise search of Slack content.
-Current status (January 2026):
+What this means for Dust:
 - Slack MCP tools are fully available (GA). They provide real‑time search and messaging via your personal Slack credentials. Semantic search is available when your workspace has Slack AI enabled (Business+/Enterprise+ plans); otherwise, tools use keyword search.
-- Slack's Real‑Time Search API remains in closed beta for approved partners, with broader availability expected summer 2026.
 - If you need Slack as a synchronized data source, use the self‑created Slack app flow documented in "Slack connection."
-See our Status Report Page for ongoing updates.
 </Danger>
 
-For data synchronization and higher rate limits via a self‑created Slack app, see the Slack connection guide.
-
-## Overview
-
-Slack tools let you add to your agent the capability to interact with Slack content using your personal credentials. This provides the ability to search Slack messages, post messages, and access workspace information.
-
-This document provides general information about our Slack tools (available tools, setup, and authentication).
-
-Since this uses personal credentials, all actions performed by agents will appear as if you performed them directly.
+For data synchronization and higher rate limits with a self‑created Slack app, see the [Slack connection guide](/docs/user-documentation/admins/connections-management/slack).
 
 <Info>
 **Another way to integrate Dust inside Slack**
 
-If you are looking to call Dust directly from Slack, please check [Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows#/)
+To call Dust directly from Slack, see [Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index).
 </Info>
 
-## Connection Setup
+## Connect Slack
+
+<Info>
+Only workspace admins can add Slack tools to the workspace. Each person then connects their own Slack account.
+</Info>
 
 The setup process requires **personal Slack authentication** and uses OAuth to connect your individual Slack account to Dust. This ensures that agents only have access to the channels and content that you can personally access.
 
-1. Under **Spaces** -> **Tools**, select **Add tools**
+1. Under **Spaces** > **Tools**, select **Add tools**
 2. Select **Slack** from the available MCP servers
 3. Complete OAuth authorization with your personal Slack credentials.
 
@@ -70,20 +66,20 @@ To fix it:
 If Dust shows "You must select *workspace* as the team to connect", pick that Slack workspace in the Slack sign-in screen. It's the workspace the tool was set up with.
 
 
-## Adding Tools to Agents
+## Add Slack tools to an agent
 
-Admins can provide workspace users access to these tools by adding it to a Dust space. Users can then add the tools to an agent by selecting Slack in the agent builder.
+Admins give people access to these tools by adding them to a Space. People in that Space can then add them to an agent: in the Agent Builder, go to **Capabilities and knowledge** > **Add capabilities** and select **Slack**.
 
-## Available Tools
+## Available tools
 
-### Search Messages
+### Search messages
 
 Search messages across all channels and direct messages accessible to your user account.
 
 **Parameters**: Keywords, time frame, channel filters, user filters
 **Limitations**: Keyword-based search (not semantic)
 
-### Semantic Search Messages
+### Semantic search messages
 
 *(Conditionally available when Slack AI is enabled)*
 
@@ -91,14 +87,14 @@ Use semantic search to find messages across public channels, private channels, D
 
 **Parameters**: Query, channels, user filters, time frame
 
-### Post Message
+### Post message
 
 Post a message to a channel or send a direct message.
 
 **Parameters**: Recipient (channel/user), message content, optional thread timestamp, optional file ID to attach
 **Formatting**: Supports Slack-flavored markdown
 
-### Schedule Message
+### Schedule message
 
 Schedule a message to be posted to a channel at a future time.
 
@@ -106,14 +102,14 @@ Schedule a message to be posted to a channel at a future time.
 **Limitations**: Messages can be scheduled up to 120 days in advance. Maximum of 30 scheduled messages per 5 minutes per channel. File attachments are not supported for scheduled messages due to Slack API constraints. Use Post Message to send messages with files.
 **Returns**: The scheduled message ID, the channel ID, and the post time in UTC
 
-### List Scheduled Messages
+### List scheduled messages
 
 List the pending messages scheduled through your Dust Slack connection. These messages don't appear in Slack's **Scheduled messages** view, so this tool is the only way to see them. Messages scheduled directly in Slack aren't listed.
 
 **Parameters**: Optional channel (name, ID, or user ID for DMs). Omit it to list across all channels.
 **Returns**: For each message, the scheduled message ID, channel ID, post time in UTC, and a text preview
 
-### Delete Scheduled Message
+### Delete scheduled message
 
 Cancel a pending message scheduled through your Dust Slack connection. The agent asks for your approval before deleting it.
 
@@ -124,87 +120,87 @@ Cancel a pending message scheduled through your Dust Slack connection. The agent
 Slack doesn't support editing a scheduled message. To change one, ask your agent to schedule the updated version first, then delete the original.
 </Tip>
 
-### Search User
+### Search user
 
 Find a Slack user by user ID or email address. The agent can search all workspace users by name when you ask it to, but this is slow on large workspaces.
 
 **Parameters**: User ID or email address
 
-### Search Channels
+### Search channels
 
 Search for channels the user can access (public, private, DMs and group DMs are resolved by ID/name). Supports free‑text filtering and returns relevant channel metadata for targeting other tools.
 
-### List Messages
+### List messages
 
 List the recent messages in a channel, private channel, or DM. Returns message headers with their timestamps.
 
 **Parameters**: Channel (name, ID, or user ID), time frame
 
-### Read Thread Messages
+### Read thread messages
 
 Read all messages in a specific thread from public channels, private channels, or DMs.
 
 **Parameters**: Channel, thread timestamp, optional limit/cursor/oldest/latest for pagination
 
-### Get Channel Canvases
+### Get channel canvases
 
 List the canvases pinned in a channel's tabs. Use it to find a channel's canvas when you only have the channel.
 
 **Parameters**: Channel ID
 
-### Read Canvas
+### Read canvas
 
 Find the sections of a canvas. Returns section IDs that Write Canvas uses to insert, replace, or delete a section.
 
-### Write Canvas
+### Write canvas
 
 Create a canvas, optionally pinned to a channel tab, or edit an existing one: add content, or insert, replace, or delete a section.
 
-### Create Channel
+### Create channel
 
 Create a public or private channel. Slack adds the connected user to the new channel. The agent can leave it right after creating it.
 
-### Invite to Channel
+### Invite to channel
 
 Invite one or more users to a channel. The agent uses Search User first when it only has names.
 
 **Parameters**: Channel, Slack user IDs
 
-### Archive Channel
+### Archive channel
 
 Archive a channel. Archived channels become read-only and are hidden from the channel list. You can unarchive them in Slack.
 
-### List User Groups
+### List user groups
 
 List the user groups of the workspace (for example @engineering), so the agent can mention them.
 
-### Set User Status
+### Set user status
 
 Set or clear the connected user's Slack status (emoji and text), with an optional expiration.
 
-### Add Reaction and Remove Reaction
+### Add reaction and remove reaction
 
 Add or remove an emoji reaction on a message. Works with standard emoji and your workspace's custom emoji.
 
-### Get Reactions
+### Get reactions
 
 Get all the emoji reactions on a message, and the users who reacted.
 
-## Advanced Features
+## Advanced features
 
-### Thread Support
+### Thread support
 
 * Reply to existing message threads using thread timestamps
 * Maintain conversation context within Slack threads
 * Find thread IDs through message search functionality
 
-### User and Channel References
+### User and channel references
 
 * Mention users using \<@USER_ID> format
 * Reference channels using \<#CHANNEL_ID> format
 * Never use plain names as they won't be parsed correctly
 
-## Message Attribution
+## Message attribution
 
 Messages posted by agents include a "Sent via [agent] on Dust" footer by default.
 
@@ -213,11 +209,27 @@ Messages posted by agents include a "Sent via [agent] on Dust" footer by default
 
 Agents are instructed to remove the footer only when explicitly asked, never for formatting or brevity. To remove it, ask for it explicitly in the agent's instructions or in your message.
 
-## Limitations & Considerations
+## Limits
 
 * Standard Slack API limits apply
 * Search mode depends on your Slack plan: semantic search when Slack AI is enabled; keyword search otherwise.
-* Scheduled messages cannot include file attachments (Slack API limitation). Use Post Message to include files.
+* Scheduled messages cannot include file attachments (Slack API limitation). Use **Post message** to include files.
 
- **Using bot credentials instead of personal credentials?**
-If you need actions to appear as coming from a bot rather than your personal account, see the Slack Bot MCP tool. A workspace admin can enable it under **Admin** > **Tools**, then attach it to the relevant Space under **Spaces** > **Tools**, and add it to agents in the Agent Builder.
+To have actions come from a bot rather than your personal account, use [Slack Bot](/docs/user-documentation/agents/tools/slack-bot). A workspace admin adds it in **Spaces** > **Tools**, then you can add it to agents in the Agent Builder.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Slack Bot" href="/docs/user-documentation/agents/tools/slack-bot">
+    Post and read Slack messages as the Dust bot.
+  </Card>
+  <Card title="Dust in Slack" href="/docs/user-documentation/agents/integrations/dust-in-slack/index">
+    Call your agents directly from Slack.
+  </Card>
+  <Card title="Slack" href="/docs/user-documentation/admins/connections-management/slack">
+    Sync Slack channels as a data source.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
