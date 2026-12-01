@@ -39,7 +39,7 @@ Only workspace admins can add Freshservice.
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
   </Step>
   <Step title="Enter your Freshservice addresses">
-    Enter your Freshservice domain, like `yourcompany.freshservice.com`, and your Freshworks organization URL, like `yourcompany.myfreshworks.com`.
+    In **Freshworks Organization URL**, enter your Freshworks organization address, like `yourcompany.myfreshworks.com`, or your custom domain. In **Freshservice Domain URL**, enter your Freshservice address, like `yourcompany.freshservice.com`.
   </Step>
   <Step title="Sign in to Freshservice">
     Click **Setup connection**, sign in with your Freshservice **Agent** account, and accept the permissions Dust asks for.
@@ -76,6 +76,32 @@ By default, tools that read data run without asking (**Never ask**). Tools that 
 ```text
 When someone asks for a new laptop, search the service catalog for the matching item, check which fields it needs, and raise the service request for them. Never create a ticket yourself.
 ```
+
+## Freshservice permissions
+
+When someone connects Freshservice, Dust asks Freshworks for the permissions (OAuth scopes) below.
+
+| Area | Scopes |
+| :--- | :--- |
+| Tickets | `freshservice.tickets.view`, `freshservice.tickets.create`, `freshservice.tickets.edit`, `freshservice.tickets.fields.manage` |
+| Ticket conversations | `freshservice.tickets.conversations.view`, `freshservice.tickets.conversations.create`, `freshservice.tickets.conversations.edit` |
+| Ticket tasks | `freshservice.tickets.tasks.view`, `freshservice.tickets.tasks.create`, `freshservice.tickets.tasks.edit`, `freshservice.tickets.tasks.delete` |
+| Time entries | `freshservice.tickets.time_entries.view`, `freshservice.tickets.time_entries.create`, `freshservice.tickets.time_entries.edit` |
+| Service catalog | `freshservice.service_catalog.view`, `freshservice.service_catalog.edit` |
+| Knowledge base | `freshservice.solutions.view`, `freshservice.solutions.publish` |
+| Requesters | `freshservice.requesters.view`, `freshservice.requesters.fields.view` |
+| Organization data | `freshservice.departments.view`, `freshservice.products.view`, `freshservice.oncall.view`, `freshservice.purchase_orders.view`, `freshservice.sla_policies.view`, `freshservice.canned_responses.view` |
+| Status page | `freshservice.statuspage.view`, `freshservice.statuspage.incidents.view`, `freshservice.statuspage.incidents.publish` |
+
+## Limits
+
+- **Ticket updates:** agents can change the subject, description, priority, status, tags, and custom fields of a ticket. They can't change its group.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| `The requested scope is invalid or not applicable to your account` during setup | One of the two addresses doesn't match an active Freshservice account. Check **Freshworks Organization URL** and **Freshservice Domain URL**, then set up the connection again. |
 
 ## Related
 
