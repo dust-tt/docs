@@ -58,9 +58,9 @@ Start from the living room photo I share. Make three versions: mid-century moder
 ## Limits
 
 - **Prompt:** up to 4,000 characters.
-- **Reference images:** up to 14 per image, in PNG, JPEG, or WebP.
+- **Reference images:** up to 14 per image, in PNG, JPEG, or WebP, and up to 20 MB each.
 - **Safety filters:** the model provider checks prompts and images, and can block a request.
-- **Weekly limit:** depends on your plan.
+- **Weekly limit:** set by your plan and shared by the whole workspace. It counts the images created over the last 7 days, so capacity comes back gradually as older images pass the 7-day mark, with no fixed reset day.
 - **Credits:** each image costs 3 credits. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
 
 ## Troubleshooting
@@ -68,8 +68,8 @@ Start from the living room photo I share. Make three versions: mid-century moder
 | Error or symptom | What to do |
 | --- | --- |
 | "No image generation model available for this workspace." | Ask an admin to allow OpenAI or Google AI Studio models in **Admin** > **Models**. |
-| "Rate limit of … requests per week exceeded." | Your workspace reached the weekly image limit of its plan. Try again later, or ask an admin about your plan. |
-| "Image file … too large." | Use a smaller reference image. |
+| "Rate limit of … requests per week exceeded." | Your workspace reached its plan's limit for the last 7 days. The limit is shared by everyone in the workspace, and capacity comes back as older images pass the 7-day mark. |
+| "Image file … too large." | Use a reference image under 20 MB. |
 | "File … is not a supported image type." | Use a PNG, JPEG, or WebP image. |
 | The request is blocked by safety filters. | Rephrase your prompt, or use other reference images. |
 
