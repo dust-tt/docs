@@ -64,7 +64,7 @@ Only workspace admins can connect BigQuery.
     Go to **Spaces** > **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick BigQuery">
-    Select **BigQuery**, then click **Next**.
+    Select **BigQuery**.
   </Step>
   <Step title="Enter your client credentials and sign in">
     Paste the **OAuth Client ID** and **OAuth Client Secret**. Dust fills in Google's endpoints and the BigQuery scope. Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with Google.
@@ -105,7 +105,7 @@ Tools that Google adds later start at **High** until an admin changes them.
 
 ## Troubleshooting
 
-| Error | What to do |
+| Error or symptom | What to do |
 | --- | --- |
 | `redirect_uri_mismatch` | The OAuth client's redirect URIs don't match Dust's. Copy both URIs for your region again, with no trailing slash. |
 | `Error 403: access_denied` at sign-in | The consent screen is External and unpublished. Add the person as a test user, or switch the consent screen to Internal. |

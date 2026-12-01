@@ -42,13 +42,20 @@ Only workspace admins can connect Asana.
     Go to **Spaces** > **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Asana">
-    Select **Asana**, then click **Next**.
+    Select **Asana**.
   </Step>
   <Step title="Enter your app credentials and sign in">
-    Enter the client ID and client secret of your Asana app. Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Asana.
+    Fill in the OAuth fields:
+
+    - **OAuth Client ID** and **OAuth Client Secret:** from your Asana app.
+    - **OAuth Token Endpoint:** `https://app.asana.com/-/oauth_token`
+    - **OAuth Authorization Endpoint:** `https://app.asana.com/-/oauth_authorize`
+    - **OAuth Scope(s):** `default`
+
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Asana.
   </Step>
   <Step title="Finalize distribution in Asana">
-    In [Asana My Apps](https://app.asana.com/0/my-apps), open your app, click **Manage distribution**, select the Asana workspaces where the app is allowed, and save. Without this step, agents can't reach any Asana data.
+    In [Asana My Apps](https://app.asana.com/0/my-apps), open your app, click **Manage distribution**, choose **Any workspace** or select every Asana workspace your team uses, and save. Without this step, agents can't reach any Asana data.
   </Step>
 </Steps>
 
@@ -78,7 +85,7 @@ Tools that Asana adds later start at **High** until an admin changes them.
 
 | Error or symptom | What to do |
 | --- | --- |
-| Asana is connected, but agents get no data or authorization errors. | In Asana, open your app's **Manage distribution** settings and check that they include the right workspaces. |
+| Asana works for the admin who connected it, but other people get "This app is not available to your Asana workspace", or agents get no data. | In Asana, open your app's **Manage distribution** settings and choose **Any workspace**, or add the missing workspaces. With **Personal accounts**, each person then connects their own Asana account. |
 | Agents still get authorization errors after you changed Asana permissions. | Disconnect Asana and connect it again from **Spaces** > **Tools** > **Asana**. |
 
 ## Related
