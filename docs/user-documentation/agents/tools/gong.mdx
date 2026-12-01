@@ -1,88 +1,115 @@
 ---
 title: "Gong"
+description: "Let your agents list Gong calls, read call details and summaries, and read full call transcripts."
 ---
 
+With the Gong tool, your agents can list your recorded Gong calls, read the details and summary of a call, and read its full transcript, organized by speaker. The tool only reads data. An admin adds Gong once, then people can add it to their agents.
 
-## Overview
+This tool reads calls live. To let agents search your Gong transcripts as knowledge, use the [Gong connection](/docs/user-documentation/admins/connections-management/gong) instead.
 
-Tools to list calls, retrieve call details, and fetch transcripts from Gong, supporting sales and go-to-market workflows directly from Dust.
+## What your agent can do in Gong
 
-The Gong MCP server lets agents:
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| List calls | Lists the calls recorded in a date range, or the latest calls, with their title, participants, and duration. | No |
+| Read call details | Reads a call's details and summary, including its participants and timing. | No |
+| Read transcripts | Gets the full transcript of a call, organized by speaker. | No |
 
-- List recent or date-bounded calls
-- Retrieve detailed metadata for a specific call (participants, timing, summary fields, and more)
-- Retrieve the full transcript for a call, organized by speaker
+The list in Dust is the source of truth, and it can change before this page does. To see every Gong tool, go to **Spaces** > **Tools**, select **Gong**, and open **Tools & stakes**.
 
-This is a live, tool-based integration (MCP), distinct from the Gong data sync connection. If you're looking to synchronize transcripts into Dust for semantic search, see [Gong connection](/docs/user-documentation/admins/connections-management/gong).
+## Before you start
 
-## Connection Setup (Admin)
+- **In Dust:** you need to be an admin to add Gong.
+- **In Gong:** only users with the **Technical Administrator** role can authorize Dust in Gong. With **Personal accounts**, each person who connects needs that role. If most of your team doesn't have it, have one Technical Administrator connect Gong with **Shared account**, and keep the Space warning below in mind.
 
-1. In Dust, go to **Spaces → Tools** and click **Add tools**.
-2. Select **Gong** from the list of available tools.
-3. Complete the OAuth authorization to connect your Gong account.
+## Connect Gong
 
-Once connected and added to a Space, users can add the Gong tool to agents in that Space and start using it in conversations.
+<Info>
+Only workspace admins can add Gong.
+</Info>
 
-## Authentication & Permissions Model
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Gong**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Sign in to Gong">
+    Click **Setup connection**, sign in with your Gong account, and approve the permissions Dust asks for.
+  </Step>
+</Steps>
 
-<Danger>
-  **Gong's API does not scope results to just the authenticating user's calls.
-  It returns all calls for the Gong workspace.** Even if a user connects with
-  their personal Gong account, listing or retrieving calls via the Gong MCP
-  tools will return calls across the workspace, subject to Gong's own workspace
-  permissions and visibility. To control who can use the Gong tools, limit
-  access by placing them only in Spaces with appropriate membership. For
-  sensitive deployments, create a Space dedicated to specific teams or roles and
-  add Gong there.
-</Danger>
+- **Personal accounts:** each person connects their own Gong account the first time an agent uses Gong, by clicking **Connect** in the conversation. Agents then act with that person's access. The admin's account is only used for the setup.
+- **Shared account:** every agent uses the Gong account of the admin who connected it, for everyone who uses it.
 
-## Available Tools
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-The Gong MCP server exposes three tools:
+<Warning>
+Gong's API doesn't limit results to the calls of the connected person. It returns every call of your Gong workspace that Gong's own permissions allow, even with **Personal accounts**. To control who can use it, add Gong only to Spaces whose members may see those calls.
+</Warning>
 
-### list_calls
+## Add Gong to an agent
 
-- Description: List calls recorded in Gong within a date range. Returns call metadata including title, participants, duration, and timing. If no dates are provided, returns the most recent calls.
-- Parameters:
-  - `fromDateTime` (optional, string): ISO-8601 start (e.g., `2024-01-01T00:00:00Z`)
-  - `toDateTime` (optional, string): ISO-8601 end
-  - `cursor` (optional, string): Pagination cursor from a previous response
-- Notes:
-  - Results are paginated; use the returned cursor to fetch the next page (up to 50 calls per page).
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Gong**. It needs no configuration.
+  </Step>
+  <Step title="Say which calls to use">
+    In the instructions, say which calls the agent should look at, like a date range or a customer, and what to pull from them.
+  </Step>
+</Steps>
 
-### get_call
+All Gong tools only read data, so they run without asking (**Never ask**). Admins can change this in **Spaces** > **Tools** > **Gong** > **Tools & stakes**.
 
-- Description: Retrieve detailed information about a specific call by its ID (participants and extended metadata).
-- Parameters:
-  - `callId` (string): Gong call ID
+## Example instructions
 
-### get_call_transcript
+```text
+When I share a Gong call ID, read the call and its transcript, and sum up the objections the customer raised, how we answered, and the next steps.
+```
 
-- Description: Retrieve the full transcript of a call, organized by speaker.
-- Parameters:
-  - `callId` (string): Gong call ID
-- Notes:
-  - If the call has not been transcribed yet, the tool returns a clear error indicating the transcript is not available. Try again later.
+## Gong permissions
 
-## Usage
+When someone connects Gong, Dust asks Gong for the permissions (OAuth scopes) below.
 
-After adding Gong to a Space and including it in an agent:
+| Scope | What it's for |
+| :--- | :--- |
+| `api:calls:read:basic` | List calls and read their basic details. |
+| `api:calls:read:extensive` | Read the full details and summary of a call. |
+| `api:calls:read:transcript` | Read call transcripts. |
+| `api:users:read` | Read Gong users. |
+| `api:workspaces:read` | Read your Gong workspaces. |
+| `api:permission-profile:read` | Read Gong permission profiles. |
 
-- Ask the agent to list calls (optionally with a date range).
-  - Example: "List calls from 2026-04-01 to 2026-04-15."
-- Retrieve details for a call by ID returned from `list_calls`.
-  - Example: "Get the details for call 1234567890."
-- Fetch the transcript for a given call.
-  - Example: "Get the transcript for call 1234567890 and summarize the key objections."
+## Limits
 
-<Tip>
-  Because Gong's API returns workspace calls, agents may see calls beyond the
-  authenticating user's own meetings. Use Space membership to control who can
-  invoke these tools.
-</Tip>
+- **No search:** agents can't search calls by keyword, account, or participant. They list calls by date range and read calls by ID. To search across calls, use the [Gong connection](/docs/user-documentation/admins/connections-management/gong).
+- **Calls per page:** up to 50 calls at a time. The agent asks for the next page when it needs more.
+- **No timestamps:** transcripts are organized by speaker, without timestamps.
+- **New calls:** a call that just ended may not have a transcript yet. Wait until Gong finishes processing it, then try again.
 
-## Notes and Limitations
+## Troubleshooting
 
-- Transcript availability: Newly completed calls may not have transcripts immediately. If you see "No transcript found," wait until Gong finishes processing and try again.
-- No search: the Gong tools cannot search calls by keyword, account, or participant. They only list calls by date range and retrieve calls by ID. For search workflows ("find all calls mentioning X"), use the [Gong connection](/docs/user-documentation/admins/connections-management/gong) to sync transcripts into Dust and query them from an agent.
-- Transcripts are organized by speaker and do not include timestamps.
+| Error or symptom | What to do |
+| :--- | :--- |
+| Gong shows an authorization error when someone connects | Only Gong users with the **Technical Administrator** role can authorize Dust. Ask one to connect, or switch to **Shared account**. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Gong connection" href="/docs/user-documentation/admins/connections-management/gong">
+    Sync Gong transcripts so agents can search them as knowledge.
+  </Card>
+  <Card title="Fathom" href="/docs/user-documentation/agents/tools/fathom">
+    Let your agents read Fathom meetings and transcripts.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
