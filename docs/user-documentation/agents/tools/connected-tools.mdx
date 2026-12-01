@@ -1,0 +1,92 @@
+---
+title: "Connected tools"
+description: "See the tools Dust builds for the services your team uses, how an admin connects them, and which accounts they use."
+---
+
+Connected tools are built by Dust and link your agents to the services your team uses, like GitHub, HubSpot, or Slack. An admin connects each tool once, then people add it to their agents.
+
+## Connect a tool
+
+<Info>
+Only workspace admins can connect tools.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick the tool">
+    Select the tool you want.
+  </Step>
+  <Step title="Connect it">
+    Choose **Personal accounts** or **Shared account** when the tool offers both, then sign in or enter the details it asks for, such as an API key. Each tool page lists them.
+  </Step>
+</Steps>
+
+Then add the tool to an agent: in the Agent Builder, go to **Capabilities and knowledge**, click **Add capabilities**, and select it.
+
+## Account types
+
+- **Personal:** each person signs in with their own account and uses the tool with their own access. The admin signs in once first, to check that the connection works.
+- **Shared:** the admin sets up one connection, and everyone who uses the tool works through that account.
+- **Shared (API key):** the admin pastes an API key from the service. Everyone who uses the tool shares this key.
+
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) to choose between them.
+
+## Available connected tools
+
+The list in Dust is the source of truth, and it can change before this page does.
+
+| Tool | What your agent can do | Accounts |
+| --- | --- | --- |
+| [Ashby](/docs/user-documentation/agents/tools/ashby) | Search candidates, read interview feedback and notes, and manage job postings. | Shared (API key) |
+| [Clari Copilot](/docs/user-documentation/agents/tools/clari-copilot) | Search sales calls and read their summaries, action items, and transcripts. | Shared (API key) |
+| [Confluence](/docs/user-documentation/agents/tools/confluence) | Search, create, and update pages in Confluence. | Personal or Shared |
+| [Cursor Cloud Agents](/docs/user-documentation/agents/tools/cursor-cloud-agents) | Launch Cursor Cloud Agents on GitHub repositories and follow their runs. | Shared (API key) |
+| [Fathom](/docs/user-documentation/agents/tools/fathom) | Search meeting recordings, transcripts, and summaries. | Personal or Shared |
+| [Freshservice](/docs/user-documentation/agents/tools/freshservice) | Manage service desk tickets, tasks, and service requests. | Personal or Shared |
+| [Front](/docs/user-documentation/agents/tools/front) | Search and manage support conversations, and draft replies. | Shared (API key) |
+| [GitHub](/docs/user-documentation/agents/tools/github) | Manage issues, pull requests, projects, and discussions. | Personal or Shared |
+| [Gmail](/docs/user-documentation/agents/tools/gmail) | Search emails, create drafts, and send emails. | Personal or Shared |
+| [Gong](/docs/user-documentation/agents/tools/gong) | Search sales calls, transcripts, and call analytics. | Personal or Shared |
+| [Google Calendar](/docs/user-documentation/agents/tools/google-calendar) | Search, update, and create events, and check availability. | Personal or Shared |
+| [Google Drive](/docs/user-documentation/agents/tools/google-drive) | Search, read, create, edit, and share Docs, Sheets, and Slides. | Personal or Shared |
+| [HubSpot](/docs/user-documentation/agents/tools/hubspot) | Search, update, and create records in HubSpot. | Personal or Shared |
+| [Jira](/docs/user-documentation/agents/tools/jira) | Search, create, update, and transition issues. | Personal or Shared |
+| [Luma](/docs/user-documentation/agents/tools/luma) | Create and update events, manage guests, and report on registrations. | Shared (API key) |
+| [Microsoft Excel](/docs/user-documentation/agents/tools/microsoft-excel) | Read and write Excel workbooks in OneDrive and SharePoint. | Personal |
+| [Microsoft Outlook](/docs/user-documentation/agents/tools/microsoft-outlook) | Search, draft, and send emails, and manage calendar events. | Personal, or Shared for mail |
+| [Microsoft SharePoint and OneDrive](/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive) | Search, read, upload, and organize files. | Personal |
+| [Microsoft SharePoint Pages](/docs/user-documentation/agents/tools/microsoft-sharepoint-pages) | Find, create, edit, and publish SharePoint site pages. | Personal |
+| [Microsoft Teams](/docs/user-documentation/agents/tools/microsoft-teams) | Search and post messages, and read meeting transcripts. | Personal |
+| [Monday.com](/docs/user-documentation/agents/tools/monday-com) | Manage boards, items, and updates. | Personal or Shared |
+| [Productboard](/docs/user-documentation/agents/tools/productboard) | Query and manage notes, features, and other entities. | Personal or Shared |
+| [Salesforce](/docs/user-documentation/admins/tools-management/salesforce/salesforce) | Query and read records and attachments in Salesforce. | Personal or Shared |
+| [Salesloft](/docs/user-documentation/agents/tools/salesloft) | Read the due actions of your sales cadences. | Shared (API key) |
+| [ServiceNow](/docs/user-documentation/agents/tools/servicenow) | Search, create, and update records and incidents. | Personal or Shared |
+| [Slab](/docs/user-documentation/agents/tools/slab) | Search and read posts and topics. | Shared (API key) |
+| [Slack](/docs/user-documentation/agents/tools/slack-tools) | Search info, post messages, and manage channels and canvases as yourself. | Personal |
+| [Slack Bot](/docs/user-documentation/agents/tools/slack-bot) | Post, edit, and read messages as the Dust bot. | Shared |
+| [Snowflake](/docs/user-documentation/agents/tools/snowflake) | Browse schemas and run read-only SQL queries. | Personal or Shared |
+| [Statuspage](/docs/user-documentation/agents/tools/statuspage) | Read and manage Statuspage incidents. | Shared (API key) |
+| [UKG Ready](/docs/user-documentation/agents/tools/ukg-ready) | Manage time-off requests, schedules, and accrual balances. | Personal |
+| [Val Town](/docs/user-documentation/agents/tools/val-town) | Create and run Val Town functions. | Shared (API key) |
+| [Vanta](/docs/user-documentation/agents/tools/vanta) | Read policies, controls, risks, and audits. | Shared |
+| [Zendesk](/docs/user-documentation/agents/tools/zendesk) | Search tickets, draft and post replies, and update tickets. | Personal or Shared |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each account type works for tools.
+  </Card>
+  <Card title="Default tools" href="/docs/user-documentation/agents/tools/default-tools">
+    Tools built into every workspace, with no setup.
+  </Card>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    Third-party MCP servers you can connect.
+  </Card>
+</CardGroup>
