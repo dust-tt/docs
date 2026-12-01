@@ -1,8 +1,7 @@
 ---
 title: "ServiceNow"
+description: "Let your agents read and write records in your ServiceNow instance, like incidents, changes, requests, and knowledge articles, through the Table API."
 ---
-
-## Overview
 
 The ServiceNow tool lets Dust agents read and write records in your ServiceNow instance (incidents, changes, problems, requests, knowledge articles, or any other table) through the ServiceNow Table API.
 
@@ -19,7 +18,7 @@ OAuth authenticates the connection; it does not authorize anything by itself. Wh
 ### 1. Create the OAuth application in ServiceNow
 
 1. Log in to your ServiceNow instance as an administrator.
-2. Go to **All → System OAuth → Application Registry**.
+2. Go to **All** > **System OAuth** > **Application Registry**.
 3. Click **New**, then select **Create an OAuth API endpoint for external clients**.
 
 4. Configure the application:
@@ -61,7 +60,7 @@ Also verify the integration user has:
 
 ### 3. Connect in Dust
 
-1. In Dust, go to **Spaces → Tools → Add tools** and select **ServiceNow**.
+1. In Dust, go to **Spaces** > **Tools** > **Add tools** and select **ServiceNow**.
 2. Enter:
 
 | Field | Value |
@@ -89,7 +88,7 @@ Test read and write separately: they are authorized independently in ServiceNow.
 
 ***
 
-## Available Tools
+## Available tools
 
 The ServiceNow tool is a generic Table API connector. It works with **any table the connected user can access**; table access is enforced by ServiceNow's own ACLs.
 
@@ -158,16 +157,33 @@ Keep credentials out of the skill: it should describe usage rules only. Access c
 | ----- | --- |
 | **`invalid redirect URI`** | The redirect URL in ServiceNow doesn't exactly match Dust's. Re-copy the comma-separated list of redirect URLs from step 1 (`app.dust.tt`, `eu.dust.tt`, and `dust.tt`); check the hostnames, the path, and the trailing slash. |
 | **`unauthorized_client`** | The Application Registry record is an "OAuth Provider" instead of an "OAuth API endpoint for external clients". Recreate it with the correct type and let ServiceNow generate the credentials. |
-| **`Access to unscoped API is not allowed`** | The OAuth application is securely scoped. Set it to `Global` / `Accessible from: All application scopes`, revoke old tokens in **System OAuth → Manage Tokens**, then reconnect. |
+| **`Access to unscoped API is not allowed`** | The OAuth application is securely scoped. Set it to `Global` / `Accessible from: All application scopes`, revoke old tokens in **System OAuth** > **Manage Tokens**, then reconnect. |
 | **`401 Unauthorized` after OAuth succeeds** | Check the integration user, its roles, and the token configuration. |
 | **`403 Forbidden`** | A REST API Access Policy, auth scope, table ACL, or field ACL rejected the call. Check each authorization layer separately (`rest_service`-type role, `itil`, table/field ACLs, access policies). Adding the `useraccount` scope to the OAuth application's **Auth Scopes** can also resolve API access errors. |
 | **Read works but create/update fails** | `POST`/`PATCH` is not authorized, mandatory fields are missing, or field-level write ACLs block the write. Authorize the method in the access policy and inspect the ServiceNow error detail returned by the tool. |
 | **Some fields missing from responses** | Field-level read ACLs. This is expected behavior; adjust ACLs only for the fields actually needed. |
 | **`429 Too Many Requests`** | Instance rate-limit rules. Retry later; all traffic shares the integration user's quota. |
 
-## Limitations & Considerations
+## Limits
 
 * The tool covers the ServiceNow **Table API** only. Catalog ordering flows, attachments, and the Knowledge Management API are not exposed; knowledge articles are accessed through the `kb_knowledge` table.
 * Creating catalog requests (`sc_request`, `sc_req_item`) through raw table writes bypasses catalog workflows; prefer reading and updating those tables.
 * Deletes are not supported.
 * ServiceNow rate limits are admin-defined per instance; there is no fixed platform-wide default.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Freshservice" href="/docs/user-documentation/agents/tools/freshservice">
+    Let your agents work with Freshservice tickets and requests.
+  </Card>
+  <Card title="Zendesk" href="/docs/user-documentation/agents/tools/zendesk">
+    Let your agents read tickets and draft replies.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

@@ -1,115 +1,95 @@
 ---
 title: "Freshservice"
+description: "Let your agents read and update Freshservice tickets, browse the service catalog, request items and approvals, and read the knowledge base."
 ---
 
+With the Freshservice tool, your agents can read and update tickets, manage ticket tasks, browse the service catalog, raise service requests and approvals, and read your knowledge base. An admin adds Freshservice once, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Freshservice
 
-The Freshservice tool provides the ability to manage tickets, submit service requests, access knowledge base articles, and handle approvals.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Find and read tickets | Lists and reads tickets, with their fields, tasks, approvals, and requested items. | No |
+| Create and update tickets | Creates tickets, updates their fields, and adds notes or replies. | Yes |
+| Manage ticket tasks | Creates, updates, and deletes the tasks of a ticket. | Yes |
+| Browse the service catalog | Lists and searches service categories and items, and reads the fields of an item. | No |
+| Request service items and approvals | Raises a service request for a catalog item, and requests an approval on a ticket. | Yes |
+| Read the knowledge base | Lists solution categories, folders, and articles, and reads an article. | No |
+| Write solution articles | Creates a knowledge base article. | Yes |
+| Look up your organization | Lists requesters, departments, products, on-call schedules, purchase orders, SLA policies, and canned responses. | No |
 
-## Connection Setup
+The list in Dust is the source of truth, and it can change before this page does. To see every Freshservice tool, go to **Spaces** > **Tools**, select **Freshservice**, and open **Tools & stakes**.
 
-Connect Freshservice to Dust with a Freshservice Agent account and OAuth.
+## Before you start
 
-Before you start:
+- **In Dust:** you need to be an admin to add Freshservice.
+- **In Freshservice:** the account you connect needs the **Agent** role, not **Requester**, and access to **Tickets**, **Service Catalog**, **Knowledge Base**, and **Approvals**.
 
-In **Freshservice**
+## Connect Freshservice
 
-1. Use a Freshservice account with the **Agent** role, not **Requester**.
+<Info>
+Only workspace admins can add Freshservice.
+</Info>
 
-2. Check that the assigned role can access **Tickets**, **Service Catalog**, **Knowledge Base**, and **Approvals**.
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Freshservice**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Enter your Freshservice addresses">
+    Enter your Freshservice domain, like `yourcompany.freshservice.com`, and your Freshworks organization URL, like `yourcompany.myfreshworks.com`.
+  </Step>
+  <Step title="Sign in to Freshservice">
+    Click **Setup connection**, sign in with your Freshservice **Agent** account, and accept the permissions Dust asks for.
+  </Step>
+</Steps>
 
-3. Make sure the account is not blocked by security restrictions or repeated failed sign-in attempts.
+- **Personal accounts:** each person connects their own Freshservice account the first time an agent uses Freshservice, by clicking **Connect** in the conversation. Agents then act with that person's access. The admin's account is only used for the setup.
+- **Shared account:** every agent uses the Freshservice account of the admin who connected it, for everyone who uses it.
 
-4. Review the official documentation: [Dust Freshservice guide](/docs/user-documentation/agents/tools/freshservice) and [Freshservice authentication docs](https://api.freshservice.com/#authentication).
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-In **Dust**:
+## Add Freshservice to an agent
 
-1. go to **Spaces** -> **Tools** and select **Add tools**.
-2. Select **Freshservice** from the available MCP servers.
-3. Enter your Freshservice domain URL (for example, `yourcompany.freshservice.com`).
-4. Enter your Freshservice organization URL (for example, `yourcompany.myfreshservice.com`).
-5. Click **Connect** to start the OAuth flow.
-6. Sign in with your Freshservice **Agent** account.
-7. Accept all requested OAuth scopes and complete the authorization flow.
-8. Assign the tool to the relevant Dust agent so it appears in the agent's available actions.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Freshservice**. It needs no configuration.
+  </Step>
+  <Step title="Say what to do with tickets">
+    In the instructions, say which tickets or catalog items the agent should work with, and when it may create or update them.
+  </Step>
+</Steps>
 
-## Available Tools
+By default, tools that read data run without asking (**Never ask**). Tools that change tickets, tasks, service requests, and approvals are at **Low**, and creating a solution article is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Freshservice** > **Tools & stakes**:
 
-Freshservice provides the following tools:
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-### Ticket Management
+## Example instructions
 
-| Tool                 | Description                                           |
-| -------------------- | ----------------------------------------------------- |
-| **List Tickets**     | Lists tickets with optional filtering and pagination. |
-| **Get Ticket**       | Gets detailed information about a specific ticket.    |
-| **Create Ticket**    | Creates a new ticket in Freshservice.                 |
-| **Update Ticket**    | Updates an existing ticket's properties.              |
-| **Add Ticket Note**  | Adds an internal note to a ticket.                    |
-| **Add Ticket Reply** | Adds a public reply to a ticket conversation.         |
-| **List Ticket Requested Items** | Lists the items of a service request ticket, with their custom fields. |
+```text
+When someone asks for a new laptop, search the service catalog for the matching item, check which fields it needs, and raise the service request for them. Never create a ticket yourself.
+```
 
-### Task Management
+## Related
 
-| Tool                   | Description                               |
-| ---------------------- | ----------------------------------------- |
-| **List Ticket Tasks**  | Lists all tasks associated with a ticket. |
-| **Get Ticket Task**    | Gets detailed information about a specific task on a ticket. |
-| **Create Ticket Task** | Creates a new task on a ticket.           |
-| **Update Ticket Task** | Updates an existing task's properties.    |
-| **Delete Ticket Task** | Deletes a task from a ticket.             |
-
-### Service Catalog
-
-| Tool                        | Description                                              |
-| --------------------------- | -------------------------------------------------------- |
-| **List Service Categories** | Lists all service catalog categories.                    |
-| **List Service Items**      | Lists service catalog items.                             |
-| **Search Service Items**    | Searches for service items by keyword.                   |
-| **Get Service Item**        | Gets detailed information about a specific service item. |
-| **Get Service Item Fields** | Gets the field configuration for a service item.         |
-| **Request Service Item**    | Submits a service request for a catalog item.            |
-
-### Knowledge Base
-
-| Tool                         | Description                                                      |
-| ---------------------------- | ---------------------------------------------------------------- |
-| **List Solution Categories** | Lists solution categories used to organize folders and articles. |
-| **List Solution Folders**    | Lists solution folders within categories.                        |
-| **List Solution Articles**   | Lists articles within a specific folder.                         |
-| **Get Solution Article**     | Gets the full content of a specific solution article.            |
-| **Create Solution Article**  | Creates a new solution article in a specified folder.            |
-
-### Approvals
-
-| Tool                         | Description                                |
-| ---------------------------- | ------------------------------------------ |
-| **List Ticket Approvals**    | Lists all approvals for a specific ticket. |
-| **Get Ticket Approval**      | Gets details of a specific approval.       |
-| **Request Service Approval** | Requests approval for a ticket.            |
-
-### Organizational Data
-
-| Tool                       | Description                                           |
-| -------------------------- | ----------------------------------------------------- |
-| **List Departments**       | Lists all departments in Freshservice.                |
-| **List Products**          | Lists all products/assets.                            |
-| **List Requesters**        | Lists requesters with optional filtering.             |
-| **Get Requester**          | Gets detailed information about a specific requester. |
-| **List On-Call Schedules** | Lists on-call schedules for support teams.            |
-| **List SLA Policies**      | Lists SLA policies configured in your instance.       |
-| **List Purchase Orders**   | Lists purchase orders.                                |
-| **List Canned Responses**  | Lists available canned responses.                     |
-| **Get Canned Response**    | Gets the full content of a specific canned response.  |
-
-### Field Discovery
-
-| Tool                        | Description                                                         |
-| --------------------------- | ------------------------------------------------------------------- |
-| **Get Ticket Read Fields**  | Lists available ticket field IDs for use in read operations.        |
-| **Get Ticket Write Fields** | Lists all available ticket fields for create and update operations. |
-
-## Limitations & Considerations
-
-- Standard Freshservice API rate limits apply (typically 1000 requests per hour per API key)
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Zendesk" href="/docs/user-documentation/agents/tools/zendesk">
+    Let your agents read tickets and draft replies.
+  </Card>
+  <Card title="ServiceNow" href="/docs/user-documentation/agents/tools/servicenow">
+    Let your agents read and update ServiceNow records.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

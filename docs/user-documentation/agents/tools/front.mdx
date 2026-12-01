@@ -1,77 +1,102 @@
 ---
 title: "Front"
+description: "Let your agents search and read Front conversations, draft and send replies, add comments and tags, and assign or archive conversations."
 ---
 
+With the Front tool, your agents can search and read your Front conversations, look up contacts, draft and send replies, add internal comments and tags, and assign or archive conversations. An admin adds Front once with an API token, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Front
 
-The Front MCP enables agents to interact with your Front workspace. Agents can search conversations, read messages and contact details, manage tags and assignments, and send replies or comments, supporting customer communication workflows directly from Dust.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search and read conversations | Searches conversations, reads their messages and drafts, and reads the conversation history of a contact. | No |
+| Look up contacts and your team | Reads a contact, and lists your tags, teammates, and inboxes. | No |
+| Start conversations and draft replies | Starts a new outbound conversation, or writes a draft reply for review. | Yes |
+| Comment, tag, and link | Adds internal comments, tags, or external links to a conversation. | Yes |
+| Send replies | Sends a reply in a conversation. | Yes |
+| Update conversations | Archives or reopens a conversation, and assigns it to a teammate or unassigns it. | Yes |
+| Delete drafts | Deletes a draft. | Yes |
 
-## Connection Setup (Admin)
+The list in Dust is the source of truth, and it can change before this page does. To see every Front tool, go to **Spaces** > **Tools**, select **Front**, and open **Tools & stakes**.
 
-1. In Dust, go to **Spaces** > **Tools** and click **Add tools**.
-2. Select **Front** from the list of available tools.
-3. Paste your **Front Personal Access Token** into the field provided and save.
+## Before you start
 
-You can generate a Personal Access Token in Front under **Settings Integrations API**. See the [Front API documentation](https://dev.frontapp.com/reference/introduction) for details.
+- **In Dust:** you need to be an admin to add Front.
+- **In Front:** you need a Front personal API token with the scopes your agents need (see the scopes below). See the [Front API documentation](https://dev.frontapp.com/reference/introduction).
 
-Once connected, the Front toolset will be available to add to agents in the spaces you grant access to.
+## Connect Front
 
-## Authentication
+<Info>
+Only workspace admins can add Front.
+</Info>
 
-Front authenticates requests using a Bearer token:
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Front**.
+  </Step>
+  <Step title="Paste your API token">
+    Paste your Front personal API token and save.
+  </Step>
+</Steps>
 
+Every agent then uses this token, for everyone who uses Front through an agent. Agents can see and do what the token allows.
+
+## Add Front to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Front**. It needs no configuration.
+  </Step>
+  <Step title="Say when to draft and when to send">
+    In the instructions, say which conversations the agent should look at, and whether it should only draft replies or also send them.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**). Starting a conversation, drafting a reply, and adding comments, tags, or links are at **Low**. Sending a reply, archiving, reopening, or assigning a conversation, and deleting a draft are at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Front** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Example instructions
+
+```text
+When I share a Front conversation, read it and the contact's past conversations, then write a draft reply and add an internal comment that sums up the customer's history. Never send the reply.
 ```
-Authorization: Bearer <TOKEN>
-```
 
-See the [Front API Introduction](https://dev.frontapp.com/reference/introduction) for authentication details.
+## Front token scopes
 
-## Required Token Scopes
+When you create the API token in Front, select only the scopes the tools you use need. If agents only read conversations, leave out every write scope.
 
-When generating a Personal Access Token in Front, enable the minimum set of scopes that match the tools you plan to use.
+| Scope | What it's for |
+| :--- | :--- |
+| `conversations:read` | List and search conversations. |
+| `messages:read` | Read the messages of a conversation. |
+| `contacts:read` | Read contacts. |
+| `tags:read` | List tags. |
+| `teammates:read` | List teammates. |
+| `messages:send` | Send replies and start conversations. |
+| `comments:write` | Add internal comments. |
+| `drafts:write` | Create draft replies. |
+| `conversations:write` | Change the status or assignee of a conversation. |
+| `tags:write` | Add tags to conversations. |
 
-**Read scopes (required for read operations):**
+## Related
 
-| Scope                | Required for                                                                                                                                                 |
-| :------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `conversations:read` | [List conversations](https://dev.frontapp.com/reference/list-conversations), [Search conversations](https://dev.frontapp.com/reference/search-conversations) |
-| `messages:read`      | [List conversation messages](https://dev.frontapp.com/reference/list-conversation-messages)                                                                  |
-| `contacts:read`      | [Get contact](https://dev.frontapp.com/reference/get-contact)                                                                                                |
-| `tags:read`          | [List tags](https://dev.frontapp.com/reference/list-tags), [Get tag](https://dev.frontapp.com/reference/get-tag)                                             |
-| `teammates:read`     | [List teammates](https://dev.frontapp.com/reference/list-teammates)                                                                                          |
-
-**Write scopes (required for write operations):**
-
-| Scope                 | Required for                                                                                     |
-| :-------------------- | :----------------------------------------------------------------------------------------------- |
-| `messages:send`       | [Create message / send reply](https://dev.frontapp.com/reference/create-message)                 |
-| `comments:write`      | [Add comment](https://dev.frontapp.com/reference/add-comment)                                    |
-| `drafts:write`        | [Create draft](https://dev.frontapp.com/reference/create-draft)                                  |
-| `conversations:write` | [Update conversation](https://dev.frontapp.com/reference/update-conversation) (status, assignee) |
-| `tags:write`          | Add or replace tags on conversations                                                             |
-
-Apply only the scopes needed by the tools you enable. If your deployment only requires reading conversations, omit all write scopes.
-
-## Available Tools
-
-| Tool                           | Description                                                                 |
-| :----------------------------- | :-------------------------------------------------------------------------- |
-| **search_conversations**       | Search conversations by query, including full-text and filter-based search. |
-| **get_conversation**           | Retrieve details of a specific conversation by ID.                          |
-| **get_conversation_messages**  | List all messages in a conversation.                                        |
-| **get_contact**                | Retrieve a contact's profile details.                                       |
-| **get_customer_history**       | Retrieve conversation history for a contact.                                |
-| **list_tags**                  | List all available tags in the workspace.                                   |
-| **list_teammates**             | List all teammates (agents) in the workspace.                               |
-| **list_inboxes**               | List all inboxes the token has access to.                                   |
-| **create_conversation**        | Create a new outbound conversation.                                         |
-| **create_draft**               | Create a draft reply for a conversation.                                    |
-| **get_conversation_drafts**    | List the drafts in a conversation, with the IDs needed to edit or delete them. |
-| **delete_draft**               | Delete a draft that's no longer needed.                                     |
-| **add_comment**                | Add an internal comment to a conversation.                                  |
-| **add_tags**                   | Add tags to a conversation.                                                 |
-| **add_links**                  | Add external links to a conversation.                                       |
-| **send_message**               | Send a reply message in a conversation.                                     |
-| **update_conversation_status** | Update the status of a conversation (e.g., archive, reopen).                |
-| **assign_conversation**        | Assign a conversation to a teammate or unassign it.                         |
+<CardGroup cols={2}>
+  <Card title="Zendesk" href="/docs/user-documentation/agents/tools/zendesk">
+    Let your agents read tickets and draft replies.
+  </Card>
+  <Card title="Freshservice" href="/docs/user-documentation/agents/tools/freshservice">
+    Let your agents work with Freshservice tickets and requests.
+  </Card>
+  <Card title="ServiceNow" href="/docs/user-documentation/agents/tools/servicenow">
+    Let your agents read and update ServiceNow records.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
