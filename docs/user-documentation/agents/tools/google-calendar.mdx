@@ -1,42 +1,106 @@
 ---
 title: "Google Calendar"
+description: "Let your agents read Google Calendar events, find free time across attendees, and create, update, or cancel meetings."
 ---
 
+With the Google Calendar tool, your agents can read your calendars and events, find a time when everyone is free, and create, update, or cancel meetings. An admin adds Google Calendar once, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Google Calendar
+
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| List calendars | Lists the calendars you can access. | No |
+| Find and read events | Lists or searches the events on a calendar for a day, a week, or a date range, and reads the full details of an event. | No |
+| Check availability | Finds the time slots when all attendees are free in a date range, and can skip weekends. | No |
+| Look up time zones | Gets the time zone of attendees from their calendar settings. | No |
+| Create events | Schedules a meeting or event with attendees, and can add a Google Meet link or another conference link. | Yes |
+| Update events | Changes the time, location, attendees, or conference of an event. | Yes |
+| Delete events | Cancels and removes an event. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Google Calendar tool, go to **Spaces** > **Tools**, select **Google Calendar**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Google Calendar.
+- **In Google:** with **Personal accounts**, each person who uses Google Calendar through an agent needs their own Google account.
+
+## Connect Google Calendar
 
 <Info>
-  This tool uses personal credentials. It interacts with Google Calendar using
-  the user accounts; it adapts to each user.
+Only workspace admins can add Google Calendar.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Google Calendar**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Sign in to Google">
+    Click **Setup connection**, sign in with your Google account, and approve the permissions Dust asks for.
+  </Step>
+</Steps>
 
-Go to Spaces > Tools in your Dust workspace, click `Add tools`, and select Google Calendar.
+- **Personal accounts:** each person connects their own Google account the first time an agent uses Google Calendar, by clicking **Connect** in the conversation. Agents then see the calendars that person can see, and create events as that person. The admin's Google account is only used for the setup.
+- **Shared account:** every agent uses the Google account of the admin who connected it, for everyone who uses it.
 
-You will then be redirected to an oAuth flow to connect an admin Google Calendar Account. This account only be used during the set up and users won't be able to query Google Calendar from this account.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-By default this tool is added to the Company data Space, so accessible in all the workspace.
+## Add Google Calendar to an agent
 
-## Available Tools
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Google Calendar**. It needs no configuration.
+  </Step>
+  <Step title="Say how to schedule">
+    In the instructions, say which calendar to use, the hours when meetings can happen, and whether to add a video call link.
+  </Step>
+</Steps>
 
-| Tool | Description |
-| --- | --- |
-| **List Calendars** | List the calendars you can access. |
-| **List Events** | List or search the events of a calendar for a day, a week, or a date range. |
-| **Get Event** | Read the details of an event. |
-| **Create Event** | Create a meeting or event. |
-| **Update Event** | Reschedule an event, or change its location, attendees, or conference. |
-| **Delete Event** | Delete or cancel an event. |
-| **Check Availability** | Find the time slots when all participants are free. |
-| **Get User Timezones** | Get the timezone of attendees. Only works for calendars shared with you. |
+By default, tools that read calendars run without asking (**Never ask**), and tools that create, update, or delete events are at **Medium**. Admins can change the level of each tool in **Spaces** > **Tools** > **Google Calendar** > **Tools & stakes**:
 
-## Usage
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the event tools offer it, and a saved confirmation applies to the same calendar.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-Once the tool has been configured by the admin as described before, it can be selected on any agent: in the Agent Builder, simply click on `Add capabilities` and select Google Calendar.
+## Example instructions
 
-When users use an agent with the Google Calendar tool for the first time, the agent asks them to connect their own Google Calendar account.
+```text
+When I ask you to set up a meeting, check that all attendees are free, use their time zones, and only propose slots between 9am and 6pm on weekdays. Add a Google Meet link to every meeting you create.
+```
 
-They will have to click on the `Connect` button to connect their own Google Calendar credentials.
+## Google Calendar permissions
 
-And they can click on the `Retry` button to replay the agent answer if not done automatically.
+When someone connects Google Calendar, Dust asks Google for the permissions (OAuth scopes) below.
+
+| Scope | What Google allows |
+| :--- | :--- |
+| `https://www.googleapis.com/auth/calendar` | See, edit, share, and delete the calendars the account can access. |
+| `https://www.googleapis.com/auth/calendar.events` | See and edit events on those calendars. |
+
+## Limits
+
+- **Availability:** up to 10 participants per check.
+- **Time zones of other people:** up to 50 people per lookup, and only people whose calendar is shared with the connected account.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Gmail" href="/docs/user-documentation/agents/tools/gmail">
+    Let your agents read emails, write drafts, and send emails.
+  </Card>
+  <Card title="Google Drive" href="/docs/user-documentation/agents/tools/google-drive">
+    Let your agents read and edit Docs, Sheets, and Slides.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

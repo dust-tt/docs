@@ -1,63 +1,126 @@
 ---
 title: "Gmail"
+description: "Let your agents search and read Gmail emails, write drafts and replies, organize messages, and send emails."
 ---
 
+With the Gmail tool, your agents can search and read your emails, write drafts and replies, organize messages with labels, and send emails. An admin adds Gmail once, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Gmail
 
-Connect Gmail to Dust agents to read messages, create drafts, and send emails using user credentials.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search and read emails | Gets the emails that match a Gmail search, like `from:`, `subject:`, or `is:unread`, and reads full threads. | No |
+| Read attachments | Downloads an attachment from an email and adds it to the conversation. | No |
+| List labels | Lists your system and custom labels. | No |
+| Read drafts | Lists your saved drafts and reads the full recipients, subject, body, and attachments of a draft. | No |
+| Create drafts | Writes a new email or a reply as a draft, with attachments from the conversation or Pod. | Yes |
+| Edit drafts | Changes the recipients, subject, body, or attachments of an existing draft. | Yes |
+| Send emails | Sends a new email right away, or sends a saved draft as it is. Emails can carry attachments from the conversation or Pod. | Yes |
+| Organize emails | Adds or removes labels to mark an email read or unread, star it, archive it, or move it back to the inbox. | Yes |
+| Delete drafts | Deletes a draft. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Gmail tool, go to **Spaces** > **Tools**, select **Gmail**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Gmail.
+- **In Google:** with **Personal accounts**, each person who uses Gmail through an agent needs their own Google account with Gmail.
+
+## Connect Gmail
 
 <Info>
-  The Gmail tool interacts with Gmail using each user's account, adapting to
-  individual access permissions.
+Only workspace admins can add Gmail.
 </Info>
 
-Navigate to Spaces > Tools in your Dust workspace, click `Add tools`, and select Gmail.
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Gmail**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Sign in to Google">
+    Click **Setup connection**, sign in with your Google account, and approve the permissions Dust asks for.
+  </Step>
+</Steps>
 
-The setup redirects you to an `OAuth flow` to connect an admin Gmail account. Dust uses the admin account only during setup. Users cannot query Gmail from the admin account.
+- **Personal accounts:** each person connects their own Gmail account the first time an agent uses Gmail, by clicking **Connect** in the conversation. Agents then read that person's emails and send emails as that person. The admin's Google account is only used for the setup.
+- **Shared account:** every agent uses the Gmail account of the admin who connected it, for everyone who uses it. Pick this only for a mailbox that everyone with access to the agent may read and send from.
 
-The Gmail tool is added to the Company data Space, making it accessible across the entire workspace.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-In the @Agent Builder, click `Add capabilities` and select Gmail.
+## Add Gmail to an agent
 
-When users first use an agent with the Gmail tool, the agent asks them to connect their own Gmail account.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Gmail**. It needs no configuration.
+  </Step>
+  <Step title="Say when to draft and when to send">
+    In the instructions, say which emails the agent should look for, and whether it should only draft emails or also send them.
+  </Step>
+</Steps>
 
-Click the `Connect` button.
+By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels is at **Low**, creating or editing a draft is at **Medium**, and sending an email, sending a draft, or deleting a draft is at **High**. Admins can change the level of each tool, or turn a tool off, in **Spaces** > **Tools** > **Gmail** > **Tools & stakes**:
 
-** Note:** Gmail tools with High or Medium stake levels require user approval. See the "Tool Control & Automation" section below for more information on managing approvals.
-
-The Gmail tool provides the following capabilities:
-
-| Tool                     | Description                                                               | Stake Level |
-| ------------------------ | ------------------------------------------------------------------------- | ----------- |
-| **`get_messages`**       | Retrieves messages from Gmail inbox with support for Gmail search queries | Never ask   |
-| **`get_thread`**         | Retrieves all messages in a Gmail thread                                  | Never ask   |
-| **`get_attachment`**     | Retrieves the content of a specific attachment from a Gmail message       | Never ask   |
-| **`get_labels`**         | Retrieves all Gmail labels, including system and user-created labels      | Never ask   |
-| **`get_drafts`**         | Retrieves all drafts from Gmail                                           | Never ask   |
-| **`create_draft`**       | Creates a new email draft, or a reply draft to an existing message        | Medium      |
-| **`set_message_labels`** | Adds or removes message labels to mark read/unread, star, or archive      | Low         |
-| **`delete_draft`**       | Deletes a draft email from Gmail                                          | High        |
-| **`send_mail`**          | Sends an email directly from Gmail _(new)_                                | High\*      |
-
-** Note:**`send_mail` is disabled by default on existing workspaces. Admins must manually enable it in **Spaces > Tools > Gmail**. It is enabled by default on new Gmail tool installations.
-
-**Gmail signature:** `create_draft` and `send_mail` can add your Gmail signature at the end of the email. Ask the agent to include your signature. The agent uses the signature of the address the email is sent from: a send-as alias if the agent uses one, or your default Gmail address otherwise. The approval preview shows the email without the signature, because Dust adds it after you approve.
-
-Gmail tools use specific approval levels ("stakes") to control automation:
-
-- **High stake** (e.g., `send_mail`, `delete_draft`): Requires explicit user approval every time the tool is used
-- **Medium stake** (e.g., `create_draft`): Requires approval once per set of recipients. Once you approve, the approval is saved and applies to all agents, so any agent can repeat the action for those recipients without interruption
-- **Low stake** (e.g., `set_message_labels`): Users can disable confirmations
-- **Never ask** (e.g., `get_messages`, `get_drafts`): Executes automatically without confirmation
-
-Admins can modify the stake level of each tool in **Spaces > Tools > Gmail** to match their team's workflows and risk tolerance.
-
-**Learn more about tool management and stake levels in the [Tools Management documentation](/docs/user-documentation/admins/tools-management/adding-an-mcp-server).**
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the draft tools offer it: a saved confirmation applies to the same recipients for a new draft, and to the same draft for an edit.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
 <Warning>
-  Dust is not designed for bulk email campaigns. Using it for mass outreach can
-  harm your domain's email reputation, affecting deliverability across your
-  entire organization. Keep automation targeted and workflow-driven for best
-  results.
+Don't use Gmail through Dust for bulk or marketing emails. Sending many emails at once can get your Gmail account suspended. Use a dedicated email marketing platform instead.
 </Warning>
+
+## Send from an alias or with your signature
+
+- **Alias:** ask the agent to send from another address, like a shared Google Group address. The address must be set up as a "Send mail as" alias in the Gmail settings of the person sending. Without it, emails go out from that person's main address.
+- **Signature:** ask the agent to add your Gmail signature, in the request or in the agent's instructions. It uses the signature of the sending address. The approval preview shows the email without the signature, because Dust adds it after you approve.
+
+## Example instructions
+
+```text
+When I share meeting notes, draft a follow-up email to the attendees with the decisions and next steps, and add my Gmail signature. Never send it: leave it as a draft so I can review it.
+```
+
+## Gmail permissions
+
+When someone connects Gmail, Dust asks Google for the permissions (OAuth scopes) below.
+
+| Scope | What Google allows |
+| :--- | :--- |
+| `https://www.googleapis.com/auth/gmail.readonly` | Read emails, threads, labels, and settings. |
+| `https://www.googleapis.com/auth/gmail.compose` | Manage drafts and send emails. |
+| `https://www.googleapis.com/auth/gmail.modify` | Read, write, and send emails, and change their labels. It doesn't allow permanent deletion. |
+
+## Limits
+
+- **Search results:** up to 50 emails per search, or 10 when the agent also reads their attachments.
+- **Attachments:** up to 10 files per draft or email, of 5 MB each.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| Agents can draft emails but never send them | An admin may have turned off the send tool. Go to **Spaces** > **Tools** > **Gmail** > **Tools & stakes** and check that it's turned on. |
+| An email fails to send from another address | The address must be a "Send mail as" alias in the Gmail settings of the person sending. Add it in Gmail, then try again. |
+| Changing labels fails on an older Gmail setup, even after clicking **Refresh** | **Refresh** keeps the permissions Google granted at first, and older setups don't have `gmail.modify`. To load the new permissions, an admin opens **Spaces** > **Tools** > **Gmail**, clicks **Deactivate**, then **Activate**. Everyone is then signed out of Gmail, and each person clicks **Connect** again the next time an agent uses it. Gmail stays on the agents. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Google Calendar" href="/docs/user-documentation/agents/tools/google-calendar">
+    Let your agents check availability and manage events.
+  </Card>
+  <Card title="Google Drive" href="/docs/user-documentation/agents/tools/google-drive">
+    Let your agents read and edit Docs, Sheets, and Slides.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
