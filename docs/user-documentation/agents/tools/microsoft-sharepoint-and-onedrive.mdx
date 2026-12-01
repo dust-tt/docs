@@ -82,11 +82,14 @@ When someone connects Microsoft Drive, Dust asks Microsoft for the delegated per
 | `Files.ReadWrite.All` | Upload, copy, rename, and edit files, and create folders. | No |
 | `Sites.Read.All` | Search inside files across SharePoint sites. | No |
 | `ExternalItem.Read.All` | Search external items indexed in Microsoft 365. | No |
+| `SensitivityLabel.Read` | Read Microsoft Purview sensitivity labels. | No |
 | `User.Read` | Read the profile of the signed-in person. | Yes |
 | `offline_access` | Keep access without signing in again. | Yes |
 
 ## Limits
 
+- **Search inside files:** needs a Microsoft 365 Copilot license for the connected person, because it uses Microsoft's Copilot search. The other tools work without it.
+- **Your tenant only:** agents work with your own Microsoft 365 organization. Guest access to another organization's SharePoint isn't supported.
 - **File types:** agents read PDF, Word (.doc and .docx), PowerPoint (.ppt and .pptx), Excel (.xls and .xlsx), and text files. Other types, like OneNote, aren't supported.
 - **File size:** agents can't read files over 64 MB, or upload files over 250 MB.
 - **Editing:** agents can only edit Word documents. To edit Excel workbooks, use the [Microsoft Excel tool](/docs/user-documentation/agents/tools/microsoft-excel).
@@ -95,19 +98,20 @@ When someone connects Microsoft Drive, Dust asks Microsoft for the delegated per
 
 | Error or symptom | What to do |
 | :--- | :--- |
+| `Authorization Failed - User does not have valid license` | Search inside files needs a Microsoft 365 Copilot license. Add the license, or turn off **Search In Files** in **Spaces** > **Tools** > **Microsoft Drive** > **Tools & stakes**: agents then find files by name and read them. |
 | People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
 
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Managing Microsoft tools" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    How the Dust - Tools app works in Microsoft Entra ID.
+  </Card>
   <Card title="Microsoft connection" href="/docs/user-documentation/admins/connections-management/microsoft">
     Sync SharePoint and OneDrive content so agents can search it as knowledge.
   </Card>
   <Card title="Microsoft Excel" href="/docs/user-documentation/agents/tools/microsoft-excel">
     Let your agents read and write Excel worksheets.
-  </Card>
-  <Card title="Microsoft Outlook" href="/docs/user-documentation/agents/tools/microsoft-outlook">
-    Let your agents work with your mailbox and calendar.
   </Card>
   <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
     All the tools your agents can use.

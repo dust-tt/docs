@@ -37,7 +37,7 @@ The list in Dust is the source of truth, and it can change before this page does
 ## Before you start
 
 - **In Dust:** you need to be an admin to add Outlook and Outlook Calendar.
-- **In Microsoft:** the setup needs a Microsoft Entra ID admin, with the Privileged Role Administrator or Application Administrator role, who is also a Dust admin. Each person who uses Outlook through an agent needs their own Microsoft 365 account.
+- **In Microsoft:** to approve Dust for your whole organization during setup, you also need to be a Microsoft Entra ID admin, with the Privileged Role Administrator or Application Administrator role. Each person who uses Outlook through an agent needs their own Microsoft 365 account.
 
 ## Connect Outlook
 
@@ -110,7 +110,7 @@ Dust asks Microsoft for delegated permissions only, so a person can never do mor
 | `User.Read` | Read the profile of the signed-in person. | Yes |
 | `offline_access` | Keep access without signing in again. | Yes |
 
-There's no read-only Outlook setup: `Mail.ReadWrite` is required. To stop agents from sending emails, uncheck `Mail.Send` and `Mail.Send.Shared` in **Customize scopes**. Agents can then still read emails and create drafts. When an agent tries to send, it creates a draft instead, and the person sends it from Outlook.
+There's no read-only Outlook setup: `Mail.ReadWrite` is required. To stop agents from sending emails, uncheck `Mail.Send` and `Mail.Send.Shared` in **Customize scopes**. Agents can then still read emails and create drafts. When an agent tries to send, it's told to create a draft instead, so the person can send it from Outlook.
 
 ### Outlook Calendar
 
@@ -122,11 +122,16 @@ There's no read-only Outlook setup: `Mail.ReadWrite` is required. To stop agents
 | `User.Read` | Read the profile of the signed-in person. | Yes |
 | `offline_access` | Keep access without signing in again. | Yes |
 
+## Limits
+
+- **Calendars:** Outlook Calendar works with your own calendars and the shared or delegated calendars you can access, not with Microsoft 365 Group calendars.
+
 ## Troubleshooting
 
 | Error or symptom | What to do |
 | :--- | :--- |
 | People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
+| Agents draft emails but never send them | An admin may have turned off the send tool, or left out the `Mail.Send` permission. Check **Spaces** > **Tools** > **Outlook** > **Tools & stakes**, and the permissions chosen in **Customize scopes**. |
 | Outlook tools fail while the tool shows **Active** | A Microsoft Entra ID Conditional Access policy may block Dust. See below. |
 
 ### Outlook tools fail while the tool shows Active
@@ -144,14 +149,14 @@ To fix it, a Microsoft Entra ID admin:
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Managing Microsoft tools" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    How the Dust - Tools app works in Microsoft Entra ID.
+  </Card>
   <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
     How each connection type works for tools.
   </Card>
   <Card title="Microsoft Teams" href="/docs/user-documentation/agents/tools/microsoft-teams">
     Let your agents read and post Teams messages.
-  </Card>
-  <Card title="Microsoft SharePoint and OneDrive" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive">
-    Let your agents search, read, and upload files.
   </Card>
   <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
     All the tools your agents can use.

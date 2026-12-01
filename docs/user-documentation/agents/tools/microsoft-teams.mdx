@@ -61,7 +61,7 @@ Each person then connects their own Microsoft account the first time an agent us
 By default, tools that read messages run without asking (**Never ask**), reading a transcript is at **Low**, and posting a message is at **Medium**. Admins can change the level of each tool in **Spaces** > **Tools** > **Microsoft Teams** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
-- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the post tool offers it, and a saved confirmation applies to the same channel or chat.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the post tool offers it, and a saved confirmation applies to the same channel.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
 
@@ -101,19 +101,20 @@ When someone connects Microsoft Teams, Dust asks Microsoft for the delegated per
 
 | Error or symptom | What to do |
 | :--- | :--- |
+| `Graph API access to transcripts is disabled for this tenant` | Your Microsoft 365 organization blocks apps from reading meeting transcripts, even with the `OnlineMeetingTranscript.Read.All` permission. A Microsoft 365 admin allows app access to meeting transcripts, then the agent can read them. |
 | People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. If it still fails, an admin opens **Spaces** > **Tools** > **Microsoft Teams**, clicks **Deactivate**, then **Activate**. |
 
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Managing Microsoft tools" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    How the Dust - Tools app works in Microsoft Entra ID.
+  </Card>
   <Card title="Microsoft Outlook" href="/docs/user-documentation/agents/tools/microsoft-outlook">
     Let your agents work with your mailbox and calendar.
   </Card>
   <Card title="Microsoft SharePoint and OneDrive" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive">
     Let your agents search, read, and upload files.
-  </Card>
-  <Card title="Microsoft Excel" href="/docs/user-documentation/agents/tools/microsoft-excel">
-    Let your agents read and write Excel worksheets.
   </Card>
   <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
     All the tools your agents can use.
