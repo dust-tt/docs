@@ -3,20 +3,20 @@ title: "Salesloft"
 description: "Let your agents read the Salesloft cadence actions that are due, with the person, cadence, and step behind each one."
 ---
 
-With the Salesloft tool, your agents can read your Salesloft cadence actions, with the person, cadence, and step behind each one, to help plan the day's sales work. The tool only reads data. An admin adds Salesloft once with an API key, then people can add it to their agents.
+With the Salesloft tool, your agents can read your Salesloft cadence actions, with the person, cadence, and step behind each one, to help plan the day's sales work. The tool only reads data. An admin adds Salesloft once with an API key, then people can add it to their agents, and each person sees their own actions.
 
 ## What your agent can do in Salesloft
 
 | Action | What it does | Changes data |
 | :--- | :--- | :--- |
-| Get actions | Gets the actions owned by the API key's user, with their person, cadence, and step. By default, only actions that are due or overdue. | No |
+| Get actions | Gets your own actions, with their person, cadence, and step. By default, only actions that are due or overdue. | No |
 
 The list in Dust is the source of truth, and it can change before this page does. To see every Salesloft tool, go to **Spaces** > **Tools**, select **Salesloft**, and open **Tools & stakes**.
 
 ## Before you start
 
 - **In Dust:** you need to be an admin to add Salesloft.
-- **In Salesloft:** you need a personal API key with the read scopes below. See [Salesloft API key authentication](https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/).
+- **In Salesloft:** each person who uses Salesloft through an agent needs a Salesloft user with the same email address as their Dust account. You need an API key that can read those users' actions, with the read scopes below. See [Salesloft API key authentication](https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/).
 
 | Scope | Needed for |
 | :--- | :--- |
@@ -40,7 +40,7 @@ Only workspace admins can add Salesloft.
   </Step>
 </Steps>
 
-Every agent then uses this key, for everyone who uses Salesloft through an agent. Agents see the actions of the user who owns the key.
+Every agent then uses this key, for everyone who uses Salesloft through an agent. Dust matches each person to their Salesloft user by email address, so each person sees their own actions.
 
 ## Add Salesloft to an agent
 
@@ -63,6 +63,12 @@ All Salesloft tools only read data, so they run without asking (**Never ask**). 
 ```text
 Every morning, get my due and overdue Salesloft actions, group them by cadence, and list the calls first, with the person's name and company.
 ```
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| `User not found with email` | Dust couldn't find a Salesloft user with the person's Dust email address. Check that both use the same email address, and that the API key can read that user. |
 
 ## Related
 
