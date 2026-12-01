@@ -12,7 +12,7 @@ With the Jira tool, your agents can search and read your Jira issues and project
 | Find and read issues | Searches issues with filters or JQL, and reads an issue with its fields. Agents can write the JQL for you. | No |
 | Browse projects | Lists projects, and reads a project with its versions, issue types, and the fields needed to create an issue. | No |
 | Look up users, links, and transitions | Finds users, and lists the issue link types and the workflow transitions available for an issue. | No |
-| Read attachments | Lists the attachments of an issue and reads their content. | No |
+| Read attachments | Lists the attachments of an issue and reads their content, including the text of PDF, Word, Excel, and CSV files, with OCR for scans. | No |
 | Create and update issues | Creates issues and changes their fields. | Yes |
 | Move issues | Moves an issue through a workflow transition, like from **To Do** to **In Progress**. | Yes |
 | Comment | Adds a comment to an issue. | Yes |
@@ -40,7 +40,7 @@ Only workspace admins can add Jira.
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
   </Step>
   <Step title="Pick your Atlassian site">
-    Optional: in **Jira Cloud URL**, enter your Atlassian address, like `https://company.atlassian.net`. Leave it blank to use the first site the account can access.
+    Optional: in **Jira Cloud URL**, enter your Atlassian address, like `https://company.atlassian.net`. Only `atlassian.net` addresses work. Leave it blank to use the first site the account can access. Fill it in if anyone in your workspace can access more than one Atlassian site.
   </Step>
   <Step title="Sign in to Atlassian">
     Click **Setup connection**, sign in with your Atlassian account, and accept the permissions Dust asks for.
@@ -92,6 +92,13 @@ When someone connects Jira, Dust asks Atlassian for the permissions (OAuth scope
 | `read:user:jira` | Read users. |
 | `write:jira-work` | Create and change issues, comments, links, and attachments. |
 | `offline_access` | Keep access without signing in again. |
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| The tool reaches the wrong Atlassian site | The tool was added without a **Jira Cloud URL**, so it uses the first site the account can access. An admin adds a new Jira tool with the right URL, or disconnects the existing tool and connects it again with the URL. Everyone then signs in again. Reconnecting a personal account doesn't change the site. |
+| `Jira resource could not be found for url: ...` | Check that **Jira Cloud URL** is your `atlassian.net` address, and that the connected Atlassian account can access that site. |
 
 ## Related
 

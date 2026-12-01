@@ -38,7 +38,7 @@ Only workspace admins can add Confluence.
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
   </Step>
   <Step title="Pick your Atlassian site">
-    Optional: in **Confluence Cloud URL**, enter your Atlassian address, like `https://company.atlassian.net`. Leave it blank to use the first site the account can access.
+    Optional: in **Confluence Cloud URL**, enter your Atlassian address, like `https://company.atlassian.net`. Only `atlassian.net` addresses work. Leave it blank to use the first site the account can access. Fill it in if anyone in your workspace can access more than one Atlassian site.
   </Step>
   <Step title="Sign in to Atlassian">
     Click **Setup connection**, sign in with your Atlassian account, and accept the permissions Dust asks for.
@@ -93,6 +93,19 @@ When someone connects Confluence, Dust asks Atlassian for the permissions (OAuth
 | `write:page:confluence` | Create and change pages. |
 | `write:label:confluence` | Add and remove labels. |
 | `offline_access` | Keep access without signing in again. |
+
+## Limits
+
+- **Pages only:** agents find and read Confluence pages, not Confluence databases.
+- **Labels:** label names must be lowercase, with no spaces.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| The tool reaches the wrong Atlassian site, or `Confluence resource could not be found for url: ...` | The tool needs your `atlassian.net` address in **Confluence Cloud URL**. If it was added without one, an admin adds a new Confluence tool with the right URL, or disconnects the existing tool and connects it again with the URL. |
+| `Invalid arguments for tool update_page` | To update a page, the agent needs the page ID and the next version number. In the instructions, tell the agent to read the page before it updates it, and to check the result before it says the page is updated. |
+| `Missing OAuth scope` or `Contact your site admin to authorize` | Disconnect Confluence and connect it again to grant the new permissions, like the label scopes. If your Atlassian site requires admin approval for apps, an Atlassian site admin approves the updated Dust app first. |
 
 ## Related
 

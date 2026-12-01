@@ -18,11 +18,13 @@ The list in Dust is the source of truth, and it can change before this page does
 ## Before you start
 
 - **In Dust:** you need to be an admin to add Snowflake.
-- **In Snowflake:** you need the **ACCOUNTADMIN** role to create an OAuth security integration (see below). With **Personal accounts**, each person who uses Snowflake through an agent needs their own Snowflake user.
+- **In Snowflake, for Personal accounts:** you need the **ACCOUNTADMIN** role to create an OAuth security integration (see below), and each person who uses Snowflake through an agent needs their own Snowflake user.
+- **In Snowflake, for a Shared account:** you need a Snowflake service user set up for [key-pair authentication](https://docs.snowflake.com/en/user-guide/key-pair-auth).
+- **Network policies:** Dust runs Snowflake queries from its [static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips). If your Snowflake account uses a network policy, allow them.
 
-## Set up OAuth in Snowflake
+## Set up OAuth in Snowflake for personal accounts
 
-Run these SQL commands in Snowflake as **ACCOUNTADMIN**.
+Skip this section if you use a **Shared account**. Run these SQL commands in Snowflake as **ACCOUNTADMIN**.
 
 <Steps>
   <Step title="Create the OAuth security integration">
@@ -64,18 +66,27 @@ Only workspace admins can add Snowflake.
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
   </Step>
   <Step title="Fill in the connection details">
+    With **Personal accounts**:
+
     - **Snowflake Account:** your account identifier, like `abc123.us-east-1` or `myorg-myaccount`.
     - **OAuth Client ID** and **OAuth Client Secret:** the values from the security integration.
-    - **Default Snowflake Role:** the role queries run with, like `ANALYST`.
+    - **Default Snowflake Role:** the role queries run with, like `ANALYST`. Simple names like `analyst` are uppercased. To keep the exact case, wrap the name in double quotes, like `"analyst"`. Your own Snowflake user needs this role to finish the setup.
     - **Snowflake Warehouse:** the warehouse queries run on, like `COMPUTE_WH`. Everyone shares it.
+
+    With a **Shared account**, enter the details of the service user:
+
+    - **Account:** your account identifier, like `abc123.us-east-1`.
+    - **Username**, **Role**, and **Warehouse:** the service user, the role its queries run with, and the warehouse they run on.
+    - **Private key (PEM format):** the private key of the service user.
+    - **Private key passphrase (optional):** only if the private key is encrypted.
   </Step>
-  <Step title="Sign in to Snowflake">
-    Click **Setup connection** and sign in to Snowflake. Dust checks that the role can use the warehouse.
+  <Step title="Finish the setup">
+    With **Personal accounts**, click **Setup connection** and sign in to Snowflake. Dust checks that the role can use the warehouse. With a **Shared account**, click **Connect**.
   </Step>
 </Steps>
 
-- **Personal accounts:** each person connects their own Snowflake user the first time an agent uses Snowflake, by clicking **Connect** in the conversation. They can pick another role than the default one. Queries then run with that person's Snowflake permissions.
-- **Shared account:** every agent uses the Snowflake user of the admin who connected it, with the role and warehouse set by the admin, for everyone who uses it. Use a service account if you pick this.
+- **Personal accounts:** each person connects their own Snowflake user the first time an agent uses Snowflake, by clicking **Connect** in the conversation. They can enter another role in **Snowflake Role**, or leave it empty to use the default role. Queries then run with that person's Snowflake permissions. To change role later, they disconnect Snowflake from their user menu > **Tools**, then connect again.
+- **Shared account:** every agent uses the Snowflake service user, with its role and warehouse, for everyone who uses it.
 
 See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
@@ -108,10 +119,10 @@ Dust has two ways to give agents Snowflake data: this tool, and the [Snowflake c
 | | Snowflake tool | Snowflake connection |
 | :--- | :--- | :--- |
 | What agents can access | Everything the Snowflake role allows | Only the tables an admin selects in Dust |
-| Views | Tables and views | Tables only |
+| Views | Tables, views, and semantic views | Tables only |
 | Permissions per person | Yes, with **Personal accounts** | No, one service account for everyone |
 | Rows per query | 1,000 | 25,000 |
-| Authentication | OAuth, personal or shared | Service account, with a password or a key pair |
+| Authentication | OAuth with **Personal accounts**, a key pair with a **Shared account** | Service account, with a password or a key pair |
 
 Use the tool to query views, or to apply each person's Snowflake role. Use the connection to control exactly which tables agents see, or to get larger results.
 
@@ -120,6 +131,15 @@ Use the tool to query views, or to apply each person's Snowflake role. Use the c
 - **Read-only:** only `SELECT` queries run. Agents can't run `INSERT`, `UPDATE`, `DELETE`, `MERGE`, or `COPY`.
 - **Rows:** up to 1,000 rows per query.
 - **One statement:** queries with several statements, separated by semicolons, aren't allowed.
+- **Query time:** a query stops after 2 minutes.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| `The role does not have access to warehouse ...` during setup | In Snowflake, grant `USAGE` on the warehouse to the role, or enter another warehouse. |
+| No databases listed, or permission errors after connecting | With **Personal accounts**, the person probably connected with a role that has no grants, like `PUBLIC`. They disconnect Snowflake from their user menu > **Tools**, connect again, and enter a role with grants in **Snowflake Role**. |
+| `Token revoked` or `Failed to initialize OAuth connection` | The Snowflake sign-in expired, 90 days after connecting with the setup above, or was revoked in Snowflake. Disconnect Snowflake and connect again. |
 
 ## Related
 
