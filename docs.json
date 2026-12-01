@@ -244,6 +244,13 @@
                   "docs/user-documentation/agents/tools/microsoft-teams",
                   "docs/user-documentation/agents/tools/monday-com",
                   "docs/user-documentation/agents/tools/productboard",
+                  {
+                    "group": "Salesforce",
+                    "root": "docs/user-documentation/admins/tools-management/salesforce/salesforce",
+                    "pages": [
+                      "docs/user-documentation/admins/tools-management/salesforce/salesforce-notes-on-api-limit-and-permissions"
+                    ]
+                  },
                   "docs/user-documentation/agents/tools/salesloft",
                   "docs/user-documentation/agents/tools/servicenow",
                   "docs/user-documentation/agents/tools/slab",
@@ -284,6 +291,7 @@
                   "docs/user-documentation/agents/tools/databricks",
                   "docs/user-documentation/agents/tools/deepl",
                   "docs/user-documentation/agents/tools/dropbox",
+                  "docs/user-documentation/agents/tools/figma",
                   "docs/user-documentation/agents/tools/fireflies",
                   "docs/user-documentation/agents/tools/fullenrich",
                   "docs/user-documentation/agents/tools/gamma",
@@ -458,13 +466,6 @@
               "docs/user-documentation/admins/tools-management/adding-an-mcp-server",
               "docs/user-documentation/admins/tools-management/static-egress-ips",
               "docs/user-documentation/admins/tools-management/personal-vs-shared-credentials",
-              {
-                "group": "Salesforce",
-                "pages": [
-                  "docs/user-documentation/admins/tools-management/salesforce/salesforce",
-                  "docs/user-documentation/admins/tools-management/salesforce/salesforce-notes-on-api-limit-and-permissions"
-                ]
-              },
               "docs/user-documentation/admins/tools-management/managing-microsoft-tools",
               "docs/user-documentation/admins/tools-management/computer-admin-setup"
             ]
