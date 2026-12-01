@@ -1,51 +1,75 @@
 ---
 title: "Slab"
+description: "Let your agents search and read Slab posts and browse Slab topics."
 ---
 
+With the Slab tool, your agents can search your Slab posts, read them, and browse your topics. The tool only reads data. An admin adds Slab once with an API token, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Slab
 
-The Slab MCP provides agents with read access to your Slab workspace. Agents can retrieve posts, browse topics, and search content, making internal knowledge accessible directly in conversation.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search posts | Searches posts across your Slab workspace. | No |
+| Read posts | Reads posts by ID or link, with their content, or only their details for long posts. | No |
+| Browse topics | Lists your Slab topics, to see how content is organized. | No |
 
-## Connection Setup (Admin)
+The list in Dust is the source of truth, and it can change before this page does. To see every Slab tool, go to **Spaces** > **Tools**, select **Slab**, and open **Tools & stakes**.
 
-1. In Dust, go to **Spaces** > **Tools** and click **Add tools**.
-2. Select **Slab** from the list of available tools.
-3. Paste your **Slab API access token** into the field provided and save.
+## Before you start
 
-You can find your API access token in Slab under **Team settings** > **Developer**. See the [Slab Developer Tools documentation](https://help.slab.com/en/articles/6545629-developer-tools-api-webhooks) for instructions.
+- **In Dust:** you need to be an admin to add Slab.
+- **In Slab:** you need an API access token, from **Team settings** > **Developer**. See [Slab developer tools](https://help.slab.com/en/articles/6545629-developer-tools-api-webhooks). The token belongs to a Bot user: agents can only read the topics and posts that Bot user can access, so give it access to the content agents need.
 
-Once connected, the Slab toolset will be available to add to agents in the spaces you grant access to.
+## Connect Slab
 
-## Authentication and Permissions Model
+<Info>
+Only workspace admins can add Slab.
+</Info>
 
-Slab's GraphQL API authenticates requests using an access token tied to a **Bot user**. Dust passes the token as:
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Slab**.
+  </Step>
+  <Step title="Paste your API token">
+    Paste your Slab API access token and save.
+  </Step>
+</Steps>
 
+Every agent then uses this token, for everyone who uses Slab through an agent.
+
+## Add Slab to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Slab**. It needs no configuration.
+  </Step>
+  <Step title="Say what to look for">
+    In the instructions, say which topics the agent should search first, and how to cite the posts it uses.
+  </Step>
+</Steps>
+
+All Slab tools only read data, so they run without asking (**Never ask**). Admins can change this in **Spaces** > **Tools** > **Slab** > **Tools & stakes**.
+
+## Example instructions
+
+```text
+When someone asks how we do something, search Slab for the matching process, answer in a few lines, and link the posts you used.
 ```
-Authorization: token <ACCESS_TOKEN>
-```
 
-Access to content depends entirely on **what the Bot user can access in Slab**. Before connecting, ensure the Bot user has been granted access to the topics and posts you want agents to be able to read.
+## Limits
 
-**References:**
-- [Slab GraphQL API (Apollo Studio)](https://studio.apollographql.com/public/Slab/variant/current/home)
-- [Slab Developer Tools & API documentation](https://help.slab.com/en/articles/6545629-developer-tools-api-webhooks)
+- **Bot user access:** Slab has no API scopes. Agents can't read private topics or posts the Bot user isn't a member of.
 
-## Required Permissions
+## Related
 
-Slab does not offer granular API scopes. Access control is governed entirely by the **Bot user's permissions** within your Slab workspace:
-
-- The Bot user must be a member of the Slab workspace.
-- The Bot user must have access to the topics and posts you want agents to read.
-- Private topics or posts the Bot user is not a member of will not be accessible.
-
-Review and update the Bot user's membership in Slab's team settings to ensure the desired content is reachable.
-
-## Available Tools
-
-| Tool | Description |
-| :--- | :---------- |
-| **Search Posts** | Search posts across the Slab workspace. |
-| **Get Post Contents** | Read posts by their IDs or URLs, with full content and metadata. |
-| **Get Post Metadata** | Read a post's metadata without its full content. Faster for long posts. |
-| **Get Topics** | List all Slab topics, to understand how content is organized. |
+<CardGroup cols={2}>
+  <Card title="Confluence" href="/docs/user-documentation/agents/tools/confluence">
+    Let your agents read and write Confluence pages.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
