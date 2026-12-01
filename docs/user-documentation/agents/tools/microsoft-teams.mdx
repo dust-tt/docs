@@ -40,11 +40,14 @@ Once the tool has been configured by the admin as described before, it can be se
 | List Messages           | List all messages (and their replies) in a specific channel. Returns thread messages with their replies.                                                              |
 | Post Message            | Post a message to a Teams channel, chat, or as a reply in a thread. Can send messages to channels, direct chats, or as threaded replies.                              |
 | List Meetings           | List your Teams meetings in a date range, with subject, organizer, attendees, times, and join link. Can filter by subject or participant. |
+| Check Transcript Availability | Check whether up to 10 Teams meetings have a transcript, from their join links, without downloading it. |
 | Get Transcript Content  | Get the transcript of a recorded Teams meeting from its join link, when a transcript is available.                                         |
 
 ## Limitations
 
 - Microsoft API supports keyword-based search only (not semantic search)
+- Agents can only check or read transcripts of meetings where you're the organizer or a participant, and only if transcription was turned on during the meeting.
+- If your organization blocks app access to Teams meeting transcripts, agents can't check or read them.
 
 ## Permissions needed
 
