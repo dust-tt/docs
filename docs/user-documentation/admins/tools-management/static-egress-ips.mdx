@@ -9,7 +9,7 @@ Some security teams need to whitelist Dust's outbound IP addresses in their fire
 Dust routes outbound traffic through static egress IPs in these cases:
 
 - **Remote MCP servers** hosted on a domain verified for your workspace (**Admin > Security**, **Domains & SSO** tab). The MCP server hostname must belong to the verified domain itself, for example `mcp.acme.com` under a verified `acme.com`. A host on a different domain, including a vendor's domain, is not covered. Without a verified domain, MCP traffic uses dynamic cloud IPs like everything else below.
-- **Snowflake connections**, unconditionally, regardless of domain verification.
+- **Snowflake**, unconditionally, regardless of domain verification: the [Snowflake connection](/docs/user-documentation/admins/connections-management/snowflake) and the queries of the [Snowflake tool](/docs/user-documentation/agents/tools/snowflake).
 - **BigQuery connections**, the same way as Snowflake.
 - **GitHub**, the same way as Snowflake: the [GitHub connection](/docs/user-documentation/admins/connections-management/github), including codebase syncs, and the [GitHub tools](/docs/user-documentation/agents/tools/github).
 - **The official GitHub MCP server** (`api.githubcopilot.com`, or `copilot-api.<subdomain>.ghe.com` for GitHub Enterprise Cloud with data residency), even without a verified domain.
