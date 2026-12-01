@@ -1,54 +1,81 @@
 ---
 title: "Statuspage"
+description: "Let your agents read your Atlassian Statuspage pages, components, and incidents, and create or update incidents."
 ---
 
+With the Statuspage tool, your agents can read your status pages, their components, and their incidents, and open or update incidents. An admin adds Statuspage once with an API key, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Statuspage
 
-The Statuspage MCP lets agents create and update incidents on your Statuspage, as well as retrieve page and component information. This is useful for automating incident management workflows, from opening an incident to posting updates, without leaving your Dust conversation.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| List pages | Lists the status pages the API key can access. | No |
+| List components | Lists the components of a status page and their current status. | No |
+| Find and read incidents | Lists the incidents of a status page, only unresolved ones by default, and reads an incident with its update history and affected components. | No |
+| Create incidents | Opens an incident on a status page. | Yes |
+| Update incidents | Posts an update, or changes the status or affected components of an incident. | Yes |
 
-## Connection Setup (Admin)
+The list in Dust is the source of truth, and it can change before this page does. To see every Statuspage tool, go to **Spaces** > **Tools**, select **Statuspage**, and open **Tools & stakes**.
 
-1. In Dust, go to **Spaces** > **Tools** and click **Add tools**.
-2. Select **Statuspage** from the list of available tools.
-3. Paste your Statuspage API key. Agents find the pages the key can access with **List Pages**, so you don't need to enter a page ID.
-4. Save the configuration.
+## Before you start
 
-Once connected, the Statuspage toolset will be available to add to agents in the spaces you grant access to.
+- **In Dust:** you need to be an admin to add Statuspage.
+- **In Statuspage:** you need an API key. It's tied to a user, who needs the **Incident Manager** role on the pages where agents create or update incidents. Reading pages and components only needs standard page access. Assign roles in Statuspage under **Team** > **Manage team members**. See [Statuspage authentication](https://developer.statuspage.io/#section/Authentication).
 
-## Authentication
+## Connect Statuspage
 
-Statuspage authenticates requests using an API key passed as an OAuth token:
+<Info>
+Only workspace admins can add Statuspage.
+</Info>
 
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Statuspage**.
+  </Step>
+  <Step title="Paste your API key">
+    Paste your Statuspage API key and save. You don't need a page ID: agents find the pages the key can access.
+  </Step>
+</Steps>
+
+Every agent then uses this key, for everyone who uses Statuspage through an agent.
+
+## Add Statuspage to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Statuspage**. It needs no configuration.
+  </Step>
+  <Step title="Say when to open an incident">
+    In the instructions, say which page and components the agent should use, and who confirms before it opens or updates an incident.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**), and creating or updating an incident is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Statuspage** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+<Warning>
+Statuspage notifies your subscribers automatically when an agent creates or updates an incident. Keep these tools at **High** so a person approves each one.
+</Warning>
+
+## Example instructions
+
+```text
+When I report an outage, list the components of our status page, then draft the incident title, status, and message for me to review before you create it.
 ```
-Authorization: OAuth <API_KEY>
-```
 
-See the official [Statuspage Authentication documentation](https://developer.statuspage.io/#section/Authentication) for details on generating API keys.
+## Related
 
-## Required Permissions and Roles
-
-The Statuspage API key is tied to a user account. That user must have the appropriate **page roles** assigned for the target page(s):
-
-| Role | Required for |
-| :--- | :----------- |
-| **Incident Manager** | Creating and updating incidents ([create](https://developer.statuspage.io/#tag/incidents/operation/postPagesPageIdIncidents), [update](https://developer.statuspage.io/#operation/patchPagesPageIdIncidentsIncidentId)) |
-| **Standard page access** | Reading page details and components |
-
-Assign roles to the user in your Statuspage account settings under **Team** > **Manage team members**.
-
-**References:**
-- [Statuspage Authentication and permissions](https://developer.statuspage.io/#section/Authentication)
-- [Create incident endpoint](https://developer.statuspage.io/#tag/incidents/operation/postPagesPageIdIncidents)
-- [Update incident endpoint](https://developer.statuspage.io/#operation/patchPagesPageIdIncidentsIncidentId)
-
-## Available Tools
-
-| Tool | Description |
-| :--- | :---------- |
-| **List Pages** | List the status pages the API key can access. |
-| **List Components** | List the components of a status page and their current status. |
-| **List Incidents** | List the incidents of a status page. By default, only returns unresolved incidents. |
-| **Get Incident** | Read an incident with its full update history and affected components. |
-| **Create Incident** | Create an incident on a status page. Statuspage notifies subscribers automatically. |
-| **Update Incident** | Post an update, change the status, or change the affected components of an incident. Statuspage notifies subscribers automatically. |
+<CardGroup cols={2}>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+  <Card title="Webhooks" href="/docs/user-documentation/agents/triggers/webhooks/index">
+    Run an agent when another app sends an event, like a monitoring alert.
+  </Card>
+</CardGroup>
