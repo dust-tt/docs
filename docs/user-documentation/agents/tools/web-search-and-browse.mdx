@@ -1,58 +1,55 @@
 ---
 title: "Web Search & Browse"
+description: "Let your agents search the web and read web pages, with screenshots when the layout matters."
 ---
 
+Web Search & Browse lets an agent search the web and read web pages, then answer with links to its sources. Add it when your agent needs information that isn't in your company data, like news, public documentation, or a competitor's website.
 
-With Dust, you can ask your agents to search through your entire selected Data Sources and pick the most relevant documents to tap into to answer. This is the **“Search”** tool (cf. [Understanding Retrieval Augmented Generation (RAG) in Dust](/docs/user-documentation/agents/llm-best-practices/understanding-rag))
+## What your agent can do
 
-But sometimes, the context you need for your agent to answer your query using outside data found online. Enter the **Web Search & Browse** capability, powering up your agent with capabilities to search and browse on the web to answer with the freshest information.
+| Tool | What it does |
+| --- | --- |
+| Web search | Searches the web and returns the top results with their links. To get results from one site only, ask for `site:`, for example: "Use only results from site:docs.dust.tt." |
+| Browse | Reads up to 16 web pages at once and returns their text. It can also take a screenshot of the visible part of a page or of the full page, and list the links on a page. |
 
-To enable it, just tick the corresponding box in the "Tools & Data sources" tab.
+Both tools are set to **Never ask** by default: the agent searches and reads pages without asking for approval. Web Search & Browse isn't listed in **Spaces** > **Tools**, so admins can't change this level.
 
+## Add Web Search & Browse to an agent
 
-## Web navigation, how exactly?
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add Web Search & Browse">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Web search browse**.
+  </Step>
+  <Step title="Say when to use it">
+    In the instructions, say when the agent should search the web, for example: "Check the vendor's public docs before you answer."
+  </Step>
+</Steps>
 
-When this method is activated, **the agent will search online for the right information by inferring the Google query that it should run, and browse the first few results to answer you with that context.**
+## Limits
 
-Let’s take an example:
+- **Pages:** the agent reads up to 16 pages at once.
+- **Credits:** each search and each browse costs 1 credit. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
 
-Imagine you are creating an agent whose goal is to write cold outreach emails using the latest news of a prospect. This is how the agent will gather information to generate answers to your questions:
-1. It will run a Google query with the context of your question
-2. Then it will pick the first few websites (up to 10) and browse their content
-3. It will then feed this content to the model in the same way we do with datasources.
-4. Finally, it will generate a response to the question you asked, taking into account the results from the web search.
+## Troubleshooting
 
-## Enhanced Browsing Capability
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| The agent can't read a page | The page needs a sign-in. | Copy the page content into the conversation, or upload the page as a file. |
+| The agent gets a challenge page instead of the content | The site uses bot protection, such as Cloudflare. | If you control the site, see [Websites behind bot protection](/docs/user-documentation/data-sources/websites#websites-behind-bot-protection). Otherwise, copy the page content into the conversation. |
 
-The Web Search & Browse tool offers multiple format options when retrieving web content. The format is determined  based on the agent message:
+## Related
 
-* **Markdown format (default):** Clean, readable text content extracted from web pages
-* **Raw HTML format:** Access to the complete HTML source code of web pages for detailed analysis
-* **Screenshot capability:** Visual capture of web pages (viewport or full page) for visual content analysis. These enhanced capabilities allow your agents to:
-  * Analyze website layouts and visual elements through screenshots
-  * Parse complex HTML structures and extract specific data elements
-  * Capture visual information that text extraction might miss
-
-## When should I use the ‘web search’ option?
-
-This method is particularly useful in scenarios where the data might be coming from several websites and updated regularly: basically, if you believe a Google search is the way to go to get the information needed.
-
-Another again:
-
-You are a VC analyst that wants to keep tracks of fundraises to be able to place your bets on their next rounds. You can create an agent that will search for the last fundraises and categorize them by size.
-
-
-## **Limitations**
-
-* Because this method is running a web-search, results can sometimes really depend on the current context and your agent can feel like it behaves differently with the same query at different times
-* Raw HTML and screenshot features may increase processing time
-* Some websites may block automated screenshot capture
-* Websites behind bot protection, such as Cloudflare, can block the agent or return a challenge page instead of the content. If you control the website, see [Websites behind bot protection](/docs/user-documentation/data-sources/websites#websites-behind-bot-protection).
-
-## Target specific sites
-
-* If you want to limit the agent to a certain site (news or else) you can tell it to use the `site:{YOUR_SITE_HERE.com}` command specifically
-
-For example : `Use only results from the command site:docs.dust.tt `
-
-And remember when creating an agent, **try different options to check which one suits you best**!
+<CardGroup cols={2}>
+  <Card title="Default tools" href="/docs/user-documentation/agents/tools/default-tools">
+    Tools built into every workspace, with no setup.
+  </Card>
+  <Card title="JIT tools" href="/docs/user-documentation/agents/tools/jit-tools">
+    Add a tool to one conversation from the message box.
+  </Card>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How tools and models use credits.
+  </Card>
+</CardGroup>

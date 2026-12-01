@@ -1,62 +1,64 @@
 ---
 title: "Wake-ups"
+description: "Let an agent come back to a conversation later, once or on a repeating schedule, for reminders, follow-ups, and checks."
 ---
 
+Wake-ups let an agent come back to a conversation later and keep working, once at a set time or on a repeating schedule. Use them for repeated tasks, like updating a Frame every Monday morning, or to check later for an answer someone gives on Slack.
 
-Wake-ups enable your agents to schedule wake-up calls in the future. They are available to agents through a set of tools that they can discover automatically.
+## What your agent can do
 
-## In practice
+| Tool | What it does | Approval |
+| --- | --- | --- |
+| Schedule a wake-up | Sets a wake-up for a date and time, or on a repeating schedule, with the message the agent reads when it wakes up. | **Low** on plans billed in credits, **High** on other plans |
+| List wake-ups | Shows the wake-up set in the conversation and when it runs next. | **Never ask** |
+| Cancel a wake-up | Cancels the wake-up set in the conversation. | **Never ask** |
 
-* **Ask an agent to perform a task repeatedly**: Simply ask an agent to perform something periodically and they will set-up a wake-up based on a schedule (check a website to update internal data, or keep a frame up to date every monday morning).
+Wake-ups isn't listed in **Spaces** > **Tools**, so admins can't change these levels.
 
-* **Agent ask questions and wait for answers**: Imagine an agent asks a question to soneone on Slack or Teams. Wake-ups enable them to schedule a trigger in the future to check for the answer and potentially continue their work.
+Once a wake-up is set, it shows above the message box, and the conversation shows in the sidebar. When it runs, the agent works with the access of the person whose message set it.
 
-* **Keep Frames up to date**: Ask the agent to keep the frame up to date on a daily/weekly/monthly basis.
+## Add Wake-ups to an agent
 
-## How to create a Wake-up
+Agents can find Wake-ups on their own when a task needs it, so you don't have to add it. To make sure an agent always has it:
 
-Wake-ups are created by agents automatically.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add Wake-ups">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Wake-ups**.
+  </Step>
+</Steps>
 
-<Info>
-There is nothing to do other than ask your agent.
-</Info>
+To use Wake-ups in one conversation only, add it from the message box with [JIT tools](/docs/user-documentation/agents/tools/jit-tools).
 
-Agents will create wake-ups by discovering the tools automatically and deciding how to get waken-up. they can query a particular date in the future or a (cron) schedule (as an example, every Mondays and Tuesdays at 9a). You can also add the tool explicitly to an agent or from the composer to save the tool discovery work.
+## Limits
 
-<Info>
-Once a wake-up is created it will be visible at all time above the composer. Conversations with a pending wake-up are also visible in the list of conversation in the left side-bar.
-</Info>
+- **One at a time:** a conversation can have one active wake-up.
+- **One-time wake-ups:** up to 31 days ahead.
+- **Repeating wake-ups:** at most every 5 minutes, and they stop after 32 runs. The agent knows when it runs for the last time, so it can set a new one.
+- **Other people:** while a wake-up is active, only the person who set it can send messages in the conversation.
+- **Pods:** archiving a Pod cancels the active wake-ups in its conversations, and they stay canceled if you unarchive it. See [Archive a Pod](/docs/user-documentation/pods/members-and-roles#archive-a-pod).
+- **Credits:** scheduling a wake-up costs 1 credit. Listing and canceling wake-ups are free. Each time the agent wakes up, its work uses credits like any other message. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
 
-## List of tools
+## Troubleshooting
 
-The following tools are available to agents to manage wake-ups:
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| The agent says the conversation already has an active wake-up | A conversation can only have one active wake-up. | Ask the agent to cancel the current wake-up, then set the new one. |
+| You see "You cannot send a message to an agent awaiting a wake-up set by another user" | Another person set the active wake-up in this conversation. | Ask them to cancel it, or start a new conversation. |
+| The agent can't set a wake-up for a later date | One-time wake-ups can't be set more than 31 days ahead. | Pick a date within 31 days, or ask for a repeating wake-up instead. |
 
-| Tool                  | Description                                                                      | Stake Level |
-| --------------------- | -------------------------------------------------------------------------------- | ----------- |
-| **`schedule_wakeup`** | Schedule a wake-up (with a reason) that will trigger the agent at a future time. | High        |
-| **`list_wakeups`**    | List wake-ups with their status, schedule and reason.                            | Never ask   |
-| **`cancel_wakeup`**   | Cancel a previously scheduled wake-up.                                           | Never ask   |
+## Related
 
-## Authentication
-
-In the rest of this document we call the **wake-up's user** the user whose message led to the creation of a wake-up.
-
-The authentication of the wake-up's user is used by the agent when it gets triggered in the future.
-
-## Administration
-
-### Setup
-
-There is no admin setup. Wake-ups are available and enabled by default.
-
-### Billing
-
-Wake-ups agent executions are billed normally against the wake-up's user quota.
-
-## Restrictions
-
-* Other users than the wake-up's user are prevented from posting to a conversation with an active wake-up. This is to prevent steering the behavior of the agent once it gets triggered with the credentials of the wake-up's user.
-* Agents can set up at most one wake-up per conversation. This is not really a restriction as the agent will be able to set up subsequent wake-ups once the current one gets triggered.
-* Wake-ups based on a schedule are executed at most 32 times. This restrictions is exposed to the agent and the agent is warned when executed for the last time so that it can decide to set up a new wake-up as needed.
-* Wake-ups scheduling is high-stake and require user confirmation to prevent uncontrolled blow-out usage.
-* Archiving a Pod cancels the active wake-ups in its conversations. They stay canceled if you unarchive the Pod. See [Archive a Pod](/docs/user-documentation/pods/members-and-roles#archive-a-pod).
+<CardGroup cols={2}>
+  <Card title="Default tools" href="/docs/user-documentation/agents/tools/default-tools">
+    Tools built into every workspace, with no setup.
+  </Card>
+  <Card title="JIT tools" href="/docs/user-documentation/agents/tools/jit-tools">
+    Add a tool to one conversation from the message box.
+  </Card>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How tools and models use credits.
+  </Card>
+</CardGroup>
