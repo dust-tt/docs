@@ -1,137 +1,127 @@
 ---
 title: "Airtable"
+description: "Let your agents read and update Airtable records, tables, interfaces, forms, and automations."
 ---
 
+With the Airtable tool, your agents can search and update records, read and change table schemas, and work with interfaces, forms, and automations in your Airtable bases. Airtable builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
 
-## Overview
+## What your agent can do in Airtable
 
-Airtable's MCP server lets your Dust assistants read and write records, explore base schemas, and interact with your Airtable data directly from conversations.
+Airtable maintains the list of actions, and it can change at any time. See [Airtable's MCP server documentation](https://airtable.com/developers/agents/mcp/getting-started) for the current list. The tools listed in **Spaces** > **Tools** > **Airtable** are the ones your agents can use.
 
-Two authentication methods are available: **Personal Access Token (PAT)** for a quick setup, and **OAuth** for a per-user authentication (recommended for teams).
-
----
-
-## Method 1: Personal Access Token (PAT)
-
-**Simpler to set up**, but all users in the workspace share the same token and the same Airtable permissions. If you need each user to authenticate with their own Airtable account, use the OAuth method below.
-
-### 1. Create a Personal Access Token
-
-Go to [airtable.com/create/tokens](https://airtable.com/create/tokens) and click **"Create new token"**.
-
-- **Name**: `Dust` (or any name)
-- We recommend to add the following **scopes**:
-  - `data.records:read`
-  - `data.records:write`
-  - `data.recordComments:read`
-  - `data.recordComments:write`
-  - `schema.bases:read`
-  - `schema.bases:write`
-  - `user.email:read`
-- Select the **bases** you want Dust to access
-- Click **"Create token"** and **copy it immediately** (it won't be shown again)
-
-### 2. Connect in Dust
-
-In Dust, go to **Spaces Tools Add tools Add MCP server**.
-
-- **Server URL**: `https://mcp.airtable.com/mcp`
-- **Authentication**: Shared secret
-
-Paste your Personal Access Token as the shared secret and save.
-
----
-
-## Method 2: OAuth (Recommended)
-
-With OAuth, each user authenticates with their own Airtable account. Airtable permissions are enforced per user.
+## Connect Airtable
 
 <Info>
-  [Official Airtable OAuth
-  documentation](https://airtable.com/developers/web/guides/oauth-integrations)
+Only workspace admins can connect Airtable.
 </Info>
 
-### 1. Create an OAuth integration in Airtable
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Airtable">
+    Select **Airtable**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Airtable and choose the bases, apps, and workspaces your agents can reach.
+  </Step>
+</Steps>
 
-Go to [airtable.com/create/oauth](https://airtable.com/create/oauth) and click **"Register new OAuth integration"**.
+## Connect with your own OAuth integration
 
-Under **"About your integration"**, fill in:
+<Info>
+Only workspace admins can connect Airtable.
+</Info>
 
-| Field            | Value                                                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Name**         | `Dust`                                                                                                           |
-| **Homepage URL** | `https://dust.tt`                                                                                                |
-| **Logo**         | Download from [dust.tt/home/brand-resources](https://dust.tt/home/brand-resources) (PNG, 200x200 to 1000x1000px) |
+Use this method only if Airtable rejects the connection above, for example with "invalid client_id or mismatched redirect_uri".
 
-### 2. Add redirect URIs
+<Steps>
+  <Step title="Register an OAuth integration in Airtable">
+    Go to [airtable.com/create/oauth](https://airtable.com/create/oauth) and click **Register new OAuth integration**. Name it `Dust` and set the homepage URL to `https://dust.tt`.
+  </Step>
+  <Step title="Add Dust's redirect URIs">
+    Add the two redirect URIs for your Dust region:
 
-Add the two redirect URLs for your Dust region:
+    **US workspaces:**
 
-**US workspaces:**
+    ```
+    https://dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-```
-https://dust.tt/oauth/mcp_static/finalize
-https://app.dust.tt/oauth/mcp_static/finalize
-```
+    **EU workspaces:**
 
-**EU workspaces:**
+    ```
+    https://eu.dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
+  </Step>
+  <Step title="Generate a client secret">
+    Click **Generate client secret** and copy it right away: Airtable doesn't show it again. Copy the client ID too.
+  </Step>
+  <Step title="Add the permission scopes">
+    Under **Permission scopes**, add `data.records:read`, `data.records:write`, `data.recordComments:read`, `data.recordComments:write`, `schema.bases:read`, `schema.bases:write`, and `user.email:read`.
+  </Step>
+  <Step title="Fill in the support information">
+    Airtable requires these fields before it allows sign-ins:
 
-```
-https://eu.dust.tt/oauth/mcp_static/finalize
-https://app.dust.tt/oauth/mcp_static/finalize
-```
+    - **Support email:** `support@dust.tt`
+    - **Privacy policy URL:** `https://dust-tt.notion.site/Terms-Conditions-2bdcf30156db4a40bcb20d27b0b1bd4e`
+    - **Terms of service URL:** `https://dust-tt.notion.site/Personal-Use-Terms-of-Service-06b764049abc4d4a9d3434245b56c765`
 
-### 3. Generate a client secret
+    Click **Save changes**.
+  </Step>
+  <Step title="Add the server in Dust">
+    Go to **Spaces** > **Tools** > **Add tools**, click **Add MCP Server**, enter `https://mcp.airtable.com/mcp`, and choose **Static OAuth**. Fill in:
 
-On the same page, click **"Generate client secret"** and **copy it immediately** (it will not be shown again).
+    - **OAuth Client ID** and **OAuth Client Secret:** from your Airtable integration.
+    - **OAuth Authorization Endpoint:** `https://airtable.com/oauth2/v1/authorize`
+    - **OAuth Token Endpoint:** `https://airtable.com/oauth2/v1/token`
+    - **OAuth Scope(s):** `data.records:read data.records:write data.recordComments:read data.recordComments:write schema.bases:read schema.bases:write user.email:read`
+    - **Token endpoint auth method:** Basic Auth
 
-Note down your **Client ID** as well (visible on the page).
+    Save, sign in to Airtable, and choose the bases your agents can reach.
+  </Step>
+</Steps>
 
-### 4. Add permission scopes
+## Add Airtable to an agent
 
-Under **"Permission scopes"**, we recommend to add the following scopes:
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Airtable**.
+  </Step>
+  <Step title="Say which bases to use">
+    In the instructions, name the bases and tables the agent should work in, and which changes it may make.
+  </Step>
+</Steps>
 
-| Scope                       | Description                              |
-| --------------------------- | ---------------------------------------- |
-| `data.records:read`         | View record data                         |
-| `data.records:write`        | Create, edit, and delete records         |
-| `data.recordComments:read`  | View record comments                     |
-| `data.recordComments:write` | Create, edit, and delete record comments |
-| `schema.bases:read`         | View base structure (tables, fields)     |
-| `schema.bases:write`        | Edit base structure                      |
-| `user.email:read`           | View the authorizing user's email        |
+By default, tools that read data run without asking (**Never ask**). Creating or updating records and automations asks for a confirmation users can turn off (**Low**). Creating bases, deleting records or automations, changing tables or fields, building interfaces, submitting forms, testing automation webhooks, and reverting actions ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Airtable** > **Tools & stakes**:
 
-### 5. Fill in support information
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-Airtable requires these fields before allowing OAuth authorization flows:
+Tools that Airtable adds later start at **High** until an admin changes them.
 
-| Field                    | Value                                                                                        |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| **Support email**        | `support@dust.tt`                                                                            |
-| **Privacy policy URL**   | `https://dust-tt.notion.site/Terms-Conditions-2bdcf30156db4a40bcb20d27b0b1bd4e`              |
-| **Terms of service URL** | `https://dust-tt.notion.site/Personal-Use-Terms-of-Service-06b764049abc4d4a9d3434245b56c765` |
+## Troubleshooting
 
-Click **"Save changes"**.
+| Error or symptom | What to do |
+| --- | --- |
+| "invalid client_id or mismatched redirect_uri" when you sign in to Airtable | Airtable rejected the automatic connection. [Connect with your own OAuth integration](#connect-with-your-own-oauth-integration) instead. |
 
-### 6. Connect in Dust
+## Related
 
-In Dust, go to **Spaces Tools Add tools Add MCP server Static OAuth**.
-
-**Server URL**:
-
-```
-https://mcp.airtable.com/mcp
-```
-
-**Authentication**: OAuth, then fill in:
-
-| Field                          | Value                                                                                                                                          |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Client ID**                  | Your Client ID from step 3                                                                                                                     |
-| **Client Secret**              | The secret from step 3                                                                                                                         |
-| **Authorization URL**          | `https://airtable.com/oauth2/v1/authorize`                                                                                                     |
-| **Token URL**                  | `https://airtable.com/oauth2/v1/token`                                                                                                         |
-| **Scope**                      | `data.records:read data.records:write data.recordComments:read data.recordComments:write schema.bases:read schema.bases:write user.email:read` |
-| **Token endpoint auth method** | `Basic Auth`                                                                                                                                   |
-
-Save, authenticate with your Airtable account, and select the bases you want to grant access to.
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

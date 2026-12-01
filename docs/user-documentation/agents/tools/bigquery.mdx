@@ -1,88 +1,129 @@
 ---
 title: "BigQuery"
+description: "Let your agents explore BigQuery datasets and tables, and run SQL queries."
 ---
 
-## Overview
+With the BigQuery tool, your agents can list datasets and tables, read their metadata, run SQL queries, and manage query jobs, within the BigQuery permissions of the connected Google account. Google builds and maintains this MCP server: an admin connects it with a Google Cloud OAuth client, then anyone can add it to an agent.
 
-The BigQuery tool connects your agents to Google's official [BigQuery MCP server](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp). Agents can list datasets and tables, read their metadata, run SQL queries, and manage query jobs, within the BigQuery permissions of the connected Google account.
+This tool is separate from the [BigQuery connection](/docs/user-documentation/admins/connections-management/bigquery), which syncs BigQuery as a data source through a service account.
+
+## What your agent can do in BigQuery
+
+Google maintains the list of actions, and it can change at any time. See [Google's BigQuery MCP server documentation](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp) for the current list. The tools listed in **Spaces** > **Tools** > **BigQuery** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect BigQuery.
+- **In Google Cloud:** you need permission to enable APIs and manage OAuth clients in the project that holds your BigQuery data.
+- **For each person who connects:** these IAM roles on the projects they query:
+  - MCP Tool User (`roles/mcp.toolUser`)
+  - BigQuery Job User (`roles/bigquery.jobUser`)
+  - BigQuery Data Viewer (`roles/bigquery.dataViewer`)
+
+## Set up Google Cloud
 
 <Info>
-  This tool is separate from the [BigQuery
-  connection](/docs/user-documentation/admins/connections-management/bigquery),
-  which connects BigQuery as a data source through a service account.
+Only workspace admins can connect BigQuery.
 </Info>
 
-## Available tools
+<Steps>
+  <Step title="Enable the BigQuery API">
+    In the Google Cloud console, go to **APIs & Services** > **Library** > **BigQuery API** and click **Enable**. This also enables the BigQuery MCP server.
+  </Step>
+  <Step title="Configure the OAuth consent screen">
+    Under **Google Auth Platform**, set up the app branding and audience. Choose **Internal** to limit access to your Google Workspace organization. If you choose **External** and keep the app unpublished, add every person who will connect as a test user.
+  </Step>
+  <Step title="Add the BigQuery scope">
+    On the consent screen's **Data Access** page, add `https://www.googleapis.com/auth/bigquery`.
+  </Step>
+  <Step title="Create an OAuth client">
+    Under **Google Auth Platform** > **Clients**, click **Create client** and choose **Web application**. Under **Authorized redirect URIs**, add the two redirect URIs for your Dust region:
 
-| Tool                   | What it does                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------- |
-| `list_dataset_ids`     | List the datasets in a project.                                                  |
-| `get_dataset_info`     | Get a dataset's metadata.                                                        |
-| `list_table_ids`       | List the tables in a dataset.                                                    |
-| `get_table_info`       | Get a table's metadata.                                                          |
-| `execute_sql_readonly` | Run a read-only SQL query.                                                       |
-| `get_query_results`    | Get the results of a query job.                                                  |
-| `get_job`              | Get the details of a job.                                                        |
-| `execute_sql`          | Run any SQL statement, including DDL and DML. Asks for confirmation every time.  |
-| `cancel_job`           | Cancel a running job. Asks for confirmation every time.                          |
+    **US workspaces:**
 
-Google cancels queries that run longer than three minutes and returns at most 3,000 rows per query.
+    ```
+    https://dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-## Admin: Setup in Google Cloud
+    **EU workspaces:**
 
-You need a Google Cloud project with the BigQuery API enabled. Enabling the BigQuery API also enables the BigQuery MCP server.
+    ```
+    https://eu.dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-1. Configure the project's OAuth consent screen. Choose **Internal** for a Google Workspace organization. If you choose **External** and keep the app unpublished, add every member who will connect as a test user.
-2. On the consent screen's **Data Access** page, add the BigQuery scope:
+    Copy the **Client ID** and **Client secret** shown after creation.
+  </Step>
+</Steps>
 
-   ```
-   https://www.googleapis.com/auth/bigquery
-   ```
+## Connect BigQuery
 
-3. Go to **APIs & Services > Credentials**, click **Create credentials > OAuth client ID**, and choose **Web application**.
-4. Under **Authorized redirect URIs**, add the two redirect URIs for your Dust region:
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick BigQuery">
+    Select **BigQuery**.
+  </Step>
+  <Step title="Enter your client credentials and sign in">
+    Paste the **OAuth Client ID** and **OAuth Client Secret**. Dust fills in Google's endpoints and the BigQuery scope. Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with Google.
+  </Step>
+</Steps>
 
-   **US workspaces:**
+With **Personal accounts**, queries run with each person's own BigQuery permissions. With **Shared account**, everyone with access to the tool uses the admin's connection.
 
-   ```
-   https://dust.tt/oauth/mcp_static/finalize
-   https://app.dust.tt/oauth/mcp_static/finalize
-   ```
+## Add BigQuery to an agent
 
-   **EU workspaces:**
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **BigQuery**.
+  </Step>
+  <Step title="Say what to query">
+    In the instructions, name the projects, datasets, and tables the agent should use, and whether it may run queries that change data.
+  </Step>
+</Steps>
 
-   ```
-   https://eu.dust.tt/oauth/mcp_static/finalize
-   https://app.dust.tt/oauth/mcp_static/finalize
-   ```
+With **Personal accounts**, people click **Connect** the first time an agent uses BigQuery, then **Retry**.
 
-5. Click **Create** and download the client's JSON file. It contains the client ID, client secret, token uri, and auth uri you enter in Dust.
+By default, tools that read data run without asking (**Never ask**), including `execute_sql_readonly`. `execute_sql`, which can change data, and `cancel_job` ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **BigQuery** > **Tools & stakes**:
 
-Each member who connects needs these IAM roles on the projects they query:
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-- MCP Tool User (`roles/mcp.toolUser`)
-- BigQuery Job User (`roles/bigquery.jobUser`)
-- BigQuery Data Viewer (`roles/bigquery.dataViewer`)
+Tools that Google adds later start at **High** until an admin changes them.
 
-## Admin: Setup in Dust
+## Limits
 
-1. Go to **Spaces > Tools > Add tools** and select **BigQuery**.
-2. Enter the client ID and client secret from the JSON file. Dust discovers Google's authorization and token endpoints and requests the `https://www.googleapis.com/auth/bigquery` scope, so you don't fill in anything else.
-3. Choose the credentials type:
-   - **Personal**: each member signs in with their own Google account on first use, and queries run with that member's BigQuery permissions.
-   - **Workspace**: one admin signs in, and everyone with access to the tool shares that connection.
-4. Complete the Google sign-in.
-
-Dust reaches the BigQuery MCP server through its [static egress IP](/docs/user-documentation/admins/tools-management/static-egress-ips), so you can allow it if your organization restricts BigQuery access by IP address.
-
-## Usage
-
-Add the tool to an agent from the Agent Builder (**Add capabilities** > **BigQuery**). With personal credentials, members click **Connect** the first time an agent uses the tool, then **Retry**.
+- **Query time:** Google cancels queries that run longer than three minutes.
+- **Results:** a query returns at most 3,000 rows.
+- **IP allowlists:** Dust reaches the BigQuery MCP server through its [static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips), so you can allow them if your organization restricts BigQuery access by IP address.
 
 ## Troubleshooting
 
-| Error                                  | Fix                                                                                                                  |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `redirect_uri_mismatch`                | The OAuth client's redirect URIs don't match Dust's. Re-copy both URIs for your region, with no trailing slash.     |
-| `Error 403: access_denied` at sign-in  | The consent screen is External and unpublished. Add the member as a test user, or switch the consent screen to Internal. |
-| Permission errors when a query runs    | The connected Google account is missing one of the IAM roles above on that project.                                 |
+| Error or symptom | What to do |
+| --- | --- |
+| `redirect_uri_mismatch` | The OAuth client's redirect URIs don't match Dust's. Copy both URIs for your region again, with no trailing slash. |
+| `Error 403: access_denied` at sign-in | The consent screen is External and unpublished. Add the person as a test user, or switch the consent screen to Internal. |
+| Permission errors when a query runs | The connected Google account is missing one of the IAM roles above on that project. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="BigQuery" href="/docs/user-documentation/admins/connections-management/bigquery">
+    Sync BigQuery tables as a data source.
+  </Card>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

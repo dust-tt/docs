@@ -1,68 +1,103 @@
 ---
 title: "Asana"
+description: "Let your agents search Asana tasks, projects, and portfolios, and create or update tasks."
 ---
 
+With the Asana tool, your agents can search tasks, projects, and portfolios, check project status, and create or update tasks and projects. Asana builds and maintains this MCP server: an admin connects it with an Asana app, then anyone can add it to an agent.
 
-## Overview
+## What your agent can do in Asana
 
-Asana tools let your agents work with Asana directly from Dust once an administrator connects the integration. After setup, agents can reference and act on Asana data according to the permissions granted during authentication.
+Asana maintains the list of actions, and it can change at any time. See [Asana's MCP server documentation](https://developers.asana.com/docs/using-asanas-mcp-server) for the current list. The tools listed in **Spaces** > **Tools** > **Asana** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Asana.
+- **In Asana:** you need an Asana app, with its client ID and client secret, that you can manage in [Asana My Apps](https://app.asana.com/0/my-apps).
+
+## Connect Asana
 
 <Info>
-  This integration uses OAuth. Workspace admins can choose between
-  Workspace-level credentials (shared) and Personal credentials (per-user). See
-  the general guidance in [Tools
-  management](/docs/user-documentation/admins/tools-management/adding-an-mcp-server).
+Only workspace admins can connect Asana.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Allow Dust's redirect URIs in your Asana app">
+    In your Asana app settings, add the two redirect URIs for your Dust region:
 
-1. In your Dust workspace, go to **Spaces** > **Tools** > **Add tools**
-2. Select **Asana**
-3. Choose the credential type:
-   - **Workspace credentials**: A single admin authorizes Asana for everyone who can access the tool
-   - **Personal credentials**: Each user authorizes Asana with their own account when they first use an agent with the tool
-4. Click **Connect** and complete the Asana OAuth flow
-   1. Use your created Asana app credentials
-   2. Add the two redirect URLs for your Dust region to your Asana app:
+    **US workspaces:**
 
-      **US workspaces:**
+    ```
+    https://dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-      ```
-      https://dust.tt/oauth/mcp_static/finalize
-      https://app.dust.tt/oauth/mcp_static/finalize
-      ```
+    **EU workspaces:**
 
-      **EU workspaces:**
+    ```
+    https://eu.dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
+  </Step>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Asana">
+    Select **Asana**.
+  </Step>
+  <Step title="Enter your app credentials and sign in">
+    Fill in the OAuth fields:
 
-      ```
-      https://eu.dust.tt/oauth/mcp_static/finalize
-      https://app.dust.tt/oauth/mcp_static/finalize
-      ```
+    - **OAuth Client ID** and **OAuth Client Secret:** from your Asana app.
+    - **OAuth Token Endpoint:** `https://app.asana.com/-/oauth_token`
+    - **OAuth Authorization Endpoint:** `https://app.asana.com/-/oauth_authorize`
+    - **OAuth Scope(s):** `default`
 
-### Important: Finalize in Asana (Manage Distribution)
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Asana.
+  </Step>
+  <Step title="Finalize distribution in Asana">
+    In [Asana My Apps](https://app.asana.com/0/my-apps), open your app, click **Manage distribution**, choose **Any workspace** or select every Asana workspace your team uses, and save. Without this step, agents can't reach any Asana data.
+  </Step>
+</Steps>
 
-After completing the OAuth connection in Dust, an Asana admin must finalize distribution for the app:
+## Add Asana to an agent
 
-1. Open **Asana My Apps**: [https://app.asana.com/0/my-apps](https://app.asana.com/0/my-apps)
-2. Select the app you just authorized for Dust
-3. Click **Manage distribution**
-4. Select the relevant Asana workspace(s) where this app is allowed
-5. Save
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Asana**.
+  </Step>
+  <Step title="Say which projects to use">
+    In the instructions, name the projects or portfolios the agent should look at, and when it may create or update tasks.
+  </Step>
+</Steps>
 
-If this step is skipped, agents may see authorization errors or won’t be able to access any Asana data.
+By default, tools that read data run without asking (**Never ask**). Creating or updating tasks and creating projects asks for a confirmation users can turn off (**Low**). Admins can change the level of each tool in **Spaces** > **Tools** > **Asana** > **Tools & stakes**:
 
-##  Usage in Dust (Users)
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-- Once the tool is configured by an admin, add it to an agent from the Agent Builder (**Add capabilities** > **Asana**)
-- If the tool uses Personal credentials, users will be prompted to connect their Asana account on first use
+Tools that Asana adds later start at **High** until an admin changes them.
 
 ## Troubleshooting
 
-- “Connected but no data” or 403-like authorization errors: Verify the app’s **Manage distribution** setting in Asana includes the intended workspace(s)
-- Reconnect flow: If you recently changed Asana permissions, disconnect and reconnect from the tool’s configuration panel, then retry
+| Error or symptom | What to do |
+| --- | --- |
+| Asana works for the admin who connected it, but other people get "This app is not available to your Asana workspace", or agents get no data. | In Asana, open your app's **Manage distribution** settings and choose **Any workspace**, or add the missing workspaces. With **Personal accounts**, each person then connects their own Asana account. |
+| Agents still get authorization errors after you changed Asana permissions. | Disconnect Asana and connect it again from **Spaces** > **Tools** > **Asana**. |
 
 ## Related
 
-- Tools management: [/docs/user-documentation/admins/tools-management/adding-an-mcp-server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server)
-- Changelog (Asana):
-  - Asana available as tool: [https://docs.dust.tt/changelog/asana-added-to-default-connectors](https://docs.dust.tt/changelog/asana-added-to-default-connectors)
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
