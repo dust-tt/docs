@@ -1,80 +1,129 @@
 ---
 title: "Databricks"
+description: "Let your agents run SQL queries and ask Genie questions in your Databricks workspace."
 ---
 
-## **Setup in Databricks**
+With Databricks SQL, your agents can run SQL queries in your Databricks workspace. With Databricks Genie, they can ask questions about your data in plain language. Databricks builds and maintains both MCP servers: an admin connects them with a Databricks OAuth app, then anyone can add them to an agent.
 
-### 1. Find your Databricks workspace URL
+## What your agent can do in Databricks
 
-The workspace hostname is the domain you see in your browser when you are logged into your Databricks workspace, for example `dbc-a1b2c3d4-e5f6.cloud.databricks.com`.
+| Tool | Action | What it does | Changes data |
+| --- | --- | --- | --- |
+| Databricks SQL | `execute_sql_read_only` | Runs a read-only SQL query. | No |
+| Databricks SQL | `execute_sql` | Runs any SQL query, including ones that change data. | Yes |
+| Databricks SQL | `poll_sql_result` | Gets the result of a long-running query. | No |
+| Databricks Genie | `genie_ask` | Asks a Genie space a question in plain language. | No |
+| Databricks Genie | `genie_poll_response`, `genie_get_query_result` | Gets Genie's answer and the result of the query it ran. | No |
 
-You can also find it from the Account Console:
+The list in Dust is the source of truth: it can change before this page does.
 
-1. Go to the [Databricks Account Console](https://accounts.cloud.databricks.com/) (on Azure, use the Azure portal).
-2. In the left sidebar, click **Workspaces**.
-3. Click the workspace you want to connect.
-4. On the **Configuration** tab, the workspace URL is displayed at the top of the page, next to the workspace status. It also appears under **Networking > Connectivity > Per-workspace URL**.
-5. Copy the URL without the trailing slash, for example `https://dbc-a1b2c3d4-e5f6.cloud.databricks.com`.
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Databricks.
+- **In Databricks:** you need access to the Databricks Account Console to create an app connection.
+- **For each person who connects:** access to the Genie spaces, or to the Unity Catalog catalogs, schemas, tables, and SQL warehouses the agent will query. Databricks checks Unity Catalog permissions on every request.
+
+## Set up Databricks
 
 <Info>
-  Use the **workspace** URL (where you open notebooks), not the Account Console
-  URL (`accounts.cloud.databricks.com`). If your organization has several
-  workspaces, pick the one containing the data you want to expose to agents.
+Only workspace admins can connect Databricks.
 </Info>
 
-### **2. Create an App Connection**
+<Steps>
+  <Step title="Find your workspace URL">
+    It's the address you see in your browser when you're signed in to your Databricks workspace, for example `https://dbc-a1b2c3d4-e5f6.cloud.databricks.com`. You can also find it in the [Databricks Account Console](https://accounts.cloud.databricks.com/): go to **Workspaces**, open the workspace, and copy the URL from the **Configuration** tab. Use the workspace URL, not the Account Console URL, and leave out the trailing slash.
+  </Step>
+  <Step title="Create an app connection">
+    In the [Databricks Account Console](https://accounts.cloud.databricks.com/), go to **Settings** > **App Connections** and click **Add connection**. Name it, for example `Dust MCP`, and add the two redirect URLs for your Dust region:
 
-1. Open the [**Databricks Account Console**](https://accounts.cloud.databricks.com/ "https://accounts.cloud.databricks.com/").
-2. Go to **Settings > App Connections**.
-3. Click **Add connection**.
-4. Give the connection a descriptive name, such as `Dust MCP`.
-5. Add the two Dust OAuth redirect URLs for your workspace region:
+    **US workspaces:**
 
-   **US workspaces:**
+    ```
+    https://dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-   ```
-   https://dust.tt/oauth/mcp_static/finalize
-   https://app.dust.tt/oauth/mcp_static/finalize
-   ```
+    **EU workspaces:**
 
-   **EU workspaces:**
+    ```
+    https://eu.dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
+  </Step>
+  <Step title="Add the scopes">
+    Keep **Generate a client secret** turned on, and add the scopes for the tools you want:
 
-   ```
-   https://eu.dust.tt/oauth/mcp_static/finalize
-   https://app.dust.tt/oauth/mcp_static/finalize
-   ```
+    - **Databricks SQL:** `sql` and `offline_access`
+    - **Databricks Genie:** `genie` and `offline_access`
 
-6. Keep **Generate a client secret** enabled. Dust uses the client ID and client secret when connecting to Databricks.
-7. Add the scopes required by the tools you want to use:
-   - **Databricks SQL**: `sql` and `offline_access`
-   - **Databricks Genie**: `genie` and `offline_access`
-   - If you use both tools, add both `sql` and `genie`, together with `offline_access`.
-8. Create the connection and copy its **client ID** and **client secret**. You will enter them in Dust.
+    For both tools, add `sql`, `genie`, and `offline_access`.
+  </Step>
+  <Step title="Copy the credentials">
+    Create the connection, then copy its client ID and client secret.
+  </Step>
+</Steps>
 
-Databricks documents OAuth app connections under **Settings > App Connections**. OAuth applications with a client secret are confidential clients, which is the configuration required by the Dust presets.
+## Connect Databricks
 
-### **3. Verify Databricks permissions**
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick the tool">
+    Select **Databricks SQL** or **Databricks Genie**.
+  </Step>
+  <Step title="Enter your workspace and app details">
+    Fill in **Databricks Workspace URL**, **OAuth Client ID**, and **OAuth Client Secret**. Dust works out the MCP server URL and the OAuth endpoints from the workspace URL.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Databricks.
+  </Step>
+</Steps>
 
-Make sure the users authenticating through Dust can access the relevant Databricks resources:
+To use both tools, repeat these steps for the other one, with the same app connection.
 
-- For **Databricks Genie**, the relevant Genie resources and underlying data.
-- For **Databricks SQL**, the required Unity Catalog catalogs, schemas, tables, and SQL warehouses.
+## Add Databricks to an agent
 
-Unity Catalog permissions are enforced on every request.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Databricks SQL** or **Databricks Genie**.
+  </Step>
+  <Step title="Say what to query">
+    In the instructions, name the catalogs, tables, or Genie spaces the agent should use, and whether it may run queries that change data.
+  </Step>
+</Steps>
 
-## **Setup in Dust**
+By default, `execute_sql` asks for approval every time (**High**), since it can change data. Every other Databricks tool runs without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Databricks SQL** or **Databricks Genie** > **Tools & stakes**:
 
-1. In your Dust workspace, go to **Spaces > Tools > Add tools**.
-2. Select **Databricks SQL** or **Databricks Genie**.
-3. Enter your Databricks workspace URL, for example: `https://your-workspace.cloud.databricks.com`
-4. Enter the **client ID** and **client secret** from the Databricks App Connection.
-5. Click **Connect**.
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-Dust derives the OAuth authorization endpoint, token endpoint, and MCP server URL from the workspace URL:
+Tools that Databricks adds later start at **High** until an admin changes them.
 
-- SQL: `https://<workspace-hostname>/api/2.0/mcp/sql`
-- Genie: `https://<workspace-hostname>/api/2.0/mcp/genie`
+## Limits
 
-The OAuth endpoints are derived automatically, so they do not need to be entered manually.
+- **IP access lists:** if your Databricks workspace restricts access by IP address, allow Dust's [static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips).
 
-If your Databricks workspace uses IP access lists, also make sure that Dust’s outbound IP addresses are allowed to connect to the workspace.
+## Troubleshooting
+
+| Error or symptom | What to do |
+| --- | --- |
+| `PERMISSION_DENIED` on a table | The request reached Databricks, but the account behind the Dust connection is missing Unity Catalog grants. Grant it `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `SELECT` on the table. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

@@ -1,39 +1,71 @@
 ---
 title: "Semrush"
+description: "Let your agents pull live SEO, keyword, traffic, and backlink data from Semrush."
 ---
 
+With the Semrush tool, your agents can look up SEO metrics, keyword rankings, competitor data, traffic breakdowns, and backlinks from Semrush, without exporting files. Semrush builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Semrush
+
+Semrush maintains the list of actions, and it can change at any time. See [Semrush's MCP server documentation](https://developer.semrush.com/api/basics/semrush-mcp/) for the current list. The tools listed in **Spaces** > **Tools** > **Semrush** are the ones your agents can use.
+
+The agent picks the Semrush report to run from the question it gets.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Semrush.
+- **In Semrush:** MCP access comes with the Semrush One, SEO, and Trends API plans. Check your [Semrush subscription settings](https://www.semrush.com/accounts/subscription-info/api-units/). Running reports uses Semrush API units.
+
+## Connect Semrush
 
 <Info>
-**Remote MCP Server**
-
-The Semrush tool is a **remote MCP** (Model Context Protocol) server hosted and maintained by Semrush. Dust does not own, manage, or provide support for this integration. For any questions about the tools, data availability, or API access, contact Semrush directly or refer to the [Semrush MCP documentation](https://www.semrush.com/kb/1618-mcp).
+Only workspace admins can connect Semrush.
 </Info>
 
-The Semrush MCP connects Dust agents to live Semrush data via the [Model Context Protocol](https://modelcontextprotocol.io/introduction), an open standard that allows AI tools to query external data sources in real time.
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Semrush">
+    Select **Semrush**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Semrush and approve access.
+  </Step>
+</Steps>
 
-Once connected, agents can access SEO metrics, keyword rankings, competitive intelligence, traffic breakdowns, and backlink data directly from Semrush, without exporting files or switching platforms.
+## Add Semrush to an agent
 
-Navigate to **Spaces > Tools** in your Dust workspace, click **Add tools**, and select **Semrush MCP**.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Semrush**.
+  </Step>
+  <Step title="Say what to look up">
+    In the instructions, name the domains, competitors, and markets the agent should look at, and which metrics matter to you.
+  </Step>
+</Steps>
 
-The setup connects to the Semrush remote MCP server. You will need a valid **Semrush API key** or go through an **OAuth flow** depending on your Semrush plan. Once connected, the tool is available to add to any agent in your workspace.
+By default, tools that look up which reports and data exist run without asking (**Never ask**). `execute_report`, the only tool that uses Semrush API units, asks for a confirmation users can turn off (**Low**). Admins can change the level of each tool in **Spaces** > **Tools** > **Semrush** > **Tools & stakes**:
 
-<Warning>
-**Note:** MCP access is available on Semrush One, SEO, and Trends API plans. Check your [Semrush subscription settings](https://www.semrush.com/accounts/subscription-info/api-units/) to confirm you have the required plan and API units.
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-In the **Agent Builder**, click **Add capabilities** and select **Semrush MCP**.
-</Warning>
+Tools that Semrush adds later start at **High** until an admin changes them.
 
-Agents with this tool can then query Semrush data in natural language. The agent will determine which Semrush report to call based on the user's request.
+## Related
 
-For the full and up-to-date list of tools and their capabilities, refer directly to the [Semrush MCP documentation](https://www.semrush.com/kb/1618-mcp).
-
-***
-
-<Warning>
-**Dust does not provide support for the Semrush MCP.**
-
-This is a remote MCP server owned and operated by Semrush. Dust has no visibility into its uptime, available tools, or data accuracy.
-* For questions about the tools, data, or API: **contact [Semrush support](https://www.semrush.com/company/contacts/)** directly
-* For detailed documentation on how the MCP works and what it covers: see the **[Semrush MCP knowledge base](https://www.semrush.com/kb/1618-mcp)**
-* For issues connecting the tool in Dust (e.g. the tool doesn't appear in the tool picker): reach out to Dust support
-</Warning>
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

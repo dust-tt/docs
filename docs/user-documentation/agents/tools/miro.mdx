@@ -1,51 +1,69 @@
 ---
 title: "Miro"
+description: "Let your agents read your Miro boards and add diagrams, docs, and tables to them."
 ---
 
+With the Miro tool, your agents can read the content of your Miro boards and add diagrams, docs, and tables to them. Miro builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
 
-## Overview
+## What your agent can do in Miro
 
-Miro MCP is a remote MCP server provided by Miro that allows your Dust agents to interact directly with your Miro boards.
+Miro maintains the list of actions, and it can change at any time. See [Miro's MCP server documentation](https://developers.miro.com/docs/miro-mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Miro** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Miro.
+- **In Miro:** on the Enterprise plan, a Miro admin must turn on MCP access for your organization first. See [Miro's admin guide](https://help.miro.com/hc/en-us/articles/31625761037202-Miro-MCP-Server-admin-guide).
+
+## Connect Miro
 
 <Info>
-  **Remote MCP Server:** Miro MCP is a **remote MCP server** provided and
-  maintained by Miro, not by Dust. Dust does not provide support for this
-  integration. For any issue, question, or feature request related to Miro MCP,
-  please contact **Miro directly** or refer to the [official Miro MCP
-  documentation](https://developers.miro.com/docs/miro-mcp).
+Only workspace admins can connect Miro.
 </Info>
 
-Miro MCP connects your Dust agents to your Miro boards via the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro), an open standard for AI tool interoperability. It enables agents to read board content, generate diagrams, and interact with your visual workspace.
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Miro">
+    Select **Miro**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Miro and select the Miro team your agents can reach. The connection works at the team level.
+  </Step>
+</Steps>
 
-## Admin: Setup in Dust
+## Add Miro to an agent
 
-Navigate to **Spaces > Tools** in your Dust workspace, click `Add tools`, and select **Miro MCP**.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Miro**.
+  </Step>
+  <Step title="Say which boards to use">
+    In the instructions, name the boards the agent should read, and what it may add to them.
+  </Step>
+</Steps>
 
-The setup uses **OAuth 2.1** to authenticate against Miro's hosted MCP server. Once connected, the tool is added to your Space and becomes accessible to agents in that Space.
+By default, tools that read boards run without asking (**Never ask**). Creating diagrams, docs, and tables, and updating docs and table rows, ask for a confirmation users can turn off (**Low**). Admins can change the level of each tool in **Spaces** > **Tools** > **Miro** > **Tools & stakes**:
 
-<Warning>
-  **Miro Enterprise Plan:** If your organization is on Miro's Enterprise plan,
-  an admin must first enable Miro's MCP Server for the org before it can be
-  used. See [Miro's Admin
-  guide](https://help.miro.com/hc/en-us/articles/31625761037202-Miro-MCP-Server-admin-guide)
-  for details.
-</Warning>
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-## Usage
+Tools that Miro adds later start at **High** until an admin changes them.
 
-In the **Agent Builder**, click `Add capabilities` and select **Miro MCP**.
+## Related
 
-Agents will be able to read and write to the Miro boards accessible from the connected account.
-
-## List of tools
-
-For the full and up-to-date list of tools and their capabilities, refer directly to the **[Miro MCP documentation](https://developers.miro.com/docs/miro-mcp)**.
-
-## Support
-
-<Warning>
-  **Dust does not provide support for Miro MCP.** This is a remote MCP server
-  operated by Miro. If you encounter issues or need help, please refer to the
-  [Miro MCP documentation](https://developers.miro.com/docs/miro-mcp) or contact
-  Miro support directly
-</Warning>
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
