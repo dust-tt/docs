@@ -1,192 +1,144 @@
 ---
 title: "Tools"
+description: "See which tools your agents can use, how admins add them, and how to add them to an agent."
 ---
 
+Tools let an agent do more than answer from the model: search the web, run code, or read and update the other services your team uses. You add tools to an agent in the Agent Builder, and the agent picks the ones it needs for each request.
 
-**Tools** add abilities to an agent, allowing it to tackle complex scenarios by carrying out multiple tasks at the same time.
+## Types of tools
 
-- **If you choose to build an agent with no capability or knowledge:** The agent uses only the model to generate an answer.
-- **If you build an agent with several capabilities:** The agent evaluates the user request and deploys an appropriate combination of tools
-- **If you upload files:** The agent evaluates the user request and, based on the file types, deploy an appropriate combination of dynamic tools
-
-## What tools can you choose from?
-
-Default tools are already available in your Dust workspace, they do not require any Data Source to run, and will augment your agents:
-
-| Tool name                 | What the agent will do |
-| ------------------------- | ---------------------- |
-| Frames                    | Build interactive charts, dashboards, and presentations from the data it gathered |
-| Web search & Browse       | Perform web searches to gather information and use it to generate responses |
-| Computer                  | Run code, process data, and create or convert files such as Word, Excel, PowerPoint, and PDF ([Learn more →](/docs/user-documentation/agents/tools/computer)) |
-| Create Images             | Generate images from a text prompt ([Learn more →](/docs/user-documentation/agents/tools/image-generation)) |
-| Agent Memory              | Remember past conversations from the user to improve itself |
-| Run an agent              | Call another specialised agent to delegate a part of the execution ([Learn more →](/docs/user-documentation/agents/tools/run-agent)) |
-| Wake-ups                  | Resume a conversation later, for reminders and follow-ups ([Learn more →](/docs/user-documentation/agents/tools/wake-ups)) |
-| Voice & sound generation  | Turn text into speech, and create music and sound effects ([Learn more →](/docs/user-documentation/agents/tools/voice-and-sound-generation)) |
-
-Tools can also perform actions in third-party platforms, based on Personal or Workspace credentials. These tools must be configured at the Admin level.
-
-| Tool name | What the agent will be able to do | Type of credentials |
+| Type | What it is | Who sets it up |
 | --- | --- | --- |
-| [Ashby](/docs/user-documentation/agents/tools/ashby) | Search candidates, read interview feedback and notes, and manage job postings. | Workspace (API key) |
-| [Clari Copilot](/docs/user-documentation/agents/tools/clari-copilot) | Search sales calls and read their summaries, action items, and transcripts. | Workspace (API key) |
-| [Confluence](/docs/user-documentation/agents/tools/confluence) | Search, create, and update pages in Confluence. | Personal or Workspace |
-| [Cursor Cloud Agents](/docs/user-documentation/agents/tools/cursor-cloud-agents) | Launch Cursor Cloud Agents on GitHub repositories and follow their runs. | Workspace (API key) |
-| [Fathom](/docs/user-documentation/agents/tools/fathom) | Search meeting recordings, transcripts, and summaries. | Personal or Workspace |
-| [Freshservice](/docs/user-documentation/agents/tools/freshservice) | Manage service desk tickets, tasks, and service requests. | Personal or Workspace |
-| [Front](/docs/user-documentation/agents/tools/front) | Search and manage support conversations, and draft replies. | Workspace (API key) |
-| [GitHub](/docs/user-documentation/agents/tools/github) | Manage issues, pull requests, projects, and discussions. | Personal or Workspace |
-| [Gmail](/docs/user-documentation/agents/tools/gmail) | Search emails, create drafts, and send emails. | Personal or Workspace |
-| [Gong](/docs/user-documentation/agents/tools/gong) | Search sales calls, transcripts, and call analytics. | Personal or Workspace |
-| [Google Calendar](/docs/user-documentation/agents/tools/google-calendar) | Search, update, and create events, and check availability. | Personal or Workspace |
-| [Google Drive](/docs/user-documentation/agents/tools/google-drive) | Search, read, create, edit, and share Docs, Sheets, and Slides. | Personal or Workspace |
-| [HubSpot](/docs/user-documentation/agents/tools/hubspot) | Search, update, and create records in HubSpot. | Personal or Workspace |
-| [Jira](/docs/user-documentation/agents/tools/jira) | Search, create, update, and transition issues. | Personal or Workspace |
-| [Luma](/docs/user-documentation/agents/tools/luma) | Create and update events, manage guests, and report on registrations. | Workspace (API key) |
+| Default | Built by Dust and ready in every workspace, like Web Search & Browse or Computer. | Nobody: add it to an agent. |
+| Connected | Built by Dust and connected to another service, like GitHub or Slack. | An admin, in **Spaces** > **Tools**. |
+| Third-party | An MCP server built and maintained by another company, like Linear or Notion. | An admin, in **Spaces** > **Tools**. |
+| Custom | An MCP server your team adds by URL. | An admin, in **Spaces** > **Tools**. |
+
+## Default tools
+
+| Tool | What your agent can do |
+| --- | --- |
+| [Agent Memory](/docs/user-documentation/agents/tools/agent-memory) | Remember each person's preferences and context from one conversation to the next. |
+| [Computer](/docs/user-documentation/agents/tools/computer) | Run code, process data, and create or convert files such as Word, Excel, PowerPoint, and PDF. |
+| [Create Images](/docs/user-documentation/agents/tools/image-generation) | Create images from a description, and edit or combine the images you give it. |
+| [Frames](/docs/user-documentation/agents/frames/overview) | Build interactive charts, dashboards, and presentations from the data it gathered. |
+| [Run agent](/docs/user-documentation/agents/tools/run-agent) | Call another agent to handle part of the task. |
+| [Voice and sound generation](/docs/user-documentation/agents/tools/voice-and-sound-generation) | Turn text into speech or dialogue, transcribe audio and video files, and create sound effects. |
+| [Wake-ups](/docs/user-documentation/agents/tools/wake-ups) | Resume a conversation later, for reminders and follow-ups. |
+| [Web Search & Browse](/docs/user-documentation/agents/tools/web-search-and-browse) | Search the web and read web pages. |
+
+## Connected tools
+
+An admin connects these tools once. Depending on the tool, each person signs in with their own account (**Personal**), or everyone uses one connection set up by the admin (**Shared**). See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials).
+
+| Tool | What your agent can do | Accounts |
+| --- | --- | --- |
+| [Ashby](/docs/user-documentation/agents/tools/ashby) | Search candidates, read interview feedback and notes, and manage job postings. | Shared (API key) |
+| [Clari Copilot](/docs/user-documentation/agents/tools/clari-copilot) | Search sales calls and read their summaries, action items, and transcripts. | Shared (API key) |
+| [Confluence](/docs/user-documentation/agents/tools/confluence) | Search, create, and update pages in Confluence. | Personal or Shared |
+| [Cursor Cloud Agents](/docs/user-documentation/agents/tools/cursor-cloud-agents) | Launch Cursor Cloud Agents on GitHub repositories and follow their runs. | Shared (API key) |
+| [Fathom](/docs/user-documentation/agents/tools/fathom) | Search meeting recordings, transcripts, and summaries. | Personal or Shared |
+| [Freshservice](/docs/user-documentation/agents/tools/freshservice) | Manage service desk tickets, tasks, and service requests. | Personal or Shared |
+| [Front](/docs/user-documentation/agents/tools/front) | Search and manage support conversations, and draft replies. | Shared (API key) |
+| [GitHub](/docs/user-documentation/agents/tools/github) | Manage issues, pull requests, projects, and discussions. | Personal or Shared |
+| [Gmail](/docs/user-documentation/agents/tools/gmail) | Search emails, create drafts, and send emails. | Personal or Shared |
+| [Gong](/docs/user-documentation/agents/tools/gong) | Search sales calls, transcripts, and call analytics. | Personal or Shared |
+| [Google Calendar](/docs/user-documentation/agents/tools/google-calendar) | Search, update, and create events, and check availability. | Personal or Shared |
+| [Google Drive](/docs/user-documentation/agents/tools/google-drive) | Search, read, create, edit, and share Docs, Sheets, and Slides. | Personal or Shared |
+| [HubSpot](/docs/user-documentation/agents/tools/hubspot) | Search, update, and create records in HubSpot. | Personal or Shared |
+| [Jira](/docs/user-documentation/agents/tools/jira) | Search, create, update, and transition issues. | Personal or Shared |
+| [Luma](/docs/user-documentation/agents/tools/luma) | Create and update events, manage guests, and report on registrations. | Shared (API key) |
 | [Microsoft Excel](/docs/user-documentation/agents/tools/microsoft-excel) | Read and write Excel workbooks in OneDrive and SharePoint. | Personal |
-| [Microsoft Outlook](/docs/user-documentation/agents/tools/microsoft-outlook) | Search, draft, and send emails, and manage calendar events. | Personal, or Workspace for mail |
+| [Microsoft Outlook](/docs/user-documentation/agents/tools/microsoft-outlook) | Search, draft, and send emails, and manage calendar events. | Personal, or Shared for mail |
 | [Microsoft SharePoint and OneDrive](/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive) | Search, read, upload, and organize files. | Personal |
 | [Microsoft SharePoint Pages](/docs/user-documentation/agents/tools/microsoft-sharepoint-pages) | Find, create, edit, and publish SharePoint site pages. | Personal |
 | [Microsoft Teams](/docs/user-documentation/agents/tools/microsoft-teams) | Search and post messages, and read meeting transcripts. | Personal |
-| [Monday.com](/docs/user-documentation/agents/tools/monday-com) | Manage boards, items, and updates. | Personal or Workspace |
-| [Notion](/docs/user-documentation/agents/tools/notion) | Search, create, and update pages and databases. | Personal or Workspace |
-| [Productboard](/docs/user-documentation/agents/tools/productboard) | Query and manage notes, features, and other entities. | Personal or Workspace |
-| [Salesforce](/docs/user-documentation/admins/tools-management/salesforce/salesforce) | Query and read records and attachments in Salesforce. | Personal or Workspace |
-| [Salesloft](/docs/user-documentation/agents/tools/salesloft) | Read the due actions of your sales cadences. | Workspace (API key) |
-| [ServiceNow](/docs/user-documentation/agents/tools/servicenow) | Search, create, and update records and incidents. | Personal or Workspace |
-| [Slab](/docs/user-documentation/agents/tools/slab) | Search and read posts and topics. | Workspace (API key) |
+| [Monday.com](/docs/user-documentation/agents/tools/monday-com) | Manage boards, items, and updates. | Personal or Shared |
+| [Productboard](/docs/user-documentation/agents/tools/productboard) | Query and manage notes, features, and other entities. | Personal or Shared |
+| [Salesforce](/docs/user-documentation/admins/tools-management/salesforce/salesforce) | Query and read records and attachments in Salesforce. | Personal or Shared |
+| [Salesloft](/docs/user-documentation/agents/tools/salesloft) | Read the due actions of your sales cadences. | Shared (API key) |
+| [ServiceNow](/docs/user-documentation/agents/tools/servicenow) | Search, create, and update records and incidents. | Personal or Shared |
+| [Slab](/docs/user-documentation/agents/tools/slab) | Search and read posts and topics. | Shared (API key) |
 | [Slack](/docs/user-documentation/agents/tools/slack-tools) | Search info, post messages, and manage channels and canvases as yourself. | Personal |
-| [Slack Bot](/docs/user-documentation/agents/tools/slack-bot) | Post, edit, and read messages as the Dust bot. | Workspace |
-| [Snowflake](/docs/user-documentation/agents/tools/snowflake) | Browse schemas and run read-only SQL queries. | Personal or Workspace |
-| [Statuspage](/docs/user-documentation/agents/tools/statuspage) | Read and manage Statuspage incidents. | Workspace (API key) |
+| [Slack Bot](/docs/user-documentation/agents/tools/slack-bot) | Post, edit, and read messages as the Dust bot. | Shared |
+| [Snowflake](/docs/user-documentation/agents/tools/snowflake) | Browse schemas and run read-only SQL queries. | Personal or Shared |
+| [Statuspage](/docs/user-documentation/agents/tools/statuspage) | Read and manage Statuspage incidents. | Shared (API key) |
 | [UKG Ready](/docs/user-documentation/agents/tools/ukg-ready) | Manage time-off requests, schedules, and accrual balances. | Personal |
-| [Val Town](/docs/user-documentation/agents/tools/val-town) | Create and run Val Town functions. | Workspace (API key) |
-| [Vanta](/docs/user-documentation/agents/tools/vanta) | Read policies, controls, risks, and audits. | Workspace |
-| [Zendesk](/docs/user-documentation/agents/tools/zendesk) | Search tickets, draft and post replies, and update tickets. | Personal or Workspace |
+| [Val Town](/docs/user-documentation/agents/tools/val-town) | Create and run Val Town functions. | Shared (API key) |
+| [Vanta](/docs/user-documentation/agents/tools/vanta) | Read policies, controls, risks, and audits. | Shared |
+| [Zendesk](/docs/user-documentation/agents/tools/zendesk) | Search tickets, draft and post replies, and update tickets. | Personal or Shared |
 
-Dust also offers dozens of preconfigured remote MCP servers, such as Linear, Stripe, Intercom, and Granola. See [Preconfigured MCP servers](/docs/user-documentation/agents/tools/preconfigured-mcp-servers).
+## Third-party and custom tools
 
-<Tip>
-  Define the tools and let the agent decide which are relevant to your specific
-  request.
-</Tip>
+Dust also offers dozens of third-party MCP servers, such as Linear, Notion, Stripe, and Intercom. The company behind each server builds and maintains its tools. See [Preconfigured MCP servers](/docs/user-documentation/agents/tools/preconfigured-mcp-servers) for the full list.
 
-## Tips & tricks to maximize capabilities' performance
+Admins can also add any other remote MCP server by its URL. See [Adding an MCP server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server).
 
-Here are the things you can check as you go through the agent building flow, from `Instructions` to `Tools & Knowledge`:
-
-### Instructions screen
-
-**Clear and detailed instructions will ensure that your agent selects the appropriate tools for each situation.**
-
-Consider describing potential scenarios your agent might encounter and specifying which action should be used in each case, even when it feels obvious.
-
-If you've enabled the Github connections and want to allow your agent to access the code:
-
-> If someone asks you a question that requires understanding our internal codebase, you must search our internal codebase before answering.
-
-If you've enabled some Data sources tools and Websearch:
-
-> If someone asks you about information related to the company (i.e., information that is not public knowledge that you already know about, or that is available on the public internet), you must retrieve it from the internal data sources. If someone asks about general/public knowledge that might require information that is more recent than your knowledge cutoff date, it is very important that you execute a Google search first.
-
-If you've enabled the Browse action:
-
-> You may use your 'Browse' action to read the actual content of web pages to gain more information. It is usually a good idea to read content from several relevant pages before attempting to reply. You should browse several pages simultaneously.
-
-<Tip>
-  Use instructions to "script" your agent. Take care not to overestimate the
-  model's intuitive understanding; instead, treat it as if it were a highly
-  informed yet naive child who requires detailed and clear explanations.
-</Tip>
-
-### Tools & Knowledge screen
-
-**Choose data sources judiciously for each action to ensure high-quality, relevant results, and provide a thorough description of the data you selected.**
-
-The agent will provide better results if you carefully select the exact data it might need vs a large amount of data.
-
-For example if you're working on a customer service related agent, you can add a "Search" action and select the Customer Service documentation from your Notion Connection, and describe the data as is:
-
-> "This is the customer service documentation. Every thing here is the ground truth and this documentation is kept up to date. If you found some information here to answer a request, you can answer with confidence."
-
-And then add another "Search" action and select your Intercom Connection to give it access to some specific categories of conversations, and say:
-
-> "This contains the closed Intercom conversations with your members. Keep in mind that especially if the conversation is old our process might have changed, and it concerns only a single member. The data in the Intercom notes are usually relevant, it's usually that the customer service person asked help from a more experience colleague."
-
-<Tip>
-  The more context you provide your agent regarding its prompt and action
-  descriptions, the smarter it will operate! Easily iterate on your agent's
-  configuration using the preview area next to the builder (with Sidekick
-  guidance).
-</Tip>
-
-## What use cases do Capabilities support?
-
-Here are a couple of examples of agents using multiple tools to execute complex tasks. You can start from scratch or from a template; Sidekick will guide the setup either way.
-
-### Examples of agents using multiple tools
-
-- [@salesOutboundDraft an agent able to dig through internal documentation and browse the web for the latest news to help draft the perfect outreach email](https://www.notion.so/dust-tt/Write-highly-personalized-outbound-messages-68b60e17c3ad40ae8740368263036b7c)
-- [@postmortemDraft an agent that can parse through incident threads, extract key information and present it in a predefined template](https://www.notion.so/dust-tt/Postmortem-Drafter-87c553c1f2684597ae414d365fb255e0)
-
-### Examples of Dust Apps (deprecated)
-
-<Tip>
-  Dust Apps allows you to execute code that can be run by agents, which allows
-  you to create custom tools for your agents.
-</Tip>
-
-Please refer to our [Developer Platform overview](/docs/developer-platform/overview/developer-platform) if you want to learn more about Dust Apps.
-
-- Creating Google Calendar events from a Dust agent
-- Allowing an agent to send an email
-
-Tools extend your agents' capabilities by connecting them to external services. They are managed, and made available to spaces by your workspace Admins.
-
-### Overview
-
-Tools in Dust let your agents interact with services like GitHub, Slack, Notion, and many more. Tool management is available to workspace administrators through the Spaces > Tools menu.
-
-### Adding and configuring Tools
-
-You can add predefined tools by doing the following :
-
-1. Navigate to the Tools page in your workspace settings
-2. Click **Add tools**
-3. Select your desired tools from the available options
-4. Complete any required configuration:
+## Add a tool to your workspace
 
 <Info>
-  Some tools need authentication credentials. You'll have to login to the
-  external service.
+Only workspace admins can add tools to the workspace.
 </Info>
 
-<Warning>
-  These credentials will be used by all users who have access to the tool.
-</Warning>
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick the tool">
+    Select the tool. To add a server that isn't in the list, click **Add MCP Server**.
+  </Step>
+  <Step title="Connect it">
+    If the tool needs an account, choose **Personal accounts** or **Shared account**, then sign in or enter the details the tool asks for. Each tool page lists them.
+  </Step>
+</Steps>
 
-By clicking on a set of tools, you can see the details, including the available tools, manage authentication, and remove it.
+Tools in Company Space are available to everyone in the workspace, so they don't show up again in the **Add tools** list of other Spaces. To limit who can use a tool, remove it from Company Space and add it to a restricted Space instead.
 
-It is also possible to add remote MCP servers - check Remote MCP Server documentation.
+For each tool, admins also set whether the agent asks for approval before it runs an action, in **Spaces** > **Tools** > the tool > **Tools & stakes**.
 
-### Managing Access
+## Add a tool to an agent
 
-By default, tools are workspace-wide and available to all users. You can control access in two ways:
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select the tool.
+  </Step>
+  <Step title="Say when to use it">
+    In the instructions, say when the agent should use each tool, even when it seems obvious.
+  </Step>
+</Steps>
 
-Workspace-wide tools (those in Company Space) won't appear in individual spaces' **Add tools** list, this is expected behavior. The tool IS accessible to all users; it doesn't need to be added again.
+You don't always need to edit the agent. To use a tool in one conversation only, add it from the message box with [JIT tools](/docs/user-documentation/agents/tools/jit-tools). To let an agent find and turn on the tools it needs by itself, use [Discover Tools](/docs/user-documentation/agents/discover-tools).
 
-If you want a tool to be available only in specific spaces rather than workspace-wide:
+## Help your agent pick the right tool
 
-1. First remove the tool from Company Space
-2. Then add it to the specific spaces where you want it available
+The agent reads your instructions to decide which tool fits each request. Describe the situations it will meet and the tool to use in each one:
 
-### Space-Based Restrictions
+```text
+When someone asks a question about our codebase, search it with the GitHub tool before you answer.
+```
 
-- Click the "Sharing" tab on any tool.
-- Enable "Restricted Access".
-- Select which spaces can use the tool.
-- Only members of those spaces will be able to use the tool.
+```text
+When someone asks about the company, search our internal knowledge before the web. Use the web only for public information, and read several pages before you answer.
+```
 
-### Checking available tools
+Give each tool only the data it needs. A small, well-described set of sources gives better answers than everything at once.
 
-Users can see their available tools in the sidebar of each space under the "Tools" section.
+## Related
+
+<CardGroup cols=2>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="JIT tools" href="/docs/user-documentation/agents/tools/jit-tools">
+    Add a tool to one conversation from the message box.
+  </Card>
+</CardGroup>
