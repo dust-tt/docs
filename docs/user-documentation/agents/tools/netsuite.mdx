@@ -45,7 +45,7 @@ The Administrator role can't be used with MCP. Create a dedicated role, as in st
     | Setup | REST Web Services |
     | Lists | Perform Search |
 
-    Assign the role to every person who will connect.
+    Assign this exact role to every person who will connect, in the NetSuite account you connect to Dust, for example Production. People must sign in to Dust with this role, not another one.
   </Step>
   <Step title="Create an integration record">
     Go to **Setup** > **Integration** > **Manage Integrations** > **New**. Name it, for example `Dust Connector`, and set **State** to **Enabled**. Under **Authentication**, check **Authorization Code Grant** and **Public Client**, and add the two redirect URLs for your Dust region:
@@ -81,7 +81,7 @@ The Administrator role can't be used with MCP. Create a dedicated role, as in st
     Select **NetSuite**.
   </Step>
   <Step title="Enter your server URL and OAuth details">
-    Enter the server URL, replacing `<accountid>` with your NetSuite account ID, as shown in your NetSuite URL, for example `td3485262`:
+    In **URL**, enter the server URL, replacing `<accountid>` with your NetSuite account ID, as shown in your NetSuite URL, for example `td3485262`:
 
     ```
     https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools
@@ -90,7 +90,7 @@ The Administrator role can't be used with MCP. Create a dedicated role, as in st
     Then fill in the OAuth fields:
 
     - **OAuth Client ID:** the Consumer Key from the integration record, without any prefix.
-    - **OAuth Client Secret:** the Consumer Secret from the integration record.
+    - **OAuth Client Secret:** leave it blank. A Public Client has no secret.
     - **OAuth Token Endpoint:** `https://<accountid>.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token`
     - **OAuth Authorization Endpoint:** `https://<accountid>.app.netsuite.com/app/login/oauth2/authorize.nl`
     - **OAuth Scope(s):** `mcp`

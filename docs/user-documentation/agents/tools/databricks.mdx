@@ -108,6 +108,12 @@ Tools that Databricks adds later start at **High** until an admin changes them.
 
 - **IP access lists:** if your Databricks workspace restricts access by IP address, allow Dust's [static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips).
 
+## Troubleshooting
+
+| Error or symptom | What to do |
+| --- | --- |
+| \`PERMISSION_DENIED\` on a table | The request reached Databricks, but the account behind the Dust connection is missing Unity Catalog grants. Grant it \`USE CATALOG\` on the catalog, \`USE SCHEMA\` on the schema, and \`SELECT\` on the table. |
+
 ## Related
 
 <CardGroup cols={2}>
