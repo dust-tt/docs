@@ -1,169 +1,159 @@
 ---
 title: "Microsoft Outlook"
+description: "Let your agents read and send Outlook emails, manage drafts, folders, and contacts, and work with your Outlook calendar."
 ---
 
-## Overview
+With the Outlook tools, your agents can work with your Microsoft 365 mailbox and calendar. **Outlook** reads and sends emails and manages drafts, folders, and contacts. **Outlook Calendar** reads your calendars, checks availability, and creates or updates events. An admin adds each tool once, then people can add them to their agents.
 
-Outlook tools let your agents work with your Microsoft 365 mailbox and calendar.
-Agents can read messages and their full body, browse the folder hierarchy,
-download attachments, create and delete drafts, send mail, move messages into
-folders, manage contacts, and create or update calendar events.
+## What your agent can do in Outlook
 
-This document covers the available tools, setup, authentication, and the scopes
-Dust requests.
+### Outlook
+
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search and read emails | Finds emails with a search or in a folder, and reads their full body, in parts for long emails. | No |
+| Browse folders | Lists your mail folders and subfolders. | No |
+| Read attachments | Lists the attachments of an email and downloads one or all of them, including files over 4 MB. | No |
+| Read drafts and contacts | Lists your drafts, and finds your contacts. | No |
+| Create drafts | Writes a new email or a reply as a draft, saved in your mailbox for review. | Yes |
+| Send emails | Sends an email right away, without a draft. | Yes |
+| Move emails | Moves emails to a folder, and creates the folders of the path that don't exist yet. | Yes |
+| Delete drafts | Deletes a draft. | Yes |
+| Manage contacts | Creates and updates contacts. | Yes |
+
+### Outlook Calendar
+
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Read calendars and events | Lists your calendars and categories, and lists, searches, or reads events. | No |
+| Check availability | Finds when several people are free in a date range, or checks if you're free at a given time. | No |
+| Look up your time zone | Reads your time zone from your mailbox settings, so events land at the right time. | No |
+| Create events | Creates an event with attendees, a location, an online meeting, and categories. It can repeat daily, weekly, monthly, or yearly. | Yes |
+| Update events | Changes an event, one occurrence, or a whole recurring series, including its categories. | Yes |
+| Delete events | Deletes an event, or a whole recurring series. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every tool, go to **Spaces** > **Tools**, select **Outlook** or **Outlook Calendar**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Outlook and Outlook Calendar.
+- **In Microsoft:** the setup needs a Microsoft Entra ID admin, with the Privileged Role Administrator or Application Administrator role, who is also a Dust admin. Each person who uses Outlook through an agent needs their own Microsoft 365 account.
+
+## Connect Outlook
 
 <Info>
-  **This tool uses personal credentials.** Each user authenticates with their
-  own Microsoft account, so an agent only ever sees what that user can see.
-  Outlook Mail can also be installed with workspace credentials for
-  platform-level automations; Outlook Calendar is personal-credentials only.
+Only workspace admins can add Outlook and Outlook Calendar.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Add the tools">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Outlook**. Do the same for **Outlook Calendar** if your agents need the calendar.
+  </Step>
+  <Step title="Choose how people connect">
+    For **Outlook**, keep **Personal accounts**, selected by default, or pick **Shared account** (see below). **Outlook Calendar** only uses personal accounts.
+  </Step>
+  <Step title="Choose the permissions">
+    Optional: click **Customize scopes** to turn off the optional permissions you don't want agents to use. See the permissions below.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Click **Setup connection** and sign in with your Microsoft account. On the first connection, check **Consent on behalf of your organization**, then accept.
+  </Step>
+</Steps>
 
-The setup process **requires a Microsoft Entra ID admin** ('privileged role
-administrator' or 'application administrator') who is also a Dust admin. This
-ensures full access to the necessary permissions.
+- **Personal accounts:** each person connects their own Microsoft account the first time an agent uses Outlook, by clicking **Connect** in the conversation. Agents then only see what that person can see. The admin's Microsoft account is only used for the setup.
+- **Shared account:** every agent uses the mailbox of the admin who connected Outlook, for everyone who uses it. Pick this only for a mailbox that everyone with access to the agent may read and send from.
 
-1. Under **Spaces → Tools**, select `Add tools`, then select `Outlook`.
-2. Review the permissions. Each tool action can be set to one of four stake
-   levels: high (always ask for confirmation), medium (let users save a
-   confirmation for a specific input), low (users can disable confirmations
-   entirely), or never ask (runs automatically) from the "Available tools"
-   settings.
-3. On the first connection, tick **Consent on behalf of your organization**.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-Once the tool is set up, **each user must connect their own Microsoft account**
-the first time an agent uses an Outlook tool on their behalf. Dust prompts them
-automatically.
+## Add Outlook to an agent
 
-## Usage
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tools">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Outlook**, **Outlook Calendar**, or both. They need no configuration.
+  </Step>
+  <Step title="Say when to draft and when to send">
+    In the instructions, say which emails or events the agent should look for, and whether it should only draft emails or also send them.
+  </Step>
+</Steps>
 
-After admin setup, the Outlook tool can be added to an agent by selecting it
-from the agent builder. They require no additional configuration.
+By default, tools that read emails and calendars run without asking (**Never ask**). Moving emails, deleting drafts, and creating, updating, or deleting events are at **Low**. Creating a draft is at **Medium**, and sending an email or changing contacts is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Outlook** (or **Outlook Calendar**) > **Tools & stakes**:
 
-## Available Tools
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the draft and send tools offer it, and a saved confirmation applies to the same recipients.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-### Outlook Mail
+## Example instructions
 
-| Tool | Write | Description |
-| --- | --- | --- |
-| Get Messages | | Get message metadata and previews (subject, sender, date, and a ~255 character body preview, not the full body). Supports search queries and a folder path. |
-| Get Message Body | | Get the full body of a single message. Supports chunked reads for large emails. |
-| List Folders | | List mail folders. Returns the children of a given folder path, or top-level folders. Use it to discover the hierarchy before filtering messages by folder. |
-| List Attachments | | List attachments on a message (metadata only: id, name, content type, size). |
-| Get Attachment | | Retrieve a single attachment by ID. Works for files above 4MB via a dedicated download endpoint. |
-| Get Attachments | | Retrieve all attachments of a message at once. |
-| Get Drafts | | Get draft emails. |
-| Create Draft | ✓ | Create a new draft, or a reply draft to an existing message. Saved in the user's account for later review. |
-| Delete Draft | ✓ | Delete a draft email. |
-| Send Mail | ✓ | Send an email immediately, without creating a draft first. |
-| Move Messages | ✓ | Move one or more messages to a destination folder, given as a path of folder names from the top level (for example `["Archive", "2026", "Receipts"]`). Folders that do not exist along the path are created automatically. Note that Microsoft Graph assigns a new message ID after a move. |
-| Get Contacts | | Get contacts. Supports search queries. |
-| Create Contact | ✓ | Create a new contact. |
-| Update Contact | ✓ | Update an existing contact. |
+```text
+Every morning, read my unread emails from the last 24 hours and list the ones that need a reply. For each one, create a reply draft. Never send an email yourself.
+```
 
-### Outlook Calendar
+## Outlook permissions
 
-| Tool | Write | Description |
-| --- | --- | --- |
-| Get User Timezone | | Get the user's timezone from their mailbox settings. Called before other calendar operations for correct timezone handling. |
-| List Calendars | | List all calendars accessible by the user. |
-| List Categories | | List the user's Outlook categories (name and color) that can be applied to events. |
-| List Events | | List or search events. Supports filtering and searching. |
-| Get Event | | Get a single event by ID. |
-| Create Event | ✓ | Create a new event, with attendees, location, and online meeting options. Can make it a recurring series (daily, weekly, monthly, or yearly, ending on a date, after a number of occurrences, or never) and tag it with categories. |
-| Update Event | ✓ | Update an existing event. Can update a whole recurring series or a single occurrence, change a series' recurrence, and replace the event's categories. |
-| Delete Event | ✓ | Delete an event. |
-| Check Availability | | Compute combined free/busy availability across several participants over a date range. |
-| Check Self Availability | | Check whether the signed-in user is free during a time slot. An event blocks if its status is busy, tentative, out of office, or working elsewhere. |
+Dust asks Microsoft for delegated permissions only, so a person can never do more through Dust than they can in Outlook directly. You can turn off the optional ones with **Customize scopes** during setup.
 
-## Permissions needed
+### Outlook
 
-Dust requests **delegated** permissions, so a user can never do more through
-Dust than they can do in Outlook directly.
+| Permission | What it's for | Required |
+| :--- | :--- | :--- |
+| `Mail.ReadWrite` | Read and change emails, including moving them between folders. | Yes |
+| `Mail.ReadWrite.Shared` | Access shared and delegated mailboxes. | No |
+| `Mail.Send` | Send emails as the signed-in person. | No |
+| `Mail.Send.Shared` | Send emails from shared and delegated mailboxes. | No |
+| `Contacts.ReadWrite` | Read and change contacts. | No |
+| `Contacts.ReadWrite.Shared` | Access shared contact folders. | No |
+| `SensitivityLabel.Read` | Read Microsoft Purview sensitivity labels. | No |
+| `User.Read` | Read the profile of the signed-in person. | Yes |
+| `offline_access` | Keep access without signing in again. | Yes |
 
-### Outlook Mail
-
-| Scope | Required for |
-| --- | --- |
-| `Mail.ReadWrite` | Read and modify mail, including moving messages between folders |
-| `Mail.Send` | Send mail on behalf of the signed-in user (optional) |
-| `User.Read` | Read basic profile information |
-| `SensitivityLabel.Read` | Read sensitivity labels applied to messages |
-| `offline_access` | Maintain access without re-authentication |
-| `Mail.ReadWrite.Shared` | Access shared and delegated mailboxes (optional) |
-| `Mail.Send.Shared` | Send from shared and delegated mailboxes (optional) |
-| `Contacts.ReadWrite` | Read and modify contacts (optional) |
-| `Contacts.ReadWrite.Shared` | Access shared contact folders (optional) |
-
-<Note>
-  There is no read-only Outlook Mail setup. `Mail.ReadWrite` is required for the
-  tool to function, and `Mail.ReadWrite.Shared` implies it.
-
-  `Mail.Send` is optional. To leave it out, untick it under **Customize scopes**
-  when you add the tool. Untick `Mail.Send.Shared` too, since it implies
-  `Mail.Send`. Without `Mail.Send`, agents can still read mail and create
-  drafts, but they can't send. If an agent tries to send, it's told to create a
-  draft instead, so the user can send it from Outlook.
-
-  You can also control what agents are allowed to do with the per-tool stake
-  settings in the agent builder: leave Send Mail as high stake, or simply do not
-  add it to the agent.
-</Note>
+There's no read-only Outlook setup: `Mail.ReadWrite` is required. To stop agents from sending emails, uncheck `Mail.Send` and `Mail.Send.Shared` in **Customize scopes**. Agents can then still read emails and create drafts. When an agent tries to send, it creates a draft instead, and the person sends it from Outlook.
 
 ### Outlook Calendar
 
-| Scope | Required for |
-| --- | --- |
-| `Calendars.ReadWrite` | Read and modify calendar events |
-| `User.Read` | Read basic profile information |
-| `offline_access` | Maintain access without re-authentication |
-| `Calendars.ReadWrite.Shared` | Access shared and delegated calendars (optional) |
-| `MailboxSettings.Read` | Read timezone and working hours, and list Outlook categories (optional) |
-
-### Permissions needed
-
-If your users struggle with approval requirements, you can go in the Azure
-Admin portal and grant permissions at admin level.
-
-For that go to the Azure Admin Portal, then **Enterprise applications** (you
-can follow this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview)
-instead), then **Dust - Tools**, then **Permissions** and click the **Grant
-admin consent** blue button.
-
-**Still not working?**
-
-Try this other process:
-
-1. Go to this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests)
-2. Click on "All (preview)"
-3. Click on the "Dust - Tools" app
-4. Click "Review permissions and consent" (or equivalent in your language) in the right panel
+| Permission | What it's for | Required |
+| :--- | :--- | :--- |
+| `Calendars.ReadWrite` | Read and change calendar events. | Yes |
+| `Calendars.ReadWrite.Shared` | Access shared and delegated calendars. | No |
+| `MailboxSettings.Read` | Read the time zone and working hours, and list Outlook categories. | No |
+| `User.Read` | Read the profile of the signed-in person. | Yes |
+| `offline_access` | Keep access without signing in again. | Yes |
 
 ## Troubleshooting
 
+| Error or symptom | What to do |
+| :--- | :--- |
+| People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
+| Outlook tools fail while the tool shows **Active** | A Microsoft Entra ID Conditional Access policy may block Dust. See below. |
+
 ### Outlook tools fail while the tool shows Active
 
-In **Spaces → Tools**, **Active** means the tool is set up with a Microsoft
-connection. It doesn't check each user's own connection. In the same way,
-**Connected** in a user's **Tools** list only means they connected once. A
-user's connection can stop working while both still show.
+In **Spaces** > **Tools**, **Active** means the tool is set up with a Microsoft connection. It doesn't check each person's own connection. In the same way, **Connected** in a person's **Tools** list only means they connected once. A connection can stop working while both still show.
 
-The most common cause is a Microsoft Entra ID **Conditional Access** policy,
-such as one that requires a compliant device or a trusted location. Conditional
-Access applies each time Dust renews a user's access in the background, not only
-when they first connect. If a policy blocks Dust, the renewal fails with error
-`AADSTS53003` and Outlook tool calls fail.
+The most common cause is a Microsoft Entra ID Conditional Access policy, like one that requires a compliant device or a trusted location. Conditional Access applies each time Dust renews a person's access in the background, not only when they first connect. If a policy blocks Dust, the renewal fails with error `AADSTS53003` and Outlook tool calls fail.
 
-To fix it, a Microsoft Entra ID admin should:
+To fix it, a Microsoft Entra ID admin:
 
-1. In Entra ID, open **Sign-in logs**, then the **Non-interactive user
-   sign-ins** tab. Filter on the **Dust - Tools** application and look for
-   error `AADSTS53003`. The sign-in details show which Conditional Access
-   policy blocked it.
-2. Update that policy so it allows **Dust - Tools**, or exclude the app from
-   it.
-3. Ask the affected users to reconnect: in Dust, open **Tools** from their user
-   menu, click **…** next to Outlook, select **Disconnect**, then click
-   **Connect**.
+1. In Entra ID, opens **Sign-in logs**, then the **Non-interactive user sign-ins** tab. They filter on the **Dust - Tools** application and look for error `AADSTS53003`. The sign-in details show which Conditional Access policy blocked it.
+2. Updates that policy so it allows **Dust - Tools**, or excludes the app from it.
+3. Asks the people affected to reconnect: in Dust, they open **Tools** from the user menu, click **…** next to Outlook, select **Disconnect**, then click **Connect**.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Microsoft Teams" href="/docs/user-documentation/agents/tools/microsoft-teams">
+    Let your agents read and post Teams messages.
+  </Card>
+  <Card title="Microsoft SharePoint and OneDrive" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive">
+    Let your agents search, read, and upload files.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

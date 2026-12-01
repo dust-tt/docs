@@ -1,55 +1,109 @@
 ---
 title: "Microsoft Excel"
+description: "Let your agents find and read Excel workbooks in OneDrive and SharePoint, and write to worksheets."
 ---
 
+With the Microsoft Excel tool, your agents can find Excel workbooks in OneDrive and SharePoint, read their worksheets, and write or clear cells. An admin adds Microsoft Excel once, then each person connects their own Microsoft account.
 
-## Overview
+## What your agent can do in Microsoft Excel
 
-Make your agents search and edit Excel files in your Sharepoint/OneDrive.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Find workbooks | Lists and searches the Excel files (.xlsx and .xlsm) you can access in OneDrive and SharePoint. | No |
+| Read worksheets | Lists the worksheets of a workbook, and reads the cells of a worksheet or a range. | No |
+| Write cells | Writes data to a range of a worksheet. | Yes |
+| Add worksheets | Adds a worksheet to a workbook. | Yes |
+| Clear cells | Clears the data in a range of a worksheet. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Microsoft Excel tool, go to **Spaces** > **Tools**, select **Microsoft Excel**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Microsoft Excel.
+- **In Microsoft:** to approve Dust for your whole organization during setup, you also need to be a Microsoft Entra ID admin, with the Privileged Role Administrator or Application Administrator role. Each person who uses Microsoft Excel through an agent needs their own Microsoft 365 account.
+
+## Connect Microsoft Excel
 
 <Info>
-  **This tool uses personal credentials.** This tool interacts with your
-  Microsoft Excel files using the user's account: it adapts to each user.
+Only workspace admins can add Microsoft Excel.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Microsoft Excel**.
+  </Step>
+  <Step title="Choose the permissions">
+    Optional: click **Customize scopes** to turn off the optional permissions you don't want agents to use. See the permissions below.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Click **Setup connection** and sign in with your Microsoft account. On the first connection, check **Consent on behalf of your organization**, then accept.
+  </Step>
+</Steps>
 
-Go to **Spaces > Tools** in your Dust workspace, click `Add tools`, and select Microsoft Excel.
+Each person then connects their own Microsoft account the first time an agent uses Microsoft Excel, by clicking **Connect** in the conversation. Agents only see what that person can see. The admin's Microsoft account is only used for the setup.
 
-You will then be redirected to an oAuth flow to connect an admin Microsoft Account. This account will only be used during the setup and users won't be able to query SharePoint/OneDrive from this account.
+## Add Microsoft Excel to an agent
 
-By default this tool is added to the Company data Space, so accessible in all the workspace.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Microsoft Excel**. It needs no configuration.
+  </Step>
+  <Step title="Say which workbooks to use">
+    In the instructions, name the workbooks and worksheets the agent should read, and the ranges it may write to.
+  </Step>
+</Steps>
 
-## Usage
+By default, tools that read workbooks run without asking (**Never ask**), adding a worksheet is at **Low**, and writing or clearing cells is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Microsoft Excel** > **Tools & stakes**:
 
-Once the tool has been configured by the admin as described before, it can be selected on any agent in the Agent Builder.
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-1. Under **Spaces → Tools**, select **Add tools**
-2. Select **Microsoft Excel** from the available tools
-3. When users use an agent with the Microsoft Excel tool for the first time, they will get a notification to click on the `Connect` button to connect their own Microsoft credentials. This ensures that agents only have access to the Excel files users can personally access.
+## Example instructions
 
-## Available Tools
+```text
+When I ask for the pipeline numbers, read the "Pipeline" worksheet of the "Sales forecast" workbook in SharePoint and sum up the totals by stage. Never write to the workbook.
+```
 
-| Tool             | Description                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| List Excel Files | List Excel files (.xlsx, .xlsm) from SharePoint or OneDrive.                               |
-| Get Worksheets   | Get a list of all worksheets (sheets/tabs) in an Excel workbook stored in SharePoint.      |
-| Read Worksheet   | Read data from a specific range or entire worksheet in an Excel file stored in SharePoint. |
-| Write Worksheet  | Write data to a specific range in an Excel worksheet stored in SharePoint.                 |
-| Create Worksheet | Create a new worksheet (sheet/tab) in an Excel workbook stored in SharePoint.              |
-| Clear Range      | Clear data from a specific range in an Excel worksheet stored in SharePoint.               |
+## Microsoft Excel permissions
 
-## Permissions needed
+When someone connects Microsoft Excel, Dust asks Microsoft for the delegated permissions below. A person can never do more through Dust than they can in Microsoft 365 directly. You can turn off the optional ones with **Customize scopes** during setup.
 
-If your users struggle with approval requirements, you can go in the Azure Admin portal and grant permissions at admin level.
+| Permission | What it's for | Required |
+| :--- | :--- | :--- |
+| `Files.Read.All` | Find and read Excel files in OneDrive and SharePoint. | Yes |
+| `Files.ReadWrite.All` | Write to Excel files. | No |
+| `Sites.Read.All` | Find Excel files across SharePoint sites. | No |
+| `User.Read` | Read the profile of the signed-in person. | Yes |
+| `offline_access` | Keep access without signing in again. | Yes |
 
-For that go to the Azure Admin Portal, then **Enterprise applications** (you can follow this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview) instead), then **Dust - Tools**, then **Permissions** and click the **Grant admin consent** blue button.
+## Limits
 
-**Still not working?**
+- **Cells per read:** up to 25,000 cells at a time. For a larger worksheet, the agent reads it range by range.
+- **File types:** .xlsx and .xlsm workbooks only.
 
-Try this other process:
+## Troubleshooting
 
-1. Go to this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests)
-2. Click on "All (preview)"
-3. Click on the "Dust - Tools" app
-4. Click "Review permissions and consent" (or equivalent in your language) in the right panel
+| Error or symptom | What to do |
+| :--- | :--- |
+| People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Microsoft SharePoint and OneDrive" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive">
+    Let your agents search, read, and upload files.
+  </Card>
+  <Card title="Microsoft Outlook" href="/docs/user-documentation/agents/tools/microsoft-outlook">
+    Let your agents work with your mailbox and calendar.
+  </Card>
+  <Card title="Microsoft Teams" href="/docs/user-documentation/agents/tools/microsoft-teams">
+    Let your agents read and post Teams messages.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
