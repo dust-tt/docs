@@ -1,67 +1,122 @@
 ---
 title: "Microsoft Teams"
+description: "Let your agents search and read Microsoft Teams messages, read meeting transcripts, and post messages."
 ---
 
+With the Microsoft Teams tool, your agents can search and read your Teams chats and channels, read the transcripts of your meetings, and post messages. An admin adds Microsoft Teams once, then each person connects their own Microsoft account.
 
-## Overview
+## What your agent can do in Microsoft Teams
 
-Tool to search, list and post messages in your personal Microsoft Teams content.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search messages | Finds messages by keyword across your chats and channels. | No |
+| Browse teams and chats | Lists the teams you joined, their channels, and your chats. | No |
+| Find people | Lists the people in your organization directory. | No |
+| Read messages | Reads the messages of a channel or a chat, including meeting chats, and the replies of a channel thread. | No |
+| Find meetings and transcripts | Lists your Teams meetings in a date range, and checks which ones have a transcript. | No |
+| Read transcripts | Gets the transcript of a recorded meeting. | No |
+| Post messages | Posts a message in a channel or a chat, or replies in a thread. It can start a chat with one or more people. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Microsoft Teams tool, go to **Spaces** > **Tools**, select **Microsoft Teams**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Microsoft Teams.
+- **In Microsoft:** to approve Dust for your whole organization during setup, you also need to be a Microsoft Entra ID admin, with the Privileged Role Administrator or Application Administrator role. Each person who uses Microsoft Teams through an agent needs their own Microsoft 365 account.
+
+## Connect Microsoft Teams
 
 <Info>
-  **This tool uses personal credentials.** This tool interacts with Microsoft
-  Teams using the user's account: it adapts to each user.
+Only workspace admins can add Microsoft Teams.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Microsoft Teams**.
+  </Step>
+  <Step title="Choose the permissions">
+    Optional: click **Customize scopes** to turn off the optional permissions you don't want agents to use. See the permissions below.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Click **Setup connection** and sign in with your Microsoft account. On the first connection, check **Consent on behalf of your organization**, then accept.
+  </Step>
+</Steps>
 
-Go to **Spaces > Tools** in your Dust workspace, click `Add tools`, and select Microsoft Teams.
+Each person then connects their own Microsoft account the first time an agent uses Microsoft Teams, by clicking **Connect** in the conversation. Agents only see what that person can see. The admin's Microsoft account is only used for the setup.
 
-You will then be redirected to an oAuth flow to connect an admin Microsoft Account. This account will only be used during the setup and users won't be able to query Microsoft Teams from this account.
+## Add Microsoft Teams to an agent
 
-By default this tool is added to the Company data Space, so accessible in all the workspace.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Microsoft Teams**. It needs no configuration.
+  </Step>
+  <Step title="Say where to read and post">
+    In the instructions, name the teams, channels, or chats the agent should use, and when it may post.
+  </Step>
+</Steps>
 
-## Usage
+By default, tools that read messages run without asking (**Never ask**), reading a transcript is at **Low**, and posting a message is at **Medium**. Admins can change the level of each tool in **Spaces** > **Tools** > **Microsoft Teams** > **Tools & stakes**:
 
-Once the tool has been configured by the admin as described before, it can be selected on any agent in the Agent Builder.
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the post tool offers it, and a saved confirmation applies to the same channel.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-1. Under **Spaces → Tools**, select **Add tools**
-2. Select **Microsoft Teams** from the available tools
-3. When users use an agent with the Microsoft Teams tool for the first time, they will get a notification to click on the `Connect` button to connect their own Microsoft credentials. This ensures that agents only have access to the channels and content users can personally access.
+## Example instructions
 
-## Available Tools
+```text
+After each weekly team meeting, read its transcript and post a summary of the decisions and action items in the "Team updates" channel.
+```
 
-| Tool                    | Description                                                                                                                                                           |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search Messages Content | Search for messages content in Microsoft Teams chats and channels. Returns the results in relevance order.                                                            |
-| List Teams              | List all Teams that the authenticated user has joined. Returns team details including name, description, and team ID.                                                 |
-| List Users              | List all users in the organization. Returns user details including display name, email, and user ID.                                                                  |
-| List Channels           | List all channels in a specific team. Returns channel details including name, description, and channel ID.                                                            |
-| List Chats              | List all chats (one-on-one or group chats) for the authenticated user. Returns chat details including chat ID, topic, and participants. Can be filtered by chat type. |
-| List Messages           | List all messages (and their replies) in a specific channel. Returns thread messages with their replies.                                                              |
-| Post Message            | Post a message to a Teams channel, chat, or as a reply in a thread. Can send messages to channels, direct chats, or as threaded replies.                              |
-| List Meetings           | List your Teams meetings in a date range, with subject, organizer, attendees, times, and join link. Can filter by subject or participant. |
-| Check Transcript Availability | Check whether up to 10 Teams meetings have a transcript, from their join links, without downloading it. |
-| Get Transcript Content  | Get the transcript of a recorded Teams meeting from its join link, when a transcript is available.                                         |
+## Microsoft Teams permissions
 
-## Limitations
+When someone connects Microsoft Teams, Dust asks Microsoft for the delegated permissions below. A person can never do more through Dust than they can in Microsoft 365 directly. You can turn off the optional ones with **Customize scopes** during setup.
 
-- Microsoft API supports keyword-based search only (not semantic search)
-- Agents can only check or read transcripts of meetings where you're the organizer or a participant, and only if transcription was turned on during the meeting.
-- If your organization blocks app access to Teams meeting transcripts, agents can't check or read them.
+| Permission | What it's for | Required |
+| :--- | :--- | :--- |
+| `Chat.Read` | Read messages in direct and group chats. | Yes |
+| `Chat.ReadWrite` | Send messages in direct and group chats. | No |
+| `ChatMessage.Read` | Search messages across all chats. | No |
+| `ChatMessage.Send` | Send chat messages. | No |
+| `ChannelMessage.Read.All` | Read and search messages in channels. | No |
+| `ChannelMessage.Send` | Post messages in channels. | No |
+| `Team.ReadBasic.All` | List the teams the person joined. | Yes |
+| `Channel.ReadBasic.All` | List the channels of a team. | Yes |
+| `User.ReadBasic.All` | List and search people in the organization. | No |
+| `OnlineMeetings.Read` | Read meeting details to find transcripts. | No |
+| `OnlineMeetingTranscript.Read.All` | Read the transcripts of meetings the person can access. | No |
+| `SensitivityLabel.Read` | Read Microsoft Purview sensitivity labels. | No |
+| `User.Read` | Read the profile of the signed-in person. | Yes |
+| `offline_access` | Keep access without signing in again. | Yes |
 
-## Permissions needed
+## Limits
 
-If your users struggle with approval requirements, you can go in the Azure Admin portal and grant permissions at admin level.
+- **Search:** keyword search only, not semantic search.
+- **Transcripts:** agents can only check or read transcripts of meetings you organized or joined, and only if transcription was on during the meeting. If your organization blocks app access to Teams meeting transcripts, agents can't check or read them.
 
-For that go to the Azure Admin Portal, then **Enterprise applications** (you can follow this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview) instead), then **Dust - Tools**, then **Permissions** and click the **Grant admin consent** blue button.
+## Troubleshooting
 
-**Still not working?**
+| Error or symptom | What to do |
+| :--- | :--- |
+| `Graph API access to transcripts is disabled for this tenant` | Your Microsoft 365 organization blocks apps from reading meeting transcripts, even with the `OnlineMeetingTranscript.Read.All` permission. A Microsoft 365 admin allows app access to meeting transcripts, then the agent can read them. |
+| People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. If it still fails, an admin opens **Spaces** > **Tools** > **Microsoft Teams**, clicks **Deactivate**, then **Activate**. |
 
-Try this other process:
+## Related
 
-1. Go to this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests)
-2. Click on "All (preview)"
-3. Click on the "Dust - Tools" app
-4. Click "Review permissions and consent" (or equivalent in your language) in the right panel
-
-(Optional) Deactivate and re-activate your Teams tool if the issue persists.
+<CardGroup cols={2}>
+  <Card title="Managing Microsoft tools" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    How the Dust - Tools app works in Microsoft Entra ID.
+  </Card>
+  <Card title="Microsoft Outlook" href="/docs/user-documentation/agents/tools/microsoft-outlook">
+    Let your agents work with your mailbox and calendar.
+  </Card>
+  <Card title="Microsoft SharePoint and OneDrive" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive">
+    Let your agents search, read, and upload files.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

@@ -1,63 +1,119 @@
 ---
-title: "Microsoft Sharepoint and OneDrive tools"
+title: "Microsoft SharePoint and OneDrive"
+description: "Let your agents search and read OneDrive and SharePoint files, upload files, and edit Word documents."
 ---
 
+With the Microsoft Drive tool, your agents can search and read your OneDrive and SharePoint files, organize them, upload files from a conversation, and edit Word documents. An admin adds Microsoft Drive once, then each person connects their own Microsoft account.
 
-## Overview
+This tool works on files live, as the connected person. To let agents search SharePoint and OneDrive content as knowledge, use the [Microsoft connection](/docs/user-documentation/admins/connections-management/microsoft) instead.
 
-Tool to search, read, upload and update files in your personal Sharepoint/OneDrive content.
+## What your agent can do in SharePoint and OneDrive
+
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search inside files | Finds the passages that answer a question across Word, Excel, PowerPoint, and other files, including external items indexed in Microsoft 365. | No |
+| Find and browse files | Finds files and folders by name, lists the content of a folder, and opens a OneDrive or SharePoint link. | No |
+| Read files | Reads PDF, Word, PowerPoint, Excel, and text files, in parts for long files. | No |
+| Copy files | Copies a file or folder to another location. | Yes |
+| Organize files | Creates folders and renames files or folders. | Yes |
+| Upload files | Uploads a file from the conversation to OneDrive or SharePoint. | Yes |
+| Edit Word documents | Changes the content of an existing Word document. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Microsoft Drive tool, go to **Spaces** > **Tools**, select **Microsoft Drive**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Microsoft Drive.
+- **In Microsoft:** to approve Dust for your whole organization during setup, you also need to be a Microsoft Entra ID admin, with the Privileged Role Administrator or Application Administrator role. Each person who uses Microsoft Drive through an agent needs their own Microsoft 365 account.
+
+## Connect Microsoft Drive
 
 <Info>
-  **This tool uses personal credentials.** This tool interacts with
-  Sharepoint/OneDrive using the user's account: it adapts to each user.
+Only workspace admins can add Microsoft Drive.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Microsoft Drive**.
+  </Step>
+  <Step title="Choose the permissions">
+    Optional: click **Customize scopes** to turn off the optional permissions you don't want agents to use. See the permissions below.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Click **Setup connection** and sign in with your Microsoft account. On the first connection, check **Consent on behalf of your organization**, then accept.
+  </Step>
+</Steps>
 
-Go to **Spaces > Tools** in your Dust workspace, click `Add tools`, and select Microsoft Drive.
+Each person then connects their own Microsoft account the first time an agent uses Microsoft Drive, by clicking **Connect** in the conversation. Agents only see what that person can see. The admin's Microsoft account is only used for the setup.
 
-You will then be redirected to an oAuth flow to connect an admin Microsoft Account. This account will only be used during the setup and users won't be able to query Sharepoint/OneDrive from this account.
+## Add Microsoft Drive to an agent
 
-By default this tool is added to the Company data Space, so accessible in all the workspace.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Microsoft Drive**. It needs no configuration.
+  </Step>
+  <Step title="Say which files to work with">
+    In the instructions, name the sites, folders, or files the agent should use, and when it may upload or edit files.
+  </Step>
+</Steps>
 
-## Usage
+By default, tools that read files and copying a file run without asking (**Never ask**), creating folders and renaming are at **Low**, and uploading a file or editing a Word document is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Microsoft Drive** > **Tools & stakes**:
 
-Once the tool has been configured by the admin as described before, it can be selected on any agent in the Agent Builder.
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-1. Under **Spaces → Tools**, select **Add tools**
-2. Select **Microsoft Drive** from the available tools
-3. When users use an agent with the Microsoft Drive tool for the first time, they will get a notification to click on the `Connect` button to connect their own Microsoft credentials. This ensures that agents only have access to the files users can personally access.
+## Example instructions
 
-## Available Tools
+```text
+When I ask a question about our HR policies, search the "HR" SharePoint site and answer with links to the documents you used. Never upload or edit files.
+```
 
-| Tool                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search In Files      | Search in files content in Microsoft OneDrive and SharePoint and returns the most relevant pieces of content.                                                                                                                                                                                                                                                                                                                             |
-| Search Drive Items   | Search OneDrive and SharePoint content using Microsoft Graph Search API to find relevant files and documents. This tool returns the results in relevance order.                                                                                                                                                                                                                                                                           |
-| Get File Content     | Retrieve the content of files from SharePoint/OneDrive (Powerpoint, Word, Excel, etc.). Supported mimeTypes: application/pdf, application/msword, application/vnd.ms-powerpoint, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, text/\* |
-| Update Word Document | Update an existing Word document on OneDrive/SharePoint by providing a new document.xml content. Uses driveId if provided, otherwise falls back to siteId.                                                                                                                                                                                                                                                                                |
-| Upload File          | Upload a file from Dust conversation to SharePoint or OneDrive. Supports files up to 250MB using the simple upload API. Automatically creates folders if they don't exist.                                                                                                                                                                                                                                                                |
-| List Drive Items     | Browse the files and folders of a OneDrive or SharePoint drive, a SharePoint site, or a specific folder. |
-| Get Item From URL    | Resolve a OneDrive or SharePoint link (file, folder, or sharing link) to the item it points to. |
-| Create Folder        | Create a folder in OneDrive or SharePoint, under a parent folder or at the root of the drive. |
-| Rename Drive Item    | Rename a file or folder in OneDrive or SharePoint. |
-| Copy File            | Copy a file or folder to a new location in OneDrive or SharePoint. |
+## Microsoft Drive permissions
 
-## Limitations
+When someone connects Microsoft Drive, Dust asks Microsoft for the delegated permissions below. A person can never do more through Dust than they can in Microsoft 365 directly. You can turn off the optional ones with **Customize scopes** during setup.
 
-- The tool does not return content for all file types. Please see the list above for the available file types. For example, OneNote is not supported.
+| Permission | What it's for | Required |
+| :--- | :--- | :--- |
+| `Files.Read.All` | Find and read files in OneDrive and SharePoint. | Yes |
+| `Files.ReadWrite.All` | Upload, copy, rename, and edit files, and create folders. | No |
+| `Sites.Read.All` | Search inside files across SharePoint sites. | No |
+| `ExternalItem.Read.All` | Search external items indexed in Microsoft 365. | No |
+| `SensitivityLabel.Read` | Read Microsoft Purview sensitivity labels. | No |
+| `User.Read` | Read the profile of the signed-in person. | Yes |
+| `offline_access` | Keep access without signing in again. | Yes |
 
-## Permissions needed
+## Limits
 
-If your users struggle with approval requirements, you can go in the Azure Admin portal and grant permissions at admin level.
+- **Search inside files:** needs a Microsoft 365 Copilot license for the connected person, because it uses Microsoft's Copilot search. The other tools work without it.
+- **Your tenant only:** agents work with your own Microsoft 365 organization. Guest access to another organization's SharePoint isn't supported.
+- **File types:** agents read PDF, Word (.doc and .docx), PowerPoint (.ppt and .pptx), Excel (.xls and .xlsx), and text files. Other types, like OneNote, aren't supported.
+- **File size:** agents can't read files over 64 MB, or upload files over 250 MB.
+- **Editing:** agents can only edit Word documents. To edit Excel workbooks, use the [Microsoft Excel tool](/docs/user-documentation/agents/tools/microsoft-excel).
 
-For that go to the Azure Admin Portal, then **Enterprise applications** (you can follow this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview) instead), then **Dust - Tools**, then **Permissions** and click the **Grant admin consent** blue button.
+## Troubleshooting
 
-**Still not working?**
+| Error or symptom | What to do |
+| :--- | :--- |
+| `Authorization Failed - User does not have valid license` | Search inside files needs a Microsoft 365 Copilot license. Add the license, or turn off **Search In Files** in **Spaces** > **Tools** > **Microsoft Drive** > **Tools & stakes**: agents then find files by name and read them. |
+| People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
 
-Try this other process:
+## Related
 
-1. Go to this [link](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests)
-2. Click on "All (preview)"
-3. Click on the "Dust - Tools" app
-4. Click "Review permissions and consent" (or equivalent in your language) in the right panel
+<CardGroup cols={2}>
+  <Card title="Managing Microsoft tools" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    How the Dust - Tools app works in Microsoft Entra ID.
+  </Card>
+  <Card title="Microsoft connection" href="/docs/user-documentation/admins/connections-management/microsoft">
+    Sync SharePoint and OneDrive content so agents can search it as knowledge.
+  </Card>
+  <Card title="Microsoft Excel" href="/docs/user-documentation/agents/tools/microsoft-excel">
+    Let your agents read and write Excel worksheets.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
