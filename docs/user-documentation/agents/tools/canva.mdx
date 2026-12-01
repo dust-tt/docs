@@ -1,65 +1,69 @@
 ---
 title: "Canva"
+description: "Let your agents create, find, export, and organize Canva designs."
 ---
 
+With the Canva tool, your agents can create designs with Canva AI, find and read existing designs, export them, organize folders, and reply to comments. Canva builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
 
-## Overview
+## What your agent can do in Canva
 
-Tools to create, search, edit, and export Canva designs via the official Canva MCP (AI Connector).
+Canva maintains the list of actions, and it can change at any time. See [Canva's MCP server documentation](https://www.canva.dev/docs/connect/canva-mcp-server-setup/) for the current list. The tools listed in **Spaces** > **Tools** > **Canva** are the ones your agents can use.
 
-Canva's MCP integration lets agents create new designs with Canva AI, autofill brand templates, find existing designs, and export designs as PDFs, images, or video, all without leaving the conversation. The connector is built on the Model Context Protocol (MCP) and aligns with Canva's Connect API endpoints. Over time, it will support the full suite of Connect API functionality.
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Canva.
+- **In Canva:** a Canva admin must allow the AI Connector in **Controls and Permissions**. Some actions, like template autofill, depend on your Canva plan.
+
+## Connect Canva
 
 <Info>
-  When enabled by your Canva admin, the AI Connector can access design metadata
-  and folders, create and edit designs, and use template autofill (if available
-  in your plan).
+Only workspace admins can connect Canva.
 </Info>
 
-## Connection Setup (Admin)
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Canva">
+    Select **Canva**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Canva and allow the AI Connector to access your account.
+  </Step>
+</Steps>
 
-Set up Canva as a Remote MCP Server in Dust.
+## Add Canva to an agent
 
-1. In Dust, go to **Spaces** > **Tools** and click **Add tools**.
-2. Choose Add Remote MCP Server.
-3. Select Canva from the dropdown
-4. Complete the OAuth authorization flow in your browser to allow the Canva AI Connector to access your Canva account.
-5. (Optional) Choose between Personal or Workspace credentials based on your policy. Dust supports both for Remote MCP servers that implement OAuth.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Canva**.
+  </Step>
+  <Step title="Say what to create">
+    In the instructions, describe the formats, brand templates, and folders the agent should use, and when it may export or move designs.
+  </Step>
+</Steps>
 
-Once connected, the toolset will be available to add to agents in spaces you grant access to.
+By default, tools that read data run without asking (**Never ask**). Tools that create, export, import, comment on, or move designs ask for a confirmation users can turn off (**Low**). Admins can change the level of each tool in **Spaces** > **Tools** > **Canva** > **Tools & stakes**:
 
-## Adding Tools to Agents
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-- Admins can make the Canva toolset available to specific spaces or organization-wide.
-- Builders can then add the toolset to an agent from the Agent Builder.
+Tools that Canva adds later start at **High** until an admin changes them.
 
-## Available Tools
+## Related
 
-The Canva MCP exposes the following capabilities in supported AI assistants. Functionality maps to Canva's Connect API and may evolve.
-
-- Generate design: Create new visuals from a prompt (documents, presentations, social posts, video intros, etc.).
-- Search designs: Find designs by title, content, or metadata.
-- Search designs with ID: Retrieve details and shareable links by design ID.
-- Get a design: Fetch full text and image content of a design (by ID).
-- Resize a design: Convert to preset or custom dimensions (e.g., A4, 16:9, 1080×1920).
-- View the pages of a design: List pages/slides and thumbnails for multi‑page designs.
-- Import a design from URL: Import PDFs, PowerPoints, Docs, etc., as editable Canva designs.
-- Export a design: Export as PDF, PNG/JPG, MP4, PPTX, etc.
-- Create a folder: Create folders at root or nested under existing folders.
-- Move item to a folder: Move designs or folders.
-- List folder items: List contents of a folder with filters.
-- View and reply to comments: Retrieve and respond to design comments; filter unresolved, by page, etc.
-- Search brand templates: Discover available brand templates.
-- Autofill a templated design: Fill brand templates at scale with datasets (CSV, inventory, etc.).
-- See brand template dataset: View the data schema/fields required for a brand template.
-
-## Security, Permissions, and Admin Controls
-
-- In Canva, the AI Connector is a third‑party integration that admins can enable/disable under Controls and Permissions. When enabled, it can access design metadata, create/edit designs, and use autofill features (if included in your plan).
-- The connector uses the same endpoints as the Canva Connect API and is being expanded to cover the full feature set over time.
-- In Dust, you can manage access using space‑based restrictions under a tool's Sharing tab.
-- Stake levels: For actions that create or modify Canva content (e.g., Generate design, Resize, Autofill), set High stake so users approve calls. For read‑only actions (e.g., Search designs, Get a design), Low stake is typically appropriate.
-
-## Troubleshooting
-
-- If authentication fails or the connector isn't visible, re‑run the OAuth flow and confirm the tool is shared with the target space(s).
-- Feature availability depends on your Canva plan; some capabilities (e.g., template autofill) may require specific entitlements.
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
