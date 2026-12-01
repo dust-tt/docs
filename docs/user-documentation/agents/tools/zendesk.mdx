@@ -38,7 +38,7 @@ Only workspace admins can add Zendesk.
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
   </Step>
   <Step title="Enter your Zendesk subdomain">
-    Enter the part of your Zendesk address before `.zendesk.com`.
+    In **Zendesk account subdomain**, enter the first part of your Zendesk address, before `.zendesk.com`.
   </Step>
   <Step title="Sign in to Zendesk">
     Click **Setup connection**, sign in with your Zendesk account, and approve the permissions Dust asks for.
@@ -75,6 +75,19 @@ By default, tools that read tickets run without asking (**Never ask**), drafting
 ```text
 When I share a ticket ID, read the ticket and its comments, search for similar solved tickets, and draft a reply as a private comment. Never post a public reply.
 ```
+
+## Zendesk permissions
+
+When someone connects Zendesk, Dust asks Zendesk for the permissions (OAuth scopes) below.
+
+| Scope | What it's for |
+| :--- | :--- |
+| `read` | Search and read tickets and ticket fields. |
+| `write` | Add comments, post replies, and update tags. |
+
+## Limits
+
+- **IDs, not names:** agents see the requester, assignee, group, and organization of a ticket as numeric IDs, not as names.
 
 ## Related
 
