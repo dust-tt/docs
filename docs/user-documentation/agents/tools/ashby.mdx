@@ -1,54 +1,88 @@
 ---
 title: "Ashby"
+description: "Let your agents search Ashby candidates, read interview feedback, notes, and hire data, export reports, and update job postings."
 ---
 
+With the Ashby tool, your agents can search candidates, read interview feedback, notes, and hire data, list openings and job postings, export report data, add notes to candidates, and update job postings. An admin adds Ashby once with an API key, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Ashby
 
-The Ashby MCP lets agents interact with your Ashby ATS workspace. It provides the ability to search for candidates and applications, retrieve job listings, look up users, create candidate notes, and submit referrals. All without leaving your Dust conversation.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search candidates | Finds candidates by name or email. | No |
+| Read candidate details | Reads the interview feedback and the notes on a candidate's profile. | No |
+| Read hire data | Reads the details of a hired candidate, including their offer fields. | No |
+| List jobs | Lists openings with their state, and published job postings with their title, department, team, and location. | No |
+| Export reports | Gets the data of an Ashby report and saves it as a CSV file in the conversation. | No |
+| Add candidate notes | Adds a note to a candidate's profile. | Yes |
+| Update job postings | Changes the title, description, or workplace type of a job posting. | Yes |
 
-## Connection Setup (Admin)
+The list in Dust is the source of truth, and it can change before this page does. To see every Ashby tool, go to **Spaces** > **Tools**, select **Ashby**, and open **Tools & stakes**.
 
-1. In Dust, go to **Spaces** > **Tools** and click **Add tools**.
-2. Select **Ashby** from the list of available tools.
-3. Paste your **Ashby API key** into the field provided and save.
+## Before you start
 
-Once connected, the Ashby toolset will be available to add to agents in the spaces you grant access to.
+- **In Dust:** you need to be an admin to add Ashby.
+- **In Ashby:** you need an API key with the permissions below. Create or edit it in **Ashby Admin** > **API Keys**. See the [Ashby authentication documentation](https://developers.ashbyhq.com/reference/authentication).
 
-## Authentication
+| Permission area | Access | Needed for |
+| :--- | :--- | :--- |
+| Candidates | Read and write | Searching candidates, reading feedback, notes, and hire data, and adding notes |
+| Jobs | Read and write | Listing openings and job postings, updating job postings, and reading hire data |
+| Offers | Read | Reading hire data |
+| Reports | Read | Exporting report data |
 
-Ashby uses **HTTP Basic Auth**. The API key is passed as the Basic Auth username, with an empty password. Dust handles this automatically once you provide the API key.
+Turn on **Allow access to confidential jobs and projects** if agents need confidential job postings, and **Allow access to non-offer private fields** if they need private candidate fields.
 
-See the official [Ashby Authentication documentation](https://developers.ashbyhq.com/reference/authentication) for details.
+## Connect Ashby
 
-## Required API Key Permissions
+<Info>
+Only workspace admins can add Ashby.
+</Info>
 
-In **Ashby Admin** > **API Keys**, create or edit your API key and grant at minimum the following permissions:
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Ashby**.
+  </Step>
+  <Step title="Paste your API key">
+    Paste your Ashby API key and save.
+  </Step>
+</Steps>
 
-| Permission area | Access level | Required for                                                                                                                      |
-| :-------------- | :----------- | :-------------------------------------------------------------------------------------------------------------------------------- |
-| Candidates      | Read + Write | Search candidates, get interview feedback, get candidate notes, create candidate notes, get hire data |
-| Jobs            | Read + Write | List openings, list job postings, update job postings, get hire data |
-| Offers          | Read         | Get hire data |
-| Reports         | Read         | Get report data |
+Every agent then uses this key, for everyone who uses Ashby through an agent. Agents can see and do what the key allows.
 
-**Optional toggles**, to enable when your workspace data requires them:
+## Add Ashby to an agent
 
-- **Allow access to confidential jobs and projects**: needed if agents must read confidential job postings.
-- **Allow access to non-offer private fields**: needed if agents must read private candidate fields.
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Ashby**. It needs no configuration.
+  </Step>
+  <Step title="Say what the agent works on">
+    In the instructions, say which roles or candidates the agent should look at, and when it may add notes or change job postings.
+  </Step>
+</Steps>
 
-For the full table of permissions and scopes, see the [Ashby Authentication documentation](https://developers.ashbyhq.com/reference/authentication).
+By default, tools that read data run without asking (**Never ask**), and adding a note or updating a job posting is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Ashby** > **Tools & stakes**:
 
-## Available Tools
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-| Tool                         | Description                                                             |
-| :--------------------------- | :---------------------------------------------------------------------- |
-| **Search Candidates** | Find candidates by name or email. |
-| **Get Interview Feedback** | Read the interview feedback submitted for a candidate's most recent application. |
-| **Get Candidate Notes** | Read all the notes on a candidate's profile. |
-| **Create Candidate Note** | Add a note to a candidate's profile. Notes support basic HTML formatting. |
-| **Get Hire Data** | Read the data of a hired candidate: candidate details, offer fields, job, and application. |
-| **List Openings** | List openings with their state, linked jobs, hiring team, and custom fields. |
-| **List Job Postings** | List published job postings with their title, department, location, and employment type. |
-| **Update Job Posting** | Change a job posting's title, description, or workplace type. |
-| **Get Report Data** | Get the data of an Ashby report and save it as a CSV file. |
+## Example instructions
+
+```text
+When I share a candidate's name, find them in Ashby, read their interview feedback and notes, and write a summary of the strengths and concerns raised by each interviewer. Never add notes to their profile.
+```
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+  <Card title="Gong" href="/docs/user-documentation/agents/tools/gong">
+    Let your agents read Gong calls and transcripts.
+  </Card>
+</CardGroup>

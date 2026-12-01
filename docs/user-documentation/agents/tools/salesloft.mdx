@@ -1,50 +1,76 @@
 ---
 title: "Salesloft"
+description: "Let your agents read the Salesloft cadence actions that are due, with the person, cadence, and step behind each one."
 ---
 
+With the Salesloft tool, your agents can read your Salesloft cadence actions, with the person, cadence, and step behind each one, to help plan the day's sales work. The tool only reads data. An admin adds Salesloft once with an API key, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Salesloft
 
-The Salesloft MCP lets agents read cadence actions and related context directly from your Salesloft workspace, supporting sales workflow automation. Agents can retrieve the actions and tasks needed for daily cadence execution without switching between tools.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Get actions | Gets the actions owned by the API key's user, with their person, cadence, and step. By default, only actions that are due or overdue. | No |
 
-## Connection Setup (Admin)
+The list in Dust is the source of truth, and it can change before this page does. To see every Salesloft tool, go to **Spaces** > **Tools**, select **Salesloft**, and open **Tools & stakes**.
 
-1. In Dust, go to **Spaces** > **Tools** and click **Add tools**.
-2. Select **Salesloft** from the list of available tools.
-3. Paste your **Salesloft API Key** (Personal Access Token) into the field provided and save.
+## Before you start
 
-Once connected, the Salesloft toolset will be available to add to agents in the spaces you grant access to.
+- **In Dust:** you need to be an admin to add Salesloft.
+- **In Salesloft:** you need a personal API key with the read scopes below. See [Salesloft API key authentication](https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/).
 
-## Authentication
+| Scope | Needed for |
+| :--- | :--- |
+| `cadences:read` | Reading cadence actions |
+| `people:read` | Reading the people behind each action |
+| `team:read` | Reading team and user details |
+| `calls:read` | Reading phone actions |
 
-Salesloft authenticates requests using a Bearer token. Dust passes the API key as:
+## Connect Salesloft
 
+<Info>
+Only workspace admins can add Salesloft.
+</Info>
+
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Salesloft**.
+  </Step>
+  <Step title="Paste your API key">
+    Paste your Salesloft API key and save.
+  </Step>
+</Steps>
+
+Every agent then uses this key, for everyone who uses Salesloft through an agent. Agents see the actions of the user who owns the key.
+
+## Add Salesloft to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Salesloft**. It needs no configuration.
+  </Step>
+  <Step title="Say how to plan the day">
+    In the instructions, say how the agent should sort and present the actions, like by due date or by cadence.
+  </Step>
+</Steps>
+
+All Salesloft tools only read data, so they run without asking (**Never ask**). Admins can change this in **Spaces** > **Tools** > **Salesloft** > **Tools & stakes**.
+
+## Example instructions
+
+```text
+Every morning, get my due and overdue Salesloft actions, group them by cadence, and list the calls first, with the person's name and company.
 ```
-Authorization: Bearer <API_KEY>
-```
 
-See the official [Salesloft API Key Authentication documentation](https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/) for details on creating Personal Access Tokens.
+## Related
 
-## Required API Key Scopes
-
-When creating or editing a Personal Access Token in Salesloft, apply the **least-privilege READ scopes** that match the endpoints used by the server. At minimum:
-
-| Scope           | Required for                                                    |
-| :-------------- | :-------------------------------------------------------------- |
-| `cadences:read` | Listing and retrieving cadence actions via the Actions endpoint |
-| `people:read`   | Reading people/prospect data associated with actions            |
-| `team:read`     | Retrieving team and user context                                |
-| `calls:read`    | Retrieving phone-type actions.                                  |
-
-If your deployment also fetches cadence step details or other related entities, enable any additional required read scopes to match those endpoints.
-
-**References:**
-
-* [Scopes overview](https://developers.salesloft.com/docs/platform/api-basics/scopes/)
-* [List Actions endpoint](https://developers.salesloft.com/docs/api/actions-index/)
-
-## Available Tools
-
-| Tool             | Description                                                                                  |
-| :--------------- | :------------------------------------------------------------------------------------------- |
-| **Get Actions** | Get the actions owned by the connected user, with their person, cadence, and step context. By default, only returns actions that are due or overdue. |
+<CardGroup cols={2}>
+  <Card title="Gong" href="/docs/user-documentation/agents/tools/gong">
+    Let your agents read Gong calls and transcripts.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
