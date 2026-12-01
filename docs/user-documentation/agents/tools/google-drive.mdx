@@ -12,7 +12,7 @@ This tool works on files live, as the connected person. To let agents search the
 | Action | What it does | Changes data |
 | :--- | :--- | :--- |
 | Search files | Lists your shared drives, and finds files and folders by name or content in My Drive, all shared drives, or one drive. | No |
-| Read files | Reads Docs and Slides as text, Sheets as spreadsheets, and other files like PDFs and Office files, page by page. | No |
+| Read files | Reads Docs and Slides as text, Sheets as spreadsheets, and other files like PDFs and Office files, in parts for long files. | No |
 | Read structure | Reads the structure of a Doc or a presentation, and the sheets and cells of a spreadsheet. | No |
 | Read comments and access | Lists the comments and replies on a file, and who has access to it. | No |
 | Create files | Creates Docs, Sheets, Slides, and folders, copies a file, and uploads a file from the conversation to Drive. | Yes |
@@ -48,7 +48,7 @@ Only workspace admins can add Google Drive.
 - **Personal accounts:** each person connects their own Google account the first time an agent uses Google Drive, by clicking **Connect** in the conversation. Agents then see the files that person can see, and changes show under their name in Drive. The admin's Google account is only used for the setup.
 - **Shared account:** every agent uses the Google account of the admin who connected it, for everyone who uses it.
 
-See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) and [Managing Tools](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) for more on tool setup.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
 ## Add Google Drive to an agent
 
@@ -67,7 +67,6 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
 By default, tools that read files run without asking (**Never ask**), and tools that change files are at **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Google Drive** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
-- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
 
@@ -75,9 +74,9 @@ By default, tools that read files run without asking (**Never ask**), and tools 
 The sharing tools change who can access your files. Set them to **High** if a person should approve each change before it happens.
 </Warning>
 
-## Authorize a file before an agent edits it
+## Authorize a file before an agent changes it
 
-Agents can read every file the connected account can see. To edit a file Dust didn't create, Google asks for access to that file once. When an agent first tries to change such a file, the conversation shows **Authorization required**: click **Open file picker** and select the file. The agent then continues.
+Agents can read every file the connected account can see. To edit, comment on, copy, or share a file Dust didn't create, Google asks for access to that file once. When an agent first tries one of these actions on such a file, the conversation shows **Authorization required**: click **Open file picker** and select the file. The agent then continues.
 
 The file picker only works in the Dust web app. In another app, like Slack, click **Open in web app** to authorize the file there.
 
@@ -102,12 +101,14 @@ When someone connects Google Drive, Dust asks Google for the permissions (OAuth 
 - **Exports:** Google can't export Docs, Sheets, or Slides over 10 MB as text. For a large spreadsheet, the agent reads its cells instead.
 - **Long files:** the agent reads up to 32,000 characters at a time, and reads longer files in several steps.
 - **Formatting:** agents can't read the formatting of an existing Doc, like bold, italic, or colors. They can still apply formatting when they edit a Doc.
+- **Comments:** agents read the text of comments, but not the passage each comment is attached to.
 
 ## Troubleshooting
 
 | Error or symptom | What to do |
 | :--- | :--- |
-| An agent asks you to authorize a file | Dust can't edit that file yet. Click **Open file picker** and select the file, in the Dust web app. |
+| An agent asks you to authorize a file | Dust can't change that file yet. Click **Open file picker** and select the file, in the Dust web app. |
+| An agent only finds a few files, or none from shared drives | The broader read permission was left unchecked on Google's consent screen. Reconnect your account: open **Tools** from the user menu, click **…** next to Google Drive, select **Disconnect**, then click **Connect** and check both permissions. |
 | An action fails with an `Insufficient permissions` error | Reconnect your account: open **Tools** from the user menu, click **…** next to Google Drive, select **Disconnect**, then click **Connect**. |
 
 ## Related

@@ -45,7 +45,7 @@ Only workspace admins can add Google Calendar.
 - **Personal accounts:** each person connects their own Google account the first time an agent uses Google Calendar, by clicking **Connect** in the conversation. Agents then see the calendars that person can see, and create events as that person. The admin's Google account is only used for the setup.
 - **Shared account:** every agent uses the Google account of the admin who connected it, for everyone who uses it.
 
-See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) and [Managing Tools](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) for more on tool setup.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
 ## Add Google Calendar to an agent
 
@@ -64,7 +64,7 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
 By default, tools that read calendars run without asking (**Never ask**), and tools that create, update, or delete events are at **Medium**. Admins can change the level of each tool in **Spaces** > **Tools** > **Google Calendar** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
-- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. For events, a saved confirmation applies to the same calendar.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the event tools offer it, and a saved confirmation applies to the same calendar.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
 
@@ -85,7 +85,8 @@ When someone connects Google Calendar, Dust asks Google for the permissions (OAu
 
 ## Limits
 
-- **Time zones of other people:** the agent can only read the time zone of people whose calendar is shared with the connected account.
+- **Availability:** up to 10 participants per check.
+- **Time zones of other people:** up to 50 people per lookup, and only people whose calendar is shared with the connected account.
 
 ## Related
 

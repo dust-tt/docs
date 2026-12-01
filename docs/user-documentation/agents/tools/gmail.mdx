@@ -11,9 +11,11 @@ With the Gmail tool, your agents can search and read your emails, write drafts a
 | :--- | :--- | :--- |
 | Search and read emails | Gets the emails that match a Gmail search, like `from:`, `subject:`, or `is:unread`, and reads full threads. | No |
 | Read attachments | Downloads an attachment from an email and adds it to the conversation. | No |
-| List labels and drafts | Lists your system and custom labels, and your saved drafts. | No |
+| List labels | Lists your system and custom labels. | No |
+| Read drafts | Lists your saved drafts and reads the full recipients, subject, body, and attachments of a draft. | No |
 | Create drafts | Writes a new email or a reply as a draft, with attachments from the conversation or Pod. | Yes |
-| Send emails | Sends an email right away, with attachments from the conversation or Pod. | Yes |
+| Edit drafts | Changes the recipients, subject, body, or attachments of an existing draft. | Yes |
+| Send emails | Sends a new email right away, or sends a saved draft as it is. Emails can carry attachments from the conversation or Pod. | Yes |
 | Organize emails | Adds or removes labels to mark an email read or unread, star it, archive it, or move it back to the inbox. | Yes |
 | Delete drafts | Deletes a draft. | Yes |
 
@@ -45,7 +47,7 @@ Only workspace admins can add Gmail.
 - **Personal accounts:** each person connects their own Gmail account the first time an agent uses Gmail, by clicking **Connect** in the conversation. Agents then read that person's emails and send emails as that person. The admin's Google account is only used for the setup.
 - **Shared account:** every agent uses the Gmail account of the admin who connected it, for everyone who uses it. Pick this only for a mailbox that everyone with access to the agent may read and send from.
 
-See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) and [Managing Tools](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) for more on tool setup.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
 ## Add Gmail to an agent
 
@@ -61,10 +63,10 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
   </Step>
 </Steps>
 
-By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels is at **Low**, creating a draft is at **Medium**, and sending an email or deleting a draft is at **High**. Admins can change the level of each tool, or turn a tool off, in **Spaces** > **Tools** > **Gmail** > **Tools & stakes**:
+By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels is at **Low**, creating or editing a draft is at **Medium**, and sending an email, sending a draft, or deleting a draft is at **High**. Admins can change the level of each tool, or turn a tool off, in **Spaces** > **Tools** > **Gmail** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
-- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. For drafts, a saved confirmation applies to the same recipients.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the draft tools offer it: a saved confirmation applies to the same recipients for a new draft, and to the same draft for an edit.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
 
@@ -104,6 +106,7 @@ When someone connects Gmail, Dust asks Google for the permissions (OAuth scopes)
 | :--- | :--- |
 | Agents can draft emails but never send them | An admin may have turned off the send tool. Go to **Spaces** > **Tools** > **Gmail** > **Tools & stakes** and check that it's turned on. |
 | An email fails to send from another address | The address must be a "Send mail as" alias in the Gmail settings of the person sending. Add it in Gmail, then try again. |
+| Changing labels fails on an older Gmail setup, even after clicking **Refresh** | **Refresh** keeps the permissions Google granted at first, and older setups don't have `gmail.modify`. To load the new permissions, an admin clicks **Deactivate**, then reconnects Gmail, in **Spaces** > **Tools** > **Gmail**. Everyone is then signed out of Gmail, and each person clicks **Connect** again the next time an agent uses it. Gmail stays on the agents. |
 
 ## Related
 
