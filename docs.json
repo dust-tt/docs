@@ -143,7 +143,8 @@
           "docs/user-documentation/agents/structured-output-format",
           "docs/user-documentation/agents/steering-conversations",
           "docs/user-documentation/agents/branch-a-conversation",
-          "docs/user-documentation/agents/context-compaction"
+          "docs/user-documentation/agents/context-compaction",
+          "docs/user-documentation/agents/tools/jit-tools"
         ]
       },
       {
@@ -203,7 +204,6 @@
             "group": "Tools",
             "root": "docs/user-documentation/agents/tools/index",
             "pages": [
-              "docs/user-documentation/agents/tools/jit-tools",
               {
                 "group": "Default tools",
                 "pages": [
