@@ -1,0 +1,79 @@
+---
+title: "Figma"
+description: "Let your agents read Figma designs, variables, and components, search design systems, and create or edit Design and FigJam files."
+---
+
+With the Figma tool, your agents can read design context, variables, components, and screenshots, search your design systems, and create or edit Design and FigJam files. Figma builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+<Info>
+Figma is available on credit-priced plans.
+</Info>
+
+## What your agent can do in Figma
+
+Figma maintains the list of actions, and it can change at any time. See [Figma's MCP server documentation](https://developers.figma.com/docs/figma-mcp-server/) for the current list. The tools listed in **Spaces** > **Tools** > **Figma** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Figma, and your workspace must be on a credit-priced plan.
+- **In Figma:** the agent can only reach the files and libraries that the connected Figma account can already see.
+
+## Connect Figma
+
+<Info>
+Only workspace admins can connect Figma.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Figma">
+    Select **Figma**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to Figma and allow access.
+  </Step>
+</Steps>
+
+## Add Figma to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Figma**.
+  </Step>
+  <Step title="Say what to work on">
+    In the instructions, name the files or design systems the agent should use, and when it may create or edit files.
+  </Step>
+</Steps>
+
+By default, tools that read Figma run without asking (**Never ask**). Tools that create something new, like `create_new_file`, `generate_figma_design`, or `generate_diagram`, ask with a confirmation users can turn off (**Low**). Tools that change existing files, like `use_figma`, ask for approval every time (**High**). So do `generate_image`, `weave_run_tool`, and `weave_run_model`, since they spend your Figma or Weave credits. Admins can change the level of each tool in **Spaces** > **Tools** > **Figma** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Figma adds later start at **High** until an admin changes them.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| --- | --- |
+| Figma doesn't appear in **Spaces** > **Tools** > **Add tools** | Figma is only available on credit-priced plans. Workspaces on legacy plans don't see it in **Add tools**. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
