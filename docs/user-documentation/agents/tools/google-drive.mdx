@@ -1,82 +1,128 @@
 ---
 title: "Google Drive"
+description: "Let your agents search and read Google Drive files, and create or edit Docs, Sheets, and Slides."
 ---
 
+With the Google Drive tool, your agents can search and read your Drive files, create and edit Docs, Sheets, and Slides, comment on files, and share them. An admin adds Google Drive once, then people can add it to their agents.
 
-## Overview
+This tool works on files live, as the connected person. To let agents search the content of your Drive as knowledge, use the [Google Drive connection](/docs/user-documentation/admins/connections-management/google-drive) instead.
 
-Search, read, create, clone, edit and comment on files in Google Drive (Docs, Sheets, Presentations).
+## What your agent can do in Google Drive
+
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Search files | Lists your shared drives, and finds files and folders by name or content in My Drive, all shared drives, or one drive. | No |
+| Read files | Reads Docs and Slides as text, Sheets as spreadsheets, and other files like PDFs and Office files, page by page. | No |
+| Read structure | Reads the structure of a Doc or a presentation, and the sheets and cells of a spreadsheet. | No |
+| Read comments and access | Lists the comments and replies on a file, and who has access to it. | No |
+| Create files | Creates Docs, Sheets, Slides, and folders, copies a file, and uploads a file from the conversation to Drive. | Yes |
+| Edit files | Edits text, tables, headers, and formatting in Docs, writes and formats cells in Sheets, and updates slides and speaker notes in Slides. | Yes |
+| Comment | Adds comments to a file and replies to them. | Yes |
+| Share files | Shares a file with a person or a Google Workspace domain, changes a person's access, or removes it. | Yes |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Google Drive tool, go to **Spaces** > **Tools**, select **Google Drive**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Google Drive.
+- **In Google:** with **Personal accounts**, each person who uses Google Drive through an agent needs their own Google account.
+
+## Connect Google Drive
 
 <Info>
-  **This tool uses personal credentials.** This tool interacts with Google Drive
-  using the user's account: it adapts to each user.
+Only workspace admins can add Google Drive.
 </Info>
 
-## Admin: Setup in Dust
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Google Drive**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Sign in to Google">
+    Click **Setup connection**, sign in with your Google account, and approve the permissions Dust asks for.
+  </Step>
+</Steps>
 
-Go to **Spaces > Tools** in your Dust workspace, click `Add tools`, and select Google Drive. Fill in your Client ID & Secret.
+- **Personal accounts:** each person connects their own Google account the first time an agent uses Google Drive, by clicking **Connect** in the conversation. Agents then see the files that person can see, and changes show under their name in Drive. The admin's Google account is only used for the setup.
+- **Shared account:** every agent uses the Google account of the admin who connected it, for everyone who uses it.
 
-You will then be redirected to an oAuth flow to connect an admin Google Drive Account. This account only be used during the set up and users won't be able to query Google Drive from this account.
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) and [Managing Tools](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) for more on tool setup.
 
-By default this tool is added to the Company data Space, so accessible in all the workspace.
+## Add Google Drive to an agent
 
-## Usage
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Google Drive**. It needs no configuration.
+  </Step>
+  <Step title="Say which files to work with">
+    In the instructions, name the folders or files the agent should use, and when it should create or edit them.
+  </Step>
+</Steps>
 
-Once the tool has been configured by the admin as described before, it can be selected on any agent: in the Agent Builder, simply click on `Add capabilities` and select Google Drive.
+By default, tools that read files run without asking (**Never ask**), and tools that change files are at **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Google Drive** > **Tools & stakes**:
 
-When users use an agent with the Google Drive tool for the first time, they will get a notification to click on the `Connect` button to connect their own Google Drive credentials.
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-<Note>If you see an "Insufficient permissions" error when using write actions, open **Tools** from your user menu, click **…** next to Google Drive, select **Disconnect**, then click **Connect** to grant write access.</Note>
+<Warning>
+The sharing tools change who can access your files. Set them to **High** if a person should approve each change before it happens.
+</Warning>
 
-## Available Tools
+## Authorize a file before an agent edits it
 
-### Reading and search
+Agents can read every file the connected account can see. To edit a file Dust didn't create, Google asks for access to that file once. When an agent first tries to change such a file, the conversation shows **Authorization required**: click **Open file picker** and select the file. The agent then continues.
 
-| Tool                                | Description                                                                                                                                                                                                                                                           |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| List Drives                         | List all shared drives accessible by the user.                                                                                                                                                                                                                        |
-| Search Files                        | Search for files in Google Drive. Can search in personal drive, all shared drives, or a specific drive.                                                                                                                                                               |
-| Get File Content                    | Get the content of a Google Drive file as plain text with offset-based pagination. Supported mimeTypes: application/vnd.google-apps.document, application/vnd.google-apps.presentation, application/vnd.google-apps.spreadsheet, text/plain, text/markdown, text/csv. |
-| Get Document Structure (Docs)       | Get the full structure of a Google Docs document (text, headers, footers, tables, indices). Use this when you need indices for updates or are working with tables. Text formatting (bold, italic, colors) isn't returned.                                            |
-| Get Presentation Structure (Slides) | Get the full structure of a Google Slides presentation (slides, elements, text content, object IDs). Use this when you need object IDs for updates.                                                                                                                   |
-| Get Spreadsheet                     | Get metadata/properties of a Google Sheets spreadsheet (sheet names, IDs, row/column counts).                                                                                                                                                                         |
-| Get Worksheet                       | Get cell values from a specific range in a Google Sheets spreadsheet.                                                                                                                                                                                                 |
-| List Comments                       | List comments on a Google Drive file (Doc, Sheet, or Presentation).                                                                                                                                                                                                   |
+The file picker only works in the Dust web app. In another app, like Slack, click **Open in web app** to authorize the file there.
 
-### Create and copy
+## Example instructions
 
-| Tool                         | Description                                                                              |
-| ---------------------------- | ---------------------------------------------------------------------------------------- |
-| Create Document (Docs)       | Create a new Google Docs document in the user's Drive.                                   |
-| Create Spreadsheet (Sheets)  | Create a new Google Sheets spreadsheet in the user's Drive.                              |
-| Create Presentation (Slides) | Create a new Google Slides presentation in the user's Drive.                             |
-| Copy File                    | Copy an existing Drive file (Doc, Sheet, or Presentation) to the same or another folder. |
-| Create Comment               | Add a comment to a Google Drive file (Doc, Sheet, or Presentation).                      |
-| Create Reply                 | Reply to an existing comment on a Google Drive file.                                     |
-| Create Folder                | Create a folder, optionally inside a parent folder.                                      |
-| Upload File                  | Upload a file from the Dust conversation to Google Drive, optionally into a folder.      |
+```text
+Every Monday, read the "Weekly metrics" spreadsheet in the Sales folder, then create a Google Doc in the same folder that sums up what changed since last week. Never share the doc with anyone.
+```
 
-### Edit and update
+## Google Drive permissions
 
-| Tool                           | Description                                                                                                                                                                                                |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Update Document (Docs)         | Update an existing Google Docs document (insert/delete text, work with tables, apply formatting). Tip: Call Get Document Structure first to get indices and endIndex.                                      |
-| Append to Spreadsheet (Sheets) | Append rows of data to a Google Sheets spreadsheet.                                                                                                                                                        |
-| Update Spreadsheet (Sheets)    | Batch update a Google Sheets spreadsheet (insert/delete/move rows/columns, merge cells, formatting, sorting, validation, filters, find/replace, etc.). Tip: Call Get Worksheet first to understand layout. |
-| Update Presentation (Slides)   | Batch update an existing Google Slides presentation (create slides, insert/delete objects, replace text, update styles, tables, etc.). Tip: Call Get Presentation Structure first to get object IDs.       |
+When someone connects Google Drive, Dust asks Google for the permissions (OAuth scopes) below.
 
-### Sharing
+| Scope | What Google allows |
+| :--- | :--- |
+| `https://www.googleapis.com/auth/drive.readonly` | See and download all the files the account can access. |
+| `https://www.googleapis.com/auth/drive.file` | Create files, and edit the files Dust created or that someone selected in the file picker. |
 
-| Tool                   | Description                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| List File Permissions  | List who has access to a file and their role. Requires sharing access to the file.                          |
-| Share File             | Share a file with a person by email, or with everyone in a Google Workspace domain.                          |
-| Update File Permission | Change the role of an existing permission on a file. To give access to someone new, use Share File instead. |
-| Revoke File Sharing    | Remove a user's or a domain's access to a file.                                                              |
+## Limits
 
-## Limitations
+- **File size:** agents can't read files over 64 MB.
+- **Exports:** Google can't export Docs, Sheets, or Slides over 10 MB as text. For a large spreadsheet, the agent reads its cells instead.
+- **Long files:** the agent reads up to 32,000 characters at a time, and reads longer files in several steps.
+- **Formatting:** agents can't read the formatting of an existing Doc, like bold, italic, or colors. They can still apply formatting when they edit a Doc.
 
-- The tool does not perform semantic search on your document content. If your use case requires searching through your Google Drives based on the context of your message, it is strongly recommended to use the [Google Drive Connection](/docs/user-documentation/admins/connections-management/google-drive) with our [RAG capability](/docs/user-documentation/agents/knowledge/search-data-sources).
-- Maximum original file size supported: 64 MB.
-- The Get File Content tool returns up to 32,000 characters per call; use offset and limit to paginate larger files.
-- Agents can't read the formatting of an existing Google Doc (bold, italic, colors, styles). Reading tools return text and structure only. Agents can still apply formatting when they write with Update Document.
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| An agent asks you to authorize a file | Dust can't edit that file yet. Click **Open file picker** and select the file, in the Dust web app. |
+| An action fails with an `Insufficient permissions` error | Reconnect your account: open **Tools** from the user menu, click **…** next to Google Drive, select **Disconnect**, then click **Connect**. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Google Drive connection" href="/docs/user-documentation/admins/connections-management/google-drive">
+    Sync Drive content so agents can search it as knowledge.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Gmail" href="/docs/user-documentation/agents/tools/gmail">
+    Let your agents read emails, write drafts, and send emails.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
