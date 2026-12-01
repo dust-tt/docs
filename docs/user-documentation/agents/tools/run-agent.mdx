@@ -1,32 +1,78 @@
 ---
 title: "Run agent"
+description: "Let one agent call another agent to handle part of a task, in the background or by handing over the conversation."
 ---
 
+Run agent lets an agent call another agent, the sub-agent, to handle part of a task. Use it to split work between specialized agents, like a coordinator that asks a research agent for facts before it writes the answer.
 
-The `run_agent` tool enables your agents to run other agent as a tool. Two modes of executions are available:
+## What your agent can do with Run agent
 
-### Default: Agent runs in background
+When you add Run agent, you pick the sub-agent and how it works with the main agent.
 
-The selected agent runs in a separate conversation and returns its output to the main agent, which then continues processing. This is particularly useful to:
+| Mode | What happens |
+| --- | --- |
+| **Agent runs in the background** | The default. The main agent sends a request to the sub-agent, waits for its answer, and uses it in its own reply. The sub-agent works in a separate conversation with a fresh context, which helps on long tasks, and the main agent can share files from the conversation with it. |
+| **Agent responds in conversation** | The main agent hands the conversation over to the sub-agent, which replies directly in the conversation. The main agent stops there and doesn't come back to the rest of the request, so use **Agent runs in the background** when it needs to keep working after the sub-agent answers. |
 
-* **Share behaviors across agents**: Factor specialized capabilities into dedicated custom agents that can be reused by multiple higher-level agents. This creates a modular architecture where lower-level agents handle specific tasks, improving maintainability and consistency.
-* **Delegate in long-running loops**: When an agent needs to perform complex, multi-step tasks, delegating subtasks to sub-agents in separate conversations prevents context exhaustion. Each sub-agent operates with a fresh context window, enabling longer and more complex agentic workflows.
+The list in Dust is the source of truth: it can change before this page does.
 
+To see what the sub-agent did, open the tool's details in the conversation: they show the request, the answer, and a link to the sub-agent's conversation.
 
-### New: agent responds in the conversation
+## Add Run agent to an agent
 
-The selected agent takes over and responds directly to the user instead of the main agent. This is a complete handoff. Useful to:
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add Run agent">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Run agent**.
+  </Step>
+  <Step title="Pick the sub-agent and the mode">
+    Select the agent to call, then choose **Agent runs in the background** or **Agent responds in conversation**.
+  </Step>
+  <Step title="Say when to call it">
+    In the instructions, say when to call the sub-agent and what to send it.
+  </Step>
+</Steps>
 
-* **Route to specialized agents**: Direct users to the most appropriate agent based on their request type, domain, or required expertise.
-* **Use specialized tools or knowledge**: Hand off to an agent with access to specific toolsets, data sources, or domain expertise that the main agent doesn't have, ensuring the user gets a direct response from the most capable agent.
+To let an agent call several sub-agents, add Run agent once for each of them.
 
+Run agent is set to **Never ask** by default: the main agent calls the sub-agent without asking for approval. Run agent isn't listed in **Spaces** > **Tools**, so admins can't change this level.
 
-The tool is configured as a regular tool in the agent builder and consists in selecting the agent to call.
+## Example instructions
 
+```text
+For any pricing question, send the customer's plan and question to @pricing-expert, then use its answer in your reply.
+```
 
-You can provide context in the agent instructions about when to call the agent and what information to provide when doing so.
+```text
+When I ask for a market analysis, first ask @research-agent for the latest facts, then write the analysis from its answer.
+```
 
-When your agent calls another agent you will be able to access the query and response (as well as agent thoughts) in the action detail panel. A link is also present to introspect the sub-conversation created and the actions taken by the sub-agent there.
+## Limits
 
+- **Depth:** a sub-agent can call its own sub-agents, up to 3 levels of sub-agents below the main agent.
+- **Credits:** each call costs 1 credit, and the sub-agent's own work uses credits too, like any agent. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
 
-We enforce a maximum recursion depth of 4 for calling sub-agents. Beyond this depth the action will return an error to the agent attempting it.
+## Troubleshooting
+
+| Error or symptom | What to do |
+| --- | --- |
+| The main agent stops after the sub-agent answers | The tool uses **Agent responds in conversation**, which hands the conversation over to the sub-agent. Switch it to **Agent runs in the background**. |
+| The agent says the sub-agent isn't available | The person using the main agent can't use the sub-agent, or can't access one of its Spaces. Ask an admin to give them access to the sub-agent and its Spaces, or pick another sub-agent. |
+| The agent says the sub-agent is archived | Open the main agent in the Agent Builder and pick another sub-agent. |
+| Saving an agent fails after you edit it | Check whether the agent has an older Run agent tool with no sub-agent selected. Remove it, or pick a sub-agent. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Default tools" href="/docs/user-documentation/agents/tools/default-tools">
+    Tools built into every workspace, with no setup.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How tools and models use credits.
+  </Card>
+</CardGroup>

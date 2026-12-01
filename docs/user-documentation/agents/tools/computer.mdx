@@ -1,19 +1,17 @@
 ---
 title: "Computer"
+description: "Give your agents a safe, temporary workspace to run code, process files, and return finished files like spreadsheets, decks, and PDFs."
 ---
 
+Computer gives an agent a safe, temporary workspace where it can run code, inspect and create files, process data, and return finished files to the conversation. Every agent can use it automatically, and Dust often uses it behind the scenes when you work with files.
 
-Computer is a base capability of Dust agents. It gives an agent a safe, temporary workspace where it can run code, inspect files, create new files, process data, and return finished artifacts to the conversation.
+## When Computer helps
 
-You do not need to ask for Computer explicitly. When you work with files, Dust will often use Computer behind the scenes because it is the preferred way for agents to process files.
-
-Computer is useful when the final output is a real file, such as a cleaned spreadsheet or a generated slide deck. It is also useful when the final output is text, but that text needs to be computed deterministically, for example a calculation, a mathematical result, or an analysis computed from an Excel file.
+Computer is useful when the final output is a real file, such as a cleaned spreadsheet or a generated slide deck. It also helps when the answer is text that must be computed exactly, like a calculation or an analysis of an Excel file.
 
 <Info>
 Think of Computer as a controlled workbench for your agent. The agent can open files with software, transform them with code, and bring the finished result back into the conversation.
 </Info>
-
-## When Computer helps
 
 Computer is a good fit when you want an agent to:
 
@@ -204,3 +202,17 @@ Computer can handle a wide range of tasks, but it is still worth reviewing gener
 * Do not use configuration variables for credentials. Use HTTPS secrets.
 * If a request is blocked, check whether the domain needs to be allowed.
 * If a request reaches the external service but returns an authorization error, the issue is usually credentials or permissions, not domain access.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Computer admin setup" href="/docs/user-documentation/admins/tools-management/computer-admin-setup">
+    Set network access and environment variables for Computer.
+  </Card>
+  <Card title="Default tools" href="/docs/user-documentation/agents/tools/default-tools">
+    Tools built into every workspace, with no setup.
+  </Card>
+  <Card title="Default skills" href="/docs/user-documentation/agents/skills/default-skills">
+    Skills every workspace has, like Computer and Create Frames.
+  </Card>
+</CardGroup>
