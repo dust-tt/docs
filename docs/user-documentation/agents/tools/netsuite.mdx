@@ -1,154 +1,149 @@
 ---
 title: "NetSuite"
+description: "Let your agents read NetSuite records, run saved searches, reports, and SuiteQL queries, and create or update records."
 ---
+
+With the NetSuite tool, your agents can read records, run saved searches, reports, and SuiteQL queries, and create or update records in your NetSuite account. Oracle builds and maintains this MCP server, the NetSuite AI Connector Service: an admin connects it once, then anyone can add it to an agent.
 
 <Info>
 This tool is available on request: email [support@dust.tt](mailto:support@dust.tt) to turn it on for your workspace.
 </Info>
 
-**Requirements**: NetSuite administrator access to install a SuiteApp and create an integration record.
+## What your agent can do in NetSuite
 
-***
+Oracle maintains the list of actions, and it can change at any time. See [Get Started with the NetSuite AI Connector Service](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html) for the current list. The tools listed in **Spaces** > **Tools** > **NetSuite** are the ones your agents can use.
 
-### Enable required features
+## Before you start
 
-<Info>
-[Required Features and Permissions](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714080625.html)
-</Info>
+- **In Dust:** you need to be an admin to connect NetSuite, and NetSuite turned on for your workspace.
+- **In NetSuite:** you need administrator access to install a SuiteApp and create an integration record.
 
-Go to **Setup** > **Company** > **Enable Features** > **SuiteCloud** tab and make sure the following are enabled:
-
-* **Server SuiteScript**
-* **REST Web Services**
-* **Token-Based Authentication**
-* **OAuth 2.0**
-
-***
-
-### 2. Install the MCP Standard Tools SuiteApp
+## Set up NetSuite
 
 <Info>
-[Installing the MCP Standard Tools SuiteApp](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0902023450.html)
-</Info>
-
-Go to **Customization** > **SuiteBundler** > **Search & Install Bundles**, search for **MCP Standard Tools** and click **Install**.
-
-***
-
-### 3. Create a custom role
-
-<Info>
-[Required Features and Permissions – Roles](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714080625.html)
+Only workspace admins can connect NetSuite.
 </Info>
 
 <Warning>
-**Important**: the Administrator role cannot be used with MCP. You must create a dedicated role.
+The Administrator role can't be used with MCP. Create a dedicated role, as in step 3.
 </Warning>
 
-Go to **Setup** > **Users/Roles** > **Manage Roles** > **New** and add the following permissions:
+<Steps>
+  <Step title="Enable the required features">
+    Go to **Setup** > **Company** > **Enable Features** > **SuiteCloud**, and turn on **Server SuiteScript**, **REST Web Services**, **Token-Based Authentication**, and **OAuth 2.0**. See Oracle's [required features and permissions](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714080625.html).
+  </Step>
+  <Step title="Install the MCP Standard Tools SuiteApp">
+    Go to **Customization** > **SuiteBundler** > **Search & Install Bundles**, search for **MCP Standard Tools**, and click **Install**. See [Installing the MCP Standard Tools SuiteApp](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0902023450.html).
+  </Step>
+  <Step title="Create a custom role">
+    Go to **Setup** > **Users/Roles** > **Manage Roles** > **New**, and add these permissions with the **Full** level:
 
-| Tab   | Permission                           | Level |
-| ----- | ------------------------------------ | ----- |
-| Setup | MCP Server Connection                | Full  |
-| Setup | Log in using OAuth 2.0 Access Tokens | Full  |
-| Setup | REST Web Services                    | Full  |
-| Lists | Perform Search                       | Full  |
+    | Tab | Permission |
+    | --- | --- |
+    | Setup | MCP Server Connection |
+    | Setup | Log in using OAuth 2.0 Access Tokens |
+    | Setup | REST Web Services |
+    | Lists | Perform Search |
 
-Assign this role to the relevant users via **Setup** > **Users/Roles** > **Manage Users**.
+    Assign the role to every person who will connect.
+  </Step>
+  <Step title="Create an integration record">
+    Go to **Setup** > **Integration** > **Manage Integrations** > **New**. Name it, for example `Dust Connector`, and set **State** to **Enabled**. Under **Authentication**, check **Authorization Code Grant** and **Public Client**, and add the two redirect URLs for your Dust region:
 
-***
+    **US workspaces:**
 
-### 4. Create an integration record
+    ```
+    https://dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-<Info>
-[Connect to the NetSuite AI Connector Service](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html)
+    **EU workspaces:**
 
-[SuiteAnswers – Integration Setup](https://suiteanswers.custhelp.com/app/answers/detail/a_id/1025062)
-</Info>
+    ```
+    https://eu.dust.tt/oauth/mcp_static/finalize
+    https://app.dust.tt/oauth/mcp_static/finalize
+    ```
 
-Go to **Setup** > **Integration** > **Manage Integrations** > **New** and configure:
+    Then check **Dynamic Client Registration**, set the client name to `Dust`, and set the scope to **NetSuite AI Connector Service**. See [Connect to the NetSuite AI Connector Service](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html).
+  </Step>
+  <Step title="Copy the credentials">
+    Click **Save** and copy the **Consumer Key / Client ID** right away: NetSuite doesn't show it again once you leave the page. Copy it exactly as shown, without any prefix such as `ID`.
+  </Step>
+</Steps>
 
-* **Name**: `Dust Connector` (or any name)
-* **State**: Enabled
+## Connect NetSuite
 
-Under **Authentication**, check:
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick NetSuite">
+    Select **NetSuite**.
+  </Step>
+  <Step title="Enter your server URL and OAuth details">
+    Enter the server URL, replacing `<accountid>` with your NetSuite account ID, as shown in your NetSuite URL, for example `td3485262`:
 
-* **Authorization Code Grant**
-* **Public Client**
-* Add the two redirect URLs for your Dust region:
+    ```
+    https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools
+    ```
 
-  **US workspaces:**
+    Then fill in the OAuth fields:
 
-  ```
-  https://dust.tt/oauth/mcp_static/finalize
-  https://app.dust.tt/oauth/mcp_static/finalize
-  ```
+    - **OAuth Client ID:** the Consumer Key from the integration record, without any prefix.
+    - **OAuth Client Secret:** the Consumer Secret from the integration record.
+    - **OAuth Token Endpoint:** `https://<accountid>.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token`
+    - **OAuth Authorization Endpoint:** `https://<accountid>.app.netsuite.com/app/login/oauth2/authorize.nl`
+    - **OAuth Scope(s):** `mcp`
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in to NetSuite with the custom role.
+  </Step>
+</Steps>
 
-  **EU workspaces:**
+## Add NetSuite to an agent
 
-  ```
-  https://eu.dust.tt/oauth/mcp_static/finalize
-  https://app.dust.tt/oauth/mcp_static/finalize
-  ```
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **NetSuite**.
+  </Step>
+  <Step title="Say what to look at">
+    In the instructions, name the record types, saved searches, or reports the agent should use, and when it may create or update records.
+  </Step>
+</Steps>
 
-* **Dynamic Client Registration**
-* Dynamic Client Registration Client Name: "**Dust**"
-* Scope: **NetSuite AI Connector Service**
+By default, tools that read data, including SuiteQL queries, run without asking (**Never ask**). Creating and updating records ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **NetSuite** > **Tools & stakes**:
 
-Click **Save** and copy the **Consumer Key / Client ID** immediately (it won't be shown again after leaving the page).
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-***
+Tools that Oracle adds later start at **High** until an admin changes them.
 
-## 5. Connect in Dust
+## Troubleshooting
 
-<Info>
-[Get Started with the NetSuite AI Connector Service](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html)
+| Error or symptom | What to do |
+| --- | --- |
+| "Invalid login attempt" on the consent page | Sign in with the custom MCP role, not Administrator. |
+| "MCP Server Connection" permission not visible | Install the MCP Standard Tools SuiteApp (step 2). |
+| "Wrong role or account" | Click **Choose another role** and select the custom role from step 3. |
+| Client ID rejected, or invalid application | Remove the `ID` prefix from the Consumer Key, and keep only the hex string. |
+| Redirect URI mismatch | Add both redirect URIs for your Dust region to the integration record. |
 
-[OAuth 2.0 Authorization Endpoint](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158081944642.html)
+For other questions, see Oracle's [NetSuite AI Connector Service FAQ](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html).
 
-[OAuth 2.0 Token Endpoint](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158081952044.html)
-</Info>
+## Related
 
-In Dust, go to **Spaces** > **Tools** > **Add tools** > **Add MCP server** > **Static OAuth**.
-
-**Server URL**:
-
-```
-https://<accountid>.suitetalk.api.netsuite.com/services/mcp/v1/suiteapp/com.netsuite.mcpstandardtools
-```
-
-Replace `<accountid>` with your NetSuite account ID (visible in your NetSuite URL, e.g. `td3485262`).
-
-**Authentication**: OAuth, then fill in:
-
-| Field             | Value                                                                               |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| Client ID         | Your Consumer Key from step 4 (without the ID prefix)                               |
-| Client Secret     | Your Consumer Secret from step 4                                                    |
-| Authorization URL | `https://<accountid>.app.netsuite.com/app/login/oauth2/authorize.nl`                |
-| Token URL         | `https://<accountid>.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token` |
-| Scope             | `mcp`                                                                               |
-
-Replace `<accountid>` with your NetSuite account ID.
-
-<Warning>
-**Important**: copy the Client ID exactly as shown. Do not include any prefix such as `ID`.
-</Warning>
-
-Save, authenticate with your NetSuite account using your custom MCP role, and the tools will appear.
-
-***
-
-### Troubleshooting
-
-<Info>
-**[NetSuite AI Connector Service FAQ](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html)**
-</Info>
-
-| Error                                              | Fix                                                                              |
-| -------------------------------------------------- | -------------------------------------------------------------------------------- |
-| **"Invalid login attempt"** on the consent page    | Make sure you select your custom MCP role (not Administrator) during login.      |
-| **"MCP Server Connection" permission not visible** | The MCP Standard Tools SuiteApp is not installed (step 2).                       |
-| **"Wrong role or account"**                        | Click "Choose another role" and select the custom role created in step 3.        |
-| Client ID rejected / invalid application           | You likely added an `ID` prefix to the Consumer Key. Use only the hex string.    |
-| Redirect URI mismatch                              | Make sure the regional and global `/mcp_static/finalize` URIs for your workspace are added. |
+<CardGroup cols={2}>
+  <Card title="Preconfigured MCP servers" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

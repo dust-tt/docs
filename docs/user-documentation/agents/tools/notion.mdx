@@ -3,7 +3,7 @@ title: "Notion"
 description: "Let your agents search, read, create, and update Notion pages, databases, and comments."
 ---
 
-With the Notion tool, your agents can search your Notion workspace, read pages and databases, and create or update content. Dust connects to Notion's official MCP server, so the tools and their behavior come from Notion.
+With the Notion tool, your agents can search your Notion workspace, read pages and databases, and create or update content. Dust connects to Notion's official MCP server, so the tools and their behavior come from Notion. Notion builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
 
 ## What your agent can do in Notion
 
@@ -23,17 +23,21 @@ For the full and current list of tools, see [Notion's MCP documentation](https:/
 - **In Dust:** you need to be an admin to add Notion.
 - **In Notion:** agents can only reach the pages and databases that the connected Notion account can access.
 
-## Connect Notion (admins)
+## Connect Notion
+
+<Info>
+Only workspace admins can connect Notion.
+</Info>
 
 <Steps>
   <Step title="Add the tool">
-    Go to **Spaces** > **Tools**, click **Add tools**, and select **Notion**.
+    Go to **Spaces** > **Tools**, click **Add tools**, select **Notion**, then click **Next**.
   </Step>
   <Step title="Choose how people connect">
     Pick a **Shared account**, used by everyone, or **Personal accounts**, where each person connects their own Notion account the first time an agent uses the tool.
   </Step>
   <Step title="Sign in to Notion">
-    Sign in to Notion and approve access to your workspace.
+    Click **Setup connection**, then sign in to Notion and approve access to your workspace.
   </Step>
 </Steps>
 
@@ -56,9 +60,10 @@ With personal accounts, each person only sees what they can see in Notion. With 
 By default, tools that read data run without asking (**Never ask**), and tools that create or change content use the **Low** level. Admins can change the level of each tool in **Spaces** > **Tools** > **Notion** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
-- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
 - **Low:** users can completely disable confirmations.
 - **Never ask:** runs automatically.
+
+Tools that Notion adds later start at **High** until an admin changes them.
 
 ## Example instructions
 
