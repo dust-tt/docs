@@ -1,59 +1,125 @@
 ---
 title: "Confluence"
+description: "Let your agents search and read Confluence pages and spaces, create and update pages, and manage page labels."
 ---
 
+With the Confluence tool, your agents can find and read your Confluence spaces and pages, create and update pages, and add or remove page labels. An admin adds Confluence once, then people can add it to their agents.
 
-## Overview
+This tool works on pages live. To let agents search your Confluence content as knowledge, use the [Confluence connection](/docs/user-documentation/admins/connections-management/confluence) instead.
 
-## Key Features
+## What your agent can do in Confluence
 
-| Tool | Description |
-| --- | --- |
-| `Knowledge Management` | Read, create, update and move Confluence pages |
-| `Advanced Search` | Search pages with CQL syntax |
-| `User Management` | Retrieve and work with Confluence users |
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Browse spaces | Lists the Confluence spaces you can access. | No |
+| Find and read pages | Finds pages by keyword, title, label, or space, and reads a page with its content. | No |
+| Create pages | Creates a page in a space, or under another page. | Yes |
+| Update pages | Changes the title, content, status, space, or parent page of a page. | Yes |
+| Manage labels | Adds labels to a page, or removes one. | Yes |
 
-### Use case examples
+The list in Dust is the source of truth, and it can change before this page does. To see every Confluence tool, go to **Spaces** > **Tools**, select **Confluence**, and open **Tools & stakes**.
 
-| Tool | Description |
-| --- | --- |
-| `Create pages automatically` | Automate the update of your documentation |
-| `CQL made simple` | Search through Confluence pages without knowing the CQL syntax |
-| `Write better documentation` | Create documentation that match your company's preferred writing style |
+## Before you start
 
-## Available Tools
+- **In Dust:** you need to be an admin to add Confluence.
+- **In Confluence:** you need Confluence Cloud. With **Personal accounts**, each person who uses Confluence through an agent needs their own Atlassian account.
 
-| Tool | Description |
-| --- | --- |
-| **Get Current User** | Get the connected Confluence user. |
-| **Get Spaces** | List spaces with their ID, key, name, type, and status. |
-| **Get Pages** | Find pages across spaces by keyword, title, label, or space, using CQL. |
-| **Get Page** | Read a page's content and metadata by its ID. |
-| **Create Page** | Create a page in a space, optionally under a parent page. |
-| **Update Page** | Change a page's title, content, status, space, or parent. |
-| **Add Page Labels** / **Remove Page Label** | Add labels to a page, or remove one. |
+## Connect Confluence
 
-## Admin: Setup in Dust
+<Info>
+Only workspace admins can add Confluence.
+</Info>
 
-Go to **Spaces > Tools** in your Dust workspace, click `Add tools`, and select Confluence.
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Confluence**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Pick your Atlassian site">
+    Optional: in **Confluence Cloud URL**, enter your Atlassian address, like `https://company.atlassian.net`. Only `atlassian.net` addresses work. Leave it blank to use the first site the account can access. Fill it in if anyone in your workspace can access more than one Atlassian site.
+  </Step>
+  <Step title="Sign in to Atlassian">
+    Click **Setup connection**, sign in with your Atlassian account, and accept the permissions Dust asks for.
+  </Step>
+</Steps>
 
-### Personal credentials vs Workspace credentials
+- **Personal accounts:** each person connects their own Atlassian account the first time an agent uses Confluence, by clicking **Connect** in the conversation. Agents then can only do what that person can do in Confluence. The admin's account is only used for the setup.
+- **Shared account:** every agent uses the Atlassian account of the admin who connected it, for everyone who uses it. Use a service account if you pick this.
 
-|                                    | Description                                                                                                                                                          | Benefits                                         |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Personal credentials (recommended) | Each user will use their own credentials to Confluence. Agents using the Confluence tool will only be able to perform actions that the current user can also perform | More secure                                      |
-| Workspace credentials              | The workspace admin logs in to Confluence with a service account, all agents (no matter which user calls them) use that service account                              | No need for Confluence credentials for each user |
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-You will then be redirected to an oAuth flow to connect an admin Confluence. By default this tool is added to the Company data Space, so accessible in all the workspace.
+## Add Confluence to an agent
 
-## User: Usage in Dust
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Confluence**. It needs no configuration.
+  </Step>
+  <Step title="Say where to read and write">
+    In the instructions, name the spaces the agent should use, and where it should create pages.
+  </Step>
+</Steps>
 
-Once the tool has been configured by the admin as described before, it can be selected on any agent: in the Agent Builder, simply click on `Add capabilities` and select Confluence.
+By default, tools that read data run without asking (**Never ask**), and tools that change pages or labels are at **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Confluence** > **Tools & stakes**:
 
-### Personal credentials usage
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-When users use an agent with the Confluence tool for the first time, they will get this message: `The agent took an action that requires personal authentication`
+## Example instructions
 
-Click on the `Connect` button to connect your own Confluence credentials. And then, click on the `Retry` button to replay the agent answer.
+```text
+After each project review, create a page under "Project reviews" in the ENG space with the decisions, owners, and deadlines, and add the label "review".
+```
 
-From then on, requests will use the user's personal credentials, automatically inheriting their Confluence permissions.
+## Confluence permissions
+
+When someone connects Confluence, Dust asks Atlassian for the permissions (OAuth scopes) below.
+
+| Scope | What it's for |
+| :--- | :--- |
+| `read:page:confluence` | Read pages. |
+| `read:confluence-content.all` | Read all content. |
+| `read:space:confluence` | Read spaces. |
+| `search:confluence` | Search content. |
+| `read:confluence-user` | Read user details. |
+| `read:me` | Read the profile of the connected account. |
+| `read:label:confluence` | Read labels. |
+| `write:confluence-content` | Create and change content. |
+| `write:page:confluence` | Create and change pages. |
+| `write:label:confluence` | Add and remove labels. |
+| `offline_access` | Keep access without signing in again. |
+
+## Limits
+
+- **Pages only:** agents find and read Confluence pages, not Confluence databases.
+- **Labels:** label names must be lowercase, with no spaces.
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| The tool reaches the wrong Atlassian site, or `Confluence resource could not be found for url: ...` | The tool needs your `atlassian.net` address in **Confluence Cloud URL**. If it was added without one, an admin adds a new Confluence tool with the right URL, or disconnects the existing tool and connects it again with the URL. |
+| `Invalid arguments for tool update_page` | To update a page, the agent needs the page ID and the next version number. In the instructions, tell the agent to read the page before it updates it, and to check the result before it says the page is updated. |
+| `Missing OAuth scope` or `Contact your site admin to authorize` | Disconnect Confluence and connect it again to grant the new permissions, like the label scopes. If your Atlassian site requires admin approval for apps, an Atlassian site admin approves the updated Dust app first. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Confluence connection" href="/docs/user-documentation/admins/connections-management/confluence">
+    Sync Confluence pages so agents can search them as knowledge.
+  </Card>
+  <Card title="Jira" href="/docs/user-documentation/agents/tools/jira">
+    Let your agents work with Jira issues.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

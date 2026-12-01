@@ -1,149 +1,159 @@
 ---
 title: "Snowflake"
+description: "Let your agents browse your Snowflake databases, schemas, and tables, and run read-only SQL queries."
 ---
 
-## Overview
+With the Snowflake tool, your agents can browse your Snowflake databases, schemas, tables, views, and semantic views, and run read-only SQL queries. The tool only reads data. An admin sets up Snowflake once, then people can add it to their agents.
 
-The Snowflake tool lets you add to your agent the capability to browse your Snowflake data warehouse schema and execute read-only SQL queries. Agents can explore databases, schemas, tables, and run SELECT queries, all within the permissions of the authenticated role.
+## What your agent can do in Snowflake
 
-## Available Tools
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Browse the warehouse | Lists the databases you can access, their schemas, and the tables and views of a schema. | No |
+| Describe tables | Reads the columns, types, and constraints of a table, or the dimensions and metrics of a semantic view. | No |
+| Run queries | Runs a read-only SQL query and returns up to 1,000 rows. | No |
 
-| Tool               | Description                                                                                                          |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| **List Databases** | List all databases accessible to the authenticated Snowflake user.                                                   |
-| **List Schemas**   | List all schemas within a specified Snowflake database.                                                              |
-| **List Tables**    | List all tables and views within a specified Snowflake schema.                                                       |
-| **Describe Table** | Get the schema (column names, types, and constraints) of a Snowflake table.                                          |
-| **Query**          | Execute a read-only SQL query against Snowflake. Only SELECT queries are allowed. Returns up to 1000 rows per query. |
+The list in Dust is the source of truth, and it can change before this page does. To see every Snowflake tool, go to **Spaces** > **Tools**, select **Snowflake**, and open **Tools & stakes**.
 
-## Admin: Setup in Snowflake
+## Before you start
 
-Before connecting to Dust, you need to create a Custom OAuth Security Integration in your Snowflake account. Run the following SQL commands as an **ACCOUNTADMIN**:
+- **In Dust:** you need to be an admin to add Snowflake.
+- **In Snowflake, for Personal accounts:** you need the **ACCOUNTADMIN** role to create an OAuth security integration (see below), and each person who uses Snowflake through an agent needs their own Snowflake user.
+- **In Snowflake, for a Shared account:** you need a Snowflake service user set up for [key-pair authentication](https://docs.snowflake.com/en/user-guide/key-pair-auth).
+- **Network policies:** Dust runs Snowflake queries from its [static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips). If your Snowflake account uses a network policy, allow them.
 
-### 1. Create the OAuth Security Integration
+## Set up OAuth in Snowflake for personal accounts
 
-```sql
-CREATE SECURITY INTEGRATION dust_oauth
-  TYPE = OAUTH
-  ENABLED = TRUE
-  OAUTH_CLIENT = CUSTOM
-  OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
-  OAUTH_REDIRECT_URI = 'https://app.dust.tt/oauth/snowflake/finalize'
-  OAUTH_ISSUE_REFRESH_TOKENS = TRUE
-  OAUTH_REFRESH_TOKEN_VALIDITY = 7776000;
+Skip this section if you use a **Shared account**. Run these SQL commands in Snowflake as **ACCOUNTADMIN**.
+
+<Steps>
+  <Step title="Create the OAuth security integration">
+    ```sql
+    CREATE SECURITY INTEGRATION dust_oauth
+      TYPE = OAUTH
+      ENABLED = TRUE
+      OAUTH_CLIENT = CUSTOM
+      OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
+      OAUTH_REDIRECT_URI = 'https://app.dust.tt/oauth/snowflake/finalize'
+      OAUTH_ISSUE_REFRESH_TOKENS = TRUE
+      OAUTH_REFRESH_TOKEN_VALIDITY = 7776000;
+    ```
+  </Step>
+  <Step title="Get the client ID and secret">
+    ```sql
+    SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('DUST_OAUTH');
+    ```
+    Copy the `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` values from the result.
+  </Step>
+  <Step title="Optional: limit the integration to some roles">
+    ```sql
+    GRANT USAGE ON INTEGRATION dust_oauth TO ROLE <role_name>;
+    ```
+  </Step>
+</Steps>
+
+## Connect Snowflake
+
+<Info>
+Only workspace admins can add Snowflake.
+</Info>
+
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Snowflake**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Fill in the connection details">
+    With **Personal accounts**:
+
+    - **Snowflake Account:** your account identifier, like `abc123.us-east-1` or `myorg-myaccount`.
+    - **OAuth Client ID** and **OAuth Client Secret:** the values from the security integration.
+    - **Default Snowflake Role:** the role queries run with, like `ANALYST`. Simple names like `analyst` are uppercased. To keep the exact case, wrap the name in double quotes, like `"analyst"`. Your own Snowflake user needs this role to finish the setup.
+    - **Snowflake Warehouse:** the warehouse queries run on, like `COMPUTE_WH`. Everyone shares it.
+
+    With a **Shared account**, enter the details of the service user:
+
+    - **Account:** your account identifier, like `abc123.us-east-1`.
+    - **Username**, **Role**, and **Warehouse:** the service user, the role its queries run with, and the warehouse they run on.
+    - **Private key (PEM format):** the private key of the service user.
+    - **Private key passphrase (optional):** only if the private key is encrypted.
+  </Step>
+  <Step title="Finish the setup">
+    With **Personal accounts**, click **Setup connection** and sign in to Snowflake. Dust checks that the role can use the warehouse. With a **Shared account**, click **Connect**.
+  </Step>
+</Steps>
+
+- **Personal accounts:** each person connects their own Snowflake user the first time an agent uses Snowflake, by clicking **Connect** in the conversation. They can enter another role in **Snowflake Role**, or leave it empty to use the default role. Queries then run with that person's Snowflake permissions. To change role later, they disconnect Snowflake from their user menu > **Tools**, then connect again.
+- **Shared account:** every agent uses the Snowflake service user, with its role and warehouse, for everyone who uses it.
+
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
+
+## Add Snowflake to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Snowflake**. It needs no configuration.
+  </Step>
+  <Step title="Describe your warehouse">
+    In the instructions, say which databases and schemas the agent should use, and what the main tables contain.
+  </Step>
+</Steps>
+
+All Snowflake tools only read data, so they run without asking (**Never ask**). Admins can change this in **Spaces** > **Tools** > **Snowflake** > **Tools & stakes**.
+
+## Example instructions
+
+```text
+Our main reporting tables are in the ANALYTICS database, and raw data is in the RAW database. Before writing a query, explore the schema and describe the tables you need. Select only the columns you need, never SELECT *.
 ```
 
-### 2. Get the Client ID and Client Secret
+## Snowflake tool or Snowflake connection
 
-```sql
-SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('DUST_OAUTH');
-```
+Dust has two ways to give agents Snowflake data: this tool, and the [Snowflake connection](/docs/user-documentation/admins/connections-management/snowflake).
 
-This returns a JSON object with `OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET`. Copy these values for the next step.
+| | Snowflake tool | Snowflake connection |
+| :--- | :--- | :--- |
+| What agents can access | Everything the Snowflake role allows | Only the tables an admin selects in Dust |
+| Views | Tables, views, and semantic views | Tables only |
+| Permissions per person | Yes, with **Personal accounts** | No, one service account for everyone |
+| Rows per query | 1,000 | 25,000 |
+| Authentication | OAuth with **Personal accounts**, a key pair with a **Shared account** | Service account, with a password or a key pair |
 
-### 3. (Optional) Grant the integration to specific roles
+Use the tool to query views, or to apply each person's Snowflake role. Use the connection to control exactly which tables agents see, or to get larger results.
 
-```sql
-GRANT USAGE ON INTEGRATION dust_oauth TO ROLE <role_name>;
-```
+## Limits
 
-## Admin: Setup in Dust
+- **Read-only:** only `SELECT` queries run. Agents can't run `INSERT`, `UPDATE`, `DELETE`, `MERGE`, or `COPY`.
+- **Rows:** up to 1,000 rows per query.
+- **One statement:** queries with several statements, separated by semicolons, aren't allowed.
+- **Query time:** a query stops after 2 minutes.
 
-Go to **Spaces** > **Tools** in your Dust workspace, click **Add tools**, and select Snowflake.
+## Troubleshooting
 
-Fill in the following fields:
+| Error or symptom | What to do |
+| :--- | :--- |
+| `The role does not have access to warehouse ...` during setup | In Snowflake, grant `USAGE` on the warehouse to the role, or enter another warehouse. |
+| No databases listed, or permission errors after connecting | With **Personal accounts**, the person probably connected with a role that has no grants, like `PUBLIC`. They disconnect Snowflake from their user menu > **Tools**, connect again, and enter a role with grants in **Snowflake Role**. |
+| `Token revoked` or `Failed to initialize OAuth connection` | The Snowflake sign-in expired, 90 days after connecting with the setup above, or was revoked in Snowflake. Disconnect Snowflake and connect again. |
 
-- **Account Identifier**: Your Snowflake account identifier (e.g., `abc123.us-east-1` or `myorg-myaccount`).
-- **Client ID**: The `OAUTH_CLIENT_ID` from the security integration.
-- **Client Secret**: The `OAUTH_CLIENT_SECRET` from the security integration.
-- **Warehouse**: The warehouse to use for query execution (e.g., `COMPUTE_WH`). This warehouse is shared for all users.
-- **Role**: The Snowflake role to use (e.g., `ANALYST`). In personal mode, users can override this during their authentication.
+## Related
 
-Then choose the **Credentials Type**:
-
-- **Personal**: Each user authenticates individually with their own Snowflake account. Queries run under each user's credentials, respecting their individual Snowflake permissions. Users can override the default role during their personal authentication.
-- **Workspace**: The admin authenticates once with a service account. All workspace users share that connection, no individual authentication is required. The role and warehouse are fixed by the admin.
-
-You will then be redirected to a Snowflake OAuth flow to validate the connection. Dust will verify that the provided role has access to the specified warehouse.
-
-By default this tool is added to the Company data Space, so accessible in all the workspace.
-
-## Usage
-
-Once the tool has been configured by the admin as described before, it can be selected on any agent: in the Agent Builder, simply click on **Add capabilities** and select Snowflake.
-
-### With Personal credentials
-
-When users use an agent with the Snowflake tool for the first time, they will need to click the **Connect** button to authenticate with their own Snowflake credentials. During this step, users can optionally override the default role with a different one (leave empty to use the workspace default). After connecting, they can click the **Retry** button to replay the agent answer.
-
-### With Workspace credentials
-
-No individual authentication is required. All agents use the admin's connected account when querying Snowflake. Users can start using the tool immediately after the admin completes setup.
-
-## Adding Snowflake Tools to Agents
-
-Snowflake tools integrate into agents through the agent builder with no additional configuration needed.
-
-Include in agent instructions context about which databases or schemas the agent should focus on. Example:
-
-```
-Our data warehouse is organized as follows:
-- ANALYTICS database: contains our main reporting tables
-- RAW database: contains raw ingested data
-
-When querying Snowflake:
-- Always start by exploring the schema using list_databases, list_schemas, list_tables, and describe_table before writing queries.
-- Only use SELECT queries. Write operations are not supported.
-- Prefer specific columns over SELECT * for better performance.
-- Results are limited to 1000 rows per query.
-```
-
-## What can I ask?
-
-**Explore your data warehouse**
-
-- "What databases do I have access to in Snowflake?"
-- "List all tables in the ANALYTICS.PUBLIC schema."
-- "Describe the columns and types of the USERS table."
-
-**Query your data**
-
-- "How many active users signed up last month? Check the ANALYTICS.PUBLIC.USERS table."
-- "Show me the top 10 customers by revenue from the SALES table."
-- "What are the most recent orders in our system?"
-
-**Analysis and reporting**
-
-- "Compare this month's revenue to last month using our ANALYTICS tables."
-- "Find all users who haven't logged in for 30 days."
-- "Summarize the distribution of order statuses in the ORDERS table."
-
-## Snowflake Tool vs. Snowflake Connection
-
-Dust offers two ways to connect agents to Snowflake: the **Snowflake Tool** (this page) and the [Snowflake Connection](/docs/user-documentation/admins/connections-management/snowflake). They serve different needs.
-
-|                            | Snowflake Tool                                                      | Snowflake Connection                                |
-| -------------------------- | ------------------------------------------------------------------- | --------------------------------------------------- |
-| **What agents can access** | Everything the Snowflake role allows                                | Only the tables an admin explicitly selects in Dust |
-| **Views support**          | Yes (tables and views)                                              | No (tables only)                                    |
-| **Per-user permissions**   | Yes (with personal credentials, each user's Snowflake role applies) | No, a single service account is shared              |
-| **Max rows per query**     | 1,000                                                               | 25,000                                              |
-| **Authentication**         | OAuth (personal or workspace)                                       | Service account (password or key pair)              |
-
-### When to use the Snowflake Tool
-
-- You need to query **views** (standard or materialized).
-- You want **per-user access control** via personal credentials, so each user's Snowflake role determines what they can see.
-
-### When to use the Snowflake Connection
-
-- You want **strict admin control** over which specific tables agents can access, independent of Snowflake roles.
-- You need to retrieve **larger result sets** (up to 25,000 rows).
-- You prefer a **simpler agent experience**: agents query known, pre-configured tables without needing to explore the schema first.
-
-## Constraints
-
-- Only **read-only** (SELECT) queries are supported. Write operations (INSERT, UPDATE, DELETE, MERGE, COPY) are blocked.
-- Query results are limited to a maximum of **1000 rows** per execution.
-- Multi-statement queries (containing semicolons) are not allowed.
-- The tool respects Snowflake role-based access control: users can only access data their role permits.
+<CardGroup cols={2}>
+  <Card title="Snowflake connection" href="/docs/user-documentation/admins/connections-management/snowflake">
+    Sync selected Snowflake tables for agents to query.
+  </Card>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="BigQuery" href="/docs/user-documentation/agents/tools/bigquery">
+    Let your agents query BigQuery data.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

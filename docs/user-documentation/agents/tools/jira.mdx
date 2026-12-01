@@ -1,88 +1,118 @@
 ---
 title: "Jira"
+description: "Let your agents search and read Jira issues and projects, create and update issues, move them through workflows, and comment."
 ---
 
+With the Jira tool, your agents can search and read your Jira issues and projects, create and update issues, move them through your workflow, comment, link issues, and add attachments. An admin adds Jira once, then people can add it to their agents.
 
-## Overview
+## What your agent can do in Jira
 
-Jira tools let your agents manage Jira projects and issues from Dust. Agents can create and update tickets, track projects, and move issues through workflow transitions without leaving Dust.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Find and read issues | Searches issues with filters or JQL, and reads an issue with its fields. Agents can write the JQL for you. | No |
+| Browse projects | Lists projects, and reads a project with its versions, issue types, and the fields needed to create an issue. | No |
+| Look up users, links, and transitions | Finds users, and lists the issue link types and the workflow transitions available for an issue. | No |
+| Read attachments | Lists the attachments of an issue and reads their content, including the text of PDF, Word, Excel, and CSV files, with OCR for scans. | No |
+| Create and update issues | Creates issues and changes their fields. | Yes |
+| Move issues | Moves an issue through a workflow transition, like from **To Do** to **In Progress**. | Yes |
+| Comment | Adds a comment to an issue. | Yes |
+| Link issues | Links two issues, like "blocks" or "relates to", or removes a link. | Yes |
+| Upload attachments | Adds a file from the conversation to an issue. | Yes |
 
-## Key Features
+The list in Dust is the source of truth, and it can change before this page does. To see every Jira tool, go to **Spaces** > **Tools**, select **Jira**, and open **Tools & stakes**.
 
-| Tool | Description |
-| --- | --- |
-| `Issue Management` | Read, create, update, comment and move Jira issues |
-| `Project Access` | Browse and manage accessible Jira projects |
-| `Advanced Search` | Search issues with multiple filter criteria including custom fields or JQL syntax |
-| `User Management` | Retrieve and work with Jira users |
+## Before you start
 
-## Available Tools
+- **In Dust:** you need to be an admin to add Jira.
+- **In Jira:** you need Jira Cloud. With **Personal accounts**, each person who uses Jira through an agent needs their own Atlassian account.
 
-### Read
+## Connect Jira
 
-| Tool | Description |
-| --- | --- |
-| **Get Issue** | Read an issue by its key (for example PROJ-123). |
-| **Get Issues** | Find issues by status, priority, labels, assignee, fix version, or dates. |
-| **Get Issues Using JQL** | Search issues with a JQL query. |
-| **Get Issue Read Fields** | List the fields that can be requested when reading an issue. |
-| **Get Projects** / **Get Project** | List projects, or read one project by its key. |
-| **Get Project Versions** | List the versions (releases) of a project. |
-| **Get Issue Types** | List the issue types of a project. |
-| **Get Issue Create Fields** | List the fields available for a project and issue type, before creating or updating an issue. |
-| **Get Transitions** | List the status changes an issue can make. |
-| **Get Issue Link Types** | List the link types that can be used between issues. |
-| **Get Users** | Find users by email or display name. |
-| **Get Attachments** | List the attachments of an issue. |
-| **Read Attachment** | Read the text of an attachment (PDF, Word, Excel, CSV, plain text, with OCR for scans). |
-| **Get Connection Info** | Get the connected user and Jira site. |
+<Info>
+Only workspace admins can add Jira.
+</Info>
 
-### Create and update
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Jira**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Pick your Atlassian site">
+    Optional: in **Jira Cloud URL**, enter your Atlassian address, like `https://company.atlassian.net`. Only `atlassian.net` addresses work. Leave it blank to use the first site the account can access. Fill it in if anyone in your workspace can access more than one Atlassian site.
+  </Step>
+  <Step title="Sign in to Atlassian">
+    Click **Setup connection**, sign in with your Atlassian account, and accept the permissions Dust asks for.
+  </Step>
+</Steps>
 
-| Tool | Description |
-| --- | --- |
-| **Create Issue** | Create an issue in a project. |
-| **Update Issue** | Change an issue's fields, such as summary, description, priority, or assignee. |
-| **Transition Issue** | Move an issue to another status, such as In Progress or Done. |
-| **Create Comment** | Comment on an issue. |
-| **Create Issue Link** / **Delete Issue Link** | Link two issues (blocks, relates to, duplicates), or remove a link. |
-| **Upload Attachment** | Attach a file from the Dust conversation to an issue. |
+- **Personal accounts:** each person connects their own Atlassian account the first time an agent uses Jira, by clicking **Connect** in the conversation. Agents then can only do what that person can do in Jira. The admin's account is only used for the setup.
+- **Shared account:** every agent uses the Atlassian account of the admin who connected it, for everyone who uses it. Use a service account if you pick this.
 
-## Use case examples
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-<Cards columns={3}>
-  <Card title="Create issues automatically" icon="fa-wand-sparkles" target="_blank">
-    Automate the creation of Jira Issues from a Customer Success agent
+## Add Jira to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Jira**. It needs no configuration.
+  </Step>
+  <Step title="Say how to work with issues">
+    In the instructions, name the projects and issue types the agent should use, and the fields it should fill in when it creates an issue.
+  </Step>
+</Steps>
+
+By default, tools that read data run without asking (**Never ask**), and tools that change issues are at **Low**. Admins can change the level of each tool in **Spaces** > **Tools** > **Jira** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Example instructions
+
+```text
+When I describe a bug, create a Bug issue in the WEB project with steps to reproduce, the expected result, and the actual result. Set the priority from my description and link any related issue you find.
+```
+
+## Jira permissions
+
+When someone connects Jira, Dust asks Atlassian for the permissions (OAuth scopes) below.
+
+| Scope | What it's for |
+| :--- | :--- |
+| `read:jira-work` | Read projects, issues, and their content. |
+| `read:jira-user` | Read user details. |
+| `read:issue:jira` | Read issues. |
+| `read:issue.property:jira` | Read issue properties. |
+| `read:project:jira` | Read projects. |
+| `read:user:jira` | Read users. |
+| `write:jira-work` | Create and change issues, comments, links, and attachments. |
+| `offline_access` | Keep access without signing in again. |
+
+## Troubleshooting
+
+| Error or symptom | What to do |
+| :--- | :--- |
+| The tool reaches the wrong Atlassian site | The tool was added without a **Jira Cloud URL**, so it uses the first site the account can access. An admin adds a new Jira tool with the right URL, or disconnects the existing tool and connects it again with the URL. Everyone then signs in again. Reconnecting a personal account doesn't change the site. |
+| `Jira resource could not be found for url: ...` | Check that **Jira Cloud URL** is your `atlassian.net` address, and that the connected Atlassian account can access that site. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Confluence" href="/docs/user-documentation/agents/tools/confluence">
+    Let your agents read and write Confluence pages.
   </Card>
-
-<Card title="JQL made simple" icon="fa-magnifying-glass">
-  Search through Jira issues without knowing the JQL syntax
-</Card>
-
-  <Card title="Write good User Stories" icon="fa-pencil">
-    Create User Stories that match your company's preferred syntax
+  <Card title="GitHub" href="/docs/user-documentation/agents/tools/github">
+    Let your agents work with GitHub issues and pull requests.
   </Card>
-</Cards>
-
-Go to Spaces > Tools in your Dust workspace, click `Add tools`, and select Jira.
-
-## Personal credentials vs Workspace credentials
-
-|                                    | Description                                                                                                                                              | Benefits                                   |
-| :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------- |
-| Personal credentials (recommended) | Each user will use their own credentials to Jira. Agents using the Jira tool will only be able to perform actions that the current user can also perform | More secure                                |
-| Workspace credentials              | The workspace admin logs in to Jira with a service account, all agents (no matter which user calls them) use that service account                        | No need for Jira credentials for each user |
-
-You will then be redirected to an oAuth flow to connect an admin Jira. By default this tool is added to the Company data Space, so accessible in all the workspace.
-
-## Usage in Dust
-
-Once the tool has been configured by the admin as described before, it can be selected on any agent: in the Agent Builder, click on `Add capabilities` and select Jira.
-
-## Personal credentials usage
-
-When users use an agent with the Jira tool for the first time, the agent asks them to connect their own Jira account.
-
-Click on the `Connect` button to connect your own Jira credentials. And then, click on the `Retry` button to replay the agent answer.
-
-From then on, requests will use the user's personal credentials, automatically inheriting their Jira permissions.
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>

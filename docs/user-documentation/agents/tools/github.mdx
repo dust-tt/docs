@@ -1,18 +1,11 @@
 ---
 title: "GitHub"
+description: "Let your agents create and update GitHub issues, review pull requests, and work with projects and discussions."
 ---
-
-
-## Overview
 
 GitHub tools let your agents work with GitHub issues and pull requests. Use them to build agents that file issues when needed, or that review PRs based on internal coding rules.
 
-This document provides general information about our GitHub tools (available tools, setup and authentication) as well as two step-by-step guides covering the creation of:
-
-- Issue creator agents
-- PR reviewer agents
-
-## Available Tools
+## Available tools
 
 ### Issues
 
@@ -57,23 +50,23 @@ This document provides general information about our GitHub tools (available too
 | --- | --- |
 | **Search Advanced** | Search issues and pull requests with GitHub's advanced search syntax, including AND/OR operators. |
 
-## Workspace Setup and Authentication
+## Workspace setup and authentication
 
-See [Managing Tools](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) for details on how to make GitHub tools available to your workspace. The setup will require authentication to GitHub by the admin. Through the OAuth flow, the admin will select which repositories will be accessible by this integration.
+To make GitHub tools available in your workspace, go to **Spaces** > **Tools**, click **Add tools**, and select **GitHub**. The setup will require authentication to GitHub by the admin. Through the OAuth flow, the admin will select which repositories will be accessible by this integration.
 
-The admin will be able to select if the tool users _personal_ or _workspace_ credentials.
+The admin will be able to select if the tool uses _personal_ or _workspace_ credentials.
 
-### Workspace Credentials
+### Workspace credentials
 
 All actions taken by your agents will be attributed to the [dust-agent](https://github.com/apps/dust-agent) bot.
 
-### Personal Credentials
+### Personal credentials
 
 All actions are taken as the user who invoked the agent.
 
-The tool only has permissions that both the user and the Dust Github app have. If the Dust Github app is installed on a repository and the user has permissions for that repository, the tool is able to take action. If the Dust Github app is not installed or the user cannot access the repository, the tool is not able to take action.
+The tool only has permissions that both the user and the Dust GitHub app have. If the Dust GitHub app is installed on a repository and the user has permissions for that repository, the tool is able to take action. If the Dust GitHub app is not installed or the user cannot access the repository, the tool is not able to take action.
 
-## Adding GitHub Tools to agents
+## Adding GitHub tools to agents
 
 GitHub tools can be added to an agent by selecting them in the agent builder. They require no configuration. Note that they have access to the repositories that were selected by the administrator that set them up for the workspace.
 
@@ -86,3 +79,20 @@ Our repositories are the following:
 
 If not specified the default repository to consider is our main one https://github.com/dust-tt/dust
 ```
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Jira" href="/docs/user-documentation/agents/tools/jira">
+    Let your agents work with Jira issues.
+  </Card>
+  <Card title="Confluence" href="/docs/user-documentation/agents/tools/confluence">
+    Let your agents read and write Confluence pages.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
