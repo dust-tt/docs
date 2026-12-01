@@ -1,0 +1,52 @@
+---
+title: "Default tools"
+description: "See the tools Dust builds into every workspace and how to turn each one on for your agents."
+---
+
+Default tools are built by Dust and ready in every workspace, so nobody needs to connect an account first. Most of them only need to be added to an agent, and a few work without being added at all.
+
+## Available default tools
+
+| Tool | What your agent can do | How to turn it on |
+| --- | --- | --- |
+| [Agent Memory](/docs/user-documentation/agents/tools/agent-memory) | Remember each person's preferences and context from one conversation to the next. | Add it to the agent. |
+| [Computer](/docs/user-documentation/agents/tools/computer) | Run code, process data, and create or convert files such as Word, Excel, PowerPoint, and PDF. | Nothing to add: every agent can use it when a task needs it. |
+| [Create Images](/docs/user-documentation/agents/tools/image-generation) | Create images from a description, and edit or combine the images you give it. | Add it to the agent. |
+| [Frames](/docs/user-documentation/agents/frames/overview) | Build interactive charts, dashboards, and presentations from the data it gathered. | Add the **Create Frames** skill to the agent. |
+| [Run agent](/docs/user-documentation/agents/tools/run-agent) | Call another agent to handle part of the task. | Add it to the agent and pick the agent to call. |
+| [Voice and sound generation](/docs/user-documentation/agents/tools/voice-and-sound-generation) | Turn text into speech or dialogue, transcribe audio and video files, and create sound effects. | Add **Speech generator** to the agent. For sound effects, an admin first adds **Sound studio** in **Spaces** > **Tools**. |
+| [Wake-ups](/docs/user-documentation/agents/tools/wake-ups) | Resume a conversation later, for reminders and follow-ups. | Nothing to add: agents can find it on their own when a task needs it. You can also add it to the agent. |
+| [Web Search & Browse](/docs/user-documentation/agents/tools/web-search-and-browse) | Search the web and read web pages. | Add it to the agent. |
+
+## Add a default tool to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select the tool. Default tools need no configuration, except Run agent, where you pick the agent to call.
+  </Step>
+  <Step title="Say when to use it">
+    In the instructions, say when the agent should use the tool.
+  </Step>
+</Steps>
+
+To use a default tool in one conversation only, add it from the message box with [JIT tools](/docs/user-documentation/agents/tools/jit-tools).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+  <Card title="Connected tools" href="/docs/user-documentation/agents/tools/connected-tools">
+    Tools built by Dust for the services your team uses.
+  </Card>
+  <Card title="Default skills" href="/docs/user-documentation/agents/skills/default-skills">
+    Skills every workspace has, like Computer and Create Frames.
+  </Card>
+  <Card title="JIT tools" href="/docs/user-documentation/agents/tools/jit-tools">
+    Add a tool to one conversation from the message box.
+  </Card>
+</CardGroup>

@@ -206,6 +206,7 @@
             "pages": [
               {
                 "group": "Default tools",
+                "root": "docs/user-documentation/agents/tools/default-tools",
                 "pages": [
                   "docs/user-documentation/agents/tools/agent-memory",
                   "docs/user-documentation/agents/tools/computer",
@@ -218,6 +219,7 @@
               },
               {
                 "group": "Connected tools",
+                "root": "docs/user-documentation/agents/tools/connected-tools",
                 "pages": [
                   "docs/user-documentation/agents/tools/ashby",
                   "docs/user-documentation/agents/tools/clari-copilot",
