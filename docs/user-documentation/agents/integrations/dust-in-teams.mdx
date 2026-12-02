@@ -48,16 +48,19 @@ Without an agent name, the `@dust` agent answers. You can call different agents 
 
 ## What agents see
 
-When you mention an agent, it sees the previous messages in the thread, who wrote them, and the files shared in the conversation. Agents only read conversations where they're mentioned.
+When you mention an agent, it sees the previous messages in the thread and who wrote them. In channels, it also sees the files shared in the thread. Agents only read conversations where they're mentioned.
+
+Files shared in direct messages and group chats don't reach the agent. To work on those files, upload them in a conversation in Dust instead.
 
 ## Supported features
 
 | Feature | Supported |
 | --- | --- |
-| Public and private channels | Yes |
+| Standard and private channels | Yes |
+| Shared channels | No |
 | Direct messages and group chats | Yes |
 | Thread replies | Yes |
-| File sharing | Yes |
+| File sharing | In channels only |
 | Meetings | No |
 | Voice and video calls | No |
 

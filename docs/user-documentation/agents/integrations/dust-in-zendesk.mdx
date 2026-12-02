@@ -9,9 +9,8 @@ To sync Zendesk tickets and help center articles into Dust instead, see the [Zen
 
 ## Before you start
 
-- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Every key can use Company Data, open Spaces, and open Pods. If your agents use restricted Spaces or Pods, add them under **Spaces and Pods** > **Add spaces** when you create the key. See [API keys](/docs/user-documentation/admins/api-keys).
-- **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
-- **Dust accounts:** everyone who uses the app needs an active Dust account with the same email address as in Zendesk.
+- **Dust accounts:** everyone who uses the app needs an active Dust account. Each person signs in with their own account, and the app finds their workspace and region.
+- **A published agent:** only published agents show up in the app.
 
 ## Install the app
 
@@ -23,11 +22,8 @@ To sync Zendesk tickets and help center articles into Dust instead, see the [Zen
   <Step title="Install it from the Marketplace">
     Open the [Dust app in the Zendesk Marketplace](https://www.zendesk.com/marketplace/apps/support/1070957/dust), click **Install**, and pick your Zendesk account.
   </Step>
-  <Step title="Connect your workspace">
-    Fill in **Dust Workspace ID** and **Dust API Key**. For **Region**, leave the field empty for the US region, or enter `eu` for the EU region.
-  </Step>
   <Step title="Pick the optional settings">
-    - **Restrict Available Agents:** list the agent IDs to show in Zendesk, one per line. Leave it empty to show every agent. See [How to find the ID of an agent](/docs/user-documentation/getting-started/faq/managing-agents/how-can-i-find-the-id-of-an-agent).
+    - **Restrict Available Agents:** list the agent IDs to show in Zendesk, separated by commas or one per line. Leave it empty to show every agent. See [How to find the ID of an agent](/docs/user-documentation/getting-started/faq/managing-agents/how-can-i-find-the-id-of-an-agent).
     - **Hide Customer Information (PII):** don't send the requester's name and email to Dust. The ticket content is still sent.
     - To limit the app to some Zendesk groups or roles, use Zendesk's group and role restrictions.
   </Step>
@@ -38,7 +34,20 @@ To sync Zendesk tickets and help center articles into Dust instead, see the [Zen
 
 ## Use Dust on a ticket
 
-Open a ticket and find the Dust app in the right sidebar. Pick an agent and ask your question: the agent gets the ticket's details and conversation as context. You can insert its answer into your reply.
+<Steps>
+  <Step title="Open the app">
+    Open a ticket and find the Dust app in the right sidebar.
+  </Step>
+  <Step title="Sign in">
+    The first time, click **Login to Dust** and sign in with your Dust account.
+  </Step>
+  <Step title="Ask an agent">
+    Pick an agent and ask your question. The agent gets the ticket's details and conversation as context.
+  </Step>
+  <Step title="Use the answer">
+    Click **Use as public reply** or **Use as internal note** to add the answer to the ticket.
+  </Step>
+</Steps>
 
 ## Related
 
@@ -46,7 +55,7 @@ Open a ticket and find the Dust app in the right sidebar. Pick an agent and ask 
   <Card title="Zendesk connection" href="/docs/user-documentation/admins/connections-management/zendesk">
     Sync Zendesk tickets and help center articles into Dust.
   </Card>
-  <Card title="API keys" href="/docs/user-documentation/admins/api-keys">
-    Create and manage Dust API keys.
+  <Card title="Integrations overview" href="/docs/user-documentation/agents/integrations">
+    Every place you can use Dust agents.
   </Card>
 </CardGroup>

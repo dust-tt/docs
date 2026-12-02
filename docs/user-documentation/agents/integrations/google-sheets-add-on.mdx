@@ -9,6 +9,7 @@ The Dust add-on for Google Sheets runs an agent on each row of a range you selec
 
 - **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Every key can use Company Data, open Spaces, and open Pods. If your agents use restricted Spaces or Pods, add them under **Spaces and Pods** > **Add spaces** when you create the key. See [API keys](/docs/user-documentation/admins/api-keys).
 - **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
+- **A published agent:** only published agents show up in the agent list.
 
 ## Install and connect the add-on
 
@@ -29,8 +30,8 @@ The Dust add-on for Google Sheets runs an agent on each row of a range you selec
   </Step>
   <Step title="Fill in the panel">
     - **Select agent:** the agent to run.
-    - **Select input range:** the cells to process. Select them in the sheet and click **Use Selection**.
-    - **Select output column:** the column for the answers, such as `B`.
+    - **Select input range:** the cells to process. Select them in the sheet and click **Use selection**.
+    - **Select output column:** the column for the answers, such as `B`. You can also select it and click **Use selection**.
     - **Additional instructions (optional):** for example, "Summarize each row in 2 sentences max."
   </Step>
   <Step title="Run">
@@ -42,7 +43,7 @@ The Dust add-on for Google Sheets runs an agent on each row of a range you selec
 
 - **Test on a few rows** before you run thousands.
 - **Write specific instructions**, with the format you want back.
-- **Keep requests short:** each agent call has about 30 seconds to answer, so long tasks can time out.
+- **Keep requests short:** Google limits each request to 60 seconds and each run to 6 minutes. Split large sheets into smaller ranges.
 
 ## Related
 
