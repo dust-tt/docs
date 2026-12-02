@@ -1,6 +1,9 @@
 ---
 title: "Browser Extension (Chrome, Firefox & Chromium-based browsers)"
+description: "Use your Dust agents in a side panel of Chrome, Firefox, and other browsers, with the page you're on as context."
 ---
+
+The Dust browser extension opens your agents in a side panel of Chrome, Firefox, Arc, Microsoft Edge, and other Chromium-based browsers. Agents can read the page you're on, take screenshots, and use your workspace's tools, only when you ask.
 
 
 <iframe
@@ -10,6 +13,8 @@ title: "Browser Extension (Chrome, Firefox & Chromium-based browsers)"
   allowFullScreen
 ></iframe>
 
+
+## Install the extension
 
 Choose your browser and install the extension:
 
@@ -38,9 +43,9 @@ Just like in the web app, you can start a conversation with any of your Dust age
 
 Find the features you're used to in the web app, such as:
 
-### Input & Composition
+### Input and composition
 
-The extension's composer is now fully on par with the web app: everything you can do on dust.tt, you can do directly from your browser.
+The extension's composer works like the web app: everything you can do in Dust, you can do from your browser.
 
 * **@Mentions**: Mention members of your workspace directly in a conversation.
 * **Rich text formatting**: Bold, italic, lists, and emoji support.
@@ -56,13 +61,13 @@ The sidebar mirrors the web app navigation. Click the sidebar icon to access:
 * Your **inbox**, with unread indicators so you never miss a reply.
 
 
-### MCP Tools
+### Tools
 
-The extension now shares the same tool architecture as the web app. Any MCP tool your workspace has configured (Notion, Gmail, Google Drive, etc.) is automatically available to agents in the extension, with no extra setup needed.
+The extension uses the same tools as the web app. Any tool your workspace has configured, such as Notion, Gmail, or Google Drive, is available to agents in the extension, with no extra setup.
 
 ***
 
-## Browser-Aware Agents
+## Browser-aware agents
 
 The extension gives agents direct awareness of what's happening in your browser. Agents can access browser content **only with your explicit permission**.
 
@@ -99,7 +104,7 @@ If you are on a page displaying a file (e.g. a PDF or an image), the agent will 
 
 Agents can interact with the current page using mouse clicks and keystrokes. This enables use cases like filling out forms, clicking buttons, or navigating a board, all without leaving the page.
 
-**Note:** Page interaction is intentionally disabled on pages where a dedicated MCP tool is available (e.g. Notion, Gmail). In those cases, the agent will use the MCP tool instead, which is faster and more reliable.
+Page interaction is turned off on pages where a dedicated tool is available, such as Notion or Gmail. There, the agent uses the tool instead, which is faster and more reliable.
 
 ***
 
@@ -107,16 +112,16 @@ Agents can interact with the current page using mouse clicks and keystrokes. Thi
 The Dust extension is available on **Chrome**, **Firefox**, **Arc**, **Microsoft Edge**, and other Chromium-based browsers.
 
 
-## Known Limitations
+## Known limitations
 
-* **Include page content is not working well on Google Drive, Gdoc included** (since it’s not really text on the page but a canvas). The workaround is to use the “include tab screenshot” feature or to download the Gdoc as a PDF.
+* **Page content doesn't work well on Google Drive files, including Google Docs**, since they're drawn on a canvas rather than written as text. Include a tab screenshot instead, or download the doc as a PDF.
 
 
 ## Use case examples
 
-* **Sales teams** are speeding up their follow-ups, pulling insights directly from meeting transcripts, Slack channels and CRM data while working in their email client.
-* **Support teams** are becoming more data-fluent, getting instant assistance in interpreting dashboards and metrics.
-* **Engineering teams** are accelerating code reviews with on-point comments co-written with their Dust coding agents.
+* **Sales teams** write follow-ups in their email client with insights from meeting transcripts, Slack channels, and CRM data.
+* **Support teams** get help reading the dashboards and metrics they have open.
+* **Engineering teams** review code with comments co-written with their coding agents.
 
 
 ## Troubleshooting
@@ -128,3 +133,14 @@ If you can't open past conversations in the extension, update the Dust extension
 1. Open `chrome://extensions` in your browser.
 2. Click **Update**.
 3. Create a new conversation, then try opening a past conversation again.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Raycast Extension" href="/docs/user-documentation/agents/integrations/raycast-extension">
+    Run an agent on text you select anywhere on your Mac.
+  </Card>
+  <Card title="Tools overview" href="/docs/user-documentation/agents/tools">
+    Every tool your agents can use.
+  </Card>
+</CardGroup>

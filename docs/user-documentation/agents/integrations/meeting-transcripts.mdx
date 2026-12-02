@@ -1,29 +1,45 @@
 ---
 title: "Meeting transcripts"
+description: "Connect the tool your team records meetings with, so agents can search, summarize, and analyze your calls."
 ---
 
-## Providers supported
+Agents can work with your meeting notes and transcripts: summarize a call, find what customers said about a topic, or prepare a follow-up. Connect the tool your team records meetings with, then add it to your agents.
 
-### Notetaker apps
+## Supported tools
 
-Dust works with several notetaker apps out of the box, like [Granola](https://www.granola.ai/) or [Fathom](https://www.fathom.ai/).
+| Tool | What agents can do |
+| --- | --- |
+| [Claap](/docs/user-documentation/agents/tools/claap) | Search recordings, transcripts, and deals, and update Claap CRM data |
+| [Fathom](/docs/user-documentation/agents/tools/fathom) | List recordings with summaries and action items, and read transcripts |
+| [Fireflies](/docs/user-documentation/agents/tools/fireflies) | Search transcripts and summaries, and manage meeting sharing |
+| [Gong](/docs/user-documentation/agents/tools/gong) | List calls and read call details, summaries, and transcripts |
+| [Granola](/docs/user-documentation/agents/tools/granola) | Search meeting notes and read transcripts |
+| [Modjo](/docs/user-documentation/agents/tools/modjo) | Search and analyze sales calls, deals, accounts, and transcripts |
+| [Praiz](/docs/user-documentation/agents/tools/praiz) | Search and read meetings, calls, and transcripts |
+| [Zoom](/docs/user-documentation/agents/tools/zoom) | Manage meetings, and read cloud recordings, AI summaries, and transcripts |
 
-To install one, head over to Spaces in Dust and connect its MCP in a few clicks. You can then ask Dust questions about your meetings.
+Each page explains how to set up the tool and add it to an agent.
 
-### Sales coaching tools
+## Gong as a tool or a connection
 
-Connect Dust to your sales coaching platform to give agents full context on your sales performance, and ask for intel regarding ongoing deals.
+Gong works both ways:
 
-#### [Gong.io](https://gong.io)
+- The [Gong tool](/docs/user-documentation/agents/tools/gong) reads calls when an agent needs them.
+- The [Gong connection](/docs/user-documentation/admins/connections-management/gong) syncs transcripts into Dust, so agents can search them with the rest of your company data. It syncs every transcript except calls marked Private in Gong.
 
-The first user setting up the Gong.io connection needs to be a Gong Technical administrator.
+## Examples
 
-By default, the Gong connection syncs all transcripts across your Gong workspace aside from those marked as Private in Gong.
+- "Summarize yesterday's call with Acme and list the next steps."
+- "What did customers say about pricing in last month's calls?"
+- "Review this sales call against our discovery checklist."
 
-#### [Praiz.io](https://praiz.io)
+## Related
 
-Install the Praiz MCP in one click from Spaces in the Dust app.
-
-## Examples & demo
-
-_Usage examples_: Summarize meetings, extract customer feedbacks, rate a sales call, make sure the right tone was used, etc.
+<CardGroup cols={2}>
+  <Card title="Tools overview" href="/docs/user-documentation/agents/tools">
+    Every tool your agents can use.
+  </Card>
+  <Card title="Gong connection" href="/docs/user-documentation/admins/connections-management/gong">
+    Sync Gong transcripts into Dust.
+  </Card>
+</CardGroup>
