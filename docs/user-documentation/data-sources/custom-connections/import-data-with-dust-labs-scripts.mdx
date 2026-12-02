@@ -28,7 +28,7 @@ The HubSpot and Salesforce scripts are deprecated and no longer maintained. Use 
 ## Before you start
 
 - **A folder:** create the [folder](/docs/user-documentation/data-sources/folders) that receives the data, in the Space where agents should find it.
-- **A Dust API key:** an admin creates it in **Admin** > **Developers**.
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Under **Spaces**, add the Space that holds the folder, so the key can write to it.
 - **Node.js and npm:** every script is a Node.js application.
 - **Access to the source:** an API token for the product you import from. The script's README says which one and how to create it.
 
@@ -49,7 +49,9 @@ The HubSpot and Salesforce scripts are deprecated and no longer maintained. Use 
     ```
   </Step>
   <Step title="Add your settings">
-    Create a `.env` file in the script's folder with the variables listed in its README: your Dust API key, workspace ID, and folder ID, then the source's token and filters.
+    Create a `.env` file in the script's folder with the variables listed in its README: your Dust API key, workspace ID, folder ID, and Space ID when the script asks for one, then the source's token and filters.
+
+    The scripts send data to `https://dust.tt/api/v1`. If your workspace is in the EU region (`eu.dust.tt`), replace it with `https://eu.dust.tt/api/v1` in the script's code.
   </Step>
   <Step title="Run the import">
     Run the command given in the README. The script sends each item to your folder as a document.
