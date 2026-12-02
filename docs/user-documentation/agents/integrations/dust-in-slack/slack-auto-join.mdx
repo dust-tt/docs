@@ -1,22 +1,34 @@
 ---
-title: "[Beta] Slack Auto-Join"
+title: "Slack auto-join"
+description: "Sync new public Slack channels into Dust automatically when their names match a rule."
 ---
 
+With auto-join, Dust syncs new public Slack channels into your [Slack connection](/docs/user-documentation/admins/connections-management/slack) as soon as they're created, when their names match a rule you choose. You don't have to add each new channel by hand.
 
-The Slack auto-join channel feature allows automatic synchronization of new public Slack channels with Dust based on predefined patterns. This removes the need for manual intervention each time a relevant channel is created.
+<Info>
+  Auto-join is available on request. To turn it on for your workspace, email [support@dust.tt](mailto:support@dust.tt).
+</Info>
 
-## How to Use
+## How it works
 
-1. Write to [support@dust.tt](mailto:support@dust.tt) to enable this feature on your workspace.
-2. **Define Pattern**: Set a pattern in the Dust Slack settings. Any new channel that matches this pattern will be automatically synchronized.
-3. **Channel Creation**: When a channel is created in Slack and it matches the predefined pattern, Dust's bot automatically joins this channel.
-4. **Data Aggregation**: Once joined, the bot starts aggregating data from the channel for use within Dust.
+1. You send Support the naming rule, such as every channel whose name starts with `support-`, and the Space where those channels should go.
+2. When someone creates a public channel whose name matches the rule, the Dust app joins it.
+3. Dust syncs the channel's messages into that Space, so agents with access to the Space can use them.
+
+For example, with the rule "starts with `support-`", new channels such as `#support-billing` and `#support-onboarding` sync automatically.
 
 ## Tips
 
-* **Pattern Specificity**: Ensure the pattern is specific to avoid unnecessary channel joins.
-* **Check Permissions**: Admin permissions in Slack may be required to set up and modify integration settings.
+- **Keep the rule narrow:** a broad rule makes the Dust app join channels you don't need.
+- **Channels created before the rule** don't sync automatically: add them from the Slack connection.
 
-## Example of Use
+## Related
 
-If you set a pattern like "support-\*," any new channel created, such as "support-query" or "support-feedback," will be automatically added to Dust's synchronized channels. Dust starts aggregating data from these channels without manual setup each time a related channel is created.
+<CardGroup cols={2}>
+  <Card title="Slack connection" href="/docs/user-documentation/admins/connections-management/slack">
+    Choose which Slack channels sync into Dust.
+  </Card>
+  <Card title="Dust in Slack" href="/docs/user-documentation/agents/integrations/dust-in-slack">
+    Call agents from Slack channels, threads, and direct messages.
+  </Card>
+</CardGroup>

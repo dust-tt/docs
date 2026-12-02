@@ -1,83 +1,88 @@
 ---
 title: "Dust MCP Server"
+description: "Connect an MCP client, such as an IDE or an AI assistant, to your Dust workspace."
 ---
 
+The Dust MCP Server lets compatible MCP clients, such as IDEs and AI assistants, use Dust where you already work. Your client can search workspace knowledge, talk to agents, and work with conversations, files, and Pods through the Model Context Protocol (MCP).
 
-Dust can expose your workspace as a remote MCP Server, so compatible MCP clients can use Dust where you already work. This lets tools such as IDEs and AI assistants call Dust to search workspace knowledge, work with conversations, and access files or Pods through the Model Context Protocol.
+To add an external MCP server as a tool inside Dust, see [Adding an MCP Server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) instead.
 
-Use this page when you want to connect an MCP client to Dust. If you want to add an external MCP Server as a tool inside Dust, see [Adding an MCP Server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) instead.
+## Connect an MCP client
 
-## Server URL
+<Steps>
+  <Step title="Add the server URL">
+    In your MCP client, add a remote MCP server with the URL for your Dust region:
 
-Choose the URL that matches your Dust region:
+    | Region | MCP Server URL |
+    | --- | --- |
+    | US | `https://dust.tt/mcp` |
+    | EU | `https://eu.dust.tt/mcp` |
 
-| Region | MCP Server URL |
-| --- | --- |
-| Global / US | `https://dust.tt/mcp` |
-| EU | `https://eu.dust.tt/mcp` |
+    Setup screens vary by client. Your client must support remote MCP servers with OAuth.
+  </Step>
+  <Step title="Sign in to Dust">
+    Your client starts the sign-in. Sign in to Dust and pick the workspace to connect.
+  </Step>
+  <Step title="Use Dust from your client">
+    Ask your client to search your Dust knowledge, call an agent, or work with a Pod.
+  </Step>
+</Steps>
 
-Add this URL in any compatible MCP client that supports remote MCP servers with OAuth authentication. Client-specific setup steps vary by product and are not covered in this page.
+## What your client can do
 
-## What it enables
+The client acts as you in Dust. It can:
 
-Once connected, the Dust MCP Server lets your MCP client work with Dust on behalf of the authenticated user. The first version exposes tools to:
+- Identify the current Dust user and workspace.
+- List available agents.
+- List and create conversations, post messages, and read conversation messages.
+- Delete conversations and Pods, with the same rules as in Dust: only Pod editors and workspace admins can delete a Pod.
+- Read Pod information and Pod tasks.
+- List, read, create, edit, search, and resolve files in conversations and Pods.
+- Search across workspace Spaces.
 
-- identify the current Dust user and workspace;
-- list available agents;
-- list conversations, create conversations, create messages, and retrieve conversation messages;
-- delete conversations and Pods, with the same rules as in the Dust app (only Pod editors and workspace admins can delete a Pod);
-- retrieve Pod information and Pod tasks;
-- list, read, create, edit, search, and resolve files scoped to conversations or Pods;
-- search across workspace Spaces.
+The Dust MCP Server doesn't give access to the tools configured in your Dust workspace, such as Slack or Notion.
 
-The exact tools exposed by the server may evolve over time. The Dust MCP Server does not proxy every third-party tool configured in your Dust workspace.
+## Permissions
 
-## Authentication and permissions
+Your client only accesses the data, Spaces, conversations, Pods, and files you can access in Dust. Sign-in uses OAuth, and the tokens it creates only work for the Dust MCP Server. Dust API keys don't work with it.
 
-The Dust MCP Server uses OAuth. In most compatible clients, authentication starts automatically after you add the MCP Server URL. You will be asked to sign in to Dust and select the workspace to connect.
+## Manage MCP Server access
 
-The connected client acts as the authenticated Dust user. It can only access the Dust data, Spaces, conversations, Pods, and files that this user can access in Dust. Tokens issued for the MCP Server are scoped to MCP usage and are not Dust API keys.
+<Info>
+  Only workspace admins can change these settings.
+</Info>
 
-**Note:** API keys are not used to connect to the Dust MCP Server. Use the OAuth flow initiated by your MCP client.
+The Dust MCP Server is on by default. To manage it, go to **Admin** > **Integrations** and open the **Clients & tools** tab:
 
-### OAuth client registration
+- Turn off **MCP server** to stop all MCP clients from connecting to your workspace.
+- Click **Manage** to choose which redirect URIs clients can use when they sign in: **Accept all redirect URIs**, or **Allowlisted redirect URIs only** with the list of URIs you add.
 
-Dust supports the OAuth client registration mechanisms used by MCP clients:
+## For MCP client developers
 
-- **Dynamic Client Registration (DCR)**, for clients that register dynamically with the authorization server during setup.
-- **Client ID Metadata Documents (CIMD)**, for clients that identify themselves through a client metadata document.
+The Dust MCP Server follows the [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization):
 
-### Required `resource` parameter
-
-MCP clients must include the OAuth `resource` parameter in both authorization and token requests. This parameter identifies the MCP Server the token is intended for and allows Dust to issue tokens scoped to the Dust MCP Server.
-
-Clients that omit the `resource` parameter are not supported. If your client fails during OAuth, check whether it follows the MCP authorization specification for resource parameters: [Model Context Protocol authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#resource-parameter-implementation).
-
-## Admin controls
-
-Workspace admins can disable Dust MCP Server access for their workspace. Admins can also control which redirect URIs are allowed during client authentication.
-
-If a user cannot connect, check that the Dust MCP Server is enabled for the workspace and that the MCP client's redirect URI is allowed.
-
-## Compatibility
-
-The Dust MCP Server is designed for clients that support remote MCP servers and the latest MCP authorization flow, including OAuth resource parameters.
-
-Some MCP clients may not work if they do not implement the expected OAuth metadata discovery or required authorization parameters. If authentication fails before the Dust login screen, update the client and confirm that it supports remote MCP servers with OAuth, including the `resource` parameter.
+- **Client registration:** Dust supports Dynamic Client Registration (DCR) and Client ID Metadata Documents (CIMD).
+- **`resource` parameter:** clients must send the OAuth `resource` parameter in both the authorization and token requests. Clients that omit it aren't supported.
 
 ## Troubleshooting
 
-If the connection does not work:
+If the connection doesn't work:
 
-1. Confirm that you are using the correct region URL, either `https://dust.tt/mcp` or `https://eu.dust.tt/mcp`.
-2. Confirm that your MCP client supports remote MCP servers with OAuth authentication.
-3. Confirm that your MCP client includes the OAuth `resource` parameter in authorization and token requests.
-4. Ask a Dust workspace admin to confirm that Dust MCP Server access is enabled for the workspace.
-5. If the client shows a redirect URI or OAuth error, ask an admin to verify that the redirect URI is allowed.
+1. Check that you use the URL for your region: `https://dust.tt/mcp` or `https://eu.dust.tt/mcp`.
+2. Check that your client supports remote MCP servers with OAuth and sends the `resource` parameter. If sign-in fails before the Dust login screen, update the client.
+3. Ask a workspace admin to check that **MCP server** is on.
+4. If the client shows a redirect URI error, ask a workspace admin to allow its redirect URI.
 
-## Related pages
+## Related
 
-- [Adding an MCP Server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server), for adding external MCP servers as tools inside Dust.
-- [Client-side MCP Server](/docs/user-documentation/developers/client-side-mcp-server), for developers exposing local client-side tools to Dust conversations.
-- [Access Controls and Permissions](/docs/user-documentation/admins/admin-governance/access-controls-and-permissions), for how Dust workspace roles and Spaces control access.
-- [Model Context Protocol authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), for the OAuth requirements implemented by MCP clients and servers.
+<CardGroup cols={2}>
+  <Card title="Adding an MCP Server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add an external MCP server as a tool inside Dust.
+  </Card>
+  <Card title="Client-side MCP Server" href="/docs/user-documentation/developers/client-side-mcp-server">
+    Expose local tools to Dust conversations.
+  </Card>
+  <Card title="Access controls and permissions" href="/docs/user-documentation/admins/admin-governance/access-controls-and-permissions">
+    How roles and Spaces control what each person can access.
+  </Card>
+</CardGroup>

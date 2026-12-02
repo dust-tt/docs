@@ -1,43 +1,60 @@
 ---
 title: "Slack Auto-Reply without @mention"
+description: "Let an agent answer every message in a Slack channel, without an @Dust mention."
 ---
 
-Dust agents can automatically reply in selected Slack channels without anyone mentioning the `@Dust` Slack app. This is useful for dedicated support or Q&A channels where every message should get an agent answer without extra steps.
-
-This feature is available in every workspace using the [Dust in Slack](https://dust.tt/home/slack/slack-integration) integration.
+An agent can answer every message in a Slack channel, without anyone mentioning **@Dust**. Use it for support or Q&A channels where every question should get an answer.
 
 ## How it works
 
-When auto-reply is enabled for a channel, the agent set as the channel's default agent responds to messages posted in the channel, not just to `@Dust` mentions. Two modes are available:
+The agent set as the channel's default agent answers messages posted in the channel, not only @Dust mentions. There are two modes:
 
-* **All messages**: the agent replies to every message in the channel, including replies inside threads.
-* **Top-level posts only**: the agent replies only to new channel messages, not to replies within threads.
+- **All messages:** the agent answers every message, including replies in threads.
+- **Top-level posts only:** the agent answers new channel messages, not replies in threads.
 
-**Respond to all messages is unconditional.** In this mode, the agent is expected to reply to every message it receives. Agent instructions cannot narrow this behavior by telling the agent to stay silent for messages it considers irrelevant. When the agent produces an empty response, Dust treats it as a failed generation and retries, so instructions such as "reply only when relevant" do not turn this into conditional response behavior.
+Messages that mention **@Dust** follow the usual mention behavior, and the agent ignores messages posted by bots.
 
-Messages that explicitly mention `@Dust` follow the standard mention behavior, and messages posted by bots are ignored.
+<Warning>
+  With **Respond to all messages in channel** on, the agent answers every message it receives. Instructions such as "only answer when relevant" don't change this: an empty answer counts as a failed generation, and Dust retries it. If the agent should only speak when asked, use @Dust mentions instead.
+</Warning>
 
-## Set it up
-
-Auto-reply is configured per agent from its Slack channel settings. Only workspace admins can change these settings, and the agent must be published.
-
-1. In the Agent Builder, open the agent's **Slack Channel Settings**.
-2. Select the channel(s) where the agent should reply by default.
-3. Turn on **Respond to all messages in channel**.
-4. (Optional) Check **Top-level posts only** to skip replies within threads.
-5. Save.
+## Set up auto-reply
 
 <Info>
-**Private channels**
-
-Private channels you belong to appear in the channel list after you add the Slack tool to the agent, connect your personal Slack account, and invite `@Dust` to the channel.
+  Only workspace admins can set up auto-reply. The agent must be published, and your workspace needs a [Slack connection](/docs/user-documentation/admins/connections-management/slack).
 </Info>
 
-## Troubleshooting
+<Steps>
+  <Step title="Open Slack preferences">
+    In the Agent Builder, go to **Settings** > **Editors & access** and click **Slack preferences**.
+  </Step>
+  <Step title="Pick the channels">
+    Select the channels where the agent answers by default.
+  </Step>
+  <Step title="Turn on auto-reply">
+    Turn on **Respond to all messages in channel**. To skip replies in threads, also turn on **Top-level posts only**.
+  </Step>
+  <Step title="Save">
+    Click **Save**, then save the agent.
+  </Step>
+</Steps>
 
-If your agent replies to every message even though its instructions say to answer only when relevant, this is expected when **Respond to all messages in channel** is enabled. Use mention-only behavior when you need the agent to speak only when it is mentioned. There is no mode that reads every channel message while selectively staying silent based on instructions.
+## Private channels
+
+Auto-reply works in public channels only. In a private channel, the agent answers @Dust mentions only.
+
+Private channels you belong to appear in the channel list after you add the [Slack tools](/docs/user-documentation/agents/tools/slack-tools) to the agent, connect your personal Slack account, and invite **@Dust** to the channel.
 
 ## Related
 
-* [Slack workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows)
-* [\[Beta\] Slack Auto-Join](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-join)
+<CardGroup cols={2}>
+  <Card title="Dust in Slack" href="/docs/user-documentation/agents/integrations/dust-in-slack">
+    Call agents from Slack channels, threads, and direct messages.
+  </Card>
+  <Card title="Slack workflows" href="/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows">
+    Run agents from Slack Workflow Builder.
+  </Card>
+  <Card title="Slack troubleshooting" href="/docs/user-documentation/admins/admin-troubleshooting/slack-troubleshooting">
+    Fix common Slack issues.
+  </Card>
+</CardGroup>
