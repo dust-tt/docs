@@ -1,76 +1,57 @@
 ---
 title: "Google Sheets Add-on"
+description: "Run a Dust agent on a range of cells and write its answers to a column, from Google Sheets."
 ---
 
-<Tip>
-  **The Dust Google Sheets Add-on is officially available on Google Workspace
-  Marketplace.** Connect Dust to your spreadsheets in just a few clicks:
-  [Install from
-  Marketplace](https://workspace.google.com/marketplace/app/dust/444426060155)
-</Tip>
+The Dust add-on for Google Sheets runs an agent on each row of a range you select and writes the answers to a column. Use it to classify, summarize, enrich, or translate rows without leaving your spreadsheet.
 
-## About the Add-on
+## Before you start
 
-The Dust Google Sheets Add-on lets you call your Dust agents directly from your spreadsheets. Process data, analyze information, and automate tasks, all without leaving Google Sheets.
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Every key can use Company Data, open Spaces, and open Pods. If your agents use restricted Spaces or Pods, add them under **Spaces and Pods** > **Add spaces** when you create the key. See [API keys](/docs/user-documentation/admins/api-keys).
+- **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
+- **A published agent:** only published agents show up in the agent list.
 
-## Getting Started
+## Install and connect the add-on
 
-### Step 1: Install the Add-on
+<Steps>
+  <Step title="Install the add-on">
+    Open [Dust in the Google Workspace Marketplace](https://workspace.google.com/marketplace/app/dust/444426060155), click **Install**, and accept the authorization prompts. The add-on is then available in all your spreadsheets.
+  </Step>
+  <Step title="Connect your workspace">
+    In a spreadsheet, go to **Extensions** > **Dust** > **Setup**. Enter your workspace ID and API key. For the region, leave the field empty for the US region, or enter `eu` for the EU region.
+  </Step>
+</Steps>
 
-From any spreadsheet, visit the Google Workspace Marketplace by navigating to **Extensions > Add-ons > Get add-ons**.
+## Run an agent on your cells
 
-- Click **Install**
-- Follow the authorization prompts
-- Done! The add-on is now available in all your spreadsheets
+<Steps>
+  <Step title="Open the side panel">
+    Go to **Extensions** > **Dust** > **Call an Agent**.
+  </Step>
+  <Step title="Fill in the panel">
+    - **Select agent:** the agent to run.
+    - **Select input range:** the cells to process. Select them in the sheet and click **Use selection**.
+    - **Select output column:** the column for the answers, such as `B`. You can also select it and click **Use selection**.
+    - **Additional instructions (optional):** for example, "Summarize each row in 2 sentences max."
+  </Step>
+  <Step title="Run">
+    Click **Run**. The add-on processes rows in batches of 10 and writes each answer next to its row in the output column.
+  </Step>
+</Steps>
 
-### Step 2: Set up the connection
+## Tips
 
-Navigate to **Extensions > Dust > Setup**.
+- **Test on a few rows** before you run thousands.
+- **Write specific instructions**, with the format you want back.
+- **Keep requests short:** Google limits each request to 60 seconds and each run to 6 minutes. Split large sheets into smaller ranges.
 
-When prompted, fill in this information to connect the Add-on to your Dust workspace:
+## Related
 
-**Workspace ID**
-
-This information is found in your Dust URL. Example: `https://dust.tt/w/your-workspace-id/agent/new`. Copy the part after `/w/`.
-
-**API Key**
-
-In Dust, navigate to **Admin > API Keys**:
-
-- Click **Create an API Key**
-- Copy and paste the generated key
-
-<Info>API Keys must be created by a workspace admin.</Info>
-
-**Region**
-
-Region is optional: leave empty for US, or enter `eu` if you usually use Dust on eu.dust.tt.
-
-## Using the Add-on
-
-Select the cells you want to process, then click **Dust > Call an Agent**.
-
-Use the sidepanel to:
-
-- Choose the agent that should answer the question
-- Verify input range (or use "Use Selection")
-- Specify target column (e.g., 'B')
-- Add optional instructions
-- Click **Run**
-
-## Best Practices
-
-**Do:**
-
-- Start with small test batches
-- Use clear, specific instructions
-- Save templates for repeated tasks
-
-**Avoid:**
-
-- Processing thousands of rows before testing small batches
-- Vague or overly complex prompts
-
-### Performance & Limits
-
-Agents must respond within 30 seconds. Keep queries concise and specific to avoid timeouts.
+<CardGroup cols={2}>
+  <Card title="API keys" href="/docs/user-documentation/admins/api-keys">
+    Create and manage Dust API keys.
+  </Card>
+  <Card title="Integrations overview" href="/docs/user-documentation/agents/integrations">
+    Every place you can use Dust agents.
+  </Card>
+</CardGroup>

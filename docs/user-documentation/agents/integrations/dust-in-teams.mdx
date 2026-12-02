@@ -1,99 +1,79 @@
 ---
 title: "Dust in Teams"
+description: "Call Dust agents from Microsoft Teams channels, group chats, and direct messages."
 ---
 
+With the Dust app for Microsoft Teams, you call agents by mentioning **@Dust** in channels, group chats, and direct messages. The agent reads the thread for context and answers in it.
 
-## Installation
+## Set up Dust in Teams
 
-### Linking Teams to your Dust Workspace
+<Info>
+  Setup needs a Dust workspace admin and a Microsoft Teams admin. You do it once for your organization.
+</Info>
 
-To set up the Dust app for Microsoft Teams, you'll need admin-level permissions in your
-Dust workspace.
+<Steps>
+  <Step title="Turn on the Teams bot in Dust">
+    In Dust, go to **Admin** > **Integrations**, open the **Messaging** tab, turn on **Microsoft Teams bot**, and complete the sign-in.
+  </Step>
+  <Step title="Download the app">
+    Download the [Dust app for Teams](https://office-addins.dust.tt/teams/teams-app.zip).
+  </Step>
+  <Step title="Upload it to Teams">
+    In the [Teams admin center](https://admin.teams.microsoft.com/), go to **Teams apps** > **Manage apps**, click **Actions** > **Upload new app**, and pick the `.zip` file.
 
-1. Navigate to your Dust workspace settings
-2. Go to the Integrations section
-3. Enable "Microsoft Teams Bot"
-4. Follow the authentication flow to connect your Teams organization
+    ![Teams admin center, Manage apps page, with the Actions menu open on Upload new app](/images/Screenshot-2026-11-17-at-13.54.18.png)
 
+    If uploading custom apps is blocked, click **Actions** > **Org-wide app settings**, turn on **Upload custom apps**, and save.
+  </Step>
+  <Step title="Install it for your users">
+    Open the Dust app in **Manage apps**, go to the **Users and groups** tab, click **Install app**, and pick who gets it.
 
-### Adding the Dust App to Teams
+    ![Dust app page in the Teams admin center, Users and groups tab, with the Install app button](/images/image.png)
+  </Step>
+  <Step title="Test it">
+    In Teams, send a message to **@Dust**.
+  </Step>
+</Steps>
 
- Note: Only workspace administrators can install the Teams integration. Once installed,
-all team members can interact with agents. Custom apps must be enabled to allow the upload of Dust app.
+## Call an agent
 
-1. Download the teams integration from [https://office-addins.dust.tt/teams/teams-app.zip](https://office-addins.dust.tt/teams/teams-app.zip)
-2. Go to the [https://admin.teams.microsoft.com/](https://admin.teams.microsoft.com/)
-3. Sign in with your admin credentials
-4. In the left navigation, go to Teams apps > Manage apps
-5. Click Upload new app in the top menu
-6. Select Upload and choose the Dust app .zip file
-7. Navigate to the "Dust" app
-8. Click on "Users and Groups"
-9. Click on "Install app" for the relevant users 
-10. Send a test message to @Dust in Teams
+Mention **@Dust**, then the agent's name after `+` or `~`:
 
-<img
-  src="/images/Screenshot-2026-11-17-at-13.54.18.png"
-  alt="Screenshot 2026 11 17 At 13 54 18"
-  title="Screenshot 2026 11 17 At 13 54 18"
-  style={{ width:"86%" }}
-/>
+```
+@Dust +agent_name your question
+@Dust ~agent_name your question
+```
 
-<img
-  src="/images/image.png"
-  alt="Image"
-  title="Image"
-  style={{ width:"86%" }}
-/>
+Without an agent name, the `@dust` agent answers. You can call different agents in the same thread.
 
-If your organization blocks custom apps by default:
+## What agents see
 
-1. In the top menu, select "Org-wide app settings"
-2. Turn on Upload custom apps
-3. Save the policy changes
+When you mention an agent, it sees the previous messages in the thread and who wrote them. In channels, it also sees the files shared in the thread. Agents only read conversations where they're mentioned.
 
-## Interacting with Agents
+Files shared in direct messages and group chats don't reach the agent. To work on those files, upload them in a conversation in Dust instead.
 
-### Simple agent interaction
+## Supported features
 
-Use the following syntax to call your agents in a channel: **@dust +agent_name your question** or **@dust ~agent_name your question** . If no agent name is specified, the question will go to the default agent (dust).
+| Feature | Supported |
+| --- | --- |
+| Standard and private channels | Yes |
+| Shared channels | No |
+| Direct messages and group chats | Yes |
+| Thread replies | Yes |
+| File sharing | In channels only |
+| Meetings | No |
+| Voice and video calls | No |
 
-Examples:
+## Related
 
-* @dust What are the key points from our last quarterly review?
-* @dust +code_reviewer Please review this code snippet
-
-
-### Multiple Agent Interactions
-
-You can use multiple agents in the same conversation thread:
-
-@dust +data_analyst Review our sales metrics
-@dust +report_writer Create a summary based on the analysis above
-
-### Thread Context
-
-Dust agents understand the context of Teams conversations:
-
-* Thread awareness: Agents can reference previous messages in the thread
-* File attachments: Agents can analyze documents shared in the conversation
-* Multi-participant conversations: Agents understand who said what in group chats
-
-Privacy and Permissions
-
-* Agents only have access to conversations where they are explicitly mentioned or linked
-* All interactions follow your organization's Teams permissions and security policies
-
-### Supported Teams Features
-
- Team channels: Full support for public and private channels
-
- Direct messages: One-on-one conversations with agents
-
- File sharing: Agents can analyze shared documents
-
- Thread replies: Contextual responses in conversation threads
-
- Meeting integration: Not currently supported
-
- Voice/video calls: Text-only interactions
+<CardGroup cols={2}>
+  <Card title="Dust in Slack" href="/docs/user-documentation/agents/integrations/dust-in-slack">
+    Call agents from Slack channels, threads, and direct messages.
+  </Card>
+  <Card title="Send and forward email to agents" href="/docs/user-documentation/agents/integrations/send-and-forward-email-to-agents">
+    Email, CC, or forward a thread to an agent.
+  </Card>
+  <Card title="Integrations overview" href="/docs/user-documentation/agents/integrations">
+    Every place you can use Dust agents.
+  </Card>
+</CardGroup>
