@@ -3,11 +3,11 @@ title: Build apps with Frames
 description: Turn Frames into interactive apps that save data, run functions, and connect to your workspace tools.
 ---
 
-Use Frames to turn your team's workflows into persistent applications that people and agents can build, use, and improve together.
+Use Frames to turn your team's workflows into apps that people and agents build, use, and improve together.
 
-App-building is powered by the addition of backends to Frames, enabling **databases** that persist data across sessions and **functions** that allow apps to interact with external systems, perform actions, and save responses. Together, these capabilities make it possible to build apps such as task trackers, request forms, approval queues, and more.
+An app is a Frame with a backend. **Databases** keep data across sessions, and **functions** act in other systems and save responses. That's how you build task trackers, request forms, approval queues, and more.
 
-With governance controls, admins can manage who can create apps in their workspace and what those apps are permitted to do, enabling teams to scale collaborative app-building securely and responsibly.
+Admins choose who can create apps in their workspace and what those apps can do.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -19,7 +19,7 @@ With governance controls, admins can manage who can create apps in their workspa
 
 ## What you can build
 
-Simply describe a workflow, process, or objective to any agent in Dust to create an interactive app securely connected to your company's knowledge and tools. Because apps persist over time, your team can continue using, updating, and improving them together.
+Describe a workflow, process, or goal to any agent in Dust, and it builds an app connected to your company's knowledge and tools. Because apps keep their data, your team can keep using, updating, and improving them together.
 
 - **Dashboards and command centers**: one view of the data your team acts on, pulled from any source, such as a sales cockpit, an account overview, or product usage and adoption. Change it by asking the agent, without waiting on the data team.
 - **Team operating systems**: a shared hub where people and agents track initiatives and keep team knowledge up to date, such as a launch tracker or a team homepage. It follows how your team works, and is easy to change when the process does.
@@ -51,7 +51,7 @@ Simply describe a workflow, process, or objective to any agent in Dust to create
 
 ### How to create an app
 
-Just ask Dust for a Frame that saves data, for example: **Build a tracker for our launch tasks where the team can add, assign, and close items.**
+Ask Dust for a Frame that saves data, for example: **Build a tracker for our launch tasks where the team can add, assign, and close items.**
 
 ### Tips for your request
 
@@ -114,7 +114,7 @@ Running an app's functions uses credits. See [Frame backend credits](/docs/user-
 
 ### Who can create apps
 
-Apps are on by default, and everyone in the workspace can create them. Admins can change this in **Admin > Governance**, **Pods & Frames** tab, **Frames** section, where apps are called **Frames with backends**:
+Apps are available on credit-priced plans. They're on by default, and everyone in the workspace can create them. Admins can change this in **Admin > Governance**, **Pods & Frames** tab, **Frames** section, where apps are called **Frames with backends**:
 
 - **Frames with backends**: turn apps off for the whole workspace. Existing apps stop running until you turn it back on.
 - **Create Frames with backends**: limit who can create apps to specific **Groups** or **Admins only**. It's **Everyone** by default.
@@ -128,3 +128,20 @@ If you are not allowed to create apps, the agent tells you, and can offer a regu
 - **Tools work as in a conversation**: functions use your workspace tools with the same approvals and personal authentication as an agent in a conversation.
 - **Secrets stay on the server**: functions run on Dust's servers, so secrets never reach the browser. Network access follows the same rules as [Computer](/docs/user-documentation/agents/tools/computer).
 - **Editors stay in control**: only [people who can edit the Frame](/docs/user-documentation/agents/frames/overview#who-can-edit-a-frame) can change it, and functions can reserve sensitive actions, such as deleting records, to them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Frames overview" href="/docs/user-documentation/agents/frames/overview">
+    Create, edit, export, and share Frames.
+  </Card>
+  <Card title="Frames in Pods" href="/docs/user-documentation/pods/frames">
+    Keep Frames your team updates in a Pod.
+  </Card>
+  <Card title="Computer" href="/docs/user-documentation/agents/tools/computer">
+    The sandbox where agents run code and handle files.
+  </Card>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How credits work, including Frame backend credits.
+  </Card>
+</CardGroup>
