@@ -1,62 +1,71 @@
 ---
 title: "Confluence"
+description: "Sync Confluence spaces so agents can search your team's documentation."
 ---
 
+The Confluence connection syncs the Confluence spaces you select, so agents can search their pages. Dust sees what the connecting account can see, within the spaces you choose.
 
-<Danger>
-**Heads up**
+## Before you start
 
-The initial user’s Confluence permissions bind the synchronization between Dust and Confluence. If permissions are edited by another user, the synchronization scope may change, potentially breaking connections to data no longer in the new user's scope.
-Dust does not ingest private spaces. Dust does not access pages with view limitations and will not capture any content from a restricted page. This restriction also applies to all the child pages of such pages.
-</Danger>
+- Pick one person who is a Dust Admin and can access all the Confluence spaces to sync.
+- The connection uses that person's Confluence permissions. If someone else updates the connection, Dust switches to their permissions, and data outside their access stops syncing.
 
-Dust synchronizes with Confluence to bring your workspace documentation into Dust, enabling easy access and retrieval of information directly through your Dust workspace.
+<Tip>
+Use a single, identified admin, or a dedicated account such as dust@yourcompany.com, to manage the connection. It keeps access consistent and avoids accidental permission changes.
+</Tip>
 
-## Initial Connection Setup
+## Set up the connection
 
-To connect Confluence with Dust:
+<Steps>
+  <Step title="Add Confluence">
+    Go to **Spaces** > **Connections**, click **Add connections**, and select **Confluence**.
+  </Step>
+  <Step title="Sign in to Confluence">
+    Sign in and allow Dust to access your Confluence data.
+  </Step>
+  <Step title="Select spaces">
+    Select the Confluence spaces to sync. Only the spaces you select are available in Dust.
+  </Step>
+  <Step title="Add the data to Spaces">
+    Make the synced spaces available in the Spaces that need them. See [Connections](/docs/user-documentation/data-sources/connections).
+  </Step>
+</Steps>
 
-1. **Identify an Admin**: Choose an admin with comprehensive access to Confluence global spaces and also a Dust admin. This ensures a broad and relevant data scope for synchronization.
-2. **Connect to Confluence**: Navigate to `Spaces` > `Connections` in Dust, select Confluence, and follow the prompts to authenticate and grant Dust access to Confluence.
+To add or remove Confluence spaces later, edit the connection's selection. You don't need to reset the connection.
 
+## What Dust syncs
 
-1. **Select Global Spaces**: During the connection setup, the admin can choose which global spaces in Confluence to synchronize with Dust. Only those selected will be accessible in Dust.
+- Pages in the Confluence spaces you select.
+- Dust doesn't sync personal spaces.
+- Dust doesn't sync pages or folders with view restrictions, or their child pages.
+- Dust doesn't sync Confluence databases, only pages.
 
+## Sync times
 
-<Danger>
-**About the admin user**
-
-Dust recommends using a single, identified admin (or a virtual user like [**dust@workspace.com**](mailto:dust@workspace.com)) for managing Confluence permissions to ensure consistent access and avoid accidental permission overwrites.
-</Danger>
-
-### Managing Permissions
-
-To manage or update the permissions:
-
-* **Add/Remove Global Spaces**: The identified admin can add or remove global spaces for synchronization in Dust without resetting the entire connection.
-
-## Updating the Connection
-
-If you need to update the connection, such as adding more global spaces or changing the admin permissions, follow the same steps under Initial Connection Setup. Remember, changes in permissions might affect the data scope available in Dust.
-
-* **Scope**: Dust synchronizes content from the selected global spaces in Confluence. Private spaces and pages with view restrictions are not included.
-
-* Limit permission management to a single identified admin to maintain consistent synchronization scope.
-* Regularly review and update the selected global spaces to ensure the most relevant and up-to-date information is available in Dust.
-
-## Refresh and Sync Details
-
-* **Immediate Sync**: Changes within selected global spaces are synchronized with Dust almost immediately, with a slight latency of a few seconds to minutes.
-* **Hourly Check**: Dust checks for new or updated content in Confluence approximately every hour to ensure data freshness.
+Dust checks for new and updated pages about every 2 hours.
 
 ## Labels
 
-Dust syncs the custom labels set on Confluence and include them in the document above the content itself.
+Dust syncs Confluence labels as tags, by name (for example, `deprecated`). You can use these tags to filter documents in the [search tool](/docs/user-documentation/agents/knowledge/search-data-sources).
 
-**Labels** allow for additional filtering on data sources selected on the [semantic search](/docs/user-documentation/agents/knowledge/search-data-sources) tool.
+## Best practices
 
-<Info>
-**Labels support was added Feb 13 2025**
+- Let a single identified admin manage the connection, so the sync scope stays the same.
+- Review the selected Confluence spaces from time to time, so Dust has the content your teams need.
 
-Prior to that, the labels we were syncing were based on the label id (ex: "labels:36077569") and we now sync the name of the labels without prefix (ex: "deprecated").
-</Info>
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/docs/user-documentation/data-sources/connections">
+    How connections sync data and how to add it to Spaces.
+  </Card>
+  <Card title="Notion" href="/docs/user-documentation/admins/connections-management/notion">
+    Sync Notion pages and databases.
+  </Card>
+  <Card title="Search tool" href="/docs/user-documentation/agents/knowledge/search-data-sources">
+    Let agents search your synced documents.
+  </Card>
+  <Card title="Spaces management" href="/docs/user-documentation/admins/spaces-management">
+    Create Spaces and choose who can access them.
+  </Card>
+</CardGroup>

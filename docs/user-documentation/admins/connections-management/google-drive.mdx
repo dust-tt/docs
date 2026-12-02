@@ -1,83 +1,49 @@
 ---
 title: "Google Drive"
+description: "Sync shared drives and folders from Google Drive so agents can search your documents, presentations, and spreadsheets."
 ---
 
+The Google Drive connection syncs the folders you select so agents can search their documents and query their spreadsheets. Dust only sees what the connecting account can access, and you choose exactly which folders to sync.
 
-<Danger>
-**Recommended method**
+## Before you start
 
-The recommended approach to creating a Google Drive Connection is to provision a user [dust-admin@yourdomain.com](mailto:dust-admin@yourdomain.com) in your Google workspace and use that identity to connect Dust to your various data sources. The IT/CISO/(name the right function here) will update Dust data access using that account.\
-This will help them control what Dust has access to by managing the permission of that account on Google Drive.
-The connection between Dust and Google Drive is subject to the initial user's permission. Any changes to a user's Drive permissions could affect the data accessibility on Dust. It's crucial to manage permissions carefully to maintain a stable connection.
-</Danger>
+<Tip>
+Connect with a dedicated account, such as dust-admin@yourcompany.com, instead of a personal one. Dust syncs what this account can access, so a dedicated account keeps the connection stable when people change roles or permissions, and lets your IT team control what Dust sees by managing that account's access.
+</Tip>
 
-You can sync Dust with Shared Google Drive to enable access to documents, spreadsheets, and presentations within your workspace. Only the content within the scope of the admin's Drive permissions will be available in Dust. The admin can granularly select the exact data they want to make available to Dust.
+- The account needs view and download access to the files to sync. Dust only reads your files and never edits them. If downloads are turned off for viewers of a file, Dust can't read it unless the account can edit the file.
+- Only Admins can add a connection. One Google Workspace domain per connection: you can't switch to another domain later.
 
-Google Drive connections sync files through the folders selected in the connection settings. Supported files in those folders and their subfolders are synced, but individual files cannot be selected separately. If a file is directly in My Drive or otherwise outside a selected folder, move it into a selected folder or edit the connection's permissions to add the relevant folder. After changing the selected folders, allow a few minutes for the next sync.
+## Set up the connection
 
-Dust doesn't take into account files with more than 2MB of extracted text. Supported files include GDocs, GSlides, docx, pptx, .txt and .md files and PDFs that contain text.
+<Steps>
+  <Step title="Add Google Drive">
+    Go to **Spaces** > **Connections**, click **Add connections**, and select **Google Drive**.
+  </Step>
+  <Step title="Sign in with Google">
+    Sign in with the account Dust should use, then allow Dust to access your Google Drive data.
+  </Step>
+  <Step title="Select folders">
+    Select the shared drives and folders to sync. Dust syncs the supported files in these folders and their subfolders. You can't select a single file: to sync a file in My Drive or outside a selected folder, move it into a selected folder or select its folder.
+  </Step>
+  <Step title="Add the data to Spaces">
+    Make the synced folders available in the Spaces that need them. See [Connections](/docs/user-documentation/data-sources/connections).
+  </Step>
+</Steps>
 
-You can activate the PDF text indexing at Spaces > Connected data > Manage Google Drive
+## What Dust syncs
 
-To set up the Google Drive connection, follow these steps:
+- **Documents**: Google Docs, Google Slides, .docx, .pptx, .txt, and .md files.
+- **Spreadsheets**: Google Sheets, synced as tables that agents can query.
+- **PDFs**: only when **Enable PDF syncing** is on in the connection settings. PDFs must contain text. Changing this setting resyncs the whole connection, which takes a while on large drives.
 
-1. Dust and Google popups to authorize Dust access to your Google workspace data.
+Dust doesn't sync:
 
+- Files over 256 MB, and files with more than 750 KB of extracted text.
+- Files with no text, such as scanned documents. To use one, upload it to a conversation instead.
+- Excel files. Convert them to Google Sheets first: Google Drive can do it automatically for new uploads in its settings.
 
-1. Google Authorization Acknowledgment
-
-
-2. Google Sign in modal
-
-
-3. Google Authorization modal
-
-4. A modal to select the exact data you want to sync with Dust.
-
-
-Dust modal to select the data you want to sync with your Dust workspace.
-
-* Admins should either designate a single individual to manage Drive permissions for Dust or utilize a virtual user (e.g., [dust@workspace.com](mailto:dust@workspace.com)) for consistent access management. This approach avoids unintentional permission resets and data disconnections.
-
-*  **The email address used to manage permissions should have edition & download rights** on the desired documents to allow them to be read by Dust.
-
-* Sometimes, downloads are blocked for specific documents. **If you don’t see a document in your Gdrive Data Source tree**, you can check that it is **downloadable** by following the path described in this toggle.
-
-*Go in Gdrive > right click on your file > click on “File information” > “Details” > click on the settings wheel (top right) > tick the box "Viewers and commenters can see the option to download, print, and copy”*
-
-### Converting Excels to Gsheets automatically
-
-Dust only syncs Google Sheets but is currently not compatible with Excel native format. For a file to be synced by Dust and used in table queries, you need to convert it to GSheet.
-
-**This can be done automatically in your GDrive settings if needed.**\
-
-
-If the Google Drive is very large, it is normal for the first synchronisation process to be quite long (over 24 hours, up to several days for extremely large Drives).
-
-* *My synchronisation is taking longer than expected. What should I do?*
-
-<Info>
-**Sync times**
-
-If your Google Drive contains over c.50k files, the sync time can get long.
-1. Consider syncing only the part of your drive you want to use with Dust.
-2. If you still have such a high number of files, do not hesitate to flag this to us so we can support the process the best way.
-</Info>
-
-## Refresh Rate
-
-Data sync between Google Drive and Dust can take a few minutes.
-
-Any additions or removals of data sources are not immediately reflected in Dust.
-
-<Info>
-**File Deletion Timeline**
-Google Drive's deletion runs during the data sync process, which can take a few minutes.
-</Info>
-
-## Size limitations
-
-There's a file size limit of 128 MB for Google Spreadsheets and PDFs.
+### Spreadsheet limits
 
 Dust syncs each tab of a spreadsheet as a separate table, with these limits:
 
@@ -87,25 +53,43 @@ Dust syncs each tab of a spreadsheet as a separate table, with these limits:
 
 A tab over the row or column limit isn't synced, while the other tabs of the same spreadsheet keep syncing. No error is shown. To sync the tab again, reduce its size: for example, list periods as rows instead of columns, or move older data to a separate tab.
 
-### Tabs that aren't synced
-
-Dust only syncs regular tabs. Connected Sheets tabs (linked live to BigQuery) and tabs that only contain a chart aren't synced, and a new sync doesn't change this. To use Connected Sheets data in Dust, copy the results into a regular tab, or set up a [BigQuery connection](/docs/user-documentation/admins/connections-management/bigquery).
+Dust only syncs regular tabs. Connected Sheets tabs (linked live to BigQuery) and tabs that only contain a chart aren't synced. To use Connected Sheets data in Dust, copy the results into a regular tab, or set up a [BigQuery connection](/docs/user-documentation/admins/connections-management/bigquery).
 
 If one tab is out of date while the other tabs of the spreadsheet sync, first check its number of rows and columns, then check whether it's a Connected Sheets tab.
 
-
-## OCR
-
-The Google Drive connection in Dust will ignore files that do not contain text (documents scanned as images for example).\
-For such use cases, OCR can be achieved by directly uploading the pdf to a conversation
-
-
 ## Labels
 
-Labels on google drive items will be used as tags that you can use to filter documents in your agents.
+Dust syncs Google Drive labels as tags, which you can use to filter documents in your agents. If labels don't show up, edit the connection's permissions to reconnect it. A document's labels update the next time the document syncs.
 
-<Info>
-**Custom labels support was added June 13 2025**
+## Sync times
 
-You need to reconnect your google drive (edit permissions) to allow fetching the labels. And update a document to have it re-synced.
-</Info>
+Changes in Google Drive, including deleted files, reach Dust within a few minutes.
+
+The first sync of a large drive takes longer: over 24 hours, or several days for drives with tens of thousands of files. To speed it up, sync only the folders you need. If your drive is very large, contact [support@dust.tt](mailto:support@dust.tt) before you connect it.
+
+## Troubleshooting
+
+**A file doesn't appear in Dust.** Check that:
+
+- It's in a selected folder.
+- It's a supported type and within the size limits.
+- Downloads are allowed: in Google Drive, right-click the file, open **File information** > **Details**, click the settings icon, and check **Viewers and commenters can see the option to download, print, and copy**.
+
+**The connection shows Re-authorization required.** Click **Manage Google Drive** > **Edit permissions** and sign in with the same account. Clicking the badge doesn't start re-authorization, and you don't need to delete the connection. See [Re-authorize a connection](/docs/user-documentation/admins/connections-management#re-authorize-a-connection).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/docs/user-documentation/data-sources/connections">
+    How connections sync data and how to add it to Spaces.
+  </Card>
+  <Card title="Spaces management" href="/docs/user-documentation/admins/spaces-management">
+    Create Spaces and choose who can access them.
+  </Card>
+  <Card title="Microsoft" href="/docs/user-documentation/admins/connections-management/microsoft">
+    Sync SharePoint sites and folders.
+  </Card>
+  <Card title="BigQuery" href="/docs/user-documentation/admins/connections-management/bigquery">
+    Query BigQuery tables from your agents.
+  </Card>
+</CardGroup>
