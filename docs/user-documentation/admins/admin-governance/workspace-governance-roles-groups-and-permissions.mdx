@@ -1,5 +1,6 @@
 ---
-title: "Workspace Governance: Roles, Groups & Permissions "
+title: "Workspace Governance: Roles, Groups & Permissions"
+description: "Control what people can manage, create, publish, and share in your workspace with roles, groups, and permissions."
 ---
 
 Dust gives you three workspace roles and a set of granular permissions. Together, they control what people can manage, create, publish, and access in your workspace.
@@ -18,7 +19,7 @@ By default, Admins can:
 - Manage security settings, user access, identity verification, and provisioning
 - Configure all governance permissions, including **Access billing features** and **Access security features**
 - Map groups to the Admin or Manager role
-- Enable or disable the policy for sharing Frames externally
+- Set the **External sharing** policy for Frames and documents
 - Enable or disable audit logs
 
 ### Manager
@@ -32,11 +33,11 @@ Managers are delegated workspace administrators. They can:
 - Access the Groups tab and set each group's limit per member and group budget
 - Appoint and remove group managers
 - Review and act on credit upgrade requests from members
-- Configure governance permissions for agents, skills, Frames, and automations, such as which groups can create and publish agents and skills
+- Configure governance permissions for agents, skills, Frames, documents, and automations, such as which groups can create and publish agents and skills
 
 Managers do not receive **Access billing features** or **Access security features** by default. Admins can grant either permission to groups in **Admin > Members**, **Roles** tab, **Billing and security** section.
 
-The Manager role alone does not grant access to Security settings or audit logs. An Admin can delegate **Access security features** to a group, which gives its members access to the corresponding Security controls. The Manager role also does not let someone change the workspace policy for sharing Frames externally. When that policy is enabled, Managers can configure which groups may invite users to Frames and make them public.
+The Manager role alone does not grant access to Security settings or audit logs. An Admin can delegate **Access security features** to a group, which gives its members access to the corresponding Security controls. The Manager role also does not let someone change the **External sharing** policy. When that policy allows it, Managers can choose which groups can invite people by email to Frames and documents, or share them by public link.
 
 ### Member
 
@@ -67,16 +68,16 @@ Each permission uses one of three modes:
 | Groups | Members of the selected groups |
 | Admin only | Admins only |
 
-### Managing groups with the workspace management MCP server
+### Manage groups with the workspace management tools
 
-Admins and Managers can also manage groups programmatically through the workspace management MCP server, using four tools:
+Admins and Managers can also manage groups from a conversation. Enable the **Workspace Analytics** or **Build Agents and Skills** skill, then ask the agent. It uses these workspace management tools:
 
 - `list_groups`: list workspace groups, optionally filtered by kind
 - `get_group_members`: list a group's current members
 - `create_group`: create a new manual group with an initial member list
 - `update_group_members`: add or remove members from an existing manual group
 
-These tools only see and manage provisioned (SCIM) and manually-created groups. Internal group kinds used by Dust are not exposed, even to a caller who knows their ID.
+These tools only see and manage provisioned (SCIM) and manual groups. Internal groups that Dust uses are hidden, even from someone who knows their ID.
 
 ## Permission matrix
 
@@ -90,17 +91,18 @@ Most of the following permissions are managed in **Admin > Governance**. **Acces
 | Manage skill availability | Yes | When granted | When granted |
 | Make skills discoverable to agents | Yes | When granted | When granted |
 | Charge automations to the workspace | Yes | When granted | When granted |
+| Create Frames with backends | Yes when the switch is on | When granted if the switch is on | When granted if the switch is on |
 | Access billing features | Yes by default | When granted | When granted |
 | Access security features | Yes by default | When granted | When granted |
 | Manage workspace model providers | Yes | No | No |
-| Invite people by email | Yes when the policy allows | When granted if the policy allows | When granted if the policy allows |
-| Share by public link | Yes when the policy allows | When granted if the policy allows | When granted if the policy allows |
+| Invite people by email (Frames and documents) | Yes when the policy allows | When granted if the policy allows | When granted if the policy allows |
+| Share by public link (Frames and documents) | Yes when the policy allows | When granted if the policy allows | When granted if the policy allows |
 | View workspace analytics | Yes | Yes | No |
 | Manage limits per member | Yes | Yes | For managed groups, when appointed group manager |
 | Manage group budgets and their order | Yes | Yes | No |
 | Appoint and remove group managers | Yes | Yes | No |
 
-In a new workspace, **Create agents**, **Publish agents**, **Invite people by email**, and **Share by public link** are set to **Everyone**. **Create skills**, **Manage skill availability**, **Make skills discoverable to agents**, and **Charge automations to the workspace** are **Admin only** until an Admin or Manager changes them. **Access billing features** and **Access security features** can only be granted to groups, by an Admin.
+In a new workspace, **Create agents**, **Publish agents**, **Create Frames with backends**, **Invite people by email**, and **Share by public link** are set to **Everyone**. Frames and documents each have their own **Invite people by email** and **Share by public link** permissions. **Create skills**, **Manage skill availability**, **Make skills discoverable to agents**, and **Charge automations to the workspace** are **Admin only** until an Admin or Manager changes them. **Access billing features** and **Access security features** can only be granted to groups, by an Admin.
 
 <Note>
 This matrix covers people using Dust. API keys don't have a role: what a key can call depends on its access scope. For example, Managers can view Analytics in Dust, but exporting analytics through the API needs a key with the **Admin** scope, or a key limited to specific groups. See [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
@@ -108,11 +110,19 @@ This matrix covers people using Dust. API keys don't have a role: what a key can
 
 **Charge automations to the workspace** lets people run their triggers on the workspace credit pool instead of their own credits. See [Credits usage](/docs/user-documentation/agents/triggers/credits-usage).
 
+**Create Frames with backends** lets people build Frames that run functions and use a database. It only applies when an Admin turns on the **Frames with backends** switch, which is available on credit-priced plans. See [Build apps with Frames](/docs/user-documentation/agents/frames/apps).
+
 Making a skill discoverable to agents, or changing the availability of an already discoverable skill, requires the **Make skills discoverable to agents** permission (**Admin > Governance**, **Agents & Skills** tab). It's Admin only by default; users without it cannot enable or change auto-discoverability. Granting it without also granting **Manage skill availability** has no effect: a group needs both to act on it.
 
 ## Workspace governance settings
 
-Workspace governance policies are managed in **Admin > Governance**. Managers can change the permissions there. Other settings on that page, such as pod and feature settings, are Admin only. Group role mapping and billing/security access are managed in **Admin > Members**, **Roles** tab.
+Workspace governance policies are managed in **Admin > Governance**, which has three tabs:
+
+- **Agents & Skills**: who can create and publish agents and skills, and make skills discoverable to agents.
+- **Pods, Frames & Files**: Pod settings, the **External sharing** policy, the **Frames** and **Documents** sharing permissions, and **Automations**.
+- **Features**: workspace feature settings.
+
+Managers can change the permissions on the first two tabs. The **Pods** and **Sharing** settings, the **Frames with backends** switch, and the **Features** tab are Admin only. Group role mapping and billing and security access are managed in **Admin > Members**, **Roles** tab.
 
 **Access billing features** and **Access security features** are group permissions, not separate workspace roles. Admins receive access by default and can delegate either permission without changing members’ workspace roles. Access security features also grants access to workspace Security and Computer network/environment controls.
 
@@ -122,7 +132,23 @@ A person's effective access combines:
 
 1. Their workspace role
 2. The permissions granted to their groups
-3. Their access to specific resources, such as spaces, agents, skills, and other workspace content
+3. Their access to specific resources, such as Spaces, agents, skills, and other workspace content
 
 These sources of access are additive. A permission granted through one group does not remove access granted through another group or through the person's workspace role.
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Group managers" href="/docs/user-documentation/admins/admin-governance/group-managers">
+    Let team leads manage their groups' members and credit limits.
+  </Card>
+  <Card title="Access controls and permissions" href="/docs/user-documentation/admins/admin-governance/access-controls-and-permissions">
+    How Connections, Spaces, and groups decide who can use which data.
+  </Card>
+  <Card title="Users and groups provisioning" href="/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning">
+    Sync users and groups from your identity provider.
+  </Card>
+  <Card title="API scopes and permissions" href="/docs/developer-platform/core-concepts/api-scopes-and-permissions">
+    What an API key can do, based on its scope.
+  </Card>
+</CardGroup>

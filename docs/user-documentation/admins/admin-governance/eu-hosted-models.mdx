@@ -14,9 +14,17 @@ The **EU-hosted models only** setting is available to workspaces that:
 
 ## Turn on EU-hosted models only
 
-1. Make sure every active agent uses an EU-hosted model or an auto model (**Basic**, **Standard**, or **Premium**). If any active agent uses a model that isn't EU-hosted, Dust doesn't turn on the setting and shows "Some active agents may not be eligible for regional models."
-2. Go to **Admin** > **Models**.
-3. Turn on **EU-hosted models only**.
+<Steps>
+  <Step title="Check your agents' models">
+    Make sure every active agent uses an EU-hosted model or an auto model (**Basic**, **Standard**, or **Premium**). If any active agent uses a model that isn't EU-hosted, Dust doesn't turn on the setting and shows "Some active agents may not be eligible for regional models."
+  </Step>
+  <Step title="Open the model settings">
+    Go to **Admin > Models**.
+  </Step>
+  <Step title="Turn on the setting">
+    Turn on **EU-hosted models only**.
+  </Step>
+</Steps>
 
 ## What changes
 
@@ -51,3 +59,14 @@ These models are **not** EU-hosted, so they're unavailable when the setting is o
 | xAI | Grok 4.7 |
 
 Some models also require a [model access tier](/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers) that includes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Auto models and the model picker" href="/docs/user-documentation/agents/model-selection">
+    How auto models work and how to pick a model.
+  </Card>
+  <Card title="Model access tiers" href="/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers">
+    Which models each tier includes.
+  </Card>
+</CardGroup>
