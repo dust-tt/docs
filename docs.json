@@ -410,7 +410,7 @@
               "docs/user-documentation/admins/admin-governance/access-controls-and-permissions",
               "docs/user-documentation/admins/admin-governance/eu-hosted-models",
               {
-                "group": "Single Sign-On (SSO)",
+                "group": "Single Sign-On",
                 "pages": [
                   "docs/user-documentation/admins/admin-governance/single-sign-on-sso/single-sign-on-sso",
                   "docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso"

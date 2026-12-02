@@ -1,19 +1,35 @@
 ---
 title: "Users and groups provisioning"
+description: "Create, update, and deactivate Dust users and groups automatically from your identity provider with SCIM."
 ---
 
-Dust supports automated user and group management through SCIM 2.0 (System for Cross-domain Identity Management). With this enterprise feature, users are created, updated, and deactivated in Dust automatically from your IdP.
+Dust supports automated user and group management through SCIM 2.0 (System for Cross-domain Identity Management). Your identity provider (IdP) creates, updates, and deactivates users in Dust, and keeps your groups and their members in sync.
 
-SCIM provisioning can be enabled for enterprise users. You'll need administrative access to both Dust and your IdP.
+SCIM provisioning is available on Enterprise plans. To set it up, you need to be an Admin in Dust and to have admin access to your IdP.
 
-1. In Dust, go to **Admin > Members**, open the **Groups** tab, click **User provisioning**, then **Set up Directory sync**
-2. Select your identity provider (IdP) from the list
-3. Follow the steps
-4. **Important note for Enterprise customers:** to enable department-segmented analytics, customers must provision relevant groups to Dust.
+## Set up directory sync
+
+<Steps>
+  <Step title="Open the setup guide">
+    In Dust, go to **Admin > Members**, **Groups** tab. In **User provisioning**, click **Set up Directory sync**. A setup guide opens in a new tab.
+  </Step>
+  <Step title="Connect your identity provider">
+    Select your IdP from the list and follow the steps.
+  </Step>
+  <Step title="Push your groups">
+    Send the groups you need in Dust from your IdP. See [How groups are synced](#how-groups-are-synced).
+  </Step>
+</Steps>
 
 <Info>
-  Check your IdP documentation along the way The setup experience may vary depending on the selected IdP. We recommend checking the documentation of your IdP (specifically the sections about SSO, SAML and SCIM) as each might have specificities. (_For example, [Okta (OIDC)](https://help.okta.com/en-us/content/topics/apps/apps_app_integration_wizard_scim.htm) might require you to create 2 applications - one for SSO, one for SCIM_)
+The setup can differ from one IdP to another. Check your IdP's documentation on SSO, SAML, and SCIM. For example, [Okta](https://help.okta.com/en-us/content/topics/apps/apps_app_integration_wizard_scim.htm) can require two applications: one for SSO and one for SCIM.
 </Info>
+
+<Note>
+To segment workspace analytics by department, provision the matching groups to Dust.
+</Note>
+
+Once directory sync works, the **User provisioning** section shows an **Enabled** label. From there, you can click **Configure Directory sync** to change the setup, or **Deactivate Directory sync** to stop it. When you deactivate it, users are no longer provisioned or deprovisioned automatically, and existing users keep their access.
 
 ## How groups are synced
 
@@ -32,9 +48,25 @@ You can automatically grant the **Admin** or **Manager** role to your users base
 - A user always keeps the highest role granted across their groups (admin \> manager).
 - A group can grant at most one role.
 
-Any workspace group can be mapped to a role — it does not need to be provisioned from your IdP, so manually managed groups work too. For provisioned groups, create the group in your IdP, assign the appropriate members, and synchronize it, then map it to a role in Dust.
+Any workspace group can be mapped to a role. It doesn't need to be provisioned from your IdP, so manually managed groups work too. For provisioned groups, create the group in your IdP, assign the appropriate members, and synchronize it, then map it to a role in Dust.
 
 <Info>
   This replaces the previous behavior where roles were assigned through groups named exactly "**dust-admins**" and "**dust-managers**".
 </Info>
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Single Sign-On" href="/docs/user-documentation/admins/admin-governance/single-sign-on-sso/single-sign-on-sso">
+    Let people sign in with your identity provider.
+  </Card>
+  <Card title="Workspace governance" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
+    Roles, groups, and the permissions you grant to them.
+  </Card>
+  <Card title="Group managers" href="/docs/user-documentation/admins/admin-governance/group-managers">
+    Let team leads manage their groups' members and credit limits.
+  </Card>
+  <Card title="Merging user accounts" href="/docs/user-documentation/admins/admin-governance/merging-user-accounts">
+    Combine two accounts that belong to the same person.
+  </Card>
+</CardGroup>
