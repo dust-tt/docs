@@ -11,8 +11,9 @@ The Dust node for n8n lets a workflow send a message to a Dust agent and use its
 
 ## Before you start
 
-- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Under **Spaces and Pods**, add the Space the agent uses if it's restricted, and the Space that holds the folder if you upload documents. See [API keys](/docs/user-documentation/admins/api-keys).
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Under **Spaces and Pods** > **Add spaces**, add any restricted Spaces or Pods the agent uses, and the Space that holds the folder if you upload documents. See [API keys](/docs/user-documentation/admins/api-keys).
 - **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
+- **A published agent:** only published agents show up in the agent list.
 
 ## Set up the Dust node
 
@@ -21,7 +22,7 @@ The Dust node for n8n lets a workflow send a message to a Dust agent and use its
     In n8n, go to **Settings** > **Community Nodes**, click **Install a community node**, enter `n8n-nodes-dust`, and confirm.
   </Step>
   <Step title="Add the node to a workflow">
-    In a workflow, add the **Dust** node and pick an operation: **Talk to an Agent** or **Upload a Document**.
+    In a workflow, add the **Dust** node. Pick the **Resource**, **Agent** or **Document**, then the **Operation**, **Talk to an Agent** or **Upload a Document**.
   </Step>
   <Step title="Add your credentials">
     Create Dust credentials with your workspace ID, API key, and region (US or EU).
@@ -37,7 +38,7 @@ The Dust node for n8n lets a workflow send a message to a Dust agent and use its
 
 Sends a message to an agent and returns its answer.
 
-- **Agent:** the agent to run.
+- **Agent Name or ID:** the agent to run.
 - **Message:** your request, which can include data from earlier nodes.
 - **Username**, **Email**, and **Timezone:** optional context for the conversation.
 

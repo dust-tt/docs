@@ -20,9 +20,17 @@ Every agent in your workspace, including Dust's default agents such as `@dust`, 
   Only workspace admins can turn on email agents. They're off by default.
 </Info>
 
-1. Go to **Admin** > **Integrations** and open the **Email** tab.
-2. Turn on **Email agents**.
-3. Read the security notice, then click **Enable email agents**.
+<Steps>
+  <Step title="Open the Email tab">
+    Go to **Admin** > **Integrations** and open the **Email** tab.
+  </Step>
+  <Step title="Turn on email agents">
+    Turn on **Email agents**.
+  </Step>
+  <Step title="Confirm">
+    Read the security notice, then click **Enable email agents**.
+  </Step>
+</Steps>
 
 ## Email an agent
 
@@ -31,6 +39,8 @@ Every agent in your workspace, including Dust's default agents such as `@dust`, 
 - **Forward:** forward the email to `agent-name@dust.team`, with your instructions above the forwarded message.
 
 To ask several agents, add each address in To or CC. Each agent answers separately.
+
+BCC isn't supported: an agent in BCC never gets the email. To ask an agent without showing its address to other recipients, forward the email to it instead.
 
 <Warning>
   Only workspace members can email agents. Dust checks the sender's address with DKIM and SPF, and drops emails from anyone else without replying.
@@ -50,7 +60,7 @@ To ask several agents, add each address in To or CC. Each agent answers separate
 - **Recipients:** the agent replies to the actual sender only, ignores custom Reply-To addresses, and can't change the recipient list.
 - **Errors:** if something goes wrong, you get the error by email.
 - **No outgoing emails:** agents only reply when you email them. They can't start an email.
-- **Several workspaces:** an agent address resolves to one workspace. If your email address belongs to several workspaces, Dust uses the paying workspace you used most recently.
+- **Several workspaces:** an agent address resolves to one workspace. If your email address belongs to several workspaces, Dust uses the most recently created paying workspace where **Email agents** is turned on.
 - **Usage:** emails to agents count as regular usage, not programmatic usage.
 - **Data:** email content follows Dust's standard data handling and retention policies.
 
