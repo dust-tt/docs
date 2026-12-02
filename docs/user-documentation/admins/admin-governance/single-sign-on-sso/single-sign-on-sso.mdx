@@ -1,33 +1,56 @@
 ---
-title: "Single Sign-On (SSO)"
+title: "Single Sign-On"
+description: "Let people sign in to Dust with your company's identity provider, and require it for everyone on your domain."
 ---
 
-## Overview
+Single Sign-On (SSO) lets your team sign in to Dust with your existing identity provider (IdP), such as Okta, Microsoft Entra ID, or Google Workspace. Authentication then stays in one place: when you remove someone in your IdP, they can no longer sign in to Dust.
 
-Dust supports Single Sign-On (SSO) to manage your team's access to Dust through your existing Identity Provider (IdP), so authentication is managed in one place.
+To set up SSO, you need to be an Admin in Dust and to have admin access to your IdP. For the details of a SAML setup, see [SAML SSO](/docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso).
 
-## Setting up Single Sign-On (SSO)
+## Set up SSO
 
-To enable SSO for Dust, follow these steps to create a custom app integration in your Identity Provider (IdP).
+<Steps>
+  <Step title="Verify your company domain">
+    Go to **Admin > Security**, **Domains & SSO** tab. In **Domain verification**, click **Add domain** and follow the instructions. **Activate SSO** stays unavailable until you add a domain.
+  </Step>
+  <Step title="Open the setup guide">
+    In **Authentication and access**, next to **Single Sign-On (SSO)**, click **Activate SSO**. A setup guide opens in a new tab.
+  </Step>
+  <Step title="Connect your identity provider">
+    Select your IdP and follow the steps in the setup guide.
+  </Step>
+  <Step title="Check the connection">
+    Back in Dust, the **Single Sign-On (SSO)** row shows an **Enabled** label and your IdP type.
+  </Step>
+</Steps>
 
-### 1. Identify an Admin
+## Require SSO for your workspace
 
-Choose an admin with full access to both your IdP admin dashboard and Dust admin. This is necessary as enabling SAML SSO requires creating a custom integration in your IdP.
-
-### 2. Get Your Dust SAML Configuration Values
-
-1. In Dust, go to **Admin > Security**, open the **Domains & SSO** tab, and click **Activate SSO** in the **Single Sign-On (SSO)** section
-2. Select your IdP from the list
-3. Follow the steps to create the app in your IdP and configure it with Dust.
-
-For a detailed walkthrough of the SAML setup, see [SAML SSO](/docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso).
-
-### 3. Enforcing SAML Single Sign-On (SSO) in Dust
-
-After enabling SSO, you have the option to enforce it across the entire workspace. This means that users will no longer be able to log in using their social media accounts.
+Once SSO is set up, you can make it the only way to sign in. In **Authentication and access**, turn on **Enforce SSO login**, then confirm with **Enforce Single Sign-On**. People can no longer use social logins such as Google and are sent to your IdP instead.
 
 <Warning>
-  Enabling this setting will log out all users who are not currently using SAML,
-  and they will be required to log back in using their IdP credentials.
+When you enforce SSO, everyone must sign out and sign in again through your IdP.
 </Warning>
 
+## Change or turn off SSO
+
+- To update your IdP settings, click **Configure SSO** next to **Single Sign-On (SSO)**. The setup guide opens in a new tab.
+- To stop requiring SSO, turn off **Enforce SSO login**. People can use social logins again.
+- To turn off SSO, click **De-activate SSO**. Anyone who signs in with an account from that IdP can no longer access the workspace.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="SAML SSO" href="/docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso">
+    Set up SSO with a SAML 2.0 identity provider.
+  </Card>
+  <Card title="Users and groups provisioning" href="/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning">
+    Sync users and groups from your identity provider.
+  </Card>
+  <Card title="Merging user accounts" href="/docs/user-documentation/admins/admin-governance/merging-user-accounts">
+    Combine two accounts that belong to the same person.
+  </Card>
+  <Card title="Workspace governance" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
+    Roles, groups, and the permissions you grant to them.
+  </Card>
+</CardGroup>
