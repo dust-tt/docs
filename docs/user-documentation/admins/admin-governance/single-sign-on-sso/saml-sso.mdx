@@ -21,7 +21,9 @@ Dust works with any SAML 2.0 identity provider (IdP), including Okta, Microsoft 
     In your IdP's admin console, create a new application and select **SAML 2.0** as the protocol. Name it "Dust" and add the [Dust logo](https://dust.tt/static/AppIcon_228.png) if you want. Enter the values the setup guide gives you, such as the ACS (Assertion Consumer Service) URL and the Entity ID.
   </Step>
   <Step title="Map the user attributes">
-    Map the attributes the setup guide lists, including each user's email address, first name, and last name.
+    Map the attributes the setup guide lists, including each user's email address, first name, and last name. Make sure the Name ID or email attribute sends the user's email address.
+
+    In Microsoft Entra ID, the Name ID is the user principal name (UPN) by default. If someone's UPN differs from their email address, they get a second Dust account when they sign in with SSO.
   </Step>
   <Step title="Finish the setup">
     Copy the details the setup guide asks for from your IdP, such as the sign-in URL and the X.509 certificate, or the metadata. When you finish, the **Single Sign-On (SSO)** row in Dust shows an **Enabled** label.
@@ -35,7 +37,7 @@ To make SSO the only way to sign in, see [Require SSO for your workspace](/docs/
 
 ## Sign in from your IdP
 
-People sign in from the Dust login page. If your company opens apps from an app dashboard in your IdP (IdP-initiated sign-in), contact Dust Support before you roll it out.
+People sign in from the Dust login page. If someone opens Dust from an app tile in your IdP, Dust sends them through the normal sign-in flow automatically. You don't need any extra setup.
 
 ## Related
 

@@ -31,6 +31,10 @@ To segment workspace analytics by department, provision the matching groups to D
 
 Once directory sync works, the **User provisioning** section shows an **Enabled** label. From there, you can click **Configure Directory sync** to change the setup, or **Deactivate Directory sync** to stop it. When you deactivate it, users are no longer provisioned or deprovisioned automatically, and existing users keep their access.
 
+<Warning>
+Before you deactivate directory sync, remove or unassign in your IdP the users who should lose access. Otherwise their accounts stay marked as provisioned, and you can't revoke them in Dust until Dust Support resets them.
+</Warning>
+
 ## How groups are synced
 
 Dust syncs the groups your IdP sends as SCIM groups, with their members. It doesn't read group membership from user attributes. If your IdP only sends group names as a user attribute, users are provisioned but aren't added to any group, and Dust shows no error.
