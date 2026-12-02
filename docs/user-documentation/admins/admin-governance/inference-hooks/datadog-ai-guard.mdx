@@ -9,7 +9,7 @@ Datadog AI Guard is in private beta. Ask your Dust team for access or email [inf
 
 ## Connect Datadog AI Guard
 
-Open **Admin > Security > Inference Hooks** and add a hook.
+Open **Admin > Security > Inference hooks** and add a hook.
 
 1. Choose **Datadog AI Guard**, select your **Datadog site**, and enter both keys. Select **Test connection** to check your credentials and AI Guard access. This test doesn’t send conversation content or evaluate your policies.
 2. Start in **Monitor**. Choose your events, conversation history, and any groups to exclude. Sending more events or more history can increase your Datadog bill, even in Monitor mode.
@@ -26,3 +26,17 @@ When you edit a hook, leave both key fields empty to keep your current keys. If 
 ## Troubleshoot the connection
 
 If **Test connection** fails, check that both keys belong to the selected site and the application key has the `ai_guard_evaluate` scope. For errors on live runs, see [Troubleshooting](/docs/user-documentation/admins/admin-governance/inference-hooks#troubleshooting).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Inference hooks" href="/docs/user-documentation/admins/admin-governance/inference-hooks">
+    Choose a provider, decide when to block, and review findings.
+  </Card>
+  <Card title="Dust-provided checks" href="/docs/user-documentation/admins/admin-governance/inference-hooks/dust-checks">
+    Check for prompt injection and sensitive data.
+  </Card>
+  <Card title="Custom webhook" href="/docs/user-documentation/admins/admin-governance/inference-hooks/custom-webhook">
+    Send agent events to your own endpoint.
+  </Card>
+</CardGroup>

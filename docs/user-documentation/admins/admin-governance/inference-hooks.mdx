@@ -22,7 +22,11 @@ Only Dust’s **Prompt injection** check uses workspace credits. The sensitive d
 
 ## Create a hook
 
-Open **Admin > Security > Inference Hooks**. Select **Add your first hook** or **Add hook**, give it a name, and choose a provider. The hook starts running when you select **Create**. If you don’t see the provider you need, email [inference-hooks@dust.com](mailto:inference-hooks@dust.com).
+<Info>
+Inference hooks are turned on per workspace. If the **Inference hooks** tab shows **Not enabled for this workspace**, select **Contact us** or email [inference-hooks@dust.com](mailto:inference-hooks@dust.com).
+</Info>
+
+Open **Admin > Security > Inference hooks**. Select **Add your first hook** or **Add hook**, give it a name, and choose a provider. The hook starts running when you select **Create**. If you don’t see the provider you need, email [inference-hooks@dust.com](mailto:inference-hooks@dust.com).
 
 Hooks apply across your workspace. To skip runs by members of a group, add it to **Excluded groups**. Those exclusions don’t apply to runs without a user, such as runs started by a trigger or an API key. Some built-in Dust features, including Sidekick, don’t run hooks.
 
@@ -65,7 +69,7 @@ Start with the least history your provider needs. Monitor mode still sends the c
 
 ## Review findings
 
-If someone reports a blocked run, ask for the **Dust reference** in their error message. Search for it in **Admin > Security > Inference Hooks > Evaluations** to see which check stopped the agent and why.
+If someone reports a blocked run, ask for the **Dust reference** in their error message. Search for it in **Admin > Security > Inference hooks > Evaluations** to see which check stopped the agent and why.
 
 **Flagged** means the agent continued. **Blocked** means it stopped. If the provider failed, the error entry tells you whether the agent continued unchecked. You won’t see every successful check or webhook delivery here.
 
@@ -76,3 +80,17 @@ Use **Pause** in the hook’s menu to stop checks temporarily and **Resume** to 
 ## Troubleshooting
 
 If a hook flags legitimate work, switch it to **Monitor** while you review the finding. For provider errors, check the error details for invalid credentials, rate limits, or timeouts. If you expected a finding but don’t see one, check the hook’s status, events, and excluded groups.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Dust-provided checks" href="/docs/user-documentation/admins/admin-governance/inference-hooks/dust-checks">
+    Check for prompt injection and sensitive data.
+  </Card>
+  <Card title="Custom webhook" href="/docs/user-documentation/admins/admin-governance/inference-hooks/custom-webhook">
+    Send agent events to your own endpoint.
+  </Card>
+  <Card title="Datadog AI Guard" href="/docs/user-documentation/admins/admin-governance/inference-hooks/datadog-ai-guard">
+    Use your Datadog policies to flag or block activity.
+  </Card>
+</CardGroup>
