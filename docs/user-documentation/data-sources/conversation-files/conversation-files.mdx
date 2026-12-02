@@ -1,32 +1,48 @@
 ---
 title: "Conversation Files"
+description: "Attach files to a conversation so agents can read, analyze, and transform them. Supported formats and size limits."
 ---
 
-## Overview
+Attach files to a conversation to give agents context without setting up a data source. Agents can read the content, answer questions about it, analyze tables, work with the transcript of an audio file, and create new files from it.
 
-You can attach files directly to a conversation to give agents ad-hoc context without setting up a data source. Agents can read the content, answer questions about it, extract information, run analysis on tabular data, and generate new files from it.
-
-Conversation files are scoped to the conversation: they are not indexed in your workspace data sources and are only available where you uploaded them.
+Conversation files stay in the conversation where you uploaded them: they aren't added to your workspace data sources, and other conversations can't see them.
 
 ## Supported files and size limits
 
-| File type       | Examples                             | Limit  |
-| --------------- | ------------------------------------ | ------ |
-| Images          | .jpg, .png, .gif, .webp              | 20 MB  |
-| Audio files     | .mp3, .m4a, .wav, .ogg, .webm        | 100 MB |
-| Data files      | .txt, .pdf, .doc, .json              | 50 MB  |
-| Code files      | .py, .js, .ts, etc.                  | 50 MB  |
-| Delimited files | .csv, .tsv, .xls, .xlsx              | 350 MB |
+| File type | Examples | Max size |
+| :--- | :--- | :--- |
+| Images | .jpg, .png, .gif, .webp | 20 MB |
+| Audio | .mp3, .m4a, .wav, .ogg, .webm | 100 MB |
+| Documents and data | .txt, .md, .pdf, .docx, .pptx, .json, .html | 50 MB |
+| Code | .py, .js, .ts, and more | 50 MB |
+| Tables | .csv, .tsv, .xls, .xlsx | 50 MB, or 350 MB when the agent uses [Computer](/docs/user-documentation/agents/tools/computer) |
 
 You can't upload video files (`.mp4`, `.mov`) to a conversation. To work with a video, share a link to it instead: see [File size limits](/docs/user-documentation/getting-started/faq/file-size-limits).
 
-## Working with conversation files
+## What agents do with each file
 
-- **Documents** (PDF, Word, text): agents extract and use the text content to answer questions or produce summaries.
-- **Tabular files** (CSV, Excel): agents can query and analyze the data, compute aggregates, and produce charts or reports.
-- **Images**: agents can view and analyze images in conversations.
-- **Audio files**: automatically transcribed so agents can work with the transcript.
+- **Documents:** agents read the text to answer questions, summarize, or extract information.
+- **Tables:** agents query the data, compute totals, and build charts or reports.
+- **Images:** agents look at the image and describe or analyze it. See [Read images](/docs/user-documentation/data-sources/conversation-files/read-images).
+- **Audio:** Dust transcribes the file, and agents work with the transcript.
 
-## Generating files
+## Create files
 
-Agents can also produce new files in a conversation (PDF, Word, Excel, CSV, and more) using [Computer](/docs/user-documentation/agents/tools/computer).
+Agents can also create files in a conversation, like PDF, Word, Excel, or CSV files, with [Computer](/docs/user-documentation/agents/tools/computer).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Read images" href="/docs/user-documentation/data-sources/conversation-files/read-images">
+    Let agents describe and analyze the images you attach.
+  </Card>
+  <Card title="Computer" href="/docs/user-documentation/agents/tools/computer">
+    Let agents run code and create files in a conversation.
+  </Card>
+  <Card title="File size limits" href="/docs/user-documentation/getting-started/faq/file-size-limits">
+    Size limits for files across Dust.
+  </Card>
+  <Card title="Data sources overview" href="/docs/user-documentation/data-sources/overview">
+    Give agents knowledge that stays available across conversations.
+  </Card>
+</CardGroup>
