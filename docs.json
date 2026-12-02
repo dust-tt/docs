@@ -244,13 +244,7 @@
                   "docs/user-documentation/agents/tools/microsoft-teams",
                   "docs/user-documentation/agents/tools/monday-com",
                   "docs/user-documentation/agents/tools/productboard",
-                  {
-                    "group": "Salesforce",
-                    "root": "docs/user-documentation/admins/tools-management/salesforce/salesforce",
-                    "pages": [
-                      "docs/user-documentation/admins/tools-management/salesforce/salesforce-notes-on-api-limit-and-permissions"
-                    ]
-                  },
+                  "docs/user-documentation/agents/tools/salesforce",
                   "docs/user-documentation/agents/tools/salesloft",
                   "docs/user-documentation/agents/tools/servicenow",
                   "docs/user-documentation/agents/tools/slab",
@@ -1000,7 +994,7 @@
     },
     {
       "source": "/docs/dust-salesforce-connection-admin-guide-for-beta-testers",
-      "destination": "/docs/user-documentation/admins/tools-management/salesforce/salesforce-notes-on-api-limit-and-permissions"
+      "destination": "/docs/user-documentation/agents/tools/salesforce"
     },
     {
       "source": "/docs/educate-activate",
@@ -1332,7 +1326,15 @@
     },
     {
       "source": "/docs/salesforce",
-      "destination": "/docs/user-documentation/admins/tools-management/salesforce/salesforce"
+      "destination": "/docs/user-documentation/agents/tools/salesforce"
+    },
+    {
+      "source": "/docs/user-documentation/admins/tools-management/salesforce/salesforce",
+      "destination": "/docs/user-documentation/agents/tools/salesforce"
+    },
+    {
+      "source": "/docs/user-documentation/admins/tools-management/salesforce/salesforce-notes-on-api-limit-and-permissions",
+      "destination": "/docs/user-documentation/agents/tools/salesforce"
     },
     {
       "source": "/docs/salesloft-mcp",
