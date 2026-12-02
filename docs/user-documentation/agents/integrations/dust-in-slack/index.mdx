@@ -5,15 +5,17 @@ description: "Call your Dust agents from Slack channels, threads, and direct mes
 
 With the Dust app for Slack, members can call agents without leaving Slack: mention **@Dust** in a channel or thread, or send the app a direct message. The agent replies in a thread.
 
-## Set up the Dust app (admins)
+## Set up the Dust app
 
-A workspace admin enables the app once for the whole workspace:
+<Info>
+  Only workspace admins can set up the Dust app. They do it once for the whole workspace.
+</Info>
 
-1. In Dust, go to **Admin** > **Integrations**.
-2. Turn on **Slack Bot**.
+1. In Dust, go to **Admin** > **Integrations** and open the **Messaging** tab.
+2. Turn on **Slack bot**.
 3. Follow the Slack authorization flow to install the Dust app in your Slack workspace.
 
-The Slack Bot is separate from the [Slack connection](/docs/user-documentation/admins/connections-management/slack), which syncs Slack channels into Dust as company data, and from the [Slack tools](/docs/user-documentation/agents/tools/slack-tools), which let agents search and post in Slack.
+The Slack bot is separate from the [Slack connection](/docs/user-documentation/admins/connections-management/slack), which syncs Slack channels into Dust as company data, and from the [Slack tools](/docs/user-documentation/agents/tools/slack-tools), which let agents search and post in Slack.
 
 ## Call an agent
 
@@ -30,8 +32,25 @@ Good to know:
 
 ## Set up channels
 
-- **Default agent for a channel**: admins can link an agent to channels from the agent's **Slack Channel Settings**, so @Dust mentions there go to that agent. The agent can also answer every message in the channel without a mention. See [Slack Auto-Reply without @mention](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply).
+- **Default agent for a channel**: admins can link an agent to channels from **Slack preferences** in the Agent Builder, so @Dust mentions there go to that agent. The agent can also answer every message in the channel without a mention. See [Slack Auto-Reply without @mention](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply).
 - **Slack workflows**: run agents from Slack Workflow Builder, for example when someone adds an emoji reaction. See [Slack workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows).
-- **Auto-join (beta)**: automatically sync new public channels that match a pattern into the Slack connection. See [Slack Auto-Join](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-join).
+- **Auto-join**: sync new public channels whose names match a rule into the Slack connection, available on request. See [Slack Auto-Join](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-join).
 
 If something doesn't work as expected, see [Slack troubleshooting](/docs/user-documentation/admins/admin-troubleshooting/slack-troubleshooting).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Slack connection" href="/docs/user-documentation/admins/connections-management/slack">
+    Sync Slack channels into Dust as company data.
+  </Card>
+  <Card title="Slack tools" href="/docs/user-documentation/agents/tools/slack-tools">
+    Let agents search and post in Slack.
+  </Card>
+  <Card title="Slack Auto-Reply" href="/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply">
+    Let an agent answer every message in a channel.
+  </Card>
+  <Card title="Slack troubleshooting" href="/docs/user-documentation/admins/admin-troubleshooting/slack-troubleshooting">
+    Fix common Slack issues.
+  </Card>
+</CardGroup>
