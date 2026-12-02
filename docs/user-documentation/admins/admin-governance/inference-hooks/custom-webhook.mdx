@@ -7,7 +7,7 @@ Dust sends a signed HTTPS `POST` to your endpoint each time the agent reaches a 
 
 ## Connect your endpoint
 
-If this is your first hook, open **Admin > Security > Inference Hooks** and select **Add your first hook**.
+If this is your first hook, open **Admin > Security > Inference hooks** and select **Add your first hook**.
 
 1. Set up a public HTTPS endpoint that accepts JSON. Use the final URL. Dust won’t follow redirects. Have the endpoint reject requests it can’t verify, even during setup.
 2. Choose **Custom webhook** and enter the **Endpoint URL**. If your gateway needs a credential in addition to Dust’s signature, enter its header name and value under **Auth header** and **Auth header value**.
@@ -328,3 +328,17 @@ These four sample payloads show a single test turn with **Full conversation** se
 
   </Accordion>
 </AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Inference hooks" href="/docs/user-documentation/admins/admin-governance/inference-hooks">
+    Choose a provider, decide when to block, and review findings.
+  </Card>
+  <Card title="Dust-provided checks" href="/docs/user-documentation/admins/admin-governance/inference-hooks/dust-checks">
+    Check for prompt injection and sensitive data.
+  </Card>
+  <Card title="Datadog AI Guard" href="/docs/user-documentation/admins/admin-governance/inference-hooks/datadog-ai-guard">
+    Use your Datadog policies to flag or block activity.
+  </Card>
+</CardGroup>

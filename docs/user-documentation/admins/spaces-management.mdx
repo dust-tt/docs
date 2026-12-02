@@ -1,89 +1,88 @@
 ---
 title: "Spaces management"
+description: "Create open and restricted Spaces, choose their members, and add the data and tools your agents can use."
 ---
 
-You can make data available to your Dust workspace via **spaces** that let you organize and [control access](/docs/user-documentation/admins/admin-governance/access-controls-and-permissions) to your data.
+Spaces hold the data and tools your agents use, and decide who can see them. Once your Connections are set up, create Spaces and add data to them so people can build agents on it. To learn how Spaces fit with Connections and groups, see [Access controls and permissions](/docs/user-documentation/admins/admin-governance/access-controls-and-permissions).
 
-<Info>
-**Once Connections are set up, don't forget to create spaces and add data to your spaces.**
-</Info>
+## Open and restricted Spaces
 
- 
+Every Space has members, picked one by one or through groups. Restricted access decides who can read it:
 
-Spaces are containers for storing information relevant to specific groups or projects. They come in two types:
+| | Open Space | Restricted Space |
+| --- | --- | --- |
+| Who can read its data | Everyone in the workspace | Its members only |
+| Who can add or delete data | Its members | Its members |
+| Typical use | Data the whole company can use | Sensitive data or data for one team |
 
-* **Open spaces:** accessible to all workspace members
-* **Restricted spaces**: limited access to designated users
+Every workspace also has a default Space called **Company Data**. You can't restrict it.
 
-## Open spaces
+## Create a Space
 
-Open spaces are accessible to all members of your workspace. They're ideal for sharing common resources and fostering collaboration across teams.
+Only Admins can create Spaces.
 
-<Info>
-**Key Features**
+<Steps>
+  <Step title="Open the Spaces menu">
+    In the left rail, open the open or restricted Spaces menu and select **New space**.
+  </Step>
+  <Step title="Name the Space">
+    Enter a name. Each Space name must be unique.
+  </Step>
+  <Step title="Set the access">
+    Turn **Restricted access** on or off. On the **Members** tab, add people. On the **Groups** tab, add groups: their members become members of the Space.
+  </Step>
+  <Step title="Create the Space">
+    Click **Create**.
+  </Step>
+</Steps>
 
-* Managed by: workspace administrators
-* Accessible to: available to all workspace members
-* Ideal for: organizing team/project data
-</Info>
+If you set up [users and groups provisioning](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning), add your IdP groups on the **Groups** tab. Their members are then managed in your IdP, not in Dust.
 
-### Company Data
+To change a Space later, open its settings. Admins can also delete a Space from there.
 
-Every workspace includes a default space called "Company Data". This special space cannot be modified or restricted.
-
-## Restricted spaces
-
-Workspace administrators manage which team members have access to a space. Agents that access data from a specific space are only available to members of that space. If you have [Users and groups provisioning](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning) set up, members can be based on groups coming from your IdP.
-
-<Info>
-**Key features:**
-
-* Managed by: workspace administrators
-* Accessible to: only to selected members
-* Ideal for: securing sensitive data and controlling who can access it
-</Info>
-
-### Using provisioned groups
-
-If you have [Users and groups provisioning](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning) setup, members can be based on groups coming from your IdP. Select "Provisioned group access" from the combo box, then add the groups you want to associate with the space. The group members will be managed in your IdP - you won't have to manually manage space members in Dust.
-
-## Create a space
-
-Only workspace admins can create and manage spaces:
-
-1. Go to "**Spaces**" tab
-2. Click "_**New**_"
-3. Name the Space
-4. Choose if it's **Open** or **Restricted**
-5. If restricted, add Members
-6. Click "**Create**"
-
-## Add data to a space
+## Add data to a Space
 
 ### From a connection
 
-_Note:_ Only admins can add data from "_**Connections**_" to a space.
+Only Admins can add data from Connections to a Space.
 
-To add data from a _**connection**_ (connected by an Admin),
-
-1. Click on your Space and click on "_**Connected Data.**_".
-2. Click "_**Add data from connections**_".
-3. From the modal, select only the data that should be available to the space.
-4. Click "_**Save**_."
+<Steps>
+  <Step title="Open the Space">
+    Open the Space and go to its connected data.
+  </Step>
+  <Step title="Choose the data">
+    Click **Add data from connections**, then select only the data this Space should have.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
 
 ### From other sources
 
-**For folders, websites, and apps:**
+Members of a Space can also write data to it, for example by uploading files to its folders.
 
-* in Open spaces: only admins and builders can add data
-* in Restricted spaces: all members can add data
+## Spaces and agents
 
-## Using spaces in agents tools
+**The Spaces an agent uses decide who can use it.** People can only see and use an agent if they belong to every restricted Space whose data or tools the agent uses.
 
-### Agents visibility
+## Limits
 
-**The space(s) used by an agent determines who can see and use the agent**. Only members of the space(s) used by the agent's tools will be able to see and use it.
+The number of Spaces depends on your plan. Business plans include up to 5 Spaces, and Enterprise plans include up to 500. For a higher limit, contact [support@dust.tt](mailto:support@dust.tt).
 
-The number of spaces you can create depends on your plan.
+## Related
 
-The number of spaces you can create depends on your plan: Business supports up to 5 spaces, and Enterprise supports up to 100. For more information or assistance with Dust Spaces, please contact our support team at [support@dust.tt](mailto:support@dust.tt).
+<CardGroup cols={2}>
+  <Card title="Access controls and permissions" href="/docs/user-documentation/admins/admin-governance/access-controls-and-permissions">
+    How Connections, Spaces, and groups decide who can use which data.
+  </Card>
+  <Card title="Connections" href="/docs/user-documentation/data-sources/connections">
+    Sync data from the platforms your company uses.
+  </Card>
+  <Card title="Users and groups provisioning" href="/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning">
+    Sync users and groups from your identity provider.
+  </Card>
+  <Card title="Agents management" href="/docs/user-documentation/admins/agents-management">
+    Review and manage the agents in your workspace.
+  </Card>
+</CardGroup>
