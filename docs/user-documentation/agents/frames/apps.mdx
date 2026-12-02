@@ -74,18 +74,20 @@ The Frame keeps its link, the people you shared it with, and its place in conver
 Before you ask:
 
 - Make sure you are allowed to create apps, see [Who can create apps](#who-can-create-apps).
-- If you shared the Frame with people outside your workspace by email, first limit its sharing to workspace members, see [Share an app](#share-an-app).
+- If you shared the Frame with people outside your workspace, the app needs at least one public function, or limit its sharing to workspace members first. See [Share an app](#share-an-app).
 
 ### Share an app
 
-Only signed-in members of your workspace can use an app, with one exception for public links:
+Who can use an app depends on its public functions:
 
-- **Workspace members**: you can share an app with anyone in your workspace. You can't invite people outside your workspace by email.
-- **Anyone with the link**: visitors confirm their email with a one-time code before the app opens, and can only use its public functions.
+- **Workspace members**: you can share an app with anyone in your workspace.
+- **People outside your workspace**: once the app has at least one public function, you can invite people and company domains by email, or share it with anyone through a public link, if your workspace allows external sharing. Visitors confirm their email with a one-time code before the app opens, and can only use its public functions.
+
+If an app has no public functions, only workspace members can use it.
 
 Public functions can't use your workspace tools or secrets. They can still show data that the app's other functions saved in its databases. Tell the agent what visitors should be able to see and do, and it decides which functions to make public.
 
-To turn a Frame that you shared with people outside your workspace by email into an app, first limit its sharing to workspace members.
+If you shared a Frame with people outside your workspace, the app it becomes needs at least one public function. Otherwise, limit its sharing to workspace members first.
 
 For the general sharing options, see [Share a Frame](/docs/user-documentation/agents/frames/overview#share-a-frame).
 
@@ -114,7 +116,7 @@ Running an app's functions uses credits. See [Frame backend credits](/docs/user-
 
 ### Who can create apps
 
-Apps are available on credit-priced plans. They're on by default, and everyone in the workspace can create them. Admins can change this in **Admin > Governance**, **Pods & Frames** tab, **Frames** section, where apps are called **Frames with backends**:
+Apps are available on credit-priced plans. They're on by default, and everyone in the workspace can create them. Admins can change this in **Admin > Governance**, **Pods, Frames & Files** tab, **Frames** section, where apps are called **Frames with backends**:
 
 - **Frames with backends**: turn apps off for the whole workspace. Existing apps stop running until you turn it back on.
 - **Create Frames with backends**: limit who can create apps to specific **Groups** or **Admins only**. It's **Everyone** by default.
@@ -124,7 +126,7 @@ If you are not allowed to create apps, the agent tells you, and can offer a regu
 ### Security
 
 - **Admins decide**: admins can turn apps off for the workspace, or limit who can create them to specific groups or to admins, see [Who can create apps](#who-can-create-apps).
-- **Controlled sharing**: apps can be shared with workspace members, or with anyone through a public link. Public link visitors confirm their email with a one-time code, and can only use the functions the agent made public, which can't use your workspace tools or secrets. Admins choose who can share Frames by public link, see [Manage Frame sharing](/docs/user-documentation/agents/frames/overview#manage-frame-sharing).
+- **Controlled sharing**: apps can be shared with workspace members and, once they have a public function, with people outside your workspace by email or public link. Outside visitors confirm their email with a one-time code, and can only use the functions the agent made public, which can't use your workspace tools or secrets. Admins choose who can invite people by email and share Frames by public link, see [Manage Frame sharing](/docs/user-documentation/agents/frames/overview#manage-frame-sharing).
 - **Tools work as in a conversation**: functions use your workspace tools with the same approvals and personal authentication as an agent in a conversation.
 - **Secrets stay on the server**: functions run on Dust's servers, so secrets never reach the browser. Network access follows the same rules as [Computer](/docs/user-documentation/agents/tools/computer).
 - **Editors stay in control**: only [people who can edit the Frame](/docs/user-documentation/agents/frames/overview#who-can-edit-a-frame) can change it, and functions can reserve sensitive actions, such as deleting records, to them.
