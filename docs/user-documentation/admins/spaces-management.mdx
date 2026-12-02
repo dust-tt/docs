@@ -15,7 +15,7 @@ Every Space has members, picked one by one or through groups. Restricted access 
 | Who can add or delete data | Its members | Its members |
 | Typical use | Data the whole company can use | Sensitive data or data for one team |
 
-Every workspace also has a default Space called **Company Data**. You can't restrict it.
+Every workspace also has a default Space called **Company Data**. You can't restrict it. Everyone can read it, and Admins, Managers, and the people added in its Space settings can add data to it.
 
 ## Create a Space
 
@@ -23,7 +23,7 @@ Only Admins can create Spaces.
 
 <Steps>
   <Step title="Open the Spaces menu">
-    In the left rail, open the open or restricted Spaces menu and select **New space**.
+    In the sidebar, click **New** next to **Open spaces** or **Restricted spaces**. If the sidebar is collapsed, open the open or restricted Spaces menu in the left rail and select **New space**.
   </Step>
   <Step title="Name the Space">
     Enter a name. Each Space name must be unique.
@@ -38,7 +38,7 @@ Only Admins can create Spaces.
 
 If you set up [users and groups provisioning](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning), add your IdP groups on the **Groups** tab. Their members are then managed in your IdP, not in Dust.
 
-To change a Space later, open its settings. Admins can also delete a Space from there.
+To change a Space later, open its settings. Switching a Space between open and restricted keeps its data, connections, and agents in place, so you don't need to recreate it. Admins can also delete a Space from there.
 
 ## Add data to a Space
 
@@ -60,15 +60,15 @@ Only Admins can add data from Connections to a Space. Other people who can add d
 
 ### From other sources
 
-Members of a Space can also write data to it, for example by uploading files to its folders.
+Members of a Space can add data without an Admin: they can upload files to its folders and scrape websites with **Add data** > **Upload data** or **Scrape a website**. They can also delete that data.
 
 ## Spaces and agents
 
-**The Spaces an agent uses decide who can use it.** People can only see and use an agent if they belong to every restricted Space whose data or tools the agent uses.
+**The Spaces an agent uses decide who can use it.** People can only see and use an agent if they belong to every restricted Space whose data or tools the agent uses. This includes Admins and the agent's editors: they must also be members of each of these restricted Spaces.
 
 ## Limits
 
-The number of Spaces depends on your plan. Business plans include up to 5 Spaces, and Enterprise plans include up to 500. For a higher limit, contact [support@dust.tt](mailto:support@dust.tt).
+The number of Spaces depends on your plan. Business plans include up to 5 Spaces, and Enterprise plans include up to 500. To raise your limit, upgrade your plan or contact your Dust account team.
 
 ## Related
 
