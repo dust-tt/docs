@@ -1,72 +1,71 @@
 ---
 title: "n8n"
+description: "Run a Dust agent or upload documents to Dust from an n8n workflow."
 ---
 
+The Dust node for n8n lets a workflow send a message to a Dust agent and use its answer in the next nodes, or upload documents to a Dust folder.
 
-In this article, we will guide you through how to use the Dust node in n8n to automatically trigger your Dust Agents from any other application.
+<Info>
+  The Dust node is an n8n community node, which you install on a self-hosted n8n instance. See [n8n's guide to community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+</Info>
 
- Self-hosted n8n only!
-Community nodes are only available on the self-hosted version of n8n for now. If you use n8n cloud, the Dust node will not be available. They are preparing the integration of the community nodes in the cloud version, but we don't know when this will be available.
-See their documentation here: [https://docs.n8n.io/integrations/community-nodes/installation/](https://docs.n8n.io/integrations/community-nodes/installation/)
+## Before you start
 
-## 1. Install the Dust community node in your n8n environment
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Under **Spaces and Pods**, add the Space the agent uses if it's restricted, and the Space that holds the folder if you upload documents. See [API keys](/docs/user-documentation/admins/api-keys).
+- **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
 
-In your n8n interface, open your **Settings**
+## Set up the Dust node
 
+<Steps>
+  <Step title="Install the node">
+    In n8n, go to **Settings** > **Community Nodes**, click **Install a community node**, enter `n8n-nodes-dust`, and confirm.
+  </Step>
+  <Step title="Add the node to a workflow">
+    In a workflow, add the **Dust** node and pick an operation: **Talk to an Agent** or **Upload a Document**.
+  </Step>
+  <Step title="Add your credentials">
+    Create Dust credentials with your workspace ID, API key, and region (US or EU).
+  </Step>
+  <Step title="Fill in the operation">
+    Fill in the fields for the operation you picked, listed below.
+  </Step>
+</Steps>
 
-Then in the sidebar click on **Community nodes**, then **Install a community node**
+## Operations
 
-In the **npm package name**, enter: `n8n-nodes-dust`
+### Talk to an Agent
 
+Sends a message to an agent and returns its answer.
 
-Create a new scenario on n8n and choose what event should trigger your Dust Agents.
+- **Agent:** the agent to run.
+- **Message:** your request, which can include data from earlier nodes.
+- **Username**, **Email**, and **Timezone:** optional context for the conversation.
 
-Your Dust node should now be installed
+The node returns the answer in `agentMessage`, and the conversation link in `conversationUrl`.
 
+### Upload a Document
 
-## 2. Trigger your node
+Adds a document to a Dust folder, or replaces it if the document ID already exists.
 
-A common example is a schedule trigger, which runs a Dust agent at regular intervals.
+- **Space ID** and **Data Source Name:** where the document goes.
+- **Document ID:** a unique ID for the document.
+- **Document Content:** the text to upload.
+- **Title**, **MIME Type**, **Source URL**, and **Tags:** optional.
 
+## Contribute
 
-We will not detail the trigger part here, as it could be anything you wish. We will detail in the next steps the possibilities of the Dust node.
+The node is open source: see [dust-tt/dust-n8n-node](https://github.com/dust-tt/dust-n8n-node) on GitHub.
 
-## 3. Add your `Dust` node action
+## Related
 
-* To do so, search for **Dust** among nodes on the right side of the screen
-
-
-Then pick the action you want, for now choices are:
-
-* Talk to an agent
-* Upload a document
-
-
-**You will need to create Dust credentials:**
-
-
-For that you need your Dust Workspace ID, API key and region. Only **admins** can generate API keys.
-
-
-* Once your connection is created, fill in all the necessary fields
-
-
-* **Assistant Configuration ID**: Pick the agent you want to talk to from the list. Only *Company* and *Shared* agents will be available (you won't find *Personal* agents). The ID can be found in the "Manage Agents" menu in the app
-
-
-* **The message to send to the Agent**: this is the message to send to the agent
-
-### Optional:
-
-* **Timezone**: this is the timezone in which you want to operate, you can choose from the list (eg: `Europe/Paris` or `America/Los_Angeles`)
-* **username**: put the name to be displayed in the conversation. eg: `Daily summary Zap`
-* **email**: This one is optional, put an email if needed.
-
-## 4. Run and Publish your workflow
-
-You’re all set! You can use Dust's reply to continue your workflow.
-
-
-## Want to contribute?
-
-We're open source, don't hesitate to create a pull request here if you want to add anything to the node:  [https://github.com/dust-tt/dust-n8n-node](https://github.com/dust-tt/dust-n8n-node)
+<CardGroup cols={2}>
+  <Card title="Zapier" href="/docs/user-documentation/agents/integrations/zapier">
+    Run a Dust agent from a Zap.
+  </Card>
+  <Card title="Make.com" href="/docs/user-documentation/agents/integrations/make-com">
+    Run a Dust agent from a Make scenario.
+  </Card>
+  <Card title="Power Automate" href="/docs/user-documentation/agents/integrations/power-automate">
+    Run a Dust agent from a Power Automate flow.
+  </Card>
+</CardGroup>
