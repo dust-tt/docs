@@ -1,74 +1,91 @@
 ---
 title: "Vanta"
+description: "Let your agents read your Vanta tests, controls, frameworks, documents, risks, and vulnerabilities to review your compliance posture."
 ---
 
+With the Vanta tool, your agents can review your compliance posture: tests and the resources they monitor, controls, frameworks, documents, people, risks, and vulnerabilities. The tool only reads data. An admin adds Vanta once with the credentials of a Vanta application, then people can add it to their agents.
 
-## Use Case Examples
+## What your agent can do in Vanta
 
-<Cards columns={3}>
-  <Card title="Security Tests & Monitoring">
-    List and filter automated security tests, view test status, and identify failing resources across your infrastructure.
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Read tests | Lists automated tests, filtered by status, category, framework, or integration, and the resources a test monitors, such as failing ones. | No |
+| Read controls | Lists controls with their framework mapping, and the tests and documents linked to a control. | No |
+| Read frameworks | Lists frameworks with their completion status, and the controls a framework requires. | No |
+| Read documents | Lists compliance documents, and the controls, links, and uploads linked to a document. | No |
+| Read integrations | Lists the integrations connected to your Vanta account. | No |
+| Read people | Lists people with their role and group membership. | No |
+| Read risks | Lists the risk scenarios in your risk register with their status, scoring, and treatment. | No |
+| Read vulnerabilities | Lists vulnerabilities with their CVE details, severity, and impacted assets. | No |
+
+The list in Dust is the source of truth, and it can change before this page does. To see every Vanta tool, go to **Spaces** > **Tools**, select **Vanta**, and open **Tools & stakes**.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to add Vanta.
+- **In Vanta:** you need access to the **Developer Console** to create an application. See the [Vanta API access setup guide](https://developer.vanta.com/docs/api-access-setup#authentication-and-token-retrieval).
+
+## Set up Vanta
+
+<Info>
+Only workspace admins can add Vanta.
+</Info>
+
+<Steps>
+  <Step title="Create an application in Vanta">
+    In Vanta, go to **Settings** > **Developer Console** and click **Create**. Name the application, and pick the **Manage Vanta** app type. Vanta generates a client ID and a client secret.
+  </Step>
+  <Step title="Add the tool in Dust">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Vanta**.
+  </Step>
+  <Step title="Enter the credentials">
+    Enter the client ID and client secret of your Vanta application, and save.
+  </Step>
+</Steps>
+
+Every agent then uses this application, for everyone who uses Vanta through an agent. Anyone with both values can read your Vanta data through the API, so only share them with people you trust. You can regenerate the client secret in Vanta at any time.
+
+## Add Vanta to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Vanta**. It needs no configuration.
+  </Step>
+  <Step title="Say what to review">
+    In the instructions, say which frameworks the agent should focus on, and how it should report failing tests or open risks.
+  </Step>
+</Steps>
+
+By default, every Vanta tool runs without asking (**Never ask**). Admins can change the level of each tool in **Spaces** > **Tools** > **Vanta** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Example instructions
+
+```text
+When I ask for a compliance review, list the failing tests for our SOC 2 framework, group them by control, and name the resources that fail each test. Then list the critical vulnerabilities and the risks with no treatment.
+```
+
+## Vanta permissions
+
+Dust asks Vanta for one permission (OAuth scope) with these credentials.
+
+| Scope | What it's for |
+| :--- | :--- |
+| `vanta-api.all:read` | Read access to the Manage Vanta API endpoints. Agents can't change anything in Vanta. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
   </Card>
-
-  <Card title="Controls & Frameworks">
-    Access security controls, map them to compliance frameworks, and review implementation status.
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
   </Card>
-
-  <Card title="Compliance Documentation">
-    Retrieve compliance documents, evidence, and their associated controls for audit preparation.
-  </Card>
-
-  <Card title="Vulnerability Management">
-    Query vulnerabilities by severity, CVE ID, affected assets, and SLA deadlines to prioritize remediation efforts.
-  </Card>
-
-  <Card title="Risk Register">
-    Review risk scenarios, their scoring, treatment status, and mitigation strategies.
-  </Card>
-
-  <Card title="Integration Status">
-    Check connected integrations and monitor their health to ensure continuous compliance monitoring.
-  </Card>
-</Cards>
-
-## Admin Setup
-
-This integration requires **read-only** access to your Vanta account facilitated via an OAuth Application.
-
-### Creating a New Vanta Application
-
-See the official [Vanta API Access Setup Guide](https://developer.vanta.com/docs/api-access-setup#authentication-and-token-retrieval).
-
-1. Login to Vanta and navigate to the "Settings" page > then "Developer Console" and then click "Create":
-2. Give your application a name & description and then select the `Manage Vanta` App type.
-3. You will see that the OAuth client ID and secret was autogenerated.
-
-**Note: **Only share these two values with trusted team members, as these can be used together to authenticate to the Vanta API. You can always regenerate a new client secret if you want to rotate credentials for security reasons. Dust will only request the `vanta-api.all:read` scope using these tokens. This will provide Dust with read access to all the "Manage Vanta" endpoints specified [here](https://developer.vanta.com/docs/api-access-setup).
-
-### Setup in Dust
-
-The tool uses workspace-level credentials, meaning the authentication credentials you provide during setup will be shared by all users in the workspace with access to these tools.
-
-1. Go to Spaces > Tools in your Dust workspace, click **Add tools**, and select Vanta.
-2. Provide the client ID and client secret in the configuration form.
-
-## Available Tools
-
-| **Name**                | **Description**                                                                                                                                       |
-| :---------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| List Tests              | List Vanta's automated security and compliance tests with optional filtering by status, category, framework, or integration.                          |
-| List Test Entities      | Get the resources monitored by a specific security test. Filter by status using FAILING or DEACTIVATED to identify resources requiring attention.     |
-| List Controls           | List security controls in your Vanta account or retrieve a specific control by ID with framework mapping details. Supports filtering by framework ID. |
-| List Control Tests      | Enumerate automated tests that validate a specific security control, including status and failing entity information.                                 |
-| List Control Documents  | List documents mapped to a control to locate supporting evidence quickly.                                                                             |
-| List Documents          | List compliance documents in your Vanta account or retrieve a specific document by ID.                                                                |
-| List Document Resources | Retrieve resources linked to a document (controls, links, uploads) by choosing the desired resource type.                                             |
-| List Integrations       | List integrations connected to your Vanta account or retrieve details for a specific integration.                                                     |
-| List Frameworks         | List compliance frameworks in your Vanta account with completion status and progress metrics.                                                         |
-| List Framework Controls | Retrieve the controls associated with a compliance framework, including descriptions and implementation guidance.                                     |
-| List People             | List people in your Vanta account or retrieve a specific person by ID with role and group membership.                                                 |
-| List Risks              | List risk scenarios in your risk register or retrieve a specific scenario to review status, scoring, and treatment.                                   |
-| List Vulnerabilities    | List vulnerabilities detected across your infrastructure with CVE details, severity, and impacted assets.                                             |
-
-
-***
+</CardGroup>

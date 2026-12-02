@@ -1,200 +1,98 @@
 ---
 title: "Monday"
+description: "Let your agents search and read your Monday boards and items, create and update items, comment, and manage boards and groups."
 ---
 
-Monday tools let your agents interact with Monday.com boards, items, groups, and users. Agents can automate CRM workflows, project management, lead tracking, and team coordination: managing sales pipelines, tracking projects, or coordinating team activities.
+With the Monday tool, your agents can search and read your monday.com boards, items, and updates, create and update items, add comments, and manage boards, columns, and groups. An admin adds Monday once, then people can add it to their agents.
 
-## Use Case Examples
+## What your agent can do in Monday
 
-<Cards columns={3}>
-  <Card title="CRM Pipeline Management" icon="fa-chart-line">
-    Automatically create and update deals, move leads to opportunities, and track your sales pipeline
-  </Card>
+| Action | What it does | Changes data |
+| :--- | :--- | :--- |
+| Find and read boards | Lists boards, and reads a board with its columns, groups, and statistics by status, group, and assignee. | No |
+| Find and read items | Searches items by text, board, status, assignee, group, or date, and reads an item with its column values, files, subitems, and updates. | No |
+| Read activity logs | Reads the activity log of a board, to follow what changed and who changed it. | No |
+| Find people | Finds a user by name and reads their details. | No |
+| Create and update items | Creates items one by one or in bulk, renames items, updates column values, and creates or updates subitems. | Yes |
+| Comment on items | Posts an update (comment) on an item. | Yes |
+| Upload files | Uploads a file to a file column of an item. | Yes |
+| Move items | Moves an item to another board, for example from leads to opportunities. | Yes |
+| Manage boards | Creates boards, columns, and groups, and duplicates groups. | Yes |
+| Delete items and groups | Deletes an item, or a group from a board. | Yes |
 
-<Card title="Project Tracking" icon="fa-tasks">
-  Search items by status, create tasks, add updates, and keep your projects
-  organized
-</Card>
+The list in Dust is the source of truth, and it can change before this page does. To see every Monday tool, go to **Spaces** > **Tools**, select **Monday**, and open **Tools & stakes**.
 
-  <Card title="Bulk Operations" icon="fa-layer-group">
-    Import multiple leads or opportunities efficiently using bulk creation tools
-  </Card>
-</Cards>
+## Before you start
 
----
+- **In Dust:** you need to be an admin to add Monday.
+- **In Monday:** a Monday admin needs to install the Dust app in your Monday account first, from the [Dust installation link](https://auth.monday.com/oauth2/authorize?client_id=0466cfd3d05df679d21710d32a96cfb4&response_type=install).
+- **For each person:** with **Personal accounts**, each person who uses Monday through an agent needs their own Monday account.
 
-
-Go to Spaces > Tools in your Dust workspace, click `Add tools`, and select Monday.
-
-## Authentication Setup
-
-To connect Monday.com to Dust:
-
-1. Click on the Monday tool in your workspace
-2. Complete the OAuth flow using the installation URL
-3. Note: Monday admins need to install the Dust app in their Monday.com workspace first
-
-**Installation URL:** `https://auth.monday.com/oauth2/authorize?client_id=0466cfd3d05df679d21710d32a96cfb4&response_type=install`
-
-## Personal credentials vs Workspace credentials
-
-|                                    | Description                                                                                                                 | Benefits                                  |
-| :--------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------- |
-| Personal credentials (recommended) | Each user uses their own Monday.com credentials. Agents can only perform actions the current user can perform in Monday.com | More secure, granular permissions         |
-| Workspace credentials              | All users share the admin's Monday.com credentials when using Monday tools. All agent actions use the admin's account       | Simpler setup, no per-user authentication |
-
-You will be redirected through an OAuth flow to connect Monday.com. By default, this tool is added to the Company data Space, making it accessible across the workspace.
-
-## Available Tools
-
-### Board Management
-
-| Tool | Description |
-| :--- | :---------- |
-| **get_boards** | Lists all accessible boards (up to 100) |
-| **get_board_values** | Retrieves detailed board information including columns and groups |
-| **create_board** | Creates a new board with optional workspace and description |
-| **get_board_analytics** | Retrieves analytics and statistics for reporting |
-
-### Item Management
-
-| Tool | Description |
-| :--- | :---------- |
-| **get_board_items** | Retrieves items from a specific board (up to 100) |
-| **get_item_details** | Retrieves detailed information about a specific item |
-| **search_items** | Advanced search with filtering by query, board, status, assignee, group, timeframe, with ordering options |
-| **create_item** | Creates a new item with optional group and column values |
-| **create_multiple_items** | Bulk creates multiple items across boards |
-| **update_item** | Updates column values of an existing item |
-| **update_item_name** | Updates the name of an item |
-| **delete_item** | Deletes an item |
-| **move_item_to_board** | Moves an item between boards (useful for CRM workflows like converting leads to opportunities) |
-| **get_items_by_column_value** | Retrieves items filtered by column value |
-
-### Group Management
-
-| Tool | Description |
-| :--- | :---------- |
-| **create_group** | Creates a new group in a board |
-| **get_group_details** | Retrieves details about a specific group |
-| **delete_group** | Deletes a group from a board |
-| **duplicate_group** | Duplicates a group with optional positioning and title |
-
-### Column Management
-
-| Tool | Description |
-| :--- | :---------- |
-| **create_column** | Creates a new column with specified type |
-| **get_column_values** | Retrieves column values for a specific item and column |
-| **get_file_column_values** | Retrieves file column values |
-| **upload_file_to_column** | Uploads a file to a column |
-
-### Subitem Management
-
-| Tool | Description |
-| :--- | :---------- |
-| **create_subitem** | Creates a new subitem for an item |
-| **update_subitem** | Updates column values of a subitem |
-| **get_subitem_values** | Retrieves subitems for a specific item |
-
-### Updates & Comments
-
-| Tool | Description |
-| :--- | :---------- |
-| **create_update** | Adds an update (comment) to an item |
-| **get_updates** | Retrieves the updates and comments on an item, with replies, newest first |
-
-### User Management
-
-| Tool | Description |
-| :--- | :---------- |
-| **find_user_by_name** | Finds a user by name |
-| **get_user_details** | Retrieves details about a specific user |
-
-### Analytics & Activity
-
-| Tool | Description |
-| :--- | :---------- |
-| **get_activity_logs** | Retrieves activity logs for tracking pipeline velocity and user actions |
-| **get_board_analytics** | Retrieves board statistics by status, group, and assignee for CRM reporting |
-
-Once the tool has been configured by the admin as described above, it can be added to any agent in the Agent Builder.
-
-## Adding Monday Tools to Agents
-
-1. In the Agent Builder, click on `Add capabilities`
-2. Select Monday from the available tools
-3. Configure the tool settings as needed
-
-## Personal Credentials Usage
-
-When using **Personal credentials**, users will need to authenticate on their first use:
-
-1. When you first use an agent with the Monday tool, you'll see a connection prompt
-2. Click on the `Connect` button to authenticate with your own Monday.com credentials
-3. After connecting, click the `Retry` button to replay the agent answer
-
-From then on, requests will use your personal credentials, automatically inheriting your Monday.com permissions and ensuring all actions are performed with appropriate access controls.
+## Connect Monday
 
 <Info>
-**Personal credentials provide better security**
-
-With personal credentials, each user's actions are tracked individually, and agents can only access what the user can access in Monday.com.
+Only workspace admins can add Monday.
 </Info>
 
-## CRM Pipeline Management
+<Steps>
+  <Step title="Add the tool">
+    Go to **Spaces** > **Tools**, click **Add tools**, and select **Monday**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Sign in to Monday">
+    Click **Setup connection**, sign in with your Monday account, and approve the access Dust asks for.
+  </Step>
+</Steps>
 
-- Create a new deal in my sales pipeline for Acme Corp worth $50,000
-- Move the lead "TechStart Inc" to the opportunities board
-- Show me all deals in the "Proposal Sent" stage
-- Update the status of deal #12345 to "Closed Won"
+- **Personal accounts:** each person connects their own Monday account the first time an agent uses Monday, by clicking **Connect** in the conversation. Agents then act with that person's access, and only see the boards that person can see. The admin's account is only used for the setup.
+- **Shared account:** every agent uses the Monday account of the admin who connected it, for everyone who uses it.
 
-## Project Tracking
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
 
-- Create a new task called "Design homepage mockup" in the Marketing board
-- Search for all items assigned to me with status "In Progress"
-- Get all overdue items from the Development board
-- Add an update to task #789 saying "Completed initial review"
+## Add Monday to an agent
 
-## Analytics & Reporting
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Monday**. It needs no configuration.
+  </Step>
+  <Step title="Name your boards">
+    In the instructions, give the exact names of the boards the agent should use, and say what it can change on its own.
+  </Step>
+</Steps>
 
-- Show me the activity logs for the Sales board from last week
-- Get analytics on deal distribution by status
-- How many items are assigned to each team member?
-- Track pipeline velocity for Q4
+By default, tools that read data run without asking (**Never ask**), and every tool that changes data is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Monday** > **Tools & stakes**:
 
-## Team Coordination
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
 
-- Find user John Smith in Monday
-- Create a task and assign it to Sarah Johnson
-- Add a comment to item #456 mentioning the latest update
-- Get details about all users in the Sales team
-
-## Best Practices
-
-When building agents with Monday.com tools:
-
-- **Be specific with board names**: Include exact board names in your agent instructions to avoid confusion
-- **Use bulk operations wisely**: For importing multiple records, use `create_multiple_items` rather than creating items individually
-- **Use search**: The `search_items` tool supports advanced filtering - use it to find exactly what you need
-- **Track changes**: Use activity logs to monitor pipeline velocity and team performance
-- **Consider permissions**: When using personal credentials, remember that agents inherit the user's permissions
-
-## Example Agent Instructions
-
-Here's an example of how to configure a CRM agent with Monday.com tools:
+## Example instructions
 
 ```text
-You are a CRM assistant with access to our Monday.com sales boards:
-- "Leads" board for new prospects
-- "Opportunities" board for qualified deals
-- "Customers" board for closed-won accounts
-
-When asked to:
-- Add a new lead: Create an item in the Leads board with all provided details
-- Qualify a lead: Move the item from Leads to Opportunities board
-- Close a deal: Update the status column to "Closed Won" and move to Customers board
-- Report on pipeline: Use search_items and get_board_analytics to provide insights
-
-Always confirm actions with the user before making changes to important deals.
+You help me manage our sales pipeline in Monday. New prospects go to the "Leads" board, qualified deals to "Opportunities", and closed-won accounts to "Customers".
+When I qualify a lead, move it from Leads to Opportunities. When a deal closes, set its status to "Closed Won" and move it to Customers.
+When I ask for a pipeline report, search the Opportunities board and summarize the deals by status and owner.
 ```
+
+## Limits
+
+- **Up to 100 results:** listing boards, reading the items of a board, and searching items each return up to 100 results.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Asana" href="/docs/user-documentation/agents/tools/asana">
+    Let your agents work with Asana tasks and projects.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
