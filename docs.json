@@ -227,7 +227,6 @@
                   "docs/user-documentation/agents/tools/gong",
                   "docs/user-documentation/agents/tools/google-calendar",
                   "docs/user-documentation/agents/tools/google-drive",
-                  "docs/user-documentation/agents/tools/google-sheets-deprecated",
                   "docs/user-documentation/agents/tools/hubspot",
                   "docs/user-documentation/agents/tools/jira",
                   "docs/user-documentation/agents/tools/luma",
@@ -546,6 +545,7 @@
             ]
           },
           "docs/user-documentation/deprecated/dev-pre-configuring-a-custom-mcp-server",
+          "docs/user-documentation/agents/tools/google-sheets-deprecated",
           {
             "group": "[Legacy] Dust Apps",
             "pages": [
