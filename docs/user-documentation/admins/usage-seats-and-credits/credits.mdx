@@ -41,6 +41,7 @@ Some frames have a backend with functions. Running these functions consumes cred
 | --- | --- |
 | **Function runtime** | 1 credit per second of function runtime |
 | **Tool calls from functions** | Same as in a conversation, see [Action credits](#action-credits) |
+| **LLM calls from functions** | 1 credit per call (a Basic action), plus [token credits](#token-credits) for the model’s input and output, at the same rate as in a conversation |
 
 ### Inference hook credits
 
