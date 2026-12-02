@@ -1,38 +1,54 @@
 ---
 title: "Make.com"
+description: "Run a Dust agent from a Make scenario and use its answer in the next modules."
 ---
 
+With the Dust app for Make, a scenario can send a message to a Dust agent and pass the agent's answer to the next modules. For example, when a row is added to a Google Sheet, an agent can summarize it and the scenario posts the summary in Slack.
 
-In this article, we will guide you through how to use the Dust block in Make.com to automatically trigger your Dust agents from any other application.
+## Before you start
 
-## 1. Go to [Make](https://make.com) and create a new scenario
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Every key can use Company Data, open Spaces, and open Pods. If the agent uses restricted Spaces or Pods, add all of them under **Spaces and Pods** > **Add spaces** when you create the key. See [API keys](/docs/user-documentation/admins/api-keys).
+- **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
+- **A published agent:** only published agents show up in the agent list.
 
-Create a new scenario on Make and choose what event should trigger your Dust Agent.
+## Run an agent from a scenario
 
-A common example of a trigger for a Dust Agent is: `A new row inserted in a Google Spreadsheet`
+<Steps>
+  <Step title="Create a scenario">
+    In [Make](https://make.com), create a scenario and pick its trigger, such as a new row in a Google Sheet.
+  </Step>
+  <Step title="Add the Dust module">
+    Add a module, search for **Dust**, and select it.
+  </Step>
+  <Step title="Connect your Dust account">
+    Create a connection to Dust with your workspace ID and API key.
+  </Step>
+  <Step title="Fill in the module">
+    - **Agent:** the agent to run.
+    - **The message to send to the Agent:** your request, which can include data from earlier modules.
+    - **Timezone:** the time zone the agent works in, such as `Europe/Paris`.
+    - **username:** the name shown in the Dust conversation, such as `Daily summary scenario`.
+    - **email:** optional, an email address to attach to the conversation.
+  </Step>
+  <Step title="Run the scenario">
+    Run the scenario once to test it, then turn it on.
+  </Step>
+</Steps>
 
+## Use the agent's answer
 
-## 2. Add your `Dust` module action
+The agent's answer is in the `content` part of the Dust module's output. Map it into the next modules, for example to post it in Slack or add it to a sheet.
 
-* To do so, search for **Dust** among the apps and select it.
+## Related
 
-
-**You will be asked to create a connection to Dust:**
-
-
-You will need your **Workspace ID** (which can be found in your Dust tab URL, right after *dust.tt/w/*), as well as your **Dust API key**, which a workspace admin can create from **Admin > API & Programmatic > API Keys > Create an API Key**
-
-* Once your connection is created, fill in all the necessary fields
-
-
-* **Agent**: Pick the agent you want to talk to from the list. Only *Company* and *Shared* agents will be available (you won't find *Personal* agents)
-* **The message to send to the Agent**: this is the message to send to the agent
-* **Timezone**: this is the timezone in which you want to operate, you can choose from the list (eg: `Europe/Paris` or `America/Los_Angeles`)
-* **username**: put the name to be displayed in the conversation. eg: `Daily summary Zap`
-* **email**: This one is optional, put an email if needed.
-
-## 5. Run and Publish your scenario
-
-You’re all set!
-
-Once launched, new content in the Google Sheet will automatically run your Agent. To extract the output of the Agent and send it to your next module, you must use the `content` part of the output
+<CardGroup cols={2}>
+  <Card title="Zapier" href="/docs/user-documentation/agents/integrations/zapier">
+    Run a Dust agent from a Zap.
+  </Card>
+  <Card title="n8n" href="/docs/user-documentation/agents/integrations/n8n">
+    Run a Dust agent from an n8n workflow.
+  </Card>
+  <Card title="Power Automate" href="/docs/user-documentation/agents/integrations/power-automate">
+    Run a Dust agent from a Power Automate flow.
+  </Card>
+</CardGroup>

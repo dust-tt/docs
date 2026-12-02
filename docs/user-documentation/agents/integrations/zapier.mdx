@@ -1,37 +1,61 @@
 ---
 title: "Zapier"
+description: "Run a Dust agent from a Zap and use its answer in the next steps."
 ---
 
+With the Dust app for Zapier, a Zap can send a message to a Dust agent and pass the agent's answer to the next steps. For example, when a row is added to a Google Sheet, an agent can summarize it and the Zap posts the summary in Slack.
 
-In this article, we will guide you through how to use the Dust block in Zapier to automatically trigger your Dust Agent from any other application.
+To send data into Dust from a Zap instead, see [Add data with Zapier](/docs/user-documentation/data-sources/custom-connections/zapier-automatically-add-datasource).
 
-## 1. First, go to [Zapier](https://zapier.com/apps/dust/integrations) and create a new Zap
+## Before you start
 
-Create a new Zap on Zapier, and choose what event should trigger your Dust Agent.
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Every key can use Company Data, open Spaces, and open Pods. If the agent uses restricted Spaces or Pods, add all of them under **Spaces and Pods** > **Add spaces** when you create the key. See [API keys](/docs/user-documentation/admins/api-keys).
+- **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
+- **A published agent:** only published agents show up in the agent list.
 
-A common example of a trigger for a Dust Agent is: `A new row inserted in a Google Spreadsheet`
+## Run an agent from a Zap
 
+<Steps>
+  <Step title="Create a Zap">
+    In [Zapier](https://zapier.com/apps/dust/integrations), create a Zap and pick its trigger, such as a new row in a Google Sheet.
+  </Step>
+  <Step title="Add the Dust action">
+    Add an action step, search for **Dust**, and pick the **Talk to an Agent** event.
+  </Step>
+  <Step title="Connect your Dust account">
+    In the **Account** tab, connect Dust with your workspace ID and API key.
+  </Step>
+  <Step title="Fill in the action">
+    In the **Action** tab, fill in:
 
-## 2. Add your `Action` event
+    - **Agent:** the agent to run.
+    - **The message to send to the Agent:** your request, which can include data from earlier steps.
+    - **Timezone:** the time zone the agent works in, such as `Europe/Paris`.
+    - **username:** the name shown in the Dust conversation, such as `Daily summary Zap`.
+    - **email:** optional, an email address to attach to the conversation.
+  </Step>
+  <Step title="Test and publish">
+    Test the step, then publish the Zap.
+  </Step>
+</Steps>
 
-* To do so, search for Dust among Zapier integrations:\
+## Use the agent's answer
 
+The agent's answer is in the `AgentMessage` field of the Dust step. Map it into the next steps, for example to post it in Slack or add it to a sheet.
 
-* Then in the `App & event`tab, select **“Talk to an Agent”:**
+## Related
 
-
-* In the `Account`tab, **follow the instructions to connect Zapier with your Dust account:** you will need your **Workspace ID** (which can be found in your Dust tab URL, right after *dust.tt/w/*), as well as your **Dust API key**, which a workspace admin can create from **Admin > API & Programmatic > API Keys > Create an API Key**\
-
-
-* In the `Action`tab, you’ll be prompted to fill the following fields:
-  * **The message to send to the Agent**: this is the message to send to the agent
-  * **Timezone**: this is the timezone in which you want to operate, you can choose from the list (eg: `Europe/Paris` or `America/Los_Angeles`)
-  * **username**: put the name to be displayed in the conversation. eg: `Daily summary Zap`
-  * **email**: This one is optional, put an email if needed.
-  * **Agent**: Select the name of your Agent from the list. Your Dust Agent must be a "Shared" or "Company" Agent. Personal Agents are not visible in this list.
-
-## 5. Run the Tests, and Publish your Zap
-
-You’re all set!
-
-Once launched, new content in the *Trigger* will automatically run your Agent. To extract the output of the Agent and send it to your next block, you must use the `AgentMessage` property from the Dust block.
+<CardGroup cols={2}>
+  <Card title="Add data with Zapier" href="/docs/user-documentation/data-sources/custom-connections/zapier-automatically-add-datasource">
+    Send documents into a Dust folder from a Zap.
+  </Card>
+  <Card title="Make.com" href="/docs/user-documentation/agents/integrations/make-com">
+    Run a Dust agent from a Make scenario.
+  </Card>
+  <Card title="n8n" href="/docs/user-documentation/agents/integrations/n8n">
+    Run a Dust agent from an n8n workflow.
+  </Card>
+  <Card title="Power Automate" href="/docs/user-documentation/agents/integrations/power-automate">
+    Run a Dust agent from a Power Automate flow.
+  </Card>
+</CardGroup>
