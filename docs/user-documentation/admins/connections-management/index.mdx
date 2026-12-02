@@ -44,3 +44,21 @@ To learn how connections work for everyone in the workspace, see [Connections](/
     Sync Zendesk tickets and Help Center articles.
   </Card>
 </CardGroup>
+
+## Manage a connection
+
+To manage a connection, go to **Spaces** > **Connections**, open the connection, and click **Manage** followed by the platform name, such as **Manage Google Drive**.
+
+### Re-authorize a connection
+
+If a connection shows **Re-authorization required**, Dust lost access to the connecting account and the connection stopped syncing. Clicking the badge doesn't fix it. Click **Manage** > **Edit permissions** and sign in with the same account. Signing in with a different account can break the synced data and the agents that use it.
+
+### Remove or replace a connection
+
+You can delete Snowflake and BigQuery connections yourself, with **Manage** > **Delete connection**. To remove any other connection, contact [support@dust.tt](mailto:support@dust.tt).
+
+You can't switch a connection to another account or domain. To change it, Support removes the connection, then you set up a new one.
+
+<Warning>
+Removing a connection permanently deletes its synced data from Dust. Your files in the source platform aren't affected. Agents that use this data break: after you set up the new connection, add its data back to your Spaces and to these agents.
+</Warning>

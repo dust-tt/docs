@@ -11,7 +11,7 @@ The Google Drive connection syncs the folders you select so agents can search th
 Connect with a dedicated account, such as dust-admin@yourcompany.com, instead of a personal one. Dust syncs what this account can access, so a dedicated account keeps the connection stable when people change roles or permissions, and lets your IT team control what Dust sees by managing that account's access.
 </Tip>
 
-- The account needs edit and download rights on the files to sync. If downloads are turned off for a file, Dust can't read it.
+- The account needs view and download access to the files to sync. Dust only reads your files and never edits them. If downloads are turned off for viewers of a file, Dust can't read it unless the account can edit the file.
 - Only Admins can add a connection. One Google Workspace domain per connection: you can't switch to another domain later.
 
 ## Set up the connection
@@ -35,7 +35,7 @@ Connect with a dedicated account, such as dust-admin@yourcompany.com, instead of
 
 - **Documents**: Google Docs, Google Slides, .docx, .pptx, .txt, and .md files.
 - **Spreadsheets**: Google Sheets, synced as tables that agents can query.
-- **PDFs**: only when **Enable PDF syncing** is on in the connection settings. PDFs must contain text.
+- **PDFs**: only when **Enable PDF syncing** is on in the connection settings. PDFs must contain text. Changing this setting resyncs the whole connection, which takes a while on large drives.
 
 Dust doesn't sync:
 
@@ -74,6 +74,8 @@ The first sync of a large drive takes longer: over 24 hours, or several days for
 - It's in a selected folder.
 - It's a supported type and within the size limits.
 - Downloads are allowed: in Google Drive, right-click the file, open **File information** > **Details**, click the settings icon, and check **Viewers and commenters can see the option to download, print, and copy**.
+
+**The connection shows Re-authorization required.** Click **Manage Google Drive** > **Edit permissions** and sign in with the same account. Clicking the badge doesn't start re-authorization, and you don't need to delete the connection. See [Re-authorize a connection](/docs/user-documentation/admins/connections-management#re-authorize-a-connection).
 
 ## Related
 
