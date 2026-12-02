@@ -189,13 +189,7 @@
                 "group": "Custom connections",
                 "pages": [
                   "docs/user-documentation/data-sources/custom-connections/zapier-automatically-add-datasource",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-jira-issues",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-salesforce-data",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-hubspot-data",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-guru-cards",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-linear-issues",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-dropbox-files",
-                  "docs/user-documentation/data-sources/custom-connections/beta-import-front-conversations"
+                  "docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
                 ]
               }
             ]
@@ -577,6 +571,34 @@
   },
   "redirects": [
     {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-jira-issues",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-salesforce-data",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-hubspot-data",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-guru-cards",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-linear-issues",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-dropbox-files",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
+      "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-front-conversations",
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
+    },
+    {
       "source": "/changelog",
       "destination": "/docs/changelog"
     },
@@ -842,11 +864,11 @@
     },
     {
       "source": "/docs/beta-import-dropbox-files",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-dropbox-files"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/beta-import-front-conversations",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-front-conversations"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/bigquery",
@@ -1142,23 +1164,23 @@
     },
     {
       "source": "/docs/import-guru",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-guru-cards"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/import-hubspot",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-hubspot-data"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/import-jira",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-jira-issues"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/import-linear",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-linear-issues"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/import-salesforce",
-      "destination": "/docs/user-documentation/data-sources/custom-connections/beta-import-salesforce-data"
+      "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
     },
     {
       "source": "/docs/include-data",

@@ -1,0 +1,78 @@
+---
+title: "Import data with Dust Labs scripts"
+description: "Import Jira, Linear, Guru, Front, or Dropbox data into a Dust folder with open-source scripts, when a native tool doesn't cover your use case."
+---
+
+Dust Labs scripts are open-source scripts that import data from another product into a [folder](/docs/user-documentation/data-sources/folders) in Dust, through the Dust API. Agents can then search that data like the rest of their knowledge.
+
+<Note>
+Dust Labs scripts are examples, not native connections. You run, schedule, and maintain them yourself, on your own computer or server. Check the code before you run it.
+</Note>
+
+## Use a native tool first
+
+Every product below has a native tool, which lets agents read and act on live data without running a script. Use a script when agents need to search a copy of the data, for example the full history of your issues or conversations.
+
+| Source | What the script imports | Native tool |
+| :--- | :--- | :--- |
+| [Jira](https://github.com/dust-tt/dust-labs/tree/main/jira) | Recently updated issues that match your JQL query. | [Jira](/docs/user-documentation/agents/tools/jira) |
+| [Linear](https://github.com/dust-tt/dust-labs/tree/main/linear) | Issues with their comments, attachments, and history, filtered by team, project, state, label, or update date. | [Linear](/docs/user-documentation/agents/tools/linear) |
+| [Guru](https://github.com/dust-tt/dust-labs/tree/main/guru) | All the cards of your Guru knowledge base. | [Guru](/docs/user-documentation/agents/tools/guru) |
+| [Front](https://github.com/dust-tt/dust-labs/tree/main/front) | Conversations, one document per conversation with all its messages, up to 2 MB each. | [Front](/docs/user-documentation/agents/tools/front) |
+| [Dropbox](https://github.com/dust-tt/dust-labs/tree/main/dropbox) | Files filtered by extension, including Paper docs, Markdown, and Word files. | [Dropbox](/docs/user-documentation/agents/tools/dropbox) |
+
+The link on each source opens the script's README on GitHub, with its settings and an example of the imported data.
+
+The HubSpot and Salesforce scripts are deprecated and no longer maintained. Use the [HubSpot](/docs/user-documentation/agents/tools/hubspot) and [Salesforce](/docs/user-documentation/agents/tools/salesforce) tools instead.
+
+## Before you start
+
+- **A folder:** create the [folder](/docs/user-documentation/data-sources/folders) that receives the data, in the Space where agents should find it.
+- **A Dust API key:** an admin creates it in **Admin** > **Developers** > **API keys**. Under **Spaces**, add the Space that holds the folder, so the key can write to it.
+- **Node.js and npm:** every script is a Node.js application.
+- **Access to the source:** an API token for the product you import from. The script's README says which one and how to create it.
+
+## Run a script
+
+<Steps>
+  <Step title="Get the code">
+    Clone the Dust Labs repository and open the script's folder, for example for Jira:
+
+    ```bash
+    git clone https://github.com/dust-tt/dust-labs.git
+    cd dust-labs/jira
+    ```
+  </Step>
+  <Step title="Install the dependencies">
+    ```bash
+    npm install
+    ```
+  </Step>
+  <Step title="Add your settings">
+    Create a `.env` file in the script's folder with the variables listed in its README: your Dust API key, workspace ID, folder ID, and Space ID when the script asks for one, then the source's token and filters.
+
+    The scripts send data to `https://dust.tt/api/v1`. If your workspace is in the EU region (`eu.dust.tt`), replace it with `https://eu.dust.tt/api/v1` in the script's code.
+  </Step>
+  <Step title="Run the import">
+    Run the command given in the README. The script sends each item to your folder as a document.
+  </Step>
+</Steps>
+
+Each run imports the data once. To keep the folder up to date, run the script on a schedule, for example with a daily cron job on a server.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Folders" href="/docs/user-documentation/data-sources/folders">
+    Add your own content to Dust and keep it in a Space.
+  </Card>
+  <Card title="Add data with Zapier" href="/docs/user-documentation/data-sources/custom-connections/zapier-automatically-add-datasource">
+    Send data to a Dust folder from Zapier, without code.
+  </Card>
+  <Card title="Data sources API" href="/docs/developer-platform/core-concepts/datasources">
+    Send content to a folder with the Dust API.
+  </Card>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    All the tools your agents can use.
+  </Card>
+</CardGroup>
