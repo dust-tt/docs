@@ -1,212 +1,326 @@
 ---
 title: "Audit Logs: Events Reference"
+description: "Every event Dust records in audit logs, grouped by area, with what each event means and which targets it points to."
 ---
 
+This page lists every event Dust records in [audit logs](/docs/user-documentation/admins/audit-logs/audit-logs), grouped by area. Use it to find the event name to search for, or to understand an event you see in the logs.
 
 <Info>
-**Enterprise feature.**
-
-Audit Logs are only available to workspaces on the Enterprise plan.
+Audit logs are available on the Enterprise plan.
 </Info>
 
-This page lists all events currently emitted by Dust.
+## Event format
 
----
+Each event has:
+
+- **Action**: the event name, such as `agent.created`.
+- **Actor**: who did it. The actor type is `user` for a member, `api_key` for a workspace API key, `system_key` or `system` for Dust's own services, and `dust_super_user` for a Dust team member acting on the workspace, for example during a support request.
+- **Targets**: the workspace, plus the objects the event is about, listed in the **Targets** column below.
+- **Metadata**: details that depend on the event, such as the old and new value of a setting.
+
+When an agent or skill change comes from a suggestion, the event metadata also includes `suggestion_batch_id` and, when available, `conversation_id`.
+
 
 ## Agents
 
-| Event | Description |
-|---|---|
-| `agent.created` | An agent was created |
-| `agent.updated` | An agent's configuration was updated |
-| `agent.archived` | An agent was archived |
-| `agent.restored` | An archived agent was restored |
-| `agent.scope_changed` | An agent's visibility scope was changed (e.g. private  workspace) |
-| `agent.executed` | An agent was invoked in a conversation |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `agent.archived` | An agent was archived | agent |
+| `agent.created` | An agent was created | agent |
+| `agent.editors_updated` | An agent's editors were added or removed | agent |
+| `agent.executed` | An agent was invoked in a conversation | agent |
+| `agent.list_exported` | The list of agents was exported | Workspace |
+| `agent.restored` | An archived agent was restored | agent |
+| `agent.scope_changed` | An agent's visibility scope was changed (e.g. private  workspace) | agent |
+| `agent.updated` | An agent's configuration was updated | agent |
 
 ## Skills
 
-| Event | Description |
-|---|---|
-| `skill.created` | An active skill was created or activated |
-| `skill.updated` | A skill's configuration was updated |
-| `skill.archived` | A skill was archived |
-| `skill.restored` | An archived skill was restored |
-| `skill.availability_updated` | A skill's availability changed |
-| `skill.editors_updated` | Editors were added to or removed from a skill |
-
-When an agent or skill change is emitted from a suggestion, the audit event includes `suggestion_batch_id` and, when available, `conversation_id` metadata.
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `skill.archived` | A skill was archived | skill |
+| `skill.availability_updated` | A skill's availability changed | skill |
+| `skill.created` | An active skill was created or activated | skill |
+| `skill.editors_updated` | Editors were added to or removed from a skill | skill |
+| `skill.list_exported` | The list of skills was exported | Workspace |
+| `skill.restored` | An archived skill was restored | skill |
+| `skill.self_improvement_updated` | Self-improvement was turned on or off for a skill | skill |
+| `skill.updated` | A skill's configuration was updated | skill |
+| `skill_import_github_connection.created` | A GitHub connection used to import skills was created | Workspace |
+| `skill_import_github_connection.deleted` | A GitHub connection used to import skills was deleted | Workspace |
+| `self_improvement.batch_mode_updated` | The self-improvement batch mode setting was changed | Workspace |
+| `self_improvement.enabled` | Self-improvement was turned on | Workspace |
 
 ## Tools
 
-| Event | Description |
-|---|---|
-| `tool.executed` | A tool was executed by an agent; metadata includes the tool name, MCP server name, data sources accessed, and whether the action was AI-driven or directly user-initiated |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `mcp_server.created` | An MCP server was added to the workspace; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `actor_type` | tool |
+| `mcp_server.credentials_updated` | An MCP server's shared secret or custom headers were updated; targets: `workspace`, `mcp_server`; metadata: `server_type`, `shared_secret_updated`, `custom_headers_updated`, `actor_type` | tool |
+| `mcp_server.deleted` | An MCP server was removed from the workspace; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `space_count` (number of non-system spaces the server was in), `actor_type` | tool |
+| `mcp_server.oauth_settings_updated` | An MCP server's OAuth use case or scope was changed; targets: `workspace`, `mcp_server`; metadata: `server_type`, `previous_oauth_use_case`, `new_oauth_use_case`, `oauth_scope_changed`, `actor_type` | tool |
+| `mcp_server.tool_settings_updated` | The settings of a tool's actions were updated | Workspace |
+| `mcp_server.updated` | An MCP server's settings were changed; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `change_kind` (`display`, `credentials`, `oauth`, `restriction`, or `meta`), `changed_fields`, `actor_type`, plus the key for the change made: `previous_name`, `oauth_use_case`, `is_restricted_to_skills`, `meta_cleared`, `shared_secret_change`, or `custom_headers_change`. `shared_secret_change` and `custom_headers_change` are `set` or `cleared`, never the secret value | tool |
+| `dust_mcp_server.settings_updated` | The settings of a tool built by Dust were updated | Workspace |
+| `mcp_connection.created` | An MCP server connection was established | tool connection |
+| `mcp_connection.deleted` | An MCP server connection was removed | tool connection |
+| `tool.approval_requested` | An agent asked for approval to run a tool action | tool |
+| `tool.approval_resolved` | A tool action approval was granted or refused | tool |
+| `tool.executed` | A tool was executed by an agent; metadata includes the tool name, MCP server name, data sources accessed, and whether the action was AI-driven or directly user-initiated | tool |
+| `credentials.created` | A credential set was created | credential |
+| `credentials.invalidated` | A credential set was invalidated (e.g. provider-side expiry) | credential |
+| `credentials.revoked` | A credential set was revoked | credential |
+| `credentials.updated` | A credential set was updated | credential |
+| `oauth.authorized` | An OAuth authorization was completed | Workspace |
+| `oauth.initiated` | An OAuth authorization flow was started | Workspace |
+| `oauth.revoked` | An OAuth token was revoked | tool connection |
 
-## Triggers
+## Triggers and wake-ups
 
-| Event | Description |
-|---|---|
-| `trigger.created` | A trigger was created |
-| `trigger.deleted` | A trigger was deleted |
-| `trigger.enabled` | A trigger was enabled |
-| `trigger.disabled` | A trigger was disabled |
-| `trigger.fired` | A trigger fired and initiated an agent run |
-| `trigger.email_received` | An inbound email was received by a trigger |
-## Wake-ups
-| Event | Description |
-|---|---|
-|  `wake_up.cancelled` | A wake-up was cancelled  |
-|  `wake_up.created` |  A wake-up was created  |
-|  `wake_up.expired` | A wake-up expired  |
-|  `wake_up.fired` |  A wake-up fired  |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `trigger.created` | A trigger was created | trigger |
+| `trigger.deleted` | A trigger was deleted | trigger |
+| `trigger.disabled` | A trigger was disabled | trigger |
+| `trigger.email_received` | An inbound email was received by a trigger | trigger |
+| `trigger.enabled` | A trigger was enabled | trigger |
+| `trigger.fired` | A trigger fired and initiated an agent run | trigger |
+| `trigger.pool_updated` | The credit pool a trigger uses was changed | trigger |
+| `wake_up.cancelled` | A wake-up was cancelled | wake-up |
+| `wake_up.created` | A wake-up was created | wake-up |
+| `wake_up.expired` | A wake-up expired | wake-up |
+| `wake_up.fired` | A wake-up fired | wake-up |
+| `webhook_source.deleted` | A webhook source was deleted | webhook source |
 
-## Spaces
+## Conversations and files
 
-| Event | Description |
-|---|---|
-| `space.created` | A space was created |
-| `space.deleted` | A space was deleted |
-| `space.name_updated` | A space or Pod was renamed; emitted only when the name actually changes; targets: `workspace`, `space`; metadata: `previous_name`, `new_name`, `space_kind`, `actor_type` |
-| `space.accessed` | A space was accessed |
-| `space.permissions_updated` | A space's permissions were modified |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `conversation.accessed` | A conversation was accessed | conversation |
+| `conversation.admin_access_granted` | An admin was granted access to a conversation | conversation |
+| `conversation.deleted` | A conversation was deleted | conversation |
+| `conversation.restored` | A conversation was restored | conversation |
+| `file.downloaded` | A file was downloaded | Workspace |
+| `file.moved` | A file was moved | Space, conversation |
 
-## Data Sources
+## Documents
 
-| Event | Description |
-|---|---|
-| `datasource.created` | A data source was created |
-| `datasource.updated` | A data source's configuration was updated |
-| `datasource.deleted` | A data source was deleted |
-| `datasource.deleted_admin` | A data source was deleted by an admin |
-| `datasource.reauthorized` | A data source's OAuth credentials were reauthorized |
-
-## Members & Memberships
-
-| Event | Description |
-|---|---|
-| `member.invited` | A member was invited to the workspace |
-| `member.bulk_invited` | Multiple members were invited in bulk |
-| `member.bulk_revoked` | Multiple members were revoked in bulk |
-| `membership.created` | A workspace membership was created |
-| `membership.revoked` | A workspace membership was revoked |
-| `membership.role_updated` | A member's role was changed |
-| `membership.origin_updated` | The origin of a membership was updated (e.g. manual  SCIM) |
-| `group.created` | A manually managed group was created; targets: `workspace`, `group`; metadata: `group_name`, `member_count`, `manager_count`, `actor_type` |
-| `group.name_updated` | A manually managed group was renamed; emitted only when the name actually changes; targets: `workspace`, `group`; metadata: `previous_name`, `new_name`, `actor_type` |
-| `group.deleted` | A manually managed group was deleted; targets: `workspace`, `group`; metadata: `group_name`, `member_count`, `actor_type` |
-| `group.member_added` | A user was added to a manually managed group; targets: `workspace`, `group`, `user`; metadata: `group_name`, `user_email`, `actor_type` |
-| `group.member_removed` | A user was removed from a manually managed group; targets: `workspace`, `group`, `user`; metadata: `group_name`, `user_email`, `actor_type` |
-
-## Invitations
-
-| Event | Description |
-|---|---|
-| `invitation.revoked` | A pending invitation was revoked |
-| `invitation.role_updated` | The role assigned to a pending invitation was changed |
-
-## Users
-
-| Event | Description |
-|---|---|
-| `user.login` | A user logged in |
-| `user.login_failed` | A login attempt failed |
-| `user.logout` | A user logged out |
-| `user.identity_merged` | Two user identities were merged |
-| `user.relocated` | A user was relocated to a different workspace |
-
-## API Keys
-
-| Event | Description |
-|---|---|
-| `api_key.created` | An API key was created |
-| `api_key.updated` | An API key was updated |
-| `api_key.revoked` | An API key was revoked |
-
-## OAuth
-
-| Event | Description |
-|---|---|
-| `oauth.initiated` | An OAuth authorization flow was started |
-| `oauth.authorized` | An OAuth authorization was completed |
-| `oauth.revoked` | An OAuth token was revoked |
-
-## MCP Connections
-
-| Event | Description |
-|---|---|
-| `mcp_connection.created` | An MCP server connection was established |
-| `mcp_connection.deleted` | An MCP server connection was removed |
-| `mcp_server.created` | An MCP server was added to the workspace; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `actor_type` |
-| `mcp_server.updated` | An MCP server's settings were changed; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `change_kind` (`display`, `credentials`, `oauth`, `restriction`, or `meta`), `changed_fields`, `actor_type`, plus the key for the change made: `previous_name`, `oauth_use_case`, `is_restricted_to_skills`, `meta_cleared`, `shared_secret_change`, or `custom_headers_change`. `shared_secret_change` and `custom_headers_change` are `set` or `cleared`, never the secret value |
-| `mcp_server.deleted` | An MCP server was removed from the workspace; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `space_count` (number of non-system spaces the server was in), `actor_type` |
-| `mcp_server.credentials_updated` | An MCP server's shared secret or custom headers were updated; targets: `workspace`, `mcp_server`; metadata: `server_type`, `shared_secret_updated`, `custom_headers_updated`, `actor_type` |
-| `mcp_server.oauth_settings_updated` | An MCP server's OAuth use case or scope was changed; targets: `workspace`, `mcp_server`; metadata: `server_type`, `previous_oauth_use_case`, `new_oauth_use_case`, `oauth_scope_changed`, `actor_type` |
-
-## Credentials (BYOK)
-
-| Event | Description |
-|---|---|
-| `credentials.created` | A credential set was created |
-| `credentials.updated` | A credential set was updated |
-| `credentials.revoked` | A credential set was revoked |
-| `credentials.invalidated` | A credential set was invalidated (e.g. provider-side expiry) |
-
-## Domains
-
-| Event | Description |
-|---|---|
-| `domain.removed` | A verified domain was removed from the workspace |
-| `domain.verified` | A domain was verified |
-| `domain.verification_failed` | A domain verification attempt failed |
-
-## SSO & Directory Sync
-
-| Event | Description |
-|---|---|
-| `sso.connection_deleted` | An SSO connection was deleted |
-| `dsync.connection_deleted` | A Directory Sync connection was deleted |
-| `scim.user_provisioned` | A user was provisioned via SCIM |
-| `scim.user_updated` | A SCIM-provisioned user's attributes were updated |
-| `scim.user_deprovisioned` | A user was deprovisioned via SCIM |
-| `scim.group_created` | A group was created via SCIM |
-| `scim.group_deleted` | A group was deleted via SCIM |
-| `scim.group_user_added` | A user was added to a SCIM group |
-| `scim.group_user_removed` | A user was removed from a SCIM group |
-
-## Conversations
-
-| Event | Description |
-|---|---|
-| `conversation.accessed` | A conversation was accessed |
-| `conversation.deleted` | A conversation was deleted |
-| `conversation.restored` | A conversation was restored |
-
-## Audit Logs (Meta)
-
-| Event | Description |
-|---|---|
-| `audit_log.viewed` | The Audit Logs viewer was accessed by an admin |
-| `audit_log.export_configured` | An audit log export or log stream was configured |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `document.domain_grant_added` | A document was shared with an email domain | document |
+| `document.domain_grant_revoked` | A document's sharing with an email domain was removed | document |
+| `document.email_grant_added` | A document was shared with an email address | document |
+| `document.email_grant_revoked` | A document's sharing with an email address was removed | document |
+| `document.external_viewer_login` | A viewer outside the workspace signed in to open a shared document | document |
+| `document.file_refs_granted` | Files shown in a document were shared with its readers | Workspace |
+| `document.member_grant_added` | A document was shared with a workspace member | document |
+| `document.member_grant_revoked` | A document's sharing with a workspace member was removed | document |
+| `document.share_scope_updated` | A document's sharing scope was changed | document |
 
 ## Frames
 
-| Event | Description |
-|---|---|
-| `frame.email_grant_added` | Email sharing grants were added to a Frame; targets: `workspace`, `frame`; metadata: `frame_name`, `emails`, `actor_type` |
-| `frame.email_grant_revoked` | An email sharing grant was revoked from a Frame; targets: `workspace`, `frame`; metadata: `frame_name`, `grant_id`, `actor_type` |
-| `frame.share_scope_updated` | A Frame's sharing scope was updated; targets: `workspace`, `frame`; metadata: `frame_name`, `share_scope`, `actor_type` |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `frame.authorized_files_updated` | The files a Frame can access were updated | Workspace |
+| `frame.created` | A Frame was created | Frame |
+| `frame.database_exported` | A Frame's database was exported | Frame |
+| `frame.deleted` | A Frame was deleted | Frame |
+| `frame.deleted_admin` | A Frame was deleted by an admin | Frame |
+| `frame.domain_grant_added` | A Frame was shared with an email domain | Frame |
+| `frame.domain_grant_revoked` | A Frame's sharing with an email domain was removed | Frame |
+| `frame.draft_discarded` | A Frame's draft was discarded | Frame |
+| `frame.draft_mode_updated` | A Frame's draft mode was turned on or off | Frame |
+| `frame.email_grant_added` | Email sharing grants were added to a Frame; targets: `workspace`, `frame`; metadata: `frame_name`, `emails`, `actor_type` | Frame |
+| `frame.email_grant_revoked` | An email sharing grant was revoked from a Frame; targets: `workspace`, `frame`; metadata: `frame_name`, `grant_id`, `actor_type` | Frame |
+| `frame.email_verification_updated` | A Frame's email verification setting was changed | Frame |
+| `frame.external_viewer_login` | A viewer outside the workspace signed in to open a shared Frame | Frame |
+| `frame.pool_updated` | The credit pool a Frame uses was changed | Frame |
+| `frame.publication_activated` | A Frame's publication was activated | Frame |
+| `frame.schedule_pause_updated` | A Frame's schedule was paused or resumed | Frame |
+| `frame.share_scope_updated` | A Frame's sharing scope was updated; targets: `workspace`, `frame`; metadata: `frame_name`, `share_scope`, `actor_type` | Frame |
+| `frame.status_updated` | A Frame's status was changed | Frame |
+| `frame.tool_authorization_updated` | The tools a Frame can call were updated | Frame |
 
-## Model Access Tiers
+## Pods
 
-| Event | Description |
-|---|---|
-| `workspace.advanced_model_access_updated` | The workspace model tier ceiling was changed |
-| `group.advanced_model_access_updated` | A group's model tier override was changed |
-| `user.advanced_model_access_updated` | A member's model tier override was changed |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `project.admin_access_granted` | An admin was granted access to a Pod | Space |
+| `project.custom_properties_updated` | A Pod's custom property values were updated | Space |
+| `project.joined` | A member joined a Pod | Space |
+| `project.left` | A member left a Pod | Space |
+| `project.list_exported` | The list of Pods was exported | Workspace |
+| `pod_property.created` | A Pod custom property was created | Pod property |
+| `pod_property.deleted` | A Pod custom property was deleted | Pod property |
+| `pod_property.updated` | A Pod custom property was updated | Pod property |
+
+## Spaces
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `space.accessed` | A space was accessed | Space |
+| `space.created` | A space was created | Space |
+| `space.deleted` | A space was deleted | Space |
+| `space.name_updated` | A space or Pod was renamed; emitted only when the name actually changes; targets: `workspace`, `space`; metadata: `previous_name`, `new_name`, `space_kind`, `actor_type` | Space |
+| `space.permissions_updated` | A space's permissions were modified | Space |
+
+## Data sources
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `datasource.created` | A data source was created | data source |
+| `datasource.deleted` | A data source was deleted | data source |
+| `datasource.deleted_admin` | A data source was deleted by an admin | data source |
+| `datasource.reauthorized` | A data source's OAuth credentials were reauthorized | data source |
+| `datasource.updated` | A data source's configuration was updated | data source |
+
+## Members and groups
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `member.bulk_invited` | Multiple members were invited in bulk | Workspace |
+| `member.bulk_revoked` | Multiple members were revoked in bulk | Workspace |
+| `member.invited` | A member was invited to the workspace | user |
+| `member.spend_limit_updated` | A member's spend limit was changed | user |
+| `membership.bulk_role_updated` | The roles of several members were changed at once | Workspace |
+| `membership.bulk_seat_updated` | The seats of several members were changed at once | Workspace |
+| `membership.created` | A workspace membership was created | user |
+| `membership.origin_updated` | The origin of a membership was updated (e.g. manual  SCIM) | user |
+| `membership.pool_cap_override_expired` | A member's temporary credit cap override expired | user |
+| `membership.revoked` | A workspace membership was revoked | user |
+| `membership.role_updated` | A member's role was changed | user |
+| `membership.seat_auto_upgraded` | A member's seat was upgraded automatically | user |
+| `membership.seat_updated` | A member's seat was changed | user |
+| `membership.upgrade_request_created` | A member requested a seat upgrade | user |
+| `membership.upgrade_request_resolved` | A seat upgrade request was approved or rejected | user |
+| `invitation.revoked` | A pending invitation was revoked | invitation |
+| `invitation.role_updated` | The role assigned to a pending invitation was changed | invitation |
+| `group.advanced_model_access_updated` | A group's model tier override was changed | group |
+| `group.created` | A manually managed group was created; targets: `workspace`, `group`; metadata: `group_name`, `member_count`, `manager_count`, `actor_type` | group |
+| `group.deleted` | A manually managed group was deleted; targets: `workspace`, `group`; metadata: `group_name`, `member_count`, `actor_type` | group |
+| `group.granted_seat_type_updated` | The seat type a group grants was changed | group |
+| `group.managers_updated` | A group's managers were updated | group |
+| `group.member_added` | A user was added to a manually managed group; targets: `workspace`, `group`, `user`; metadata: `group_name`, `user_email`, `actor_type` | group, user |
+| `group.member_removed` | A user was removed from a manually managed group; targets: `workspace`, `group`, `user`; metadata: `group_name`, `user_email`, `actor_type` | group, user |
+| `group.name_updated` | A manually managed group was renamed; emitted only when the name actually changes; targets: `workspace`, `group`; metadata: `previous_name`, `new_name`, `actor_type` | group |
+| `group.shared_usage_limit_priority_updated` | The priority of a group's shared usage limit was changed | group |
+| `group.shared_usage_limit_updated` | A group's shared usage limit was changed | group |
+| `group.spend_limit_updated` | A group's spend limit was changed | group |
+| `user.advanced_model_access_updated` | A member's model tier override was changed | user |
+| `user.identity_merged` | Two user identities were merged | user |
+| `user.login` | A user logged in | user |
+| `user.login_failed` | A login attempt failed | user |
+| `user.logout` | A user logged out | user |
+| `user.relocated` | A user was relocated to a different workspace | user |
+
+## Identity and access
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `sso.connection_deleted` | An SSO connection was deleted | Workspace |
+| `scim.group_created` | A group was created via SCIM | group |
+| `scim.group_deleted` | A group was deleted via SCIM | group |
+| `scim.group_user_added` | A user was added to a SCIM group | group, user |
+| `scim.group_user_removed` | A user was removed from a SCIM group | group, user |
+| `scim.user_deprovisioned` | A user was deprovisioned via SCIM | user |
+| `scim.user_provisioned` | A user was provisioned via SCIM | user |
+| `scim.user_updated` | A SCIM-provisioned user's attributes were updated | user |
+| `dsync.connection_deleted` | A Directory Sync connection was deleted | Workspace |
+| `domain.removed` | A verified domain was removed from the workspace | Workspace |
+| `domain.verification_failed` | A domain verification attempt failed | Workspace |
+| `domain.verified` | A domain was verified | Workspace |
+| `api_key.created` | An API key was created | API key |
+| `api_key.revoked` | An API key was revoked | API key |
+| `api_key.updated` | An API key was updated | API key |
+
+## Computer
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `sandbox_egress_policy.agent_requests_setting_updated` | The Agent-requested domains setting for Computer was changed | egress policy |
+| `sandbox_egress_policy.sandbox_updated` | The domains allowed for a single Computer were updated | egress policy |
+| `sandbox_egress_policy.updated` | The Computer network allowlist was updated | egress policy |
+| `sandbox_env_var.allowed_domains_updated` | The allowed domains of a Computer HTTPS secret were updated | environment variable |
+| `sandbox_env_var.created` | A Computer environment variable was created | environment variable |
+| `sandbox_env_var.deleted` | A Computer environment variable was deleted | environment variable |
+| `sandbox_env_var.promoted_to_https_secret` | A Computer configuration variable was promoted to an HTTPS secret | environment variable |
+| `sandbox_env_var.updated` | A Computer environment variable was updated | environment variable |
+
+## Inference hooks
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `inference_hook.archived` | An inference hook was archived | inference hook |
+| `inference_hook.blocked` | An inference hook blocked a request | Workspace |
+| `inference_hook.created` | An inference hook was created | inference hook |
+| `inference_hook.paused` | An inference hook was paused | inference hook |
+| `inference_hook.resumed` | An inference hook was resumed | inference hook |
+| `inference_hook.updated` | An inference hook was updated | inference hook |
+
+## Slack workflows
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `slack_workflow.allowed` | A Slack workflow was allowed to run agents | data source |
+| `slack_workflow.revoked` | A Slack workflow can no longer run agents | data source |
 
 ## Workspace
 
-| Event | Description |
-|---|---|
-| `workspace.deleted` | The workspace was deleted |
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `workspace.advanced_model_access_updated` | The workspace model tier ceiling was changed | Workspace |
+| `workspace.analytics_updated` | The workspace analytics setting was changed | Workspace |
+| `workspace.audit_logs_updated` | The audit logs setting was changed | Workspace |
+| `workspace.conversation_external_notifications_updated` | The setting for conversation notifications outside Dust was changed | Workspace |
+| `workspace.default_agent_updated` | The workspace default agent was changed | Workspace |
+| `workspace.default_user_spend_limit_updated` | The default spend limit for members was changed | Workspace |
+| `workspace.deleted` | The workspace was deleted | Workspace |
+| `workspace.domain_auto_join_updated` | Auto-join for a verified domain was turned on or off | Workspace |
+| `workspace.email_agents_updated` | The setting for emailing agents was changed | Workspace |
+| `workspace.extension_mcp_tools_updated` | The setting for tools from the browser extension was changed | Workspace |
+| `workspace.frame_apps_updated` | The Frame apps setting was changed | Workspace |
+| `workspace.governance_permission_updated` | A governance permission was changed | Workspace |
+| `workspace.group_budgets_updated` | The group budgets setting was changed | Workspace |
+| `workspace.inactive_agent_archival_updated` | The setting that archives inactive agents was changed | Workspace |
+| `workspace.inactive_agents_archived` | Inactive agents were archived automatically | Workspace |
+| `workspace.interactive_content_sharing_updated` | The Frame sharing setting was changed | Workspace |
+| `workspace.manual_project_knowledge_management_updated` | The setting for managing Pod knowledge manually was changed | Workspace |
+| `workspace.model_provider_settings_updated` | The model provider settings were changed | Workspace |
+| `workspace.name_updated` | The workspace name was changed | Workspace |
+| `workspace.open_projects_updated` | The setting for open Pods was changed | Workspace |
+| `workspace.private_conversation_urls_updated` | The private conversation links setting was changed | Workspace |
+| `workspace.programmatic_usage_limit_updated` | The programmatic usage limit was changed | Workspace |
+| `workspace.published_agents_restricted_models_updated` | The models allowed for published agents were changed | Workspace |
+| `workspace.regional_models_only_updated` | The regional models only setting was changed | Workspace |
+| `workspace.reinforcement_cap_updated` | The reinforcement cap was changed | Workspace |
+| `workspace.secrets_relocated` | Workspace secrets were moved while the workspace was relocated to another region | Workspace |
+| `workspace.self_improvement_cap_per_skill_updated` | The self-improvement cap per skill was changed | Workspace |
+| `workspace.sharing_policy_updated` | The workspace sharing policy was changed | Workspace |
+| `workspace.slack_personal_footer_removal_updated` | The setting that removes the personal footer from Slack messages was changed | Workspace |
+| `workspace.sso_enforcement_updated` | SSO enforcement was turned on or off | Workspace |
+| `workspace.voice_transcription_updated` | The voice transcription setting was changed | Workspace |
+| `workspace.white_listed_hosts_updated` | The workspace's allowed hosts were updated | Workspace |
+| `workspace.workos_organization_updated` | The workspace's identity provider organization was updated | Workspace |
+| `workspace_branding.asset_deleted` | A workspace branding asset was deleted | Workspace |
+| `workspace_branding.asset_promoted` | A workspace branding asset was made active | Workspace |
+| `subscription.changed` | The workspace subscription changed | Workspace |
+| `coupon.redeemed` | A coupon was redeemed for the workspace | Workspace |
+| `coupon.revoked` | A coupon was removed from the workspace | Workspace |
+
+## Audit logs
+
+| Event | Description | Targets |
+| ----- | ----------- | ------- |
+| `audit_log.export_configured` | An audit log export or log stream was configured | Workspace |
+| `audit_log.viewed` | The Audit Logs viewer was accessed by an admin | Workspace |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Audit logs" icon="list-check" href="/docs/user-documentation/admins/audit-logs/audit-logs">
+    Open audit logs and stream them to your security tools.
+  </Card>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create and manage workspace API keys.
+  </Card>
+</CardGroup>
