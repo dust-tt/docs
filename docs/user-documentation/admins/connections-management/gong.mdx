@@ -1,70 +1,92 @@
 ---
 title: "Gong"
+description: "Sync Gong call transcripts so agents can search what was said in your calls."
 ---
 
+The Gong connection syncs your Gong call transcripts, so agents can search across your calls and filter them by labels such as date, scope, or participants. Dust only syncs transcripts, not recordings.
 
-At the moment, Dust is only syncing **[Gong Transcripts](https://help.gong.io/docs/see-a-call-transcript)**.
+## Before you start
 
-<Danger>
-**Scope and privacy**
+- The person who sets up the connection needs to be a Dust Admin and a **Technical administrator** in Gong. To check, open your profile in Gong, go to **Workspaces and permissions**, and look for the **Technical administrator** box.
+- By default, Dust syncs every transcript in your Gong workspace. To limit what syncs, use the [settings](#settings) after you connect.
 
-Dust syncs all transcripts in your Gong workspace. Transcripts marked as Private in Gong are excluded from sync.
-</Danger>
+<Warning>
+Transcripts marked as Private in Gong never sync. Every other transcript syncs unless you filter it out in the settings.
+</Warning>
 
-Setting up the Gong connection involves the following steps that must be completed by an individual with **admin rights on both Dust and Gong** (Technical Administrator).
+## Set up the connection
 
-1. On dust.tt, navigate to **Spaces** > **Connections** and select Gong in the list.
+<Steps>
+  <Step title="Add Gong">
+    Go to **Spaces** > **Connections**, click **Add connections**, and select **Gong**.
+  </Step>
+  <Step title="Sign in to Gong">
+    Sign in and accept the Gong consent screen to give Dust access to your Gong workspace.
+  </Step>
+  <Step title="Add the data to Spaces">
+    The first sync starts 15 minutes after you connect, so you have time to change the [settings](#settings) first. To let agents use the transcripts, add the Gong data to a [Space](/docs/user-documentation/admins/spaces-management).
+  </Step>
+</Steps>
 
+## What Dust syncs
 
-2. Authenticate on Gong, you will then be redirected to a Gong consent screen in order to give Dust access your Gong workspace.
+For each transcript, Dust syncs:
 
+- The text of the call and the email addresses of the speakers. Lines don't include timestamps.
+- The link to the call in Gong.
+- The duration of the call.
+- The labels listed below.
 
-3. That's it! By default, Dust will sync all transcripts in your Gong workspace. Transcripts marked as Private in Gong are not synced. The connection will appear under **Spaces > Connections**. Don't forget that to be able to use this data you need to add it to a [Space](/docs/user-documentation/admins/spaces-management).
+## Settings
 
+Admins can change these settings by opening the Gong connection in **Spaces** > **Connections**:
 
-<Info>
-**How to check if you are an admin on Gong**
+- **Participant filter**: only sync calls involving the users listed in the **Specific Teams** section of a Gong permission profile. **All participants** syncs every call. A change only applies to future syncs.
+- **Exclude calls by title keywords**: skip calls whose title contains one of your keywords. Separate keywords with commas. You can add up to 50 keywords, case-insensitive, of up to 100 characters each. Adding a keyword removes the transcripts that already match it, while removing one only applies to future syncs.
+- **Retention period**: keep transcripts for a set number of days. Dust deletes older transcripts every day. Leave it empty to keep everything.
+- **Enable trackers (keyword and smart)**: add the trackers triggered in each call as labels.
+- **Sync account metadata**: add the CRM accounts linked to each call as labels.
 
-1. Click on your profile picture/icon in the top right corner of your Gong interface.
-2. Select "My Profile".
-3. Navigate to "Workspaces and permissions" (navigation bar on the left).
-4. Check that the "**Technical administrator**" checkbox is ticked.
-</Info>
+Trackers and account metadata are off by default. They only apply to transcripts synced after you turn them on. To add them to transcripts that are already synced, contact [support@dust.tt](mailto:support@dust.tt).
 
+## Sync times
 
-### Data synced in an individual Transcript
+The first sync starts 15 minutes after you connect. How long it takes depends on how many transcripts you have. After that, a new transcript shows up in Dust within an hour.
 
-We synchronize the following in a transcript:
+## Labels
 
-* The text of the transcript and the email addresses of the speakers. Individual lines in the transcript don't include timestamps.
-* The URL to the page in the Gong web application where the call is available.
-* The duration of the call.
-* The **labels** listed in the "Labels" section.
+Dust adds these labels to each transcript, and agents can read them:
 
-### How fresh is the Data in Dust?
+- The title and date of the call.
+- The language spoken, in ISO 639-2/B format, for example `eng`, `fre`, or `spa`.
+- The media used: audio or video.
+- The scope of the call: internal or external.
+- The direction of the call: inbound, outbound, or conference.
+- The participants' email addresses, when Gong shares them.
+- The trackers triggered during the call, as `tracker:{name}`, if you turn on trackers.
+- The CRM accounts linked to the call, as `account:{name}`, if you turn on account metadata.
 
-Upon creating the connection we **immediately** launch an action to sync the data. This operation can take a various amount of time to complete, depending on the amount of transcripts to process.
+You can use labels to filter data in the [Search tool](/docs/user-documentation/agents/knowledge/search-data-sources).
 
-When a new transcript is added to Gong, **it takes up to 1 hour** to be synced with Dust.
+## Gong connection or Gong tools?
 
-When syncing transcripts, Dust attaches the following **labels** to the synced document and include them in it, making the LLMs aware of them:
+The Gong connection syncs your transcripts into Dust, so agents can search across all your calls and filter them with labels.
 
-* The title of the transcript.
-* Date of the transcript.
-* The language spoken (in ISO-639-2B format: `eng`, `fre`, `spa`, `ger`, `ita`, ...).
-* The media used (audio or video).
-* The scope of the call (Internal, External).
-* The direction of the call (Inbound, Outbound, Conference).
-* The participant's emails if exposed by Gong.
-* (Optional) The names of the trackers triggered during a call in the format `tracker:{name}`.
-* (Optional) The names of the accounts linked to the call in your CRM, in the format `account:{name}`.
+To look up one specific call directly in Gong, for example to get its summary or full transcript, add the [Gong tools](/docs/user-documentation/agents/tools/gong) to the agent. The tools can't search calls by keyword, account, or participant, so use the connection for those questions. You can use both on the same agent.
 
-**Labels**  allow for additional filtering on data sources selected on the [semantic search](/docs/user-documentation/agents/knowledge/search-data-sources) tool.
+## Related
 
-Tracker and account labels are off by default. An admin can turn them on in the Gong connection settings, under **Spaces** > **Connections**, with **Enable Trackers (Keyword and Smart)** and **Sync Account metadata**. These settings only apply to transcripts synced after you turn them on. If you need them on transcripts that are already synced, contact us at support@dust.tt.
-
-### Gong connection or Gong tools?
-
-The Gong connection syncs your transcripts into Dust, so agents can search across all your calls and filter them with the labels above.
-
-If you want an agent to look up a specific call directly in Gong, for example to get its summary or its full transcript, add the [Gong tools](/docs/user-documentation/agents/tools/gong) to that agent. The tools can't search calls by keyword, account, or participant, so for that kind of question, use the connection. You can use both on the same agent.
+<CardGroup cols={2}>
+  <Card title="Connections" href="/docs/user-documentation/data-sources/connections">
+    How connections sync data and how to add it to Spaces.
+  </Card>
+  <Card title="Gong" href="/docs/user-documentation/agents/tools/gong">
+    Use the Gong tools to look up a specific call from an agent.
+  </Card>
+  <Card title="Search tool" href="/docs/user-documentation/agents/knowledge/search-data-sources">
+    Let agents search your synced documents.
+  </Card>
+  <Card title="Spaces management" href="/docs/user-documentation/admins/spaces-management">
+    Create Spaces and choose who can access them.
+  </Card>
+</CardGroup>

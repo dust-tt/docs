@@ -1,104 +1,107 @@
 ---
 title: "BigQuery"
+description: "Connect BigQuery so agents can run table queries on your data warehouse."
 ---
 
+The BigQuery connection lets agents run [table queries](/docs/user-documentation/agents/knowledge/table-queries) on the BigQuery tables you select, to answer quantitative questions or build charts. Dust doesn't sync or store your BigQuery data: it only stores metadata, such as dataset and table names, and runs queries when an agent needs them.
 
-ℹ Dust does not synchronize or store any of your BigQuery data. We only store metadata, such as datasets and table names.
+## Before you start
 
-You can connect Dust to your BigQuery data warehouse to enable your agents to perform [Table queries](/docs/user-documentation/agents/knowledge/table-queries) on your BigQuery tables.
+- The person who sets up the connection needs to be a Dust Admin and able to create service accounts in Google Cloud.
+- Create a dedicated service account for Dust. The connection can reach every table this account can read. In each Space, admins then choose which tables agents can use.
 
-Agents can now use table and column descriptions set in BigQuery to better understand your data structure. This feature can be enabled in the BigQuery connection management screen.
+These BigQuery terms come up during setup:
 
-Dust agents are able to use the output from these queries to answer quantitative questions:
+- **Project**: a container for your BigQuery resources.
+- **Dataset**: a container for tables, like a schema in other databases.
+- **Location**: the region or multi-region a dataset lives in, for example `US`, `EU`, or `us-central1`. A query can only use tables from datasets in the same location.
+- **Service account**: an account for programmatic access to BigQuery.
+- **IAM role**: a set of permissions you give to users and service accounts.
 
+## Set up Google Cloud
 
-The agents can also use the results to create visualizations, such as charts:
+<Steps>
+  <Step title="Create a service account">
+    In the Google Cloud console, go to **IAM & Admin** > **Service Accounts** and click **Create service account**. Enter a name, for example `dust-service-account`, and click **Create and continue**.
+  </Step>
+  <Step title="Assign roles">
+    In **IAM**, find the service account, click the edit icon, and add these two roles:
 
+    - `roles/bigquery.user`, to run queries.
+    - `roles/bigquery.dataViewer`, to read the data.
 
-The "Tools inspection" button allows to view the reasoning and SQL query used by the agent to retrieve the data:
+    If agents query views built on tables that require a partition filter (`require_partition_filter`), also add `roles/bigquery.metadataViewer` on the datasets of those tables. It only gives access to metadata, not data, and lets Dust check the views.
 
+    Some storage types need more roles, for example [Delta Lake tables in Cloud Storage](https://cloud.google.com/bigquery/docs/create-delta-lake-table#iam-permissions).
+  </Step>
+  <Step title="Create a key">
+    Open the service account, go to the **Keys** tab, click **Add key** > **Create new key**, choose **JSON**, and click **Create**. The key file downloads automatically. Keep it safe: it gives access to your BigQuery data.
+  </Step>
+</Steps>
 
-## Key BigQuery Concepts
+## Set up the connection in Dust
 
-Let's review some essential concepts:
+<Steps>
+  <Step title="Add BigQuery">
+    Go to **Spaces** > **Connections**, click **Add connections**, and select **BigQuery**.
+  </Step>
+  <Step title="Paste the key">
+    Paste the content of the JSON key file. The key can take a few seconds to register.
+  </Step>
+  <Step title="Pick a location">
+    Select the BigQuery location for this connection. Dust can only query datasets in this location, so all the datasets you connect must be in it.
+  </Step>
+  <Step title="Select data">
+    Select the datasets and tables agents can use.
+  </Step>
+  <Step title="Add the data to Spaces">
+    To let agents use the tables, add them to a [Space](/docs/user-documentation/admins/spaces-management).
+  </Step>
+</Steps>
 
-* **Project**: A container for your BigQuery resources
-* **Dataset**: A container for tables and other objects (similar to a schema in other databases)
-* **Location**: Each BigQuery dataset lives in a location (region or multi-region, e.g., US, EU, us-central1). Queries can only reference tables from datasets in the same location.
-* **Table**: A structure that stores data in rows and columns
-* **Service Account**: An account for programmatic access to BigQuery
-* **IAM Role**: A collection of permissions that can be assigned to users and service accounts
+<Warning>
+BigQuery doesn't allow cross-location queries. A query can't use tables from datasets in different locations, such as `US` and `EU`. If your data spans several locations, select only the datasets from one location for this connection. [Learn more about dataset locations](https://cloud.google.com/bigquery/docs/datasets-intro#dataset_location).
+</Warning>
 
-## Step-by-Step Guide
+## Settings
 
-### Setup on Google Cloud's side
+Admins can change these settings in **Spaces** > **Connections** > **BigQuery** > **Manage BigQuery**:
 
-<Info>
-**We recommend creating a dedicated service account for Dust. Dust allow one connection, and this connection will have access to all BigQuery tables.**
+- **Use descriptions**: let agents read the table and column descriptions set in BigQuery. They help agents understand your data without extra documentation.
+- **Maximum bytes billed**: the most a single query run by Dust can bill in BigQuery, in GB. Leave it empty or set it to 0 for no limit.
 
-In individual Spaces, the admin can choose to not allow specific tables to be used
-</Info>
+## Add tables after setup
 
-#### Create a service account
+<Steps>
+  <Step title="Update the selection">
+    Go to **Spaces** > **Connections**, open the BigQuery connection, and click **Manage BigQuery**. Select the new tables, or the dataset that holds them, and save.
+  </Step>
+  <Step title="Add the tables to Spaces">
+    After the next sync, the new tables appear in **Spaces** > **Connections**. Add them to the Spaces where agents need them.
+  </Step>
+</Steps>
 
-1. Go to the IAM & Admin > Service Accounts section of the Google Cloud Console
-2. Click "Create Service Account"
-3. Enter a name (e.g., "dust-service-account")
-4. Click "Create and Continue"
+If you select a whole dataset or project, tables created in it later are included automatically at the next sync. If you selected single tables, select the new ones too. Spaces work the same way: a Space that includes a whole dataset gets new tables automatically, and a Space with single tables needs the new ones added.
 
-#### Assign roles to the service account
+## Sync times
 
-The service account needs at least two roles:
+Dust syncs the BigQuery connection once a day. Changes to your selection, and new tables created in BigQuery, show up at the next daily sync, within 24 hours.
 
-* `roles/bigquery.user` (to run queries)
-* `roles/bigquery.dataViewer` (to access data)
-* Note: if you use certains types of underlying storage, such as [Delta Lake tables in GCS,](https://cloud.google.com/bigquery/docs/create-delta-lake-table#iam-permissions) you may need additional roles.
+Dust skips datasets with more than 1,500 tables. None of their tables sync.
 
-1. In the IAM section, find your service account
-2. Click the edit (pencil) icon
-3. Click "Add another role"
-4. Add both required roles
-5. Click "Save"
+## Related
 
-#### Create and download credentials
-
-1. Go back to the service account details
-2. Go to the "Keys" tab
-3. Click "Add Key" > "Create new key"
-4. Choose JSON format
-5. Click "Create"
-
-The key file will download automatically. Keep it secure as it provides access to your BigQuery data.
-
-### Setup on Dust's side
-
-1. Navigate to Dust's **Spaces** > **Connections**
-2. Click on "Add Connections" and select BigQuery
-3. Paste your service account key into the box (**Note:** you may have to wait a few seconds for the key to register)
-4. Select the BigQuery location (region or multi-region) for this connection. Dust can only query datasets in the selected location. All datasets you connect here must be in that same location.
-
-ℹ **BigQuery limitation**
-BigQuery prevents cross-location queries. A single query cannot reference tables from datasets in different locations (for example, US and EU). If your data spans multiple locations, select only the datasets from one location for this connection. [Learn more](https://cloud.google.com/bigquery/docs/datasets-intro#dataset_location)
-
-5. Select the datasets and tables you want to make available in Dust
-6. You can enable the "Use BigQuery descriptions" option to allow agents to use table and column descriptions that are set in BigQuery. This can help agents better understand your data structure without requiring additional documentation.
-
-## Adding tables after setup
-
-Dust syncs your BigQuery connection once a day. Changes to your selection, and new tables created in BigQuery, are applied at the next daily sync. New tables can take up to 24 hours to appear in Dust.
-
-To add tables:
-
-1. Go to **Spaces** > **Connections**, open your BigQuery connection and click **Manage BigQuery**.
-2. Select the new tables, or the dataset that contains them, and save your selection.
-3. After the next sync, the tables appear under **Connection Admin**. Add them to the Spaces where agents need them.
-
-<Info>
-If you select a whole dataset or project, tables created in it later are included automatically at the next daily sync. If you selected individual tables, select the new ones as well.
-
-Spaces work the same way. If a Space includes the whole dataset, new tables appear in it automatically. If it includes individual tables, add the new ones to the Space.
-</Info>
-
-<Note>
-Dust skips datasets that contain more than 1,500 tables. None of their tables are synced.
-</Note>
+<CardGroup cols={2}>
+  <Card title="Table queries" href="/docs/user-documentation/agents/knowledge/table-queries">
+    How agents query your tables.
+  </Card>
+  <Card title="Snowflake" href="/docs/user-documentation/admins/connections-management/snowflake">
+    Connect a Snowflake warehouse.
+  </Card>
+  <Card title="Connections" href="/docs/user-documentation/data-sources/connections">
+    How connections sync data and how to add it to Spaces.
+  </Card>
+  <Card title="Spaces management" href="/docs/user-documentation/admins/spaces-management">
+    Create Spaces and choose who can access them.
+  </Card>
+</CardGroup>
