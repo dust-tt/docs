@@ -12,7 +12,6 @@ The Slack connection isn't available on all plans. If you don't see it in your w
 ## Before you start
 
 - The person who sets up the connection needs to be a Dust Admin and a Slack Owner or Admin, to create and install Slack apps.
-- Know your Dust region: US if your Dust URL starts with `https://dust.tt`, or EU if it starts with `https://eu.dust.tt`. The Slack app manifest is different for each region.
 - Since Slack changed its API terms in May 2025, each workspace syncs Slack through its own Slack app, called `Dust Data Sync`, that you create from the manifest below. Connections set up before December 2024 must be migrated: see [Slack troubleshooting](/docs/user-documentation/admins/admin-troubleshooting/slack-troubleshooting).
 
 Setup takes about 2 minutes.
@@ -21,7 +20,7 @@ Setup takes about 2 minutes.
 
 <Steps>
   <Step title="Create the app from a manifest">
-    Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App** > **From a manifest**, and select the Slack workspace to connect. On the **JSON** tab, delete the placeholder manifest and paste the [manifest for your region](#app-manifest). Use the US manifest if your Dust URL starts with `https://dust.tt`, and the EU manifest if it starts with `https://eu.dust.tt`. The wrong one makes authorization fail.
+    Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App** > **From a manifest**, and select the Slack workspace to connect. On the **JSON** tab, delete the placeholder manifest and paste the [app manifest](#app-manifest).
   </Step>
   <Step title="Install the app">
     Click **Next**, review the permissions, and click **Create**. Then open the **Install App** page and click **Install to Workspace**. If your Slack workspace requires approval for new apps, the installation stays pending until a Slack admin approves it in **Slack Admin** > **Manage Apps** > **App Requests**.
@@ -33,8 +32,9 @@ Setup takes about 2 minutes.
 
 ### App manifest
 
-<AccordionGroup>
-  <Accordion title="US app manifest (dust.tt)">
+The same manifest works for US and EU workspaces.
+
+<Accordion title="Slack app manifest">
 ```json
 {
   "display_information": {
@@ -52,83 +52,6 @@ Setup takes about 2 minutes.
   "oauth_config": {
     "redirect_urls": [
       "https://dust.tt/oauth/slack/finalize",
-      "https://app.dust.tt/oauth/slack/finalize"
-    ],
-    "scopes": {
-      "user": [
-        "channels:read",
-        "users:read",
-        "chat:write",
-        "search:read"
-      ],
-      "bot": [
-        "app_mentions:read",
-        "channels:history",
-        "channels:join",
-        "channels:read",
-        "chat:write",
-        "files:read",
-        "groups:history",
-        "groups:read",
-        "im:history",
-        "im:read",
-        "metadata.message:read",
-        "mpim:history",
-        "mpim:read",
-        "team:read",
-        "users:read",
-        "users:read.email",
-        "channels:manage"
-      ]
-    }
-  },
-  "settings": {
-    "event_subscriptions": {
-      "request_url": "https://webhook-router.dust.tt/slack_data_sync/events",
-      "bot_events": [
-        "channel_deleted",
-        "channel_left",
-        "channel_created",
-        "member_joined_channel",
-        "message.channels",
-        "message.im",
-        "message_metadata_deleted"
-      ],
-      "metadata_subscriptions": [
-        {
-          "app_id": "*",
-          "event_type": "message_metadata_deleted"
-        }
-      ]
-    },
-    "interactivity": {
-      "is_enabled": true,
-      "request_url": "https://webhook-router.dust.tt/slack_data_sync/interactions"
-    },
-    "org_deploy_enabled": false,
-    "socket_mode_enabled": false,
-    "token_rotation_enabled": false
-  }
-}
-```
-  </Accordion>
-  <Accordion title="EU app manifest (eu.dust.tt)">
-```json
-{
-  "display_information": {
-    "name": "Dust Data Sync",
-    "description": "Secure AI agent with your company's knowledge",
-    "background_color": "#0f172a",
-    "long_description": "The Dust Data Sync Slack app enables seamless synchronization of your Slack workspace data with Dust. Connect channels to make conversations searchable and accessible to your AI assistants."
-  },
-  "features": {
-    "bot_user": {
-      "display_name": "Dust Data Sync",
-      "always_online": false
-    }
-  },
-  "oauth_config": {
-    "redirect_urls": [
       "https://eu.dust.tt/oauth/slack/finalize",
       "https://app.dust.tt/oauth/slack/finalize"
     ],
@@ -189,8 +112,7 @@ Setup takes about 2 minutes.
   }
 }
 ```
-  </Accordion>
-</AccordionGroup>
+</Accordion>
 
 <Warning>
 Use the manifest exactly as provided, and don't edit the app once it's connected. Changing scopes, redirect URLs, event subscription URLs, or credentials breaks the connection.
