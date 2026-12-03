@@ -1,13 +1,13 @@
 ---
 title: "Adding an MCP Server"
+description: "Connect a remote or custom MCP server to your workspace, choose how Dust authenticates, and register Dust's callback URLs if you run an MCP server."
 ---
 
+Admins can connect any remote MCP server to the workspace so agents can use its tools. This page covers adding a server, choosing how Dust authenticates, and what to set up if you run an MCP server yourself.
 
-## Remote MCP Servers and how to add them.
+## Add a remote MCP server
 
-As an administrator, you can add a Remote MCP Server to your workspace. To do so, navigate to Spaces > Tools. Here, you'll find an **Add tools** button.
-
-Clicking this Add tools button will open a list of Dust-built MCP Servers, and an **Add MCP Server** button
+Go to **Spaces** > **Tools** and click **Add tools**. The list shows the MCP servers built by Dust, and an **Add MCP Server** button for any other server.
 
 ### Restricting an MCP server to skills
 
@@ -27,7 +27,7 @@ Who can use the tool through a skill depends on the spaces involved:
 
 ## Publicly available MCP servers
 
-You can also use any MCP Server available on the internet. [Plenty of MCP providers exists](https://github.com/modelcontextprotocol/servers?tab=readme-ov-file) out there and are usable out of the box with Dust.
+You can also use any MCP server available on the internet. [Many MCP servers](https://github.com/modelcontextprotocol/servers?tab=readme-ov-file) work with Dust out of the box.
 
 Some examples of publicly available MCP servers:
 
@@ -90,34 +90,29 @@ When your server returns a refresh token, Dust stores it. Dust then gets a new a
 
 The restriction comes from the provider, not from Dust. To connect the server, do one of the following:
 
-- **Use Static OAuth.** Create an OAuth app with the provider, or ask them for one, then enter its client ID and client secret in Dust. When you create the app, register the Static OAuth callback URLs listed in [Whitelisting Dust as an MCP Provider](#whitelisting-dust-as-an-mcp-provider).
-- **Ask the provider to approve Dust.** Some providers handle this through their developer or partner program. Share the callback URLs listed in [Whitelisting Dust as an MCP Provider](#whitelisting-dust-as-an-mcp-provider) with them.
+- **Use Static OAuth.** Create an OAuth app with the provider, or ask them for one, then enter its client ID and client secret in Dust. When you create the app, register the Static OAuth callback URLs listed in [Allowlist Dust as an MCP provider](#allowlist-dust-as-an-mcp-provider).
+- **Ask the provider to approve Dust.** Some providers handle this through their developer or partner program. Share the callback URLs listed in [Allowlist Dust as an MCP provider](#allowlist-dust-as-an-mcp-provider) with them.
 
 ### If you approve access but the server never connects
 
 If you approve access on the provider's screen but the server still isn't connected in Dust, check whether the provider publishes a newer MCP URL. Add the server again with that URL, then connect. For example, the Atlassian Rovo MCP server needs `https://mcp.atlassian.com/v1/mcp/authv2`.
 
 
-### Example : Setup the official Github MCP with a Static OAuth connection in Dust
+### Example: set up the official GitHub MCP server with Static OAuth
 
-Github's official documentation explains this process in details here
-[https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) [https://github.com/mcp/io.github.github/github-mcp-server](https://github.com/mcp/io.github.github/github-mcp-server)
+GitHub explains how to [create an OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) and how to use the [GitHub MCP server](https://github.com/mcp/io.github.github/github-mcp-server). In short:
 
-Which translates to the following setup process.
-
-1. In Github : create an OAuth app from the [developer settings](https://github.com/settings/developers) page
-   1.  write down the client ID and client Secret
-   2. Add the following callback URI to your OAuth app:
-
-      ```
-      https://app.dust.tt/oauth/mcp_static/finalize
-      ```
-2. In Dust : Navigate to Spaces > Tools > **Add tools** > Add MCP server and use the following settings
-   1. Static Oauth URL : [https://api.githubcopilot.com/mcp](https://api.githubcopilot.com/mcp)
-   2. OAuth token endpoint : [https://github.com/login/oauth/access_token](https://github.com/login/oauth/access_token)
-   3. OAuth Authorization Endpoint : [https://github.com/login/oauth/authorize](https://github.com/login/oauth/authorize)
-   4. OAuth scopes : [let your github security admin decide this] but recommendation is "repo, user"
-   5. Use custom headers : no
+1. In GitHub, create an OAuth app from the [developer settings](https://github.com/settings/developers) page.
+   1. Write down the client ID and client secret.
+   2. Add the callback URL for your workspace's region. A GitHub OAuth app accepts only one.
+      - US: `https://dust.tt/oauth/mcp_static/finalize`
+      - EU: `https://eu.dust.tt/oauth/mcp_static/finalize`
+2. In Dust, go to **Spaces** > **Tools** > **Add tools** > **Add MCP Server** and use these settings:
+   1. Static OAuth URL: [https://api.githubcopilot.com/mcp](https://api.githubcopilot.com/mcp)
+   2. OAuth token endpoint: [https://github.com/login/oauth/access_token](https://github.com/login/oauth/access_token)
+   3. OAuth authorization endpoint: [https://github.com/login/oauth/authorize](https://github.com/login/oauth/authorize)
+   4. OAuth scopes: your GitHub security admin decides. We recommend `repo, user`.
+   5. Use custom headers: no
 3. Connect.
 
 
@@ -127,7 +122,7 @@ You can also create a MCP Server yourself, and plug it directly into Dust. For t
 
 * To host it in your infrastructure
   * assign it a public URL
-  * secure its access by creating an Oauth app in your cloud provider, or dropping all network traffic except the white-listed Authorization Header contained in the **Bearer Token** field
+  * secure its access by creating an Oauth app in your cloud provider, or dropping all network traffic except requests with the Authorization header set in the **Bearer Token** field
 
 If your server only accepts traffic from known IP addresses, see [Static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips). Dust only calls an MCP server from a static IP when the server is on a domain verified for your workspace.
 
@@ -136,11 +131,11 @@ Connectivity to the custom MCP server can be tested using the official [MCP insp
 </Info>
 
 
-### Whitelisting Dust as an MCP Provider
+### Allowlist Dust as an MCP provider
 
-If you operate a third-party MCP server and want to support Dust users connecting to it, whitelist the following Dust callback URLs in your OAuth authorization server. This enables the OAuth authentication flow when customers add your server in Dust, and is recommended over Bearer token authentication for a better user experience.
+If you operate a third-party MCP server and want to support Dust users connecting to it, allow the following Dust callback URLs in your OAuth authorization server. This enables the OAuth authentication flow when customers add your server in Dust, and is recommended over Bearer token authentication for a better user experience.
 
-Registering the callback URLs below doesn't list your server on the [Dust integrations page](https://dust.tt/integrations) or in the **Add tools** list in Dust. Dust curates both lists. Customers don't need a listing to use your server: their admins connect it with **Add MCP server**, as described in [Remote MCP Servers and how to add them](#remote-mcp-servers-and-how-to-add-them).
+Registering the callback URLs below doesn't list your server on the [Dust integrations page](https://dust.tt/integrations) or in the **Add tools** list in Dust. Dust curates both lists. Customers don't need a listing to use your server: their admins connect it with **Add MCP server**, as described in [Add a remote MCP server](#add-a-remote-mcp-server).
 
 Register all of the following callback URIs for every Dust workspace, including EU workspaces. This includes workspaces that previously registered a region-specific `eu.dust.tt` callback.
 
@@ -173,3 +168,13 @@ Dust publishes one client metadata document per region. All agents, users and co
 
 Dust connects as a public client: it uses the `authorization_code` and `refresh_token` grants, and no client secret (`token_endpoint_auth_method: none`). In each region, the `client_id`, `client_uri` and redirect URI share the same origin, so authorization servers that restrict clients by domain only need to allow that region's domain.
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs shared credentials" icon="key" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    Choose whose account Dust uses when it calls a tool.
+  </Card>
+  <Card title="Static egress IP addresses" icon="network-wired" href="/docs/user-documentation/admins/tools-management/static-egress-ips">
+    Allow Dust's IPs when your server only accepts known addresses.
+  </Card>
+</CardGroup>

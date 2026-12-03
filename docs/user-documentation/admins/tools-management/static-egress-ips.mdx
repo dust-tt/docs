@@ -1,33 +1,45 @@
 ---
 title: "Static egress IP addresses"
+description: "Find the static IP addresses Dust uses for outbound traffic, and when it uses them, so your security team can allow them in a firewall."
 ---
 
-Some security teams need to whitelist Dust's outbound IP addresses in their firewall, for example to let Dust reach a remote MCP server or a Snowflake instance behind a network policy.
+Some security teams need to allow Dust's outbound IP addresses in their firewall, for example so Dust can reach a remote MCP server or a Snowflake instance behind a network policy. This page lists when Dust uses static IPs and which addresses to allow.
 
 ## When Dust uses static IPs
 
-Dust routes outbound traffic through static egress IPs in these cases:
+Dust sends outbound traffic through static egress IPs in these cases:
 
-- **Remote MCP servers** hosted on a domain verified for your workspace (**Admin > Security**, **Domains & SSO** tab). The MCP server hostname must belong to the verified domain itself, for example `mcp.acme.com` under a verified `acme.com`. A host on a different domain, including a vendor's domain, is not covered. Without a verified domain, MCP traffic uses dynamic cloud IPs like everything else below.
-- **Snowflake**, unconditionally, regardless of domain verification: the [Snowflake connection](/docs/user-documentation/admins/connections-management/snowflake) and the queries of the [Snowflake tool](/docs/user-documentation/agents/tools/snowflake).
+- **Remote MCP servers** hosted on a domain verified for your workspace (**Admin** > **Security**, **Domains & SSO** tab). The MCP server hostname must belong to the verified domain itself, for example `mcp.acme.com` under a verified `acme.com`. A host on a different domain, including a vendor's domain, is not covered. Without a verified domain, MCP traffic uses dynamic cloud IPs.
+- **Snowflake**, always, whether or not you verified a domain: the [Snowflake connection](/docs/user-documentation/admins/connections-management/snowflake) and the queries of the [Snowflake tool](/docs/user-documentation/agents/tools/snowflake).
 - **BigQuery connections**, the same way as Snowflake.
 - **GitHub**, the same way as Snowflake: the [GitHub connection](/docs/user-documentation/admins/connections-management/github), including codebase syncs, and the [GitHub tools](/docs/user-documentation/agents/tools/github).
+- **Gong**, the same way as Snowflake: the [Gong connection](/docs/user-documentation/admins/connections-management/gong) and the [Gong tool](/docs/user-documentation/agents/tools/gong).
 - **The official GitHub MCP server** (`api.githubcopilot.com`, or `copilot-api.<subdomain>.ghe.com` for GitHub Enterprise Cloud with data residency), even without a verified domain.
 - **The official BigQuery MCP server** (`bigquery.googleapis.com`), even without a verified domain.
 - **Snowflake-managed MCP servers** (Snowflake's hosted MCP endpoint on your Snowflake account host, `https://<account>.snowflakecomputing.com/api/v2/databases/<database>/schemas/<schema>/mcp-servers/<name>`), including their OAuth token requests, even without a verified domain.
 
-All other outbound traffic, including other data warehouse connections, web search, browsing, and other tools and connections, uses dynamic cloud IPs that can change at any time. Do not whitelist those.
+All other outbound traffic uses dynamic cloud IPs that can change at any time, including other data warehouse connections, web search, browsing, the [Computer](/docs/user-documentation/admins/tools-management/computer-admin-setup), and other tools and connections. Don't add those to an allowlist.
 
-## The IP addresses
+## IP addresses by region
 
 | Region | Static egress IP |
-| --------------- | ---------------- |
-| US (`dust.tt`) | `34.46.9.232` |
-| EU (`eu.dust.tt`) | `35.195.191.222` |
+| ------ | ---------------- |
+| US | `34.46.9.232` |
+| EU | `35.195.191.222` |
 
-Allow the IP that matches your workspace's region, which you can tell from the address you use to open Dust. If you allow only the other region's IP, Dust can't connect.
+Allow the IP of your workspace's region. If you allow only the other region's IP, Dust can't connect. If you aren't sure which region your workspace uses, contact [support@dust.tt](mailto:support@dust.tt).
 
 <Warning>
-These IPs are shared by all Dust workspaces. A firewall rule that allows them does not identify your workspace. Never rely on source IP alone to authenticate requests: keep authentication (bearer token or OAuth) enabled on your MCP server. IP whitelisting is a network-level restriction, not an identity guarantee.
+All Dust workspaces share these IPs. A firewall rule that allows them doesn't identify your workspace. Never rely on the source IP alone to authenticate requests: keep authentication (bearer token or OAuth) turned on for your MCP server. An IP allowlist restricts the network, it doesn't prove identity.
 </Warning>
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Connect a remote MCP server and choose how Dust authenticates.
+  </Card>
+  <Card title="Snowflake connection" icon="snowflake" href="/docs/user-documentation/admins/connections-management/snowflake">
+    Set up the Snowflake connection, including network policies.
+  </Card>
+</CardGroup>
