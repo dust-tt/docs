@@ -25,7 +25,7 @@ To learn how credits are counted, see [Credits](/docs/user-documentation/admins/
 
 ### Enterprise Pooled plan
 
-The Enterprise Pooled plan has one seat type, **Platform**, with no personal credit allocation. All members draw from the shared workspace credit pool: see [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management).
+The Enterprise Pooled plan uses **Platform** seats, with no personal credit allocation, and can also include Free seats depending on your contract. Platform seat holders draw from the shared workspace credit pool: see [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management).
 
 ## Assign or change a seat
 
@@ -49,7 +49,8 @@ The Enterprise Pooled plan has one seat type, **Platform**, with no personal cre
 | Pro to Max                     | Right away. The Max seat is billed pro rata for the rest of the period, on your next invoice.               |
 | Max to Pro                     | When the member's credits next renew. The member keeps Max until then.                                     |
 | Monthly seat to an annual seat | At the end of the current period, even when the new seat is higher.                                        |
-| Remove a Pro or Max seat       | At the end of the current billing period. The member keeps access until then, then can't send messages.    |
+| Remove a Pro or Max seat       | When the member's credits next renew. The member keeps access until then, then can't send messages.        |
+| Remove a Platform seat         | Right away. A Platform seat carries no personal credits, so there is nothing to keep until renewal.         |
 | Remove a Free seat             | Right away. The member can't send messages, and the Free seat can't be granted again.                      |
 
 ### The Free seat
@@ -59,7 +60,7 @@ A member can only hold a Free seat once:
 - After a member moves from a Free seat to a Pro or Max seat, they can't go back to a Free seat.
 - A member who held a seat, left the workspace, and rejoins it can't get a Free seat again.
 
-The **Free** plan allows up to 5 members, all on Free seats. The **Business** plan allows up to 100 Free seats.
+The **Free** plan allows up to 5 members, all on Free seats. The **Business** plan allows up to 100 Free seats in total, counting members who already used theirs.
 
 ## Seats for new members
 
@@ -67,14 +68,14 @@ When you invite someone, you choose their **role** and their **seat**. The seats
 
 - **Free plan:** Free seats only, up to 5 members. Offering a Pro or Max seat opens checkout to add a paid subscription first.
 - **Business plan:** Free, Pro, or Max, depending on the seats available and your plan limits.
-- **Enterprise seat-based plan:** Pro or Max, annual only.
-- **Enterprise Pooled plan:** Platform seats only.
+- **Enterprise seat-based plan:** Pro or Max, and Free if your contract includes it.
+- **Enterprise Pooled plan:** Platform, and Free if your contract includes it.
 
 ## Upgrade requests
 
 Members who reach their credit limit can't send messages. To let them ask for more instead, go to **Admin** > **Credits**, open the **Settings** tab, and turn on **Upgrade request**. Blocked members then see a prompt to request an upgrade, and workspace admins and managers review requests in the **Requests** view of the **Members** tab.
 
-To skip the request, turn on **Auto-upgrade seats** in the same tab: members who reach their limit move to the next seat (Free to Pro, Pro to Max) instead of being blocked. This can increase your subscription cost. See [Settings](/docs/user-documentation/admins/usage-seats-and-credits/credit-management#settings).
+To skip the request, turn on **Auto-upgrade seats** in the same tab (paid plans only): members who reach their limit move to the next seat (Free to Pro, Pro to Max, or no seat to Platform on the Enterprise Pooled plan) instead of being blocked. This can increase your subscription cost. See [Settings](/docs/user-documentation/admins/usage-seats-and-credits/credit-management#settings).
 
 ## Members without a seat
 
@@ -84,7 +85,7 @@ A member can belong to the workspace without a seat. They can open the workspace
 
 On the **Business** plan, seats are billed monthly or annually, and both can coexist in one workspace. Annual seats cost less per month.
 
-On **Enterprise** plans, all seats are annual. A seat added during the year is billed pro rata from the day you add it to the end of the subscription term. The new member gets their full credit allocation right away.
+On **Enterprise** plans, seats are usually annual, as set in your contract. A seat added during the year is billed pro rata from the day you add it to the end of the subscription term. The new member gets their full credit allocation right away.
 
 When you remove an annual seat, it goes back to your seat stock at the end of the current credit period, and you can assign it to another member. Seats freed when someone leaves aren't refunded.
 
@@ -98,7 +99,7 @@ When you remove an annual seat, it goes back to your seat stock at the end of th
     The workspace pool, spend limits, group budgets, and top-ups.
   </Card>
   <Card title="Model access tiers" href="/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers">
-    Choose which models each seat can use.
+    Control which models and reasoning efforts your workspace, groups, or members can use.
   </Card>
   <Card title="Subscriptions and payments" href="/docs/user-documentation/admins/billing/subscriptions-and-payments">
     Plans, invoices, and payment methods.
