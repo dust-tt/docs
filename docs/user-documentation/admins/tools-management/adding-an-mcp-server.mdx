@@ -7,13 +7,13 @@ Admins can connect any remote MCP server to the workspace so agents can use its 
 
 ## Add a remote MCP server
 
-Go to **Spaces** > **Tools** and click **Add tools**. The list shows the MCP servers built by Dust, and an **Add MCP Server** button for any other server.
+Go to **Spaces** > **Tools** and click **Add tools**. The list shows the MCP servers built by Dust, and an **Add MCP server** button for any other server.
 
 ### Restricting an MCP server to skills
 
 When configuring an MCP server in Spaces > Tools, enable the **Restrict this tool to skills** checkbox to make its tools available only through skills that reference them. Restricted tools are hidden from direct selection in the agent builder and input bar, cannot be added directly to conversations or agents, and are excluded from just-in-time tool discovery.
 
-To use a restricted tool, add it to a skill: in the skill editor, type `/` in the instructions and select the tool. See [Creating a skill](/docs/user-documentation/agents/skills/skills-overview#creating-a-skill). Agents get the tool when they use that skill.
+To use a restricted tool, add it to a skill: in the skill editor, type `/` in the instructions and select the tool. See [Creating a skill](/docs/user-documentation/agents/skills/skills-overview#create-a-skill). Agents get the tool when they use that skill.
 
 Who can use the tool through a skill depends on the spaces involved:
 
@@ -35,7 +35,7 @@ Some examples of publicly available MCP servers:
 * **Atlassian Rovo MCP**, URL: `https://mcp.atlassian.com/v1/mcp/authv2` (OAuth). Work with Jira and Confluence. Use this exact URL: with older Atlassian URLs, you can approve access on the Atlassian screen but the connection never completes. Dust also has built-in [Jira](/docs/user-documentation/agents/tools/jira) and [Confluence](/docs/user-documentation/agents/tools/confluence) tools.
 
 
-On the click of the **Add MCP Server** button, you'll only have to enter the **MCP server's public URL**, and after a quick synchronization, your tool will be created and ready to be added and used by agents.
+On the click of the **Add MCP server** button, you'll only have to enter the **MCP server's public URL**, and after a quick synchronization, your tool will be created and ready to be added and used by agents.
 
 
 ### Authentication
@@ -47,7 +47,7 @@ In most scenarios, the **Automatic** option will discover all required configura
 
 To identify itself to the server's OAuth authorization server, **Automatic** uses the first method the server supports:
 
-1. **Client ID Metadata Document (CIMD)**: if the authorization server advertises `client_id_metadata_document_supported: true`, Dust uses the URL of its published client metadata document as its `client_id`. No client registration or client secret is needed. See [Client ID Metadata Document (CIMD)](#client-id-metadata-document-cimd).
+1. **Client ID Metadata Document (CIMD)**: if the authorization server advertises `client_id_metadata_document_supported: true`, Dust uses the URL of its published client metadata document as its `client_id`. No client registration or client secret is needed. See [Client ID Metadata Document (CIMD)](#client-id-metadata-document).
 2. **Dynamic Client Registration (DCR)**: otherwise, Dust registers itself as an OAuth client with the server.
 
 Alternatively, you can use a **Bearer token** while setting up the connection to the MCP Server. This token will be sent as an Authorization header in the calls made to that server later.
@@ -107,11 +107,11 @@ GitHub explains how to [create an OAuth app](https://docs.github.com/en/apps/oau
    2. Add the callback URL for your workspace's region. A GitHub OAuth app accepts only one.
       - US: `https://dust.tt/oauth/mcp_static/finalize`
       - EU: `https://eu.dust.tt/oauth/mcp_static/finalize`
-2. In Dust, go to **Spaces** > **Tools** > **Add tools** > **Add MCP Server** and use these settings:
+2. In Dust, go to **Spaces** > **Tools** > **Add tools** > **Add MCP server** and use these settings:
    1. Static OAuth URL: [https://api.githubcopilot.com/mcp](https://api.githubcopilot.com/mcp)
-   2. OAuth token endpoint: [https://github.com/login/oauth/access_token](https://github.com/login/oauth/access_token)
-   3. OAuth authorization endpoint: [https://github.com/login/oauth/authorize](https://github.com/login/oauth/authorize)
-   4. OAuth scopes: your GitHub security admin decides. We recommend `repo, user`.
+   2. **OAuth Token Endpoint**: [https://github.com/login/oauth/access_token](https://github.com/login/oauth/access_token)
+   3. **OAuth Authorization Endpoint**: [https://github.com/login/oauth/authorize](https://github.com/login/oauth/authorize)
+   4. **OAuth Scope(s)**: a space-separated list your GitHub security admin decides. We recommend `repo user`.
    5. Use custom headers: no
 3. Connect.
 
@@ -155,7 +155,7 @@ Register all of the following callback URIs for every Dust workspace, including 
 | `https://eu.dust.tt/oauth/mcp_static/finalize` |
 | `https://app.dust.tt/oauth/mcp_static/finalize` |
 
-#### Client ID Metadata Document (CIMD)
+#### Client ID Metadata Document
 
 If your authorization server supports [Client ID Metadata Documents](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), advertise `client_id_metadata_document_supported: true` in its OAuth metadata. Dust then connects without client registration or a client secret.
 

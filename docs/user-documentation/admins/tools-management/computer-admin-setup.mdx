@@ -8,7 +8,7 @@ Admins decide which websites and APIs Computer can contact, and which configurat
 ## Where to find the settings
 
 - **Network access**: **Admin** > **Security**, **Network** tab.
-- **Environment variables**: **Admin** > **Developers** > **Computer environment**.
+- **Environment variables**: **Admin** > **Developers**, **Computer environment** tab.
 - **Settings for a single Pod**: the Pod's **Settings** > **Advanced** tab.
 
 Workspace admins can manage the workspace settings, and so can members of groups granted **Access security features**. To grant it, go to **Admin** > **Members**, **Roles** tab, **Billing and security**. Pod settings are covered in [Configure settings for a single Pod](#configure-settings-for-a-single-pod).
@@ -40,7 +40,7 @@ A wildcard covers subdomains. For example, `*.github.com` covers `api.github.com
 
 ## Approve domain requests from agents
 
-An agent using Computer can ask for a domain to be added for good to the workspace or a Pod allowlist. Each request appears in the **Network** tab with a **Pending approval** label. Click **Approve** to add the domain to the allowlist, or reject the request.
+An agent using Computer can ask for a domain to be added for good to the workspace or a Pod allowlist. Pod members who aren't admins can also request a domain for their Pod from its **Settings** > **Advanced** tab. Each request appears with a **Pending approval** label in the **Network** tab, and Pod requests also appear in the Pod's **Settings** > **Advanced** tab. Click **Approve** to add the domain to the allowlist, or reject the request.
 
 ## Allow or block user-approved domains
 
@@ -56,7 +56,7 @@ When you turn the toggle on, Dust asks you to confirm that members will be able 
 
 ## Configure settings for a single Pod
 
-When Computer is turned on for your workspace, workspace admins can set egress domains and environment variables for one Pod from its **Settings** > **Advanced** tab. Computers in that Pod use these settings, and workspace settings don't change. The **Network** tab can also apply network policies to selected Pods.
+When Computer is turned on for your workspace, workspace admins can set egress domains and environment variables for one Pod from its **Settings** > **Advanced** tab. Pod domains apply in addition to the workspace allowlist, and workspace settings don't change. The **Network** tab can also apply network policies to selected Pods.
 
 Pod members can see the Pod's egress domains and the names, types, and allowed domains of its environment variables. Only workspace admins can add, edit, or remove them. Values are write-only and never shown.
 
@@ -68,7 +68,7 @@ Don't use them for credentials. Every new Computer gets them as plain environmen
 
 <Steps>
   <Step title="Open the Computer environment">
-    Go to **Admin** > **Developers** > **Computer environment**.
+    Go to **Admin** > **Developers** and open the **Computer environment** tab.
   </Step>
   <Step title="Add the variable">
     In the **Config** section, click **Add variable**, enter a name suffix with uppercase letters, digits, and underscores, and paste the value.
@@ -84,7 +84,7 @@ HTTPS secrets hold credentials such as API keys and tokens. Their names start wi
 
 <Steps>
   <Step title="Open the Computer environment">
-    Go to **Admin** > **Developers** > **Computer environment**.
+    Go to **Admin** > **Developers** and open the **Computer environment** tab.
   </Step>
   <Step title="Add the secret">
     In the **HTTPS secrets** section, click **Add secret**, enter a name suffix with uppercase letters, digits, and underscores, and paste the secret value.

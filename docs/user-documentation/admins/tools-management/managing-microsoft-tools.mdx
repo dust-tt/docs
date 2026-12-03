@@ -18,7 +18,7 @@ Follow these steps in a private browser window, so you don't connect with the Mi
     Go to **Spaces** > **Tools**, click **Add tools**, and select a Microsoft tool.
   </Step>
   <Step title="Choose the connection type and permissions">
-    Choose how members connect, with a shared account or personal accounts. To request fewer permissions than the default, click **Customize scopes** and turn off the ones you don't need. Required permissions can't be turned off. See [Permissions by tool](#permissions-by-tool).
+    **Outlook** lets you choose between a shared account and personal accounts. The other Microsoft tools always use personal accounts, so each member connects their own. To request fewer permissions than the default, click **Customize scopes** and turn off the ones you don't need. Required permissions can't be turned off. See [Permissions by tool](#permissions-by-tool).
   </Step>
   <Step title="Sign in">
     Click **Setup connection** and sign in with your Microsoft account.
@@ -45,7 +45,7 @@ https://login.microsoftonline.com/{{your-entra-tenant-id}}/adminconsent
          https://graph.microsoft.com/Contacts.ReadWrite.Shared
          https://graph.microsoft.com/User.Read
          offline_access
-  &redirect_uri=https://{{eu. when in Europe}}dust.tt/oauth/microsoft/finalize
+  &redirect_uri=https://app.dust.tt/oauth/microsoft_tools/finalize
 ```
 
 ## The Dust-Tools app in Entra
@@ -69,7 +69,7 @@ Dust requests these permissions by default. When you customize scopes, the requi
 
 <CardGroup cols={2}>
   <Card title="Microsoft connection" icon="microsoft" href="/docs/user-documentation/admins/connections-management/microsoft">
-    Sync SharePoint and OneDrive files so agents can search them.
+    Sync files from SharePoint sites and Teams channels so agents can search them.
   </Card>
   <Card title="Personal vs shared credentials" icon="key" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
     Choose whose account Dust uses when it calls a tool.
