@@ -1,175 +1,134 @@
 ---
 title: "Snowflake"
+description: "Connect Snowflake so agents can run table queries on your data warehouse."
 ---
 
+The Snowflake connection lets agents run [table queries](/docs/user-documentation/agents/knowledge/table-queries) on the Snowflake tables you select, to answer quantitative questions or build charts. Dust doesn't sync or store your Snowflake data: it only stores metadata, such as database, schema, and table names, and runs queries when an agent needs them.
 
-ℹ Dust does not synchronize or store any of your Snowflake data. We only store metadata, such as databases, schemas or tables names.
+## Before you start
 
-You can connect Dust to your Snowflake data warehouse to enable your agents to perform [Table queries](/docs/user-documentation/agents/knowledge/table-queries) on your Snowflake tables.
+- The person who sets up the connection needs to be a Dust Admin and able to create roles, users, and warehouses in Snowflake.
+- Create a dedicated role, user, and warehouse for Dust.
+- Choose how Dust signs in to Snowflake:
+  - **Key pair authentication**, recommended. It uses an RSA key pair instead of a password, and Snowflake is deprecating password-only sign-in.
+  - **Username and password**, simpler to set up for tests.
+- If your Snowflake account restricts network access, allow Dust's static IP: `34.46.9.232` if your Dust URL starts with `https://dust.tt`, or `35.195.191.222` if it starts with `https://eu.dust.tt`. See [Static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips).
 
-Dust agents can use the output from these queries to answer quantitative questions and to create visualizations, such as charts.
+These Snowflake terms come up during setup:
 
-The "Tools inspection" button lets you view the reasoning and the SQL query the agent used to retrieve the data.
+- **Role**: a set of permissions you give to users.
+- **User**: an account to access Snowflake. Here it's a service account for Dust, not for signing in to the Snowflake web interface.
+- **Warehouse**: the compute resources that run queries.
+- **Database** and **schema**: containers for tables and other objects.
 
+## Set up Snowflake
 
-## Key Snowflake Concepts
+<Steps>
+  <Step title="Create a role">
+    ```sql
+    CREATE ROLE dust_role;
+    ```
+  </Step>
+  <Step title="Create a user">
+    For key pair authentication, see [Set up key pair authentication](#set-up-key-pair-authentication) to get the public key value:
 
-Let's review some essential Snowflake concepts:
+    ```sql
+    CREATE USER dust_user
+      DEFAULT_ROLE = dust_role
+      RSA_PUBLIC_KEY = 'MIIBIjANBgkqhki...';
+    ```
 
-* **Role**: A collection of permissions that can be assigned to users.
-* **User**: An account for accessing Snowflake. In this case, we're creating a service account for programmatic access, not for logging into the Snowflake web UI.
-* **Warehouse**: A cluster of compute resources for running queries.
-* **Database**: A container for schemas and other objects.
-* **Schema**: A container for tables and other database objects.
-* **Table**: A structure that stores data in rows and columns.
+    For password authentication, use a strong, unique password:
 
-## Authentication Methods
+    ```sql
+    CREATE USER dust_user
+      PASSWORD = 'strong_password'
+      DEFAULT_ROLE = dust_role;
+    ```
+  </Step>
+  <Step title="Create a warehouse">
+    ```sql
+    CREATE WAREHOUSE dust_warehouse
+    WITH WAREHOUSE_SIZE = 'XSMALL'
+    AUTO_SUSPEND = 300
+    AUTO_RESUME = TRUE;
+    ```
 
-Dust supports two authentication methods for Snowflake connections:
+    `XSMALL` is the smallest size and fits many use cases. `AUTO_SUSPEND` stops the warehouse after 300 seconds without queries, to save costs. Adjust both as needed.
+  </Step>
+  <Step title="Give the role the warehouse and the user">
+    ```sql
+    GRANT USAGE ON WAREHOUSE dust_warehouse TO ROLE dust_role;
+    GRANT ROLE dust_role TO USER dust_user;
+    ```
+  </Step>
+  <Step title="Grant USAGE on databases and schemas">
+    For each database and schema Dust needs, grant `USAGE` to the role. To use a table, the role needs `USAGE` on both its schema and its database.
 
-1. **Username & Password** (traditional method)
-2. **Key Pair Authentication** (recommended for enhanced security)
+    ```sql
+    GRANT USAGE ON DATABASE MY_DATABASE TO ROLE dust_role;
+    GRANT USAGE ON SCHEMA MY_DATABASE.MY_SCHEMA TO ROLE dust_role;
+    ```
 
-Key pair authentication uses RSA public/private key pairs instead of passwords. This method is particularly important as Snowflake is deprecating password-only authentication.
+    To grant `USAGE` on every schema of a database:
 
-### Choosing Your Authentication Method
+    ```sql
+    GRANT USAGE ON ALL SCHEMAS IN DATABASE MY_DATABASE TO ROLE dust_role;
+    ```
 
-- **Password authentication**: Simpler to set up, suitable for testing and development
-- **Key pair authentication**: More secure, required by many organizations, recommended for production use
+    `USAGE` doesn't give access to the tables. It only lets the role see the databases and schemas, which it needs before it can query their tables.
+  </Step>
+  <Step title="Grant SELECT on tables">
+    `SELECT` lets the role run queries on tables. Grant it on whole schemas:
 
-Follow the appropriate setup instructions below based on your chosen authentication method.
+    ```sql
+    GRANT SELECT ON ALL TABLES IN SCHEMA MY_DATABASE.MY_SCHEMA TO ROLE dust_role;
+    GRANT SELECT ON FUTURE TABLES IN SCHEMA MY_DATABASE.MY_SCHEMA TO ROLE dust_role;
+    ```
 
-## Step-by-Step Guide
+    Or on single tables:
 
-### Setup on Snowflake's side
+    ```sql
+    GRANT SELECT ON TABLE MY_DATABASE.MY_SCHEMA.MY_TABLE TO ROLE dust_role;
+    ```
+  </Step>
+</Steps>
 
-Note: For configuring access to Snowflake, you may need to whitelist the following Dust static IP: If you're in the US (routes start with [https://dust.tt](https://dust.tt)) the IP is `34.46.9.232`. For the EU customers (routes start with [https://eu.dust.tt](https://eu.dust.tt)) the IP is `35.195.191.222`. See [Static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips) for details on when static IPs apply.
+### Grants Dust accepts
 
+The connection must stay read-only, so agents can never change your data. Dust rejects a role that has any grant beyond the ones below, including grants inherited from other roles.
 
-<Info>
-**We recommend creating a dedicated Warehouse, User and Role for Dust.**
+| Granted on | Privileges Dust accepts |
+| --- | --- |
+| Tables, views, and other table types (external, dynamic, event, hybrid, Iceberg), materialized views, streams | `SELECT`, `REFERENCES` |
+| Warehouses, databases | `USAGE`, `READ`, `MONITOR` |
+| Schemas | `USAGE`, `READ`, `MONITOR`, `CREATE WORKSPACE` |
+| File formats, functions, integrations, procedures, stages, sequences, models | `USAGE`, `READ` |
+| Roles | `USAGE` |
 
-**Setup the warehouse, role and user for Dust**
-</Info>
+### Set up key pair authentication
 
-**Create a new role**
-
-First, create a role to manage the permissions:
-
-```sql
-CREATE ROLE dust_role;
-```
-
-**Create a new user**
-
-Create a new service account for Dust. Choose the method based on your authentication approach:
-
-**For Password Authentication:**
-```sql
-CREATE USER dust_user
-  PASSWORD = 'strong_password'
-  DEFAULT_ROLE = dust_role;
-```
-
-Replace 'strong_password' with a secure, unique password.
-
-**For Key Pair Authentication:**
-```sql
-CREATE USER dust_user
-  DEFAULT_ROLE = dust_role
-  RSA_PUBLIC_KEY = 'MIIBIjANBgkqhki...'; -- Your public key here
-```
-
-See the "Setting up Key Pair Authentication" section below for instructions on generating the key pair and obtaining the public key value.
-
-This account is for programmatic access only, not for logging into the Snowflake web UI.
-
-**Create a new warehouse**
-
-Set up a dedicated warehouse for Dust:
-
-```sql
-CREATE WAREHOUSE dust_warehouse
-WITH WAREHOUSE_SIZE = 'XSMALL'
-AUTO_SUSPEND = 300
-AUTO_RESUME = TRUE;
-```
-
-XSMALL is the smallest available size, suitable for many use cases. AUTO\_SUSPEND is set to 300 seconds (5 minutes) to optimize costs. You can adjust these values as needed.
-
-**Grant warehouse usage to the role**
-
-Allow the role to use the warehouse:
-
-```sql
-GRANT USAGE ON WAREHOUSE dust_warehouse TO ROLE dust_role;
-```
-
-<Info>
-**About permissions for the dust\_role**
-
-Make sure you're not adding too many permissions to the *dust\_role* user. Here's the max that we accept:
-**USAGE** grant on these resources:
-```
-"TABLE",
-  "VIEW",
-  "EXTERNAL_TABLE",
-  "DYNAMIC_TABLE",
-  "EVENT_TABLE",
-  "STREAM",
-  "MATERIALIZED_VIEW",
-  "HYBRID_TABLE",
-  "ICEBERG_TABLE",
-  "STREAM",
-```
-**SELECT** grant on these resources:
-```
-"SCHEMA",
-  "DATABASE",
-  "WAREHOUSE",
-  "FILE_FORMAT",
-  "FUNCTION",
-  "PROCEDURE",
-  "STAGE",
-  "SEQUENCE",
-  "MODEL",
-```
-Even if the Snowflake role has permissions on views, Dust ignores views when listing resources to query; only tables are considered for agent Table queries.
-</Info>
-
-**Grant the new role to the new user**
-
-Finally, assign the new role to the user:
-
-```sql
-GRANT ROLE dust_role TO USER dust_user;
-```
-
-#### Setting up Key Pair Authentication
-
-If you chose key pair authentication, follow these steps to generate your keys and configure them in Snowflake and Dust.
-
-**Step 1: Generate an RSA Key Pair**
+**Generate an RSA key pair**
 
 You'll need to generate a private key and a corresponding public key. The minimum key size is 2048 bits.
 
-**Generate an unencrypted private key:**
+**Unencrypted private key:**
 ```bash
 openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt
 ```
 
-**Generate an encrypted private key (recommended for production):**
+**Encrypted private key, recommended for production:**
 ```bash
 openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8
 ```
 You'll be prompted to enter a passphrase. Remember this passphrase as you'll need it when configuring Dust.
 
-**Generate the public key:**
+**Public key:**
 ```bash
 openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
 ```
 
-**Step 2: Assign the Public Key to Your Snowflake User**
+**Assign the public key to the Dust user**
 
 Extract the public key value (remove the header and footer lines):
 ```bash
@@ -183,114 +142,52 @@ ALTER USER dust_user SET RSA_PUBLIC_KEY='MIIBIjANBgkqhki...';
 
 Replace the key value with your actual public key (without the `-----BEGIN PUBLIC KEY-----` and `-----END PUBLIC KEY-----` lines, and without line breaks).
 
-Alternatively, you can set this during user creation as shown in the "Create a new user" section above.
+You can also set it when you create the user, as shown above.
 
-**Step 3: Secure Your Private Key**
+**Keep the private key safe**
 
 Keep your private key file (`rsa_key.p8`) secure. You'll need to provide it to Dust in the next section.
 
-**Security best practices:**
+Good practices:
 - Never commit the private key to version control
 - Store it in a secure location with restricted access
 - Use an encrypted key with a strong passphrase for production environments
 - Rotate keys periodically according to your security policy
 
-#### **Grant`USAGE` on databases and schemas to the role**
+## Set up the connection in Dust
 
-<Tip>
-Granting `USAGE` for databases and schemas does not mean granting access to the tables inside. It only means that the Dust role on Snowflake will be aware of the existence of these databases and schemas, which is a prerequisite if you wish to query some of the tables they contain.
-</Tip>
+<Steps>
+  <Step title="Add Snowflake">
+    Go to **Spaces** > **Connections**, click **Add connections**, and select **Snowflake**.
+  </Step>
+  <Step title="Choose the authentication method">
+    Select **Key pair authentication** or **Username & password**.
+  </Step>
+  <Step title="Fill in the connection details">
+    - **Snowflake account identifier**, for example `au12345.us-east-1`.
+    - **Role**, for example `dust_role`.
+    - **Warehouse**, for example `dust_warehouse`.
+    - **Username**, for example `dust_user`.
+    - For password authentication: the **Password**.
+    - For key pair authentication: the **Private key (PEM format)**, the whole content of the private key file, including the header and footer lines. If the key is encrypted, also enter the **Private key passphrase (optional)**. Otherwise, leave it empty.
 
-For each Snowflake database that you wish to use through Dust, you will need to grant `USAGE` to the role:
+    Dust accepts unencrypted PKCS#8 keys (`-----BEGIN PRIVATE KEY-----`), encrypted PKCS#8 keys (`-----BEGIN ENCRYPTED PRIVATE KEY-----`), and PKCS#1 RSA keys (`-----BEGIN RSA PRIVATE KEY-----`), encrypted or not.
+  </Step>
+  <Step title="Save and select tables">
+    Click **Save**. Dust tests the connection, then lets you select the tables agents can use.
+  </Step>
+  <Step title="Add the data to Spaces">
+    To let agents use the tables, add them to a [Space](/docs/user-documentation/admins/spaces-management).
+  </Step>
+</Steps>
 
-```sql
-GRANT USAGE ON DATABASE MY_DATABASE TO ROLE dust_role;
-```
+## What Dust syncs
 
-For each Snowflake schema that you wish to use through Dust, you will need to grant `USAGE` to the role:
+Dust only lists tables. Views, including materialized views, don't show up in Dust and agents can't query them, even if the role can read them.
 
-```sql
-GRANT USAGE ON SCHEMA MY_DATABASE.MY_SCHEMA TO ROLE dust_role;
-```
+Dust refreshes the list of tables four times a day, every 6 hours. Tables created in a schema you selected show up after the next refresh.
 
-<Warning>
-If you want to use table `T` which is in schema `S`, itself in database `D`, you need to grant `USAGE` on both database `D` and schema `S`.
-</Warning>
-
-Alternatively, you may decide to grant `USAGE` on all schemas inside of a database:
-
-```sql
-GRANT USAGE ON ALL SCHEMAS IN DATABASE MY_DATABASE TO ROLE dust_role;
-```
-
-#### Grant `SELECT` on tables to the role
-
-<Tip>
-Granting `SELECT` on tables is what enables the Dust Snowflake role to execute `SELECT` SQL queries on the tables. Our Snowflake integration rejects any role that has grants other than `SELECT` grants: the Snowflake connection must stay read-only, so Dust agents can never change your data.
-</Tip>
-
-You have the flexibility to grant access at two different levels: whole schemas, or individual tables. Choose the appropriate level based on your security requirements and Dust's needs.
-
-a. **Grant access to whole schemas**
-
-For each schema you want to give access to:
-
-```sql
-GRANT SELECT ON ALL TABLES IN SCHEMA MY_DATABASE.MY_SCHEMA
-	TO ROLE dust_role;
-GRANT SELECT ON FUTURE TABLES IN SCHEMA MY_DATABASE.MY_SCHEMA
-	TO ROLE dust_role;
-```
-
-b. **Grant access to specific tables**
-
-For each specific table you want to grant access to:
-
-```sql
-GRANT SELECT ON TABLE MY_DATABASE.MY_SCHEMA.MY_TABLE TO ROLE dust_role;
-```
-
-#### Setup on Dust's side
-
-
-Once the Snowflake access has been setup, navigate to Dust's **Spaces** > **Connections**, click on "Add Connections" and select Snowflake.
-
-You'll be prompted to choose your authentication method:
-
-**For Password Authentication:**
-1. Select "Username & Password"
-2. Fill in the connection details:
-   - Snowflake Account identifier (e.g., `au12345.us-east-1`)
-   - Role (e.g., `dust_role`)
-   - Warehouse (e.g., `dust_warehouse`)
-   - Username (e.g., `dust_user`)
-   - Password
-
-**For Key Pair Authentication:**
-1. Select "Key Pair Authentication"
-2. Fill in the connection details:
-   - Snowflake Account identifier (e.g., `au12345.us-east-1`)
-   - Role (e.g., `dust_role`)
-   - Warehouse (e.g., `dust_warehouse`)
-   - Username (e.g., `dust_user`)
-   - Private Key: Paste the entire contents of your private key file in PEM format, including the header and footer lines (e.g., `-----BEGIN PRIVATE KEY-----` ... `-----END PRIVATE KEY-----`)
-   - Private Key Passphrase: If your private key is encrypted, enter the passphrase. Leave empty if the key is not encrypted.
-
-**Supported private key formats:**
-- Unencrypted PKCS#8 (`-----BEGIN PRIVATE KEY-----`)
-- Encrypted PKCS#8 (`-----BEGIN ENCRYPTED PRIVATE KEY-----`)
-- PKCS#1 RSA keys (`-----BEGIN RSA PRIVATE KEY-----`), encrypted or unencrypted
-
-Press "Connect and select tables" to test the connection.
-
-Once the connection is successful, you can select the tables you want to make available in Dust.
-
-<Info>
-**Tables only (no views)**
-The Snowflake connector only syncs and exposes tables for Query Tables (Table queries) in agents. Views (including materialized views) are not supported and will not be exposed to agents.
-</Info>
-
-## Rotating credentials
+## Rotate credentials
 
 To change the password or private key that Dust uses to connect to Snowflake, update the connection in Dust. You can't do this through the Dust API.
 
@@ -301,13 +198,13 @@ To change the password or private key that Dust uses to connect to Snowflake, up
 
 Dust tests the new credentials before using them. If the test fails, you see an error message and Dust keeps using the current credentials.
 
-### Switching keys without interrupting your agents
+### Switch keys without interrupting your agents
 
 If you use key pair authentication, Snowflake lets the user you created for Dust (`dust_user` in this guide) have two public keys at the same time. The old key keeps working while you set up the new one, so your agents aren't interrupted.
 
 Follow these steps in this order:
 
-1. Create a new key pair, as described in [Setting up Key Pair Authentication](#setting-up-key-pair-authentication).
+1. Create a new key pair, as described in [Set up key pair authentication](#set-up-key-pair-authentication).
 2. In Snowflake, add the new public key to `dust_user`, next to the current one:
    ```sql
    ALTER USER dust_user SET RSA_PUBLIC_KEY_2='MIIBIjANBgkqhki...';
@@ -325,3 +222,20 @@ Only remove the old key once **Save** has succeeded with the new one. If you rem
 <Note>
 These commands are for your first rotation, when the current key is in `RSA_PUBLIC_KEY`. Next time, swap the two names: add the new key to `RSA_PUBLIC_KEY`, then remove `RSA_PUBLIC_KEY_2`.
 </Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Table queries" href="/docs/user-documentation/agents/knowledge/table-queries">
+    How agents query your tables.
+  </Card>
+  <Card title="BigQuery" href="/docs/user-documentation/admins/connections-management/bigquery">
+    Connect a BigQuery warehouse.
+  </Card>
+  <Card title="Static egress IP addresses" href="/docs/user-documentation/admins/tools-management/static-egress-ips">
+    The IP addresses Dust uses to reach your systems.
+  </Card>
+  <Card title="Spaces management" href="/docs/user-documentation/admins/spaces-management">
+    Create Spaces and choose who can access them.
+  </Card>
+</CardGroup>

@@ -1,196 +1,116 @@
 ---
 title: "Zendesk"
+description: "Sync Zendesk tickets and Help Center articles so agents can search your support history."
 ---
 
+The Zendesk connection syncs tickets and Help Center articles from the brands you select, so agents can search your support history and knowledge base. To use Dust agents inside Zendesk instead, see [Dust in Zendesk](/docs/user-documentation/agents/integrations/dust-in-zendesk).
 
-At the moment, Dust is able to sync **Help Center Articles** and **Tickets**.
+## Before you start
 
-<Info>
-**Zendesk extension**
+- The person who sets up the connection needs to be a Dust Admin and an admin in Zendesk, at least in Support and Guide. To check your Zendesk role, click your profile picture, select **View profile**, and look at your role.
+- Have your Zendesk subdomain ready. It's the first part of every Zendesk URL: `https://subdomain.zendesk.com`.
 
-We also have a Dust extension available on the Zendesk marketplace that enables access to Dust agents by your support team directly within Zendesk. Check out the documentation at [Zendesk extension](/docs/user-documentation/admins/connections-management/zendesk).
-</Info>
+## Set up the connection
 
-This page talks about importing Zendesk data to Dust. If you want to install the Dust Zendesk app, please visit this article: [Dust in Zendesk](/docs/user-documentation/admins/connections-management/zendesk)
+<Steps>
+  <Step title="Add Zendesk">
+    Go to **Spaces** > **Connections**, click **Add connections**, and select **Zendesk**.
+  </Step>
+  <Step title="Enter your subdomain">
+    Enter the subdomain of your Zendesk instance.
+  </Step>
+  <Step title="Sign in to Zendesk">
+    Sign in and give Dust access to your Zendesk data. Dust only reads data from Support and Guide.
+  </Step>
+  <Step title="Select data">
+    Pick what to sync. Selecting a brand selects its tickets and its Help Center. You can also pick only a brand's tickets, a whole Help Center, or single Help Center categories.
+  </Step>
+  <Step title="Add the data to Spaces">
+    To let agents use the data, add the Zendesk data to a [Space](/docs/user-documentation/admins/spaces-management).
+  </Step>
+</Steps>
 
-Setting up the Zendesk connection involves the following steps that must be completed by an individual with admin rights on both Dust and Zendesk (in _Support_ and _Guide_ at least).
+## What Dust syncs
 
-1. On dust.tt, navigate to **Spaces** > **Connections** and select Zendesk in the list.
+### Tickets
 
+By default, Dust syncs the tickets that are solved or closed and were last updated in the past 180 days. For each ticket, Dust syncs:
 
-2. Enter the subdomain of your Zendesk instance, it can be found in every Zendesk URL: https://**subdomain**.zendesk.com/agent/dashboard.
-3. Authenticate on Zendesk, you will then be redirected to Zendesk in order to give Dust access your Zendesk instance data (only data from _Support_ and _Guide_).
-4. The connection should appear under **Spaces > Connections**. You can then manage the connection by selecting the exact data you want to sync with Dust.
-
-
-Dust modal to select the data you want to sync with your Dust workspace.
-
-<Info>
-**How to check if you are an admin in Zendesk**
-
-1. Click on your profile picture/icon in the top right corner of your Zendesk interface
-2. Select "View Profile"
-3. Look at your role information - it will show whether you are an: Admin, Agent, End-user, Light agent or Custom role (Enterprise accounts only).
-</Info>
-
-### Permission granularity: Brands
-
-When setting up the connection you can select individual Brand’s Tickets or select whole Brands, which will select their Tickets and Help Center.
-
-### Tickets synced in a Brand
-
-By default, we synchronize only the tickets meeting all the following conditions:
-
-* were last updated **in the past 180 days.**
-* are **solved** or **closed**.
+- All the comments, with each author's name and email address.
+- The tags on the ticket.
+- The priority, type, channel, organization ID, group ID, satisfaction rating and comment, and due date.
 
 <Info>
-**Archived tickets**
-
-Zendesk archives tickets that have been closed for more than 120 days, and archived tickets can't be listed through the Zendesk API. When you first set up the connection or resync it, closed tickets older than 120 days are not synced, even if your retention period is longer. Tickets already synced before they were archived stay in Dust until they fall outside the retention period.
+Zendesk archives tickets that have been closed for more than 120 days, and the Zendesk API can't list archived tickets. When you first set up the connection or resync it, closed tickets older than 120 days don't sync, even if your retention period is longer. Tickets synced before they were archived stay in Dust until they fall outside the retention period.
 </Info>
 
-### Sync Options
+### Help Center articles
 
-These options can be turned on in **Spaces** > **Connections** > **Zendesk** > **Manage**.
+Dust syncs the published articles in the Help Centers and categories you select. To include categories created later, select the whole Help Center. For each article, Dust syncs:
 
+- The title and body.
+- The name and description of its category and section.
+- The author's name and email address.
+- The labels on the article.
+- The vote count, with upvotes as +1 and downvotes as -1.
 
-#### Sync Unresolved Tickets
+### What the connection is for
 
-If activated, Dust will also sync tickets that are not yet solved or closed. Be aware that enabling this option will significantly increase the number of tickets synchronized, which may slow down the sync and potentially add noise to agent responses.
+The connection is built for questions about what tickets and articles say, such as finding how an issue was solved. It doesn't answer counting questions out of the box, such as how many tickets about a topic were assigned to someone.
 
-***
+## Settings
 
-#### Hide Customer Information
+Admins can change these settings in **Spaces** > **Connections** > **Zendesk** > **Manage**:
 
-Enable this option to prevent customer names and email addresses from being synced with Dust. This does not impact the data _within_ tickets, only the metadata attached to tickets (e.g. requester name, email).
-
-***
-
-#### Data Retention Period
-
-Set the retention period in days. Tickets older than the configured period will not be synced with Dust and will be cleaned on a daily basis. The default retention period is 180 days. Closed tickets older than 120 days can't be synced the first time, see [Archived tickets](#tickets-synced-in-a-brand).
-
-***
-
-#### Ticket Tag Filters
-
-Configure tags to include or exclude specific tickets from the sync based on their Zendesk tags.
-
-* Add **Included** tags to sync _only_ tickets that have those tags.
-* Add **Excluded** tags to filter out tickets that have those tags.
+- **Sync unresolved tickets**: also sync tickets that aren't solved or closed yet. This greatly increases the number of tickets, which can slow down the sync and add noise to agent answers.
+- **Hide customer information**: don't sync customer names and email addresses in ticket and article metadata, such as the requester's name. Text inside tickets isn't changed. With this on, agents don't know who the users are.
+- **Data retention period**: the number of days of tickets to keep, 180 by default. Dust deletes older tickets every day. Closed tickets older than 120 days can't sync the first time, see the note on archived tickets above.
+- **Ticket tag filters**: sync only the tickets with your **Include tags**, or skip the tickets with your **Exclude tags**.
+- **Organization tag filters**: sync or skip tickets based on the tags of their Zendesk organization.
+- **Custom field tags**: add custom ticket fields as labels, in the format `fieldName:value`. Find the numeric ID of the field in your Zendesk admin settings under **Fields**, enter it, and click **Add field**.
+- **Rate limit transactions per second**: cap how many Zendesk API calls Dust makes per second, if your Zendesk plan has strict API limits. Leave it empty for no limit.
 
 <Warning>
-These filters only apply to **future syncing** and will not retroactively remove already-synced tickets.
+Ticket and organization tag filters only apply to future syncs. They don't remove tickets that are already synced.
 </Warning>
 
-***
+## Sync times
 
-#### Organization Tag Filters
+When you select new data, Dust starts syncing it right away. This takes a few minutes or more, depending on how many tickets and articles there are.
 
-Configure tags to include or exclude tickets based on the Zendesk organization they are associated with.
+After that, Dust syncs changes every 30 minutes. A ticket that is solved or deleted, or an article that is published, shows up in Dust within 30 minutes.
 
-* Add **Included** tags to sync only tickets from organizations with those tags.
-* Add **Excluded** tags to filter out tickets from organizations with specific tags.
-
-<Warning>
-These filters only apply to **future syncing** and will not retroactively remove already-synced tickets.
-</Warning>
-
-***
-
-#### Custom Field Tags
-
-Configure custom Zendesk ticket fields to be included as tags when syncing tickets. Custom field values will be added as labels in the format `fieldName:value`, making them available for filtering in Dust's [semantic search](/docs/user-documentation/agents/knowledge/search-data-sources) tool.
-
-To add a custom field:
-
-1. Find the numeric ID of the custom field in your **Zendesk Admin** settings under **Fields**.
-2. Enter the ID in the input and click **Add Field**.
-
-<Info>
-Custom field tags follow the same `fieldName:value` format as other Dust labels and can be used to filter data sources on the semantic search tool.
-</Info>
-
-***
-
-#### Rate Limit Transactions Per Second
-
-Set a transaction-per-second (TPS) limit to manage Zendesk API rate restrictions. This is useful if your Zendesk plan has strict API rate limits and you want to avoid hitting them. Leave this field empty (disabled) to apply no rate limit.
-
-### Data synced in a Ticket
-
-We synchronize the following in a ticket:
-
-* All the **comments** of the ticket (with the **author**’s name and email address for each).
-* The list of **tags** attached to the ticket.
-* The **priority**, **type**, **channel**, **organization** ID, **group** ID, **satisfaction** rating and comment and the**due date** of the ticket.
-
-### How fresh is the Data in Dust?
-
-If you select a **Brand** or only it’s **Tickets** we immediately launch an action to sync the added data. This can take up to a few minutes to complete, depending on the amount of tickets to process.
-
-When a new ticket is solved or deleted in a Brand you’ve selected, it takes up to 30 min to be synced with Dust.
-
-Zendesk keeps deleted tickets for 30 days only. If the connection is paused for longer, the tickets deleted in the meantime are not removed from Dust right away: they are cleaned once they fall outside the retention period.
-
-Outdated tickets (older than the retention period) and tickets that were unselected in the UI are cleaned on a daily basis.
-
-<Danger>
-**Quantitative use-cases**
-
-The connection is tailored around qualitative analyses such as retrieving key information inside tickets based on semantic meaning. As of now quantitative questions such as _how many tickets about X topic have been assigned to Y_ are not supported out of the box (but could be in the future, stay tuned!).
-</Danger>
-
-## Sync of Help Center articles
-
-### **Permission granularity: Brands and Categories**
-
-When setting up the connection you pick from the list of Categories in your Help Center that you want to sync with Dust or can select whole Help Centers. Selecting a Brand will automatically select its Help Center and Tickets.
-
-### Articles synced in a Category or Help Center
-
-We synchronize the articles that are published if they belong to either a selected Category or a selected Help Center.
-
-### Data synced in an Article
-
-We synchronize the following in an article:
-
-* The **title** and **body** of the article.
-* The **category**’s name and description.
-* The **section**’s name and description.
-* The **author**’s name and mail address.
-* The **labels** attached to the article.
-* The sum of upvotes (+1) and downvotes (-1).
-
-### How fresh is the Data?
-
-If you select a **Category**, **Brand** or only its **Help Center** we immediately launch an action to sync the added data. It can take up to a few minutes to be completed, depending on the amount of articles to process.
-
-If a new article is published on either a selected **Category** or **Brand** **Help Center**, it can take up to 30 min to be available on Dust. Note that this means that if you wish to sync newly created **Categories**, you should select the whole **Help Center**.
-
-Articles that were unselected in the UI or deleted in Zendesk are cleaned on a daily basis.
-
-<Info>
-**Hiding names and email addresses**
-
-By default the names and email addresses of the users involved in a ticket or an article are included in the synced metadata, making them available to Dust agents.
-This option can be disabled in **Spaces** > **Connections** > **Zendesk** > **Manage**.
-If you disable it, agents won't know who the users are.
-</Info>
+Every day, Dust removes tickets older than the retention period, and the tickets and articles you unselected or deleted in Zendesk. Zendesk only keeps deleted tickets for 30 days. If the connection is paused for longer, tickets deleted in the meantime stay in Dust until they fall outside the retention period.
 
 ## Labels
 
-Dust syncs the custom labels (tags) set on tickets in Zendesk and include them in the document above the content itself. It also automatically adds those labels:
+Dust syncs the tags set on tickets in Zendesk as labels, and adds them above the ticket content. It also adds these labels:
 
-* `priority`
-* `ticketType`
-* `channel`
-* `status`
-* `groupId`
-* `organizationId`
-* `dueDate`
-* `satisfactionRating`
-* `hasIncidents`
+- `priority`
+- `ticketType`
+- `channel`
+- `status`
+- `groupId`
+- `organizationId`
+- `dueDate`
+- `satisfactionRating`
+- `hasIncidents`
 
-**Labels**  allow for additional filtering on data sources selected on the [semantic search](/docs/user-documentation/agents/knowledge/search-data-sources) tool.
+You can use labels to filter data in the [Search tool](/docs/user-documentation/agents/knowledge/search-data-sources).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Connections" href="/docs/user-documentation/data-sources/connections">
+    How connections sync data and how to add it to Spaces.
+  </Card>
+  <Card title="Dust in Zendesk" href="/docs/user-documentation/agents/integrations/dust-in-zendesk">
+    Use Dust agents inside Zendesk.
+  </Card>
+  <Card title="Search tool" href="/docs/user-documentation/agents/knowledge/search-data-sources">
+    Let agents search your synced documents.
+  </Card>
+  <Card title="Spaces management" href="/docs/user-documentation/admins/spaces-management">
+    Create Spaces and choose who can access them.
+  </Card>
+</CardGroup>
