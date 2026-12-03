@@ -1,180 +1,152 @@
 ---
 title: "Computer admin setup"
+description: "Control which domains Computer can reach, approve domain requests from agents, and give Computer configuration values and HTTPS secrets for the workspace or a Pod."
 ---
 
+Admins decide which websites and APIs Computer can contact, and which configuration values and credentials it gets. This page covers those settings for the workspace and for single Pods. For what Computer does for members and builders, see [Computer](/docs/user-documentation/agents/tools/computer).
 
-This page explains how to configure Computer. For an overview of what Computer does for users and builders, see [Computer](/docs/user-documentation/agents/tools/computer).
+## Where to find the settings
 
-Computer administration is split across two pages: manage network access under **Admin > Organization > Security > Network**, and workspace environment variables under **Admin > Platform > Developers > Computer environment**. Workspace admins and members of groups granted **Access security features** can manage these controls. To delegate this access, an admin can grant the permission under **Admin > Organization > Members > Roles > Billing and security**.
+- **Network access**: **Admin** > **Security**, **Network** tab.
+- **Environment variables**: **Admin** > **Developers**, **Computer environment** tab.
+- **Settings for a single Pod**: the Pod's **Settings** > **Advanced** tab.
 
-## Configure settings for a single Pod
-
-When Computer is enabled for your workspace, workspace admins can configure egress domains and environment variables for an individual Pod from its **Settings > Advanced** tab. These direct Pod-level settings are used by Computers in that Pod and do not change workspace-wide settings. The Security page can also apply network policies to the workspace or selected Pods.
-
-Pod members can view the Pod's egress domains and environment-variable names, types, and allowed domains. Only workspace admins can add, edit, or remove Pod-level settings. Environment-variable values are write-only and are not displayed.
-
-## What admins can configure
-
-Admins can configure two areas:
-
-* **Network access**, which controls which websites and APIs Computer can contact.
-* **Environment variables**, which provide configuration values or HTTPS secrets to Computer.
+Workspace admins can manage the workspace settings, and so can members of groups granted **Access security features**. To grant it, go to **Admin** > **Members**, **Roles** tab, **Billing and security**. Pod settings are covered in [Configure settings for a single Pod](#configure-settings-for-a-single-pod).
 
 ## Configure network access
 
-Computer does not have open internet access by default. The **Network** tab lets admins decide which domains are trusted for the workspace or selected Pods.
+Computer has no open internet access by default. In the **Network** tab, admins choose which domains are trusted for the workspace or for selected Pods.
 
-To add a domain:
+<Steps>
+  <Step title="Open the Network tab">
+    Go to **Admin** > **Security** and open the **Network** tab.
+  </Step>
+  <Step title="Choose the scope">
+    Select the workspace or the Pods to configure.
+  </Step>
+  <Step title="Add the domain">
+    Under **Allowed domains**, enter a trusted domain, such as `api.openai.com` or `*.mistral.ai`, and click **Add domain**.
+  </Step>
+</Steps>
 
-1. Open **Admin > Organization > Security > Network**.
-2. Select the workspace or the Pods to configure.
-3. Find **Allowed domains**.
-4. Enter a trusted domain.
-5. Click **Add domain**.
-
-You can add exact domains such as:
-
-```text
-api.openai.com
-```
-
-You can also add wildcard domains such as:
-
-```text
-*.mistral.ai
-```
-
-Allowed domains apply to the selected scope. Changes are typically picked up within around 60 seconds. Invalid or duplicate domains are rejected before saving.
-
-To remove a domain, use the delete action next to that domain in the allowed domains list.
+Changes usually apply within about 60 seconds. Dust rejects invalid or duplicate domains before saving. To remove a domain, use the delete action next to it in the list.
 
 <details>
 <summary>Technical detail: wildcard domains</summary>
 
-Use exact domains such as `api.openai.com` or wildcard subdomains such as `*.mistral.ai`. A wildcard covers subdomains. For example, `*.github.com` covers `api.github.com` and `a.b.github.com`, but not `github.com` itself. Add both entries if both are needed.
+A wildcard covers subdomains. For example, `*.github.com` covers `api.github.com` and `a.b.github.com`, but not `github.com` itself. Add both entries if you need both.
 
 </details>
 
-## Allow or disable user-approved domains
+## Approve domain requests from agents
 
-The **Agent-requested domains** toggle controls whether agents can ask users to approve additional domains during a conversation.
+An agent using Computer can ask for a domain to be added for good to the workspace or a Pod allowlist. Pod members who aren't admins can also request a domain for their Pod from its **Settings** > **Advanced** tab. Each request appears with a **Pending approval** label in the **Network** tab, and Pod requests also appear in the Pod's **Settings** > **Advanced** tab. Click **Approve** to add the domain to the allowlist, or reject the request.
 
-When this setting is disabled, agents cannot request new domains. They must rely on the workspace allowed domains configured by admins.
+## Allow or block user-approved domains
 
-When this setting is enabled, an agent using Computer can ask the user to approve an additional domain during the conversation. Each request is approval-gated. If the user approves, that domain becomes available only for the current Computer. It does not change the workspace allowlist.
+The **Agent-requested domains** toggle in the **Network** tab controls whether members can approve extra domains during a conversation.
+
+When it's off, agents can only reach the domains admins allowed. When it's on, an agent using Computer can ask the member to approve a domain. If the member approves, only that Computer can reach the domain, and the allowlist doesn't change.
 
 <Warning>
-When Agent-requested domains is enabled, a non-admin user can grant temporary network access to a domain that admins did not preapprove. Enable it when you want users to unblock one-off API or website access during a conversation. Keep it disabled when every allowed domain should be reviewed by an admin first.
+When **Agent-requested domains** is on, a member who isn't an admin can give Computer temporary access to a domain that admins didn't approve. Turn it on when members need to unblock one-off API or website access in a conversation. Keep it off when an admin should review every domain first.
 </Warning>
 
-To change this setting:
+When you turn the toggle on, Dust asks you to confirm that members will be able to grant this access.
 
-1. Open **Admin > Organization > Security > Network**.
-2. Find **Agent-requested domains**.
-3. Turn the toggle on or off.
-4. When turning it on, confirm that users will be able to grant temporary access to additional domains.
+## Configure settings for a single Pod
+
+When Computer is turned on for your workspace, workspace admins can set egress domains and environment variables for one Pod from its **Settings** > **Advanced** tab. Pod domains apply in addition to the workspace allowlist, and workspace settings don't change. The **Network** tab can also apply network policies to selected Pods.
+
+Pod members can see the Pod's egress domains and the names, types, and allowed domains of its environment variables. Only workspace admins can add, edit, or remove them. Values are write-only and never shown.
 
 ## Add configuration variables
 
-Configuration variables are for non-sensitive values that Computer can read directly, such as public endpoints, regions, identifiers, feature flags, or model names.
+Configuration variables hold values that aren't sensitive, such as public endpoints, regions, identifiers, or model names. Their names start with `DST_`.
 
-Do not use configuration variables for credentials. They are mounted as plain environment variables on every new Computer and can be read by the agent and by code running in Computer. Anything you put in a configuration variable should be safe to log.
+Don't use them for credentials. Every new Computer gets them as plain environment variables, so the agent and any code running in Computer can read them. Only store values that are safe to log.
 
-To add a configuration variable:
-
-1. Open **Admin > Platform > Developers > Computer environment**.
-2. In the **Config** section, click **Add variable**.
-3. Enter a name suffix using uppercase letters, digits, and underscores.
-4. Paste the value.
-5. Save.
-
-Configuration variable names use the `DST_` prefix.
-
-Example use cases:
-
-* A public API base URL.
-* A region name.
-* A non-secret identifier.
-* A default model name.
+<Steps>
+  <Step title="Open the Computer environment">
+    Go to **Admin** > **Developers** and open the **Computer environment** tab.
+  </Step>
+  <Step title="Add the variable">
+    In the **Config** section, click **Add variable**, enter a name suffix with uppercase letters, digits, and underscores, and paste the value.
+  </Step>
+  <Step title="Save">
+    Save the variable.
+  </Step>
+</Steps>
 
 ## Add HTTPS secrets
 
-HTTPS secrets are for credentials such as API keys and tokens. They are safer than configuration variables because Computer does not see the raw secret value.
+HTTPS secrets hold credentials such as API keys and tokens. Their names start with `DSEC_`. Computer never sees the real value: it gets a placeholder, and Dust swaps in the real secret only when Computer sends an HTTPS request to a domain allowed for that secret.
 
-Inside Computer, an HTTPS secret appears as a placeholder. When Computer makes an approved HTTPS request to a domain configured for that secret, Dust substitutes the real secret on the way out.
-
-To add an HTTPS secret:
-
-1. Open **Admin > Platform > Developers > Computer environment**.
-2. In the **HTTPS secrets** section, click **Add secret**.
-3. Enter a name suffix using uppercase letters, digits, and underscores.
-4. Paste the secret value.
-5. Add at least one allowed domain, for example `api.openai.com` or `*.mistral.ai`.
-6. Save.
-
-HTTPS secret names use the `DSEC_` prefix.
+<Steps>
+  <Step title="Open the Computer environment">
+    Go to **Admin** > **Developers** and open the **Computer environment** tab.
+  </Step>
+  <Step title="Add the secret">
+    In the **HTTPS secrets** section, click **Add secret**, enter a name suffix with uppercase letters, digits, and underscores, and paste the secret value.
+  </Step>
+  <Step title="Allow domains and save">
+    Add at least one domain the secret can be sent to, such as `api.openai.com` or `*.mistral.ai`, then save.
+  </Step>
+</Steps>
 
 <Info>
-Values are write-only after saving. Admins can replace or delete them, but cannot view the saved value.
+Values are write-only after saving. Admins can replace or delete them, but can't see them.
 </Info>
-
-<details>
-<summary>Technical detail: how HTTPS secrets are used</summary>
-
-Config values are mounted as normal environment variables. HTTPS secrets are represented as placeholders inside Computer. The raw secret is not available to code running in Computer. Dust substitutes the real value only for approved outbound HTTPS requests to domains configured for that secret.
-
-</details>
 
 ## Promote a configuration variable to an HTTPS secret
 
-If you already created a configuration variable that should be treated as a credential, promote it to an HTTPS secret by configuring allowed domains for it.
+If a configuration variable holds a credential, promote it to an HTTPS secret by adding allowed domains to it. Promotion can't be undone.
 
-Promotion is one-way: use HTTPS secrets for credentials going forward.
-
-<Info>
-Promotion takes effect for new Computers. Already-running Computers keep their previous environment values until they are restarted.
-</Info>
+Running Computers keep the old plain value until they restart. New Computers only get the secret as a placeholder.
 
 ## Rotate or delete variables
 
-Saved values cannot be viewed after saving. To update a value, replace it. To remove a value, delete it.
+You can't see a saved value. To change it, replace it. To remove it, delete it.
 
-New Computers receive the latest settings. Already-running Computers keep the values they started with.
-
-<details>
-<summary>Technical detail: when settings apply</summary>
-
-Workspace allowed domain changes are typically picked up within around 60 seconds. Environment variables are snapshotted when a Computer starts. A running Computer keeps its original variables, while new Computers pick up the latest settings.
-
-</details>
+A Computer loads environment variables when it starts. Running Computers keep the values they started with, and new Computers get the latest ones.
 
 ## Troubleshooting
 
 ### The agent says a domain is blocked
 
-Add the domain to **Allowed domains**, or enable **Agent-requested domains** so the user can approve it for the current conversation.
+Add the domain to **Allowed domains**, or turn on **Agent-requested domains** so the member can approve it for the current conversation.
 
 ### A request returns `401` or `403`
 
-This usually means the external service rejected the credentials or permissions. It does not usually mean Dust blocked the domain. Check the credentials, scopes, and permissions for the external service.
+The external service usually rejected the credentials or permissions, rather than Dust blocking the domain. Check the credentials, scopes, and permissions on the external service.
 
 ### The service only accepts requests from known IP addresses
 
-Dust doesn't publish fixed IP addresses for Computer traffic, so allowlisting Dust by IP on the service won't work. Authenticate with an API key or token stored as an [HTTPS secret](#add-https-secrets) instead. [Static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips) only apply to the connections listed on that page.
+Dust doesn't publish fixed IP addresses for Computer traffic, so allowing Dust by IP on the service won't work. Authenticate with an API key or token stored as an [HTTPS secret](#add-https-secrets) instead. [Static egress IP addresses](/docs/user-documentation/admins/tools-management/static-egress-ips) only apply to the connections listed on that page.
 
 ### A newly added domain still fails
 
-Wait around 60 seconds and retry. Domain allowlist changes may take a short time to apply.
+Wait about 60 seconds and try again.
 
-### A new environment variable is not visible in an existing conversation
+### A new environment variable doesn't show in an existing conversation
 
-Environment variables are loaded when a Computer starts. Start a new conversation or restart Computer so it picks up the latest values.
+Computer loads environment variables when it starts. Start a new conversation or restart Computer.
 
-### A secret cannot be added
+### A secret can't be added
 
-Make sure the secret has at least one allowed domain. HTTPS secrets require allowed domains because the credential should only be sent to the services it is meant for.
+Add at least one allowed domain. An HTTPS secret needs one so the credential only goes to the services it's meant for.
 
 ### Computer settings are unavailable
 
-Make sure Computer is enabled for the workspace and that you are a workspace admin or belong to a group with **Access security features**. Direct Pod-level settings under **Settings > Advanced** require the workspace Admin role.
+Check that Computer is turned on for the workspace and that you're a workspace admin or in a group with **Access security features**. Settings for a single Pod require the workspace Admin role.
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Computer" icon="terminal" href="/docs/user-documentation/agents/tools/computer">
+    See what Computer does and how agents use it.
+  </Card>
+  <Card title="Static egress IP addresses" icon="network-wired" href="/docs/user-documentation/admins/tools-management/static-egress-ips">
+    Find when Dust uses static IPs and which ones to allow.
+  </Card>
+</CardGroup>
