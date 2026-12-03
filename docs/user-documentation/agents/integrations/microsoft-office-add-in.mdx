@@ -32,7 +32,7 @@ The Dust add-in lets you talk to your Dust agents from a side panel in Excel, Po
     Go to [admin.microsoft.com](https://admin.microsoft.com).
   </Step>
   <Step title="Find the add-in">
-    Go to **Settings > Integrated apps**, then click **Get apps**. Search for **Dust suite for Office** and click **Get it now**.
+    Go to **Settings** > **Integrated apps**, then click **Get apps**. Search for **Dust suite for Office** and click **Get it now**.
   </Step>
   <Step title="Choose who gets it">
     Select **Just me** to test first, then widen to your pilot group or the whole organization. Accept the permissions and finish the deployment.
@@ -53,15 +53,13 @@ The Dust add-in lets you talk to your Dust agents from a side panel in Excel, Po
     Open a file in Excel, PowerPoint, or Word, on desktop or on the web.
   </Step>
   <Step title="Open the add-ins store">
-    In the top ribbon, go to **Home > Add-ins**.
+    In the top ribbon, go to **Home** > **Add-ins**.
 
-    _(See screenshots below of the Word, Powerpoint, and Excel Home tabs respectively)_
+    ![Home tab in Word](/images/image-4.png)
 
-    ![Image](/images/image-4.png "Image")
+    ![Home tab in PowerPoint](/images/image-3.png)
 
-    ![Image](/images/image-3.png "Image")
-
-    ![Image](/images/image-2.png "Image")
+    ![Home tab in Excel](/images/image-2.png)
   </Step>
   <Step title="Add Dust">
     Search for **Dust suite for Office** and click **Add**.
@@ -86,7 +84,7 @@ If Microsoft Marketplace isn't available in your organization, install the add-i
         Go to [admin.microsoft.com](https://admin.microsoft.com).
       </Step>
       <Step title="Start a deployment">
-        Go to **Settings > Integrated apps**. Click the **Add-ins** link at the top of the page, then **Deploy Add-in > Next**.
+        Go to **Settings** > **Integrated apps**. Click the **Add-ins** link at the top of the page, then **Deploy Add-in** > **Next**.
       </Step>
       <Step title="Upload the manifest">
         Choose **Upload custom apps** and upload the manifest file from your device.
@@ -111,7 +109,7 @@ If Microsoft Marketplace isn't available in your organization, install the add-i
         Open a file in Excel, PowerPoint, or Word at [office.com](https://www.office.com).
       </Step>
       <Step title="Upload the add-in">
-        Go to **Home > Add-ins**, then **More Settings > Upload My Add-in**.
+        Go to **Home** > **Add-ins**, then **More Settings** > **Upload My Add-in**.
       </Step>
       <Step title="Select the manifest">
         Select the manifest file and confirm. The **Dust** button appears in the ribbon.
@@ -125,10 +123,10 @@ If Microsoft Marketplace isn't available in your organization, install the add-i
 
     <Steps>
       <Step title="Share a folder">
-        Share a folder (right-click > **Properties > Sharing**), note its network path (for example `\\server\addins`), and put the manifest file in it.
+        Share a folder (right-click > **Properties** > **Sharing**), note its network path (for example `\\server\addins`), and put the manifest file in it.
       </Step>
       <Step title="Open the Trust Center">
-        In Excel, PowerPoint, or Word, go to **File > Options > Trust Center > Trust Center Settings**.
+        In Excel, PowerPoint, or Word, go to **File** > **Options** > **Trust Center** > **Trust Center Settings**.
       </Step>
       <Step title="Add the catalog">
         In **Trusted Add-in Catalogs**, paste the folder path in **Catalog Url**, click **Add catalog**, check **Show in Menu**, then click **OK**.
@@ -137,7 +135,7 @@ If Microsoft Marketplace isn't available in your organization, install the add-i
         Close and reopen the Office app.
       </Step>
       <Step title="Add Dust">
-        Go to **Home > Add-ins > Advanced**, select **SHARED FOLDER** at the top of the dialog, then select **Dust**.
+        Go to **Home** > **Add-ins** > **Advanced**, select **SHARED FOLDER** at the top of the dialog, then select **Dust**.
       </Step>
     </Steps>
   </Tab>
@@ -149,7 +147,7 @@ If Microsoft Marketplace isn't available in your organization, install the add-i
         Quit Excel, PowerPoint, and Word.
       </Step>
       <Step title="Open the add-in folder">
-        In Finder, go to **Go > Go to Folder** and open the folder of each app you want. Create the `wef` folder if it doesn't exist.
+        In Finder, go to **Go** > **Go to Folder** and open the folder of each app you want. Create the `wef` folder if it doesn't exist.
 
         ```text
         ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef
@@ -161,7 +159,7 @@ If Microsoft Marketplace isn't available in your organization, install the add-i
         Copy the manifest file into the `wef` folder of each app.
       </Step>
       <Step title="Add Dust">
-        Reopen the app and a document, go to **Home > Add-ins**, and select **Dust**.
+        Reopen the app and a document, go to **Home** > **Add-ins**, and select **Dust**.
       </Step>
     </Steps>
   </Tab>
@@ -200,7 +198,7 @@ What's possible depends on your Microsoft subscription.
   </Accordion>
 
   <Accordion title="Dust doesn't show up in the add-in search">
-    Your organization may block Store add-ins. Ask your Microsoft 365 admin to deploy it from **Settings > Integrated apps**.
+    Your organization may block Store add-ins. Ask your Microsoft 365 admin to deploy it from **Settings** > **Integrated apps**.
   </Accordion>
 
   <Accordion title="There's no Upload My Add-in button">
@@ -210,10 +208,27 @@ What's possible depends on your Microsoft subscription.
   </Accordion>
 
   <Accordion title="Dust isn't in the COM Add-ins list">
-    **File > Options > Add-ins > COM Add-ins** lists a different type of add-in. Dust never appears there. Use one of the installation methods above.
+    **File** > **Options** > **Add-ins** > **COM Add-ins** lists a different type of add-in. Dust never appears there. Use one of the installation methods above.
   </Accordion>
 
   <Accordion title="Dust doesn't show up on Mac after copying the manifest">
     Check that the `wef` folder is in the right location for each app, then restart the app.
   </Accordion>
 </AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Integrations overview" href="/docs/user-documentation/agents/integrations">
+    Every place you can use Dust agents.
+  </Card>
+  <Card title="Dust in Teams" href="/docs/user-documentation/agents/integrations/dust-in-teams">
+    Call Dust agents from Microsoft Teams channels, group chats, and direct messages.
+  </Card>
+  <Card title="Microsoft connection" href="/docs/user-documentation/admins/connections-management/microsoft">
+    Sync SharePoint and Teams files so agents can search your documents.
+  </Card>
+  <Card title="Managing Microsoft tools" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    Grant admin consent for Outlook, Teams, Excel, and other Microsoft tools.
+  </Card>
+</CardGroup>
