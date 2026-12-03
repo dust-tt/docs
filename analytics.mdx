@@ -41,7 +41,7 @@ When **This cycle** is selected, the status banner compares the percentage of th
 - **Off target** means consumption is ahead of pace and deserves attention.
 - **Critical** means the remaining credits are unlikely to cover the rest of the cycle.
 
-Select **Manage in Usage** to review the workspace cap and other credit controls. See [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) for details.
+Select **Manage in Credits** to review the workspace cap and other credit controls. See [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) for details.
 
 The summary cards show:
 
@@ -186,7 +186,7 @@ To export per-call consumption records, use [`POST /api/v1/w/{wId}/analytics/con
 - A workspace admin API key can export the whole workspace.
 - A user API key must filter the export on `groups` and have analytics access to every group listed. The export then covers the messages of the members who belonged to those groups when each message was sent.
 
-To give a user API key analytics access, select its groups in the **Analytics** section of the **New API Key** panel when you create the key. Admin API keys can access all analytics, so they do not take a group selection.
+To give a user API key analytics access, select its groups in the **Analytics** section of the **New API key** panel when you create the key. Admin API keys can access all analytics, so they do not take a group selection.
 
 <Note>
 The consumption export endpoint is enabled per workspace. When it is not enabled for your workspace, requests return a 403 error.

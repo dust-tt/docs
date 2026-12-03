@@ -14,8 +14,8 @@ Audit logs are available on the Enterprise plan.
 Each event has:
 
 - **Action**: the event name, such as `agent.created`.
-- **Actor**: who did it. The actor type is `user` for a member, `api_key` for a workspace API key, `system_key` or `system` for Dust's own services, and `dust_super_user` for a Dust team member acting on the workspace, for example during a support request.
-- **Targets**: the workspace, plus the objects the event is about, listed in the **Targets** column below.
+- **Actor**: who did it. The actor type is `user` for a member, `agent` for an agent acting during a run, `api_key` for a workspace API key, `external_viewer` for someone outside the workspace opening a shared Frame or document, `system_key` or `system` for Dust's own services, and `dust_super_user` for a Dust team member acting on the workspace, for example during a support request.
+- **Targets**: every event targets the workspace. The **Targets** column lists the other objects it points to, or `Workspace` when there are none.
 - **Metadata**: details that depend on the event, such as the old and new value of a setting.
 
 When an agent or skill change comes from a suggestion, the event metadata also includes `suggestion_batch_id` and, when available, `conversation_id`.
@@ -31,7 +31,7 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `agent.executed` | An agent was invoked in a conversation | agent |
 | `agent.list_exported` | The list of agents was exported | Workspace |
 | `agent.restored` | An archived agent was restored | agent |
-| `agent.scope_changed` | An agent's visibility scope was changed (e.g. private  workspace) | agent |
+| `agent.scope_changed` | An agent's visibility scope was changed (for example, private to workspace) | agent |
 | `agent.updated` | An agent's configuration was updated | agent |
 
 ## Skills
@@ -55,12 +55,12 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 
 | Event | Description | Targets |
 | ----- | ----------- | ------- |
-| `mcp_server.created` | An MCP server was added to the workspace; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `actor_type` | tool |
-| `mcp_server.credentials_updated` | An MCP server's shared secret or custom headers were updated; targets: `workspace`, `mcp_server`; metadata: `server_type`, `shared_secret_updated`, `custom_headers_updated`, `actor_type` | tool |
-| `mcp_server.deleted` | An MCP server was removed from the workspace; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `space_count` (number of non-system spaces the server was in), `actor_type` | tool |
-| `mcp_server.oauth_settings_updated` | An MCP server's OAuth use case or scope was changed; targets: `workspace`, `mcp_server`; metadata: `server_type`, `previous_oauth_use_case`, `new_oauth_use_case`, `oauth_scope_changed`, `actor_type` | tool |
+| `mcp_server.created` | An MCP server was added to the workspace; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `actor_type` | tool |
+| `mcp_server.credentials_updated` | An MCP server's shared secret or custom headers were updated; metadata: `server_type`, `shared_secret_updated`, `custom_headers_updated`, `actor_type` | tool |
+| `mcp_server.deleted` | An MCP server was removed from the workspace; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `space_count` (number of non-system spaces the server was in), `actor_type` | tool |
+| `mcp_server.oauth_settings_updated` | An MCP server's OAuth use case or scope was changed; metadata: `server_type`, `previous_oauth_use_case`, `new_oauth_use_case`, `oauth_scope_changed`, `actor_type` | tool |
 | `mcp_server.tool_settings_updated` | The settings of a tool's actions were updated | Workspace |
-| `mcp_server.updated` | An MCP server's settings were changed; targets: `workspace`, `mcp_server`; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `change_kind` (`display`, `credentials`, `oauth`, `restriction`, or `meta`), `changed_fields`, `actor_type`, plus the key for the change made: `previous_name`, `oauth_use_case`, `is_restricted_to_skills`, `meta_cleared`, `shared_secret_change`, or `custom_headers_change`. `shared_secret_change` and `custom_headers_change` are `set` or `cleared`, never the secret value | tool |
+| `mcp_server.updated` | An MCP server's settings were changed; metadata: `server_type`, `server_name`, `internal_name` (internal servers only), `change_kind` (`display`, `credentials`, `oauth`, `restriction`, or `meta`), `changed_fields`, `actor_type`, plus the key for the change made: `previous_name`, `oauth_use_case`, `is_restricted_to_skills`, `meta_cleared`, `shared_secret_change`, or `custom_headers_change`. `shared_secret_change` and `custom_headers_change` are `set` or `cleared`, never the secret value | tool |
 | `dust_mcp_server.settings_updated` | The settings of a tool built by Dust were updated | Workspace |
 | `mcp_connection.created` | An MCP server connection was established | tool connection |
 | `mcp_connection.deleted` | An MCP server connection was removed | tool connection |
@@ -130,14 +130,14 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `frame.domain_grant_revoked` | A Frame's sharing with an email domain was removed | Frame |
 | `frame.draft_discarded` | A Frame's draft was discarded | Frame |
 | `frame.draft_mode_updated` | A Frame's draft mode was turned on or off | Frame |
-| `frame.email_grant_added` | Email sharing grants were added to a Frame; targets: `workspace`, `frame`; metadata: `frame_name`, `emails`, `actor_type` | Frame |
-| `frame.email_grant_revoked` | An email sharing grant was revoked from a Frame; targets: `workspace`, `frame`; metadata: `frame_name`, `grant_id`, `actor_type` | Frame |
+| `frame.email_grant_added` | Email sharing grants were added to a Frame; metadata: `frame_name`, `emails`, `actor_type` | Frame |
+| `frame.email_grant_revoked` | An email sharing grant was revoked from a Frame; metadata: `frame_name`, `grant_id`, `actor_type` | Frame |
 | `frame.email_verification_updated` | A Frame's email verification setting was changed | Frame |
 | `frame.external_viewer_login` | A viewer outside the workspace signed in to open a shared Frame | Frame |
 | `frame.pool_updated` | The credit pool a Frame uses was changed | Frame |
 | `frame.publication_activated` | A Frame's publication was activated | Frame |
 | `frame.schedule_pause_updated` | A Frame's schedule was paused or resumed | Frame |
-| `frame.share_scope_updated` | A Frame's sharing scope was updated; targets: `workspace`, `frame`; metadata: `frame_name`, `share_scope`, `actor_type` | Frame |
+| `frame.share_scope_updated` | A Frame's sharing scope was updated; metadata: `frame_name`, `share_scope`, `actor_type` | Frame |
 | `frame.status_updated` | A Frame's status was changed | Frame |
 | `frame.tool_authorization_updated` | The tools a Frame can call were updated | Frame |
 
@@ -161,7 +161,7 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `space.accessed` | A space was accessed | Space |
 | `space.created` | A space was created | Space |
 | `space.deleted` | A space was deleted | Space |
-| `space.name_updated` | A space or Pod was renamed; emitted only when the name actually changes; targets: `workspace`, `space`; metadata: `previous_name`, `new_name`, `space_kind`, `actor_type` | Space |
+| `space.name_updated` | A space or Pod was renamed; emitted only when the name actually changes; metadata: `previous_name`, `new_name`, `space_kind`, `actor_type` | Space |
 | `space.permissions_updated` | A space's permissions were modified | Space |
 
 ## Data sources
@@ -185,7 +185,7 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `membership.bulk_role_updated` | The roles of several members were changed at once | Workspace |
 | `membership.bulk_seat_updated` | The seats of several members were changed at once | Workspace |
 | `membership.created` | A workspace membership was created | user |
-| `membership.origin_updated` | The origin of a membership was updated (e.g. manual  SCIM) | user |
+| `membership.origin_updated` | The origin of a membership was updated (for example, manual to SCIM) | user |
 | `membership.pool_cap_override_expired` | A member's temporary credit cap override expired | user |
 | `membership.revoked` | A workspace membership was revoked | user |
 | `membership.role_updated` | A member's role was changed | user |
@@ -196,13 +196,13 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `invitation.revoked` | A pending invitation was revoked | invitation |
 | `invitation.role_updated` | The role assigned to a pending invitation was changed | invitation |
 | `group.advanced_model_access_updated` | A group's model tier override was changed | group |
-| `group.created` | A manually managed group was created; targets: `workspace`, `group`; metadata: `group_name`, `member_count`, `manager_count`, `actor_type` | group |
-| `group.deleted` | A manually managed group was deleted; targets: `workspace`, `group`; metadata: `group_name`, `member_count`, `actor_type` | group |
+| `group.created` | A manually managed group was created; metadata: `group_name`, `member_count`, `manager_count`, `actor_type` | group |
+| `group.deleted` | A manually managed group was deleted; metadata: `group_name`, `member_count`, `actor_type` | group |
 | `group.granted_seat_type_updated` | The seat type a group grants was changed | group |
 | `group.managers_updated` | A group's managers were updated | group |
-| `group.member_added` | A user was added to a manually managed group; targets: `workspace`, `group`, `user`; metadata: `group_name`, `user_email`, `actor_type` | group, user |
-| `group.member_removed` | A user was removed from a manually managed group; targets: `workspace`, `group`, `user`; metadata: `group_name`, `user_email`, `actor_type` | group, user |
-| `group.name_updated` | A manually managed group was renamed; emitted only when the name actually changes; targets: `workspace`, `group`; metadata: `previous_name`, `new_name`, `actor_type` | group |
+| `group.member_added` | A user was added to a manually managed group; metadata: `group_name`, `user_email`, `actor_type` | group, user |
+| `group.member_removed` | A user was removed from a manually managed group; metadata: `group_name`, `user_email`, `actor_type` | group, user |
+| `group.name_updated` | A manually managed group was renamed; emitted only when the name actually changes; metadata: `previous_name`, `new_name`, `actor_type` | group |
 | `group.shared_usage_limit_priority_updated` | The priority of a group's shared usage limit was changed | group |
 | `group.shared_usage_limit_updated` | A group's shared usage limit was changed | group |
 | `group.spend_limit_updated` | A group's spend limit was changed | group |
@@ -278,7 +278,7 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `workspace.domain_auto_join_updated` | Auto-join for a verified domain was turned on or off | Workspace |
 | `workspace.email_agents_updated` | The setting for emailing agents was changed | Workspace |
 | `workspace.extension_mcp_tools_updated` | The setting for tools from the browser extension was changed | Workspace |
-| `workspace.frame_apps_updated` | The Frame apps setting was changed | Workspace |
+| `workspace.frame_apps_updated` | The setting for Frames with backends was changed | Workspace |
 | `workspace.governance_permission_updated` | A governance permission was changed | Workspace |
 | `workspace.group_budgets_updated` | The group budgets setting was changed | Workspace |
 | `workspace.inactive_agent_archival_updated` | The setting that archives inactive agents was changed | Workspace |
@@ -292,15 +292,15 @@ When an agent or skill change comes from a suggestion, the event metadata also i
 | `workspace.programmatic_usage_limit_updated` | The programmatic usage limit was changed | Workspace |
 | `workspace.published_agents_restricted_models_updated` | The models allowed for published agents were changed | Workspace |
 | `workspace.regional_models_only_updated` | The regional models only setting was changed | Workspace |
-| `workspace.reinforcement_cap_updated` | The reinforcement cap was changed | Workspace |
+| `workspace.reinforcement_cap_updated` | The workspace credit cap for skill self-improvement was changed | Workspace |
 | `workspace.secrets_relocated` | Workspace secrets were moved while the workspace was relocated to another region | Workspace |
 | `workspace.self_improvement_cap_per_skill_updated` | The self-improvement cap per skill was changed | Workspace |
 | `workspace.sharing_policy_updated` | The workspace sharing policy was changed | Workspace |
 | `workspace.slack_personal_footer_removal_updated` | The setting that removes the personal footer from Slack messages was changed | Workspace |
 | `workspace.sso_enforcement_updated` | SSO enforcement was turned on or off | Workspace |
 | `workspace.voice_transcription_updated` | The voice transcription setting was changed | Workspace |
-| `workspace.white_listed_hosts_updated` | The workspace's allowed hosts were updated | Workspace |
-| `workspace.workos_organization_updated` | The workspace's identity provider organization was updated | Workspace |
+| `workspace.white_listed_hosts_updated` | The workspace's allowed AI model hosts were updated | Workspace |
+| `workspace.workos_organization_updated` | The workspace's WorkOS organization link was updated | Workspace |
 | `workspace_branding.asset_deleted` | A workspace branding asset was deleted | Workspace |
 | `workspace_branding.asset_promoted` | A workspace branding asset was made active | Workspace |
 | `subscription.changed` | The workspace subscription changed | Workspace |

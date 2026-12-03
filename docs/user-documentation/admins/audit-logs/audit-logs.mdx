@@ -43,12 +43,14 @@ Each event has these fields:
 | Type | Description |
 | ---- | ----------- |
 | `user` | A member signed in to Dust |
+| `agent` | An agent acting during a run, for example when it runs a tool or calls another agent |
 | `api_key` | A request made with a workspace API key |
+| `external_viewer` | Someone outside the workspace who signed in to open a shared Frame or document |
 | `system_key` | A request from Dust's own services |
 | `system` | An automated process, such as SCIM sync, Directory Sync, or a scheduled job |
 | `dust_super_user` | A Dust team member acting on the workspace, for example during a support request |
 
-For `agent.executed` and `tool.executed` events, the actor is whoever started the action, a member or an API key. The `metadata.actor_type`, `metadata.initiating_user_id`, and `metadata.initiating_user_email` fields show whether an agent did it and for whom.
+For `tool.executed` events during an agent run, the actor is the agent. The `metadata.initiating_user_id` and `metadata.initiating_user_email` fields show the member who started the run. For `agent.executed` events, the actor is the member, API key, or agent that called the agent, and the target is the agent that ran.
 
 For every event and what it means, see the [events reference](/docs/user-documentation/admins/audit-logs/audit-logs-events-reference).
 
