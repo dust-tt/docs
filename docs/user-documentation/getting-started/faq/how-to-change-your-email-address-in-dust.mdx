@@ -1,23 +1,44 @@
 ---
 title: "How to Change Your Email Address in Dust"
+description: "Move to a new email address without losing your conversations, triggers, or agent access."
 ---
 
+Dust identifies each account by its email address, so signing in with a new address creates a second account. To keep your history, join your workspace with the new address, then ask Dust Support to merge the two accounts.
 
-Need to update your email address in Dust? The process is straightforward, but it requires a few specific steps to ensure a smooth transition. Here's how to do it:
+<Warning>
+Don't remove your old account before the merge. Your conversations, triggers, and API keys stay with it, and Support can only merge two accounts that are both members of the workspace.
+</Warning>
 
-**1. Invite Your New Email Address**\
-First, invite your new email address to your Dust workspace. You can do this from the workspace settings or by asking a workspace administrator to send an invitation to your new email.
+## Change your email address
 
-**2. Accept the Invitation**\
-Check your new email inbox for the Dust invitation. Click the invitation link and join the workspace using your new email address. You'll now have access to the workspace with both your old and new email addresses.
+<Steps>
+  <Step title="Join with your new address">
+    Ask a workspace admin to invite your new address. Accept the invitation and sign in once with the new address. Support can't merge an account that is still a pending invitation.
+  </Step>
+  <Step title="Check that both accounts have the same role">
+    Your old and new accounts need the same role. If one is an admin and the other a member, ask an admin to change one of them first.
+  </Step>
+  <Step title="Ask Support to merge your accounts">
+    Email [support@dust.tt](mailto:support@dust.tt) with your old and new addresses. A merge can't be undone, so Support confirms it with a workspace admin before running it. You keep the account with your new address.
+  </Step>
+  <Step title="Sign in with your new address">
+    Once Support confirms the merge, sign out of Dust and sign back in with your new address.
+  </Step>
+</Steps>
 
-**3. Remove Your Old Email**\
-Once you've successfully joined with your new email, revoke access for your old email address. Go to the workspace member settings and remove the user account associated with your previous email. If you are not an admin, you can ask your Dust admin to revoke your old email's account.
+## What moves to your new account
 
-## Important Notes
+Your conversations and their files, agent memories, group memberships, triggers, and API keys move to your new account. Group memberships include editor access to agents.
 
-- Make sure you can access your new email address before starting this process
-- If you have any agents created with the old email account, make sure to make your new email's account an editor of those agents as well, otherwise you might risk not able to edit them
-- Consider informing your team about the email change to avoid confusion
+A few personal settings don't move. After the merge, reconnect the tools that use your personal credentials, and set your starred Pods and Pod notifications again.
 
-That's it! Your email address change is complete, and you can continue using Dust with your new email credentials. If you have any questions about this, feel free to drop us a line at [support@dust.tt](mailto:support@dust.tt)
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Merging user accounts" href="/docs/user-documentation/admins/admin-governance/merging-user-accounts">
+    What admins need to know before asking Support to merge accounts.
+  </Card>
+  <Card title="Personal vs Shared Credentials for Tools & MCP Servers" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How personal and shared connections to tools work.
+  </Card>
+</CardGroup>
