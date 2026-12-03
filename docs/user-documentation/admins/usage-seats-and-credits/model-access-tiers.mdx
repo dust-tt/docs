@@ -104,7 +104,7 @@ The three auto models are separate curated choices in the picker. **Basic** corr
 
 ## Set the workspace ceiling
 
-1. Go to **Admin > Models**, **Settings** tab.
+1. Go to **Admin** > **Models**, **Settings** tab.
 2. In the **Models tier** section, set **Workspace access** to the highest tier available to members of the workspace.
 3. The change applies to every member who has no group or personal override.
 
@@ -112,13 +112,13 @@ The default on eligible credit-priced plans is **Up to Ultra**, so nothing is re
 
 ## Override for a group
 
-Open **Admin > Models**, **Groups** tab to set a tier per group. On credit-priced plans, the same setting is also available in **Admin > Credits**, **Groups** tab. A group set to **Inherited from workspace** follows the workspace ceiling.
+Open **Admin** > **Models**, **Groups** tab to set a tier per group. On credit-priced plans, the same setting is also available in **Admin** > **Credits**, **Groups** tab. A group set to **Inherited from workspace** follows the workspace ceiling.
 
 Group overrides let you give a specific team access to Premium options while the rest of the workspace stays on Standard.
 
 ## Override for a member
 
-Open **Admin > Models**, **Members** tab to set a tier for one member. On credit-priced plans, the same setting is also available in **Admin > Credits**, **Members** tab. Leaving a member on **Inherit** makes them follow their groups, or the workspace if they have no group override.
+Open **Admin** > **Models**, **Members** tab to set a tier for one member. On credit-priced plans, the same setting is also available in **Admin** > **Credits**, **Members** tab. Leaving a member on **Inherit** makes them follow their groups, or the workspace if they have no group override.
 
 ## How the ceiling is resolved
 
@@ -132,7 +132,7 @@ Dust resolves one ceiling per member, in this order:
 
 Restricting a member also restricts the agents they can run. If an agent is configured on a model and reasoning effort above the member's ceiling, the run is blocked with **Model tier not enabled**.
 
-That can be too strict for a well-built shared agent that deliberately uses a stronger model. Go to **Admin > Models**, **Settings** tab and enable **Published agents** to let every member run published agents regardless of the agent's model tier, while still capping what they can select themselves.
+That can be too strict for a well-built shared agent that deliberately uses a stronger model. Go to **Admin** > **Models**, **Settings** tab and enable **Published agents** to let every member run published agents regardless of the agent's model tier, while still capping what they can select themselves.
 
 With **Published agents** enabled:
 
@@ -178,10 +178,25 @@ The highest of the two applies. Group overrides grant access; they do not subtra
 
 ### Can I restrict a single person rather than a group?
 
-Yes. Set a tier directly on that member in **Admin > Models**, **Members** tab (or **Admin > Credits**, **Members** tab on credit-priced plans). A member override takes precedence over their groups and the workspace ceiling.
+Yes. Set a tier directly on that member in **Admin** > **Models**, **Members** tab (or **Admin** > **Credits**, **Members** tab on credit-priced plans). A member override takes precedence over their groups and the workspace ceiling.
 
 ### Does this reduce credit consumption?
 
 It caps the most expensive model and reasoning-effort combinations members can select on their own, which removes one source of unplanned spend. It is one lever among several. See [Optimize credit consumption](/docs/user-documentation/admins/usage-seats-and-credits/optimize-credit-consumption).
 
+## Related
 
+<CardGroup cols={2}>
+  <Card title="Seat management" href="/docs/user-documentation/admins/usage-seats-and-credits/seat-management">
+    Assign, change, and remove Free, Pro, Max, and Platform seats.
+  </Card>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How Dust counts credits for messages, tools, and Frames.
+  </Card>
+  <Card title="Optimize credit consumption" href="/docs/user-documentation/admins/usage-seats-and-credits/optimize-credit-consumption">
+    Find what drives usage and reduce it.
+  </Card>
+  <Card title="Groups" href="/docs/user-documentation/admins/admin-governance/groups">
+    Create the groups you set tiers for.
+  </Card>
+</CardGroup>

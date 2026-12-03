@@ -1,26 +1,27 @@
 ---
 title: "Credit management"
+description: "How Dust draws credits from individual seats, the workspace pool, and pay as you go, and how admins set spend limits, group budgets, top-ups, and the shared automation cap."
 ---
 
 Credits are the unit of AI work on Dust. See [Credits](/docs/user-documentation/admins/usage-seats-and-credits/credits) for how they're calculated and what each seat type includes.
 
 When using Dust, members can draw credits from different sources depending on their plan and seat type. This page explains how those sources work, in what order they are consumed, how admins can set limits, and how to monitor your workspace's usage.
 
-The seat allocations, shared pool, personal limits, limits per member, group budgets, and top-ups described here apply to credit-priced plans. On non-credit-priced plans, **Admin > Credits** shows programmatic usage and settings instead of seat or workspace-pool tables.
+The seat allocations, shared pool, personal limits, limits per member, group budgets, and top-ups described here apply to credit-priced plans. On non-credit-priced plans, **Admin** > **Credits** shows programmatic usage and settings instead of seat or workspace-pool tables.
 
 When a user or automated workflow consumes credits on a credit-priced plan, they are drawn in this order:
 
 1. **Individual credits**: from the user's seat credit pool (see [Credits](/docs/user-documentation/admins/usage-seats-and-credits/credits))
 2. **Workspace credit pool**: a shared pool managed by your admin
-3. **Overage / Pay As You Go**: Enterprise plans only
+3. **Pay as you go**: Enterprise plans only
 
 A user is only blocked when all available sources are exhausted, when their spend limit is reached, or when their [group budget](#group-budgets) is used up.
 
 <Info>
-**Free seat users only have individual credits. They cannot draw from the workspace pool and are blocked once their 500 lifetime credits are exhausted.**
-
-**Individual credits (seat credit pool)**
+  Free seat members only have individual credits. They can't draw from the workspace pool and are blocked once their 500 credits are used.
 </Info>
+
+## Individual credits
 
 Each member's individual credit allocation comes from their seat type:
 
@@ -41,11 +42,13 @@ The pool is managed by workspace admins:
 
 Free seat users do not have access to the workspace pool.
 
-## Overage / Pay As You Go (Enterprise only)
+## Pay as you go
 
-Enterprise customers can continue using Dust after the workspace pool is exhausted through **Pay As You Go (PAYG)** billing. A spending cap is configured for your workspace to prevent unexpected charges.
+Pay as you go is available on Enterprise plans only. Enterprise customers can continue using Dust after the workspace pool is exhausted through **Pay As You Go (PAYG)** billing. A spending cap is configured for your workspace to prevent unexpected charges.
 
 PAYG is not available on the Business plan. Business customers must purchase workspace pool top-up packages in advance.
+
+## Credit sources by plan
 
 **Business plan**
 
@@ -67,7 +70,9 @@ PAYG is not available on the Business plan. Business customers must purchase wor
 
 | Seat type | Individual credits | Workspace pool           | Overage                        |
 | --------- | ------------------ | ------------------------ | ------------------------------ |
-| Workspace | None               | Draws directly from pool | After workspace pool exhausted |
+| Platform  | None               | Draws directly from pool | After workspace pool exhausted |
+
+## Spend limits
 
 By default, all members with workspace pool access can draw from it without individual limit. Admins can configure a **personal spend limit** for each member to cap how much of the shared pool they can consume.
 
@@ -78,14 +83,14 @@ The personal spend limit applies **on top of** a member's individual seat credit
 * Dust checks the limit before each message starts. A message's credits count toward the limit once the message finishes, so a message that starts below the limit can take the member past it. They are then blocked from sending new messages. To limit how much a single long task can spend, see [Credit-spend checkpoints](/docs/user-documentation/admins/usage-seats-and-credits/credits#credit-spend-checkpoints).
 * Admins can set a workspace-wide default limit. When the default is updated, only members currently on the previous default are affected.
 
-Admins and group managers with access can view members’ personal spend limits under **Admin > Credits**, **Members** tab.
+Admins and group managers with access can view members’ personal spend limits under **Admin** > **Credits**, **Members** tab.
 
 ## Group budgets
 
 A **group budget** is one credit amount per billing cycle that all members of a group share. Everything the members spend together counts against it.
 
 <Info>
-  Group budgets are available on the Enterprise Pooled plan. A workspace admin turns them on from **Admin > Credits**: see [Turn group budgets on or off](#turn-group-budgets-on-or-off). They aren't available on seat-based plans (Business and Enterprise Seat-based).
+  Group budgets are available on the Enterprise Pooled plan. A workspace admin turns them on from **Admin** > **Credits**: see [Turn group budgets on or off](#turn-group-budgets-on-or-off). They aren't available on seat-based plans (Business and Enterprise Seat-based).
 </Info>
 
 A group budget works alongside the group's **Limit per member**, and both apply:
@@ -130,7 +135,7 @@ The **Group budget** column of the **Members** table shows which budget each mem
 
 Group budgets are off until a workspace admin turns them on.
 
-1. Go to **Admin > Credits** and open the **Settings** tab.
+1. Go to **Admin** > **Credits** and open the **Settings** tab.
 2. Under **Spending policies**, turn on **Group budgets**.
 
 On seat-based plans, the setting is locked.
@@ -147,7 +152,7 @@ Turning group budgets on or off is recorded in the [audit logs](/docs/user-docum
 
 ### Set a group budget
 
-1. Go to **Admin > Credits** and open the **Groups** tab.
+1. Go to **Admin** > **Credits** and open the **Groups** tab.
 2. Click a group to open **Edit limits for** the group.
 3. In the **Limits** tab, enter an amount in **Group budget**. The field shows how many credits the group has used so far this cycle.
 4. Optionally, set **Limit per member** to cap each member as well.
@@ -170,9 +175,11 @@ By default, the list shows only groups that share members with this group. Remov
 
 **Save** applies the limits first, then the order. If someone else changed the order while you were editing, Dust rejects your change and asks you to reopen the group.
 
+## Programmatic usage
+
 Programmatic usage covers all interactions that are not manually sent by a user, including API calls, Zapier automations, n8n workflows, Google Sheets integrations, Slack bots, and automated triggers.
 
-**How programmatic usage draws credits:**
+### How programmatic usage draws credits
 
 Programmatic usage is not tied to any individual user. It draws exclusively from the **workspace credit pool**, then from PAYG (Enterprise only) once the pool is exhausted. If neither is available, programmatic usage is blocked.
 
@@ -180,17 +187,17 @@ There is no free credit baseline for programmatic usage.
 
 Free seat members can't run automations charged to workspace credits. Dust refuses the runs of a trigger set to [**Workspace credits**](/docs/user-documentation/agents/triggers/credits-usage) while its editor holds a Free seat.
 
-**Shared automation cap:**
+### Shared automation cap
 
-Admins can set a monthly cap, the **Shared automation cap**, from **Admin > Credits**, **Settings** tab. It covers automations charged to workspace credits, API calls, and integrations such as Zapier, Make, n8n, or Google Sheets. An email notification is sent when 80% of the cap is reached.
+Admins can set a monthly cap, the **Shared automation cap**, from **Admin** > **Credits**, **Settings** tab. It covers automations charged to workspace credits, API calls, and integrations such as Zapier, Make, n8n, or Google Sheets. An email notification is sent when 80% of the cap is reached.
 
 ## Tracking usage
 
-Workspace admins can view and manage credit-priced plan usage from **Admin > Credits**. On non-credit-priced plans, this page shows programmatic usage and settings.
+Workspace admins can view and manage credit-priced plan usage from **Admin** > **Credits**. On non-credit-priced plans, this page shows programmatic usage and settings.
 
 [Group managers](/docs/user-documentation/admins/admin-governance/group-managers) can use the same page to view usage, edit personal limits and limits per member, view group budgets, and handle requests for members of the groups they manage.
 
-## Workspace credit pool
+### Workspace credit pool balance
 
 On credit-priced plans, the **Credits** page shows the current workspace credit pool balance (credits consumed vs. total available). Admins on Business plans can purchase top-up packages directly from this page using the **Top up** button.
 
@@ -234,3 +241,19 @@ The Members section lists all workspace members with their usage details. Admins
 
 For a broader view of workspace credit consumption, trends, and contributing agents or members, see [Analytics](/analytics).
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How Dust counts credits for messages, tools, and Frames.
+  </Card>
+  <Card title="Seat management" href="/docs/user-documentation/admins/usage-seats-and-credits/seat-management">
+    Assign, change, and remove Free, Pro, Max, and Platform seats.
+  </Card>
+  <Card title="Optimize credit consumption" href="/docs/user-documentation/admins/usage-seats-and-credits/optimize-credit-consumption">
+    Find what drives usage and reduce it.
+  </Card>
+  <Card title="Group managers" href="/docs/user-documentation/admins/admin-governance/group-managers">
+    Let managers handle limits and requests for their groups.
+  </Card>
+</CardGroup>
