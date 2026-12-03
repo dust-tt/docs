@@ -1,29 +1,32 @@
 ---
 title: "Audit Logs"
+description: "See who did what in your workspace, including what agents did for members, and stream audit events to your security tools."
 ---
 
+Audit logs record the important actions in your Dust workspace, in time order. Each entry answers who did what, to which resource, from where, and when, and tells apart what members did from what agents did for them.
+
 <Info>
-  **Enterprise feature.** Audit Logs are only available to workspaces on the
-  Enterprise plan.
+Audit logs are available on the Enterprise plan.
 </Info>
 
-Audit Logs give security and compliance teams a tamper-evident, time-ordered record of every significant action that occurs in your Dust workspace. Every log entry answers: _who did what, to which resource, from where, and when._
+## Open audit logs
 
-A key capability is the ability to **distinguish between actions taken by human users and actions taken by AI agents**, making it possible to attribute data access, tool executions, and configuration changes to their true originator.
+Workspace admins can open audit logs, and so can members of groups granted **Access security features**. To grant it, go to **Admin** > **Members**, **Roles** tab, **Billing and security**.
 
-## Accessing Audit Logs
+<Steps>
+  <Step title="Open the Audit logs tab">
+    Go to **Admin** > **Security** and open the **Audit logs** tab.
+  </Step>
+  <Step title="View the logs">
+    Click **View logs**. You can search the logs, filter them by time range, and export them as CSV.
+  </Step>
+</Steps>
 
-Audit Logs are available to workspace admins and members of groups granted **Access security features**. Navigate to **Admin > Security**, **Audit Logs** tab. Admins can delegate this permission under **Admin > Members**, **Roles** tab, **Billing and security** section.
+Opening the logs records an `audit_log.viewed` event.
 
-The UI provides full-text search, time-range filtering, and CSV export.
+## What each entry contains
 
-<Note>
-  Accessing the Audit Logs viewer itself generates an `audit_log.viewed` event.
-</Note>
-
-## Log Entry Structure
-
-Each event contains the following fields:
+Each event has these fields:
 
 | Field               | Description                                                                      |
 | ------------------- | -------------------------------------------------------------------------------- |
@@ -35,31 +38,29 @@ Each event contains the following fields:
 | `context.userAgent` | Client user agent string                                                         |
 | `metadata`          | Event-specific fields (agent name, conversation ID, etc.)                        |
 
-### Actor Types
+### Actor types
 
-| Type      | Description                                                            |
-| --------- | ---------------------------------------------------------------------- |
-| `user`    | A human user authenticated via the UI or SSO                           |
-| `api_key` | A request made using a workspace API key                               |
-| `system`  | An automated system process (e.g. SCIM sync, Directory Sync, Temporal) |
+| Type | Description |
+| ---- | ----------- |
+| `user` | A member signed in to Dust |
+| `agent` | An agent acting during a run, for example when it runs a tool or calls another agent |
+| `api_key` | A request made with a workspace API key |
+| `external_viewer` | Someone outside the workspace who signed in to open a shared Frame or document |
+| `system_key` | A request from Dust's own services |
+| `system` | An automated process, such as SCIM sync, Directory Sync, or a scheduled job |
+| `dust_super_user` | A Dust team member acting on the workspace, for example during a support request |
 
-<Note>
-  For `agent.executed` and `tool.executed` events, the actor reflects the
-  identity that initiated the action (user or API key). Whether the action was
-  AI-driven is captured in the event's `metadata.actor_type`,
-  `metadata.initiating_user_id`, and `metadata.initiating_user_email` fields.
-</Note>
+For `tool.executed` events during an agent run, the actor is the agent. The `metadata.initiating_user_id` and `metadata.initiating_user_email` fields show the member who started the run. For `agent.executed` events, the actor is the member, API key, or agent that called the agent, and the target is the agent that ran.
 
-## Export and SIEM Integration
+For every event and what it means, see the [events reference](/docs/user-documentation/admins/audit-logs/audit-logs-events-reference).
 
-Audit Logs can be exported as CSV from the admin UI.
-Continuous streaming to a SIEM is supported for log stream destinations such as **Datadog**, **Splunk**, **AWS S3**, **GCP GCS**, and any **custom HTTPS endpoint**.
+## Stream logs to your security tools
 
-### IP Allowlist
+To send events continuously to a SIEM or log storage, click **Configure export** in the **Audit logs** tab. Supported destinations are Datadog, Splunk, AWS S3, Google Cloud Storage, and any custom HTTPS endpoint.
 
-If your SIEM or log stream endpoint restricts inbound traffic by IP, allowlist the following addresses.
+### Allow the delivery IP addresses
 
-**WorkOS delivery IPs** (used to deliver audit log events to your log stream endpoint):
+If your destination only accepts traffic from known IP addresses, allow these addresses. WorkOS uses them to deliver audit events:
 
 ```
 3.217.146.166
@@ -77,8 +78,11 @@ For the canonical and up-to-date list, refer to the [WorkOS IP allowlist documen
 
 ## Related
 
-- See the [Events Reference](/docs/user-documentation/admins/audit-logs/audit-logs-events-reference) for the full list of emitted events.
-- [Single Sign-On](/docs/user-documentation/admins/admin-governance/single-sign-on-sso/single-sign-on-sso)
-- [Users and Groups Provisioning](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning)
-- [Access Controls and Permissions](/docs/user-documentation/admins/admin-governance/access-controls-and-permissions)
-
+<CardGroup cols={2}>
+  <Card title="Events reference" icon="list" href="/docs/user-documentation/admins/audit-logs/audit-logs-events-reference">
+    Find every event Dust records and what it means.
+  </Card>
+  <Card title="Access controls and permissions" icon="lock" href="/docs/user-documentation/admins/admin-governance/access-controls-and-permissions">
+    Choose who can manage security, billing, and other settings.
+  </Card>
+</CardGroup>

@@ -5,7 +5,7 @@ description: "Monitor workspace credit consumption, identify what drives it, and
 
 Analytics helps workspace admins and managers understand how their workspace consumes credits. Use it to check whether consumption is on pace, find changes over time, and identify the agents, members, or other contributors driving usage.
 
-Go to **Admin > Analytics** to open the page.
+Go to **Admin** > **Analytics** to open the page.
 
 <Tip>
 Start with the pace indicator, look for spikes in the consumption chart, then use Attribution to find what drove them.
@@ -41,7 +41,7 @@ When **This cycle** is selected, the status banner compares the percentage of th
 - **Off target** means consumption is ahead of pace and deserves attention.
 - **Critical** means the remaining credits are unlikely to cover the rest of the cycle.
 
-Select **Manage in Usage** to review the workspace cap and other credit controls. See [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) for details.
+Select **Manage in Credits** to review the workspace cap and other credit controls. See [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) for details.
 
 The summary cards show:
 
@@ -186,7 +186,7 @@ To export per-call consumption records, use [`POST /api/v1/w/{wId}/analytics/con
 - A workspace admin API key can export the whole workspace.
 - A user API key must filter the export on `groups` and have analytics access to every group listed. The export then covers the messages of the members who belonged to those groups when each message was sent.
 
-To give a user API key analytics access, select its groups in the **Analytics** section of the **New API Key** panel when you create the key. Admin API keys can access all analytics, so they do not take a group selection.
+To give a user API key analytics access, select its groups in the **Analytics** section of the **New API key** panel when you create the key. Admin API keys can access all analytics, so they do not take a group selection.
 
 <Note>
 The consumption export endpoint is enabled per workspace. When it is not enabled for your workspace, requests return a 403 error.
@@ -202,4 +202,13 @@ Some fields in the API exports only have data from a certain date. Before that d
 
 For periods before June 2026, the credit totals in the `users` and `agents` tables can differ from the `messages` table, because they use a different credit source. Use the `messages` table for credit totals over those periods.
 
+## Related
 
+<CardGroup cols={2}>
+  <Card title="Credit management" icon="coins" href="/docs/user-documentation/admins/usage-seats-and-credits/credit-management">
+    Set credit limits for the workspace, groups, and members.
+  </Card>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create API keys and cap what each one consumes.
+  </Card>
+</CardGroup>
