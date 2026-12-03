@@ -1,82 +1,107 @@
 ---
 title: "Seat management"
+description: "Assign, change, and remove seats in Dust, and understand Free, Pro, Max, and Platform seats, their monthly credits, and when seat changes take effect."
 ---
 
-Seats control each workspace member's AI usage capacity. Every member has two independent attributes: a **role** (what they can configure and access; see [Memberships & Roles](/docs/user-documentation/getting-started/dust-rollout-guide/admin-guide-set-up-your-dust-workspace)) and a **seat type** (their credit allocation).
-
-Roles and seat types are independent: an Admin can hold a Free seat, and a Member can hold a Pro seat.
+A seat sets how many credits a member can use. Each member has a **role**, which sets what they can configure and access (see [Memberships and roles](/docs/user-documentation/getting-started/dust-rollout-guide/admin-guide-set-up-your-dust-workspace)), and a **seat**, which sets their credit allocation. The two are independent: an admin can hold a Free seat, and a member can hold a Pro seat.
 
 ## Seat types
 
-Seat types define the monthly credit allocation available to each member. Available seat types depend on your plan.
+The seats you can assign depend on your plan.
 
-### Business and Enterprise (seat-based) plans
+### Business and seat-based Enterprise plans
 
-| Seat type | Monthly credits                            |
-| --------- | ------------------------------------------ |
-| **Free**  | 500 credits (one-time lifetime allocation) |
-| **Pro**   | 8,000 credits/month                        |
-| **Max**   | 40,000 credits/month                       |
+| Seat     | Credits                                |
+| -------- | -------------------------------------- |
+| **Free** | 500 credits, once, with no renewal     |
+| **Pro**  | 8,000 credits per month                |
+| **Max**  | 40,000 credits per month               |
 
-* **Free seat:** A limited-access tier included on all plans. Free seat credits are a one-time lifetime allocation: they don't renew monthly and cannot be replenished once consumed. A member can only have a Free seat once: see [Changing an existing member's seat](#changing-an-existing-members-seat). Free seat members can't run automations charged to workspace credits: Dust refuses the runs of a trigger set to [**Workspace credits**](/docs/user-documentation/agents/triggers/credits-usage) while its editor holds a Free seat.
-* **Pro seat:** Standard access with a solid monthly credit allocation, well-suited for regular usage.
-* **Max seat:** High-capacity access designed for power users with significantly more monthly credits.
+- **Free** is for discovering Dust. Its 500 credits don't renew, and a member can only hold a Free seat once: see [The Free seat](#the-free-seat). Free seat holders can't run automations charged to workspace credits: Dust refuses the runs of a trigger set to [**Workspace credits**](/docs/user-documentation/agents/triggers/credits-usage) while its editor holds a Free seat.
+- **Pro** fits regular use.
+- **Max** fits power users who need more credits each month.
 
-For details on how credits work, see [Credits](/docs/user-documentation/admins/usage-seats-and-credits/credits).
+To learn how credits are counted, see [Credits](/docs/user-documentation/admins/usage-seats-and-credits/credits).
 
-### Enterprise (pooled) plan
+### Enterprise Pooled plan
 
-On the Enterprise Pooled plan, there is a single seat type, the **Workspace seat**, with no individual credit allocation. All members draw from a shared workspace credit pool instead of having personal credits.
+The Enterprise Pooled plan uses **Platform** seats, with no personal credit allocation, and can also include Free seats depending on your contract. Platform seat holders draw from the shared workspace credit pool: see [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management).
 
-## Assigning and managing seats
+## Assign or change a seat
 
-Admins can assign and change seats from **Admin > Members**.
+<Steps>
+  <Step title="Open the Members tab">
+    Go to **Admin** > **Credits** and open the **Members** tab.
+  </Step>
+  <Step title="Pick the action">
+    Open the menu on the member's row and select **Assign seat**, **Change seat type**, or **Remove seat**. To change several members at once, select them and click **Change seat**.
+  </Step>
+  <Step title="Confirm">
+    Review the change and confirm.
+  </Step>
+</Steps>
 
-### Inviting a new member
+### When a seat change takes effect
 
-When inviting someone to your workspace, you specify both their **role** and **seat type**. Available seat types at invitation time depend on your plan:
+| Change                         | When it takes effect                                                                                       |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Free to Pro or Max             | Right away, with the full credit allocation.                                                               |
+| Pro to Max                     | Right away. The Max seat is billed pro rata for the rest of the period, on your next invoice.               |
+| Max to Pro                     | When the member's credits next renew. The member keeps Max until then.                                     |
+| Monthly seat to an annual seat | At the end of the current period, even when the new seat is higher.                                        |
+| Remove a Pro or Max seat       | When the member's credits next renew. The member keeps access until then, then can't send messages.        |
+| Remove a Platform seat         | Right away. A Platform seat carries no personal credits, so there is nothing to keep until renewal.         |
+| Remove a Free seat             | Right away. The member can't send messages, and the Free seat can't be granted again.                      |
 
-* **Business (free option):** Free seats only (up to 5 members total). You can offer a Pro or Max seat during invitation, but this will trigger checkout to add a paid subscription first.
-* **Business (paid):** Free, Pro, or Max, subject to available seats and plan limits.
-* **Enterprise Seat-based:** Pro or Max (annual only).
-* **Enterprise Pooled:** Workspace seats only.
+### The Free seat
 
-### Changing an existing member's seat
+A member can only hold a Free seat once:
 
-Admins can change a member’s seat type at any time from **Admin > Credits**, **Members** tab, using the **Change seat type** action. Timing depends on the direction of the change:
+- After a member moves from a Free seat to a Pro or Max seat, they can't go back to a Free seat.
+- A member who held a seat, left the workspace, and rejoins it can't get a Free seat again.
 
-| Transition         | Timing                                                                                                    |
-| ------------------ | --------------------------------------------------------------------------------------------------------- |
-| Free → Pro or Max | Immediate. Full credit allocation granted right away.                                                     |
-| Pro → Max         | Immediate. The Max seat is billed pro rata for the rest of the period, on your next invoice.              |
-| Max → Pro         | Deferred to the next billing period. The member retains Max access through the end of the current period. |
-| Pro or Max → Free | Not possible. See below.                                                                                  |
+The **Free** plan allows up to 5 members, all on Free seats. The **Business** plan allows up to 100 Free seats in total, counting members who already used theirs.
 
-The Free seat is meant for discovering Dust, and a member can only have it once:
+## Seats for new members
 
-* After a member moves from a Free seat to a Pro or Max seat, they can't go back to a Free seat.
-* A member who held a seat, left the workspace, and rejoins it can't get a Free seat again.
+When you invite someone, you choose their **role** and their **seat**. The seats you can offer depend on your plan:
 
-### Member-initiated upgrade requests
+- **Free plan:** Free seats only, up to 5 members. Offering a Pro or Max seat opens checkout to add a paid subscription first.
+- **Business plan:** Free, Pro, or Max, depending on the seats available and your plan limits.
+- **Enterprise seat-based plan:** Pro or Max, and Free if your contract includes it.
+- **Enterprise Pooled plan:** Platform, and Free if your contract includes it.
 
-When members reach their credit limit, they are blocked from sending messages. Admins can allow members to request a seat upgrade instead of being silently blocked.
+## Upgrade requests
 
-To enable this, go to **Admin > Credits**, **Settings** tab and turn on the **Upgrade request** toggle. Once enabled, blocked members see a prompt to request an upgrade. Workspace admins and managers can then review and act on pending requests from **Admin > Credits**, **Members** tab, **Requests** view.
+Members who reach their credit limit can't send messages. To let them ask for more instead, go to **Admin** > **Credits**, open the **Settings** tab, and turn on **Upgrade request**. Blocked members then see a prompt to request an upgrade, and workspace admins and managers review requests in the **Requests** view of the **Members** tab.
 
-The video below shows how to review and process an upgrade request as a workspace admin or manager:
+To skip the request, turn on **Auto-upgrade seats** in the same tab (paid plans only): members who reach their limit move to the next seat (Free to Pro, Pro to Max, or no seat to Platform on the Enterprise Pooled plan) instead of being blocked. This can increase your subscription cost. See [Settings](/docs/user-documentation/admins/usage-seats-and-credits/credit-management#settings).
 
-### Unassigned members
+## Members without a seat
 
-A member can exist in the workspace without a seat ("Unassigned"). Unassigned members can access the workspace but cannot post messages or interact with agents until a seat is assigned.
+A member can belong to the workspace without a seat. They can open the workspace but can't send messages or use agents until you assign a seat. To find them, filter the **Members** table by **No seat**.
 
-## Monthly vs. annual seats
+## Monthly and annual seats
 
-On the **Business plan**, seats can be billed monthly or annually, and both billing cycles can coexist within the same workspace. Annual seats are billed at a lower monthly rate.
+On the **Business** plan, seats are billed monthly or annually, and both can coexist in one workspace. Annual seats cost less per month.
 
-On **Enterprise plans**, all seats are annual only. Mid-year seat additions are billed on a prorated basis from the date the seat is added through the end of the current subscription term. The new member receives their full credit allocation immediately, not prorated.
+On **Enterprise** plans, seats are usually annual, as set in your contract. A seat added during the year is billed pro rata from the day you add it to the end of the subscription term. The new member gets their full credit allocation right away.
 
-When a seat is unassigned:
+When you remove an annual seat, it goes back to your seat stock at the end of the current credit period, and you can assign it to another member. Seats freed when someone leaves aren't refunded.
 
-* **Monthly seats** are removed immediately (with a prorated credit applied to the next invoice).
-* **Annual seats** are returned to your seat stock and can be reassigned to another member at the end of the current credit period. Seats vacated when someone leaves are not refunded.
+## Related
 
+<CardGroup cols={2}>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How Dust counts credits for messages, tools, and Frames.
+  </Card>
+  <Card title="Credit management" href="/docs/user-documentation/admins/usage-seats-and-credits/credit-management">
+    The workspace pool, spend limits, group budgets, and top-ups.
+  </Card>
+  <Card title="Model access tiers" href="/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers">
+    Control which models and reasoning efforts your workspace, groups, or members can use.
+  </Card>
+  <Card title="Subscriptions and payments" href="/docs/user-documentation/admins/billing/subscriptions-and-payments">
+    Plans, invoices, and payment methods.
+  </Card>
+</CardGroup>
