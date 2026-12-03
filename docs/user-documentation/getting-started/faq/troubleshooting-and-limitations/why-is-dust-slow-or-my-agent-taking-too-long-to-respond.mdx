@@ -34,6 +34,20 @@ If a message fails, follow the retry option shown in the error message and revie
 - Agents retrieving very large documents (>1MB) process slower
 - Solution: Break large documents into smaller, focused pages
 
+## Runs that stop before the end
+
+Each agent run has limits. A run starts when you send a message and ends when the agent answers.
+
+- **64 steps per run.** A step is one model call, often with tool calls. On the last step, the agent can't call tools anymore and answers with what it has.
+- **9 minutes per model call.** If the model takes longer to reply in one step, the run stops with an error.
+- **3 minutes for most tool calls.** A call to another agent can take up to 10 minutes.
+
+To get long tasks done:
+
+- Split the task into smaller requests, one message each.
+- Send a new message, such as "Continue", to start a new run with a fresh step count.
+- For jobs that use [Computer](/docs/user-documentation/agents/tools/computer), check its [limits](/docs/user-documentation/agents/tools/computer#limits).
+
 ## System status
 
 Check [https://dust.statuspage.io/](https://dust.statuspage.io/) for:

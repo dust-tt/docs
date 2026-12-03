@@ -181,6 +181,18 @@ Examples include:
 * Querying or calling a tool, storing the raw result locally, and computing a smaller final answer.
 * Using `dsbx env` to list configured variable names and approved domains without printing secret values.
 
+## Limits
+
+Each Computer has 2 vCPUs and 2 GB of memory. A single command stops after 60 seconds by default, and an agent can extend that to 120 seconds at most. A job that needs more time or memory stops partway.
+
+To work within these limits:
+
+* Ask Dust to split long jobs into smaller steps, for example processing a large file in chunks.
+* Ask Dust to save intermediate results to files as it goes, so the next step can pick up where the last one stopped.
+* Ask Dust to save the files you need to the conversation. Other files in the Computer are temporary.
+
+Long jobs also count toward the limits of the agent run. See [Why is Dust slow or my agent taking too long to respond?](/docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-is-dust-slow-or-my-agent-taking-too-long-to-respond#runs-that-stop-before-the-end).
+
 ## Best practices
 
 Use these practices to get better results with Computer:
