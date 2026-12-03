@@ -24,7 +24,7 @@ Transcripts marked as Private in Gong never sync. Every other transcript syncs u
     Sign in and accept the Gong consent screen to give Dust access to your Gong workspace.
   </Step>
   <Step title="Add the data to Spaces">
-    The first sync starts right away. To let agents use the transcripts, add the Gong data to a [Space](/docs/user-documentation/admins/spaces-management).
+    The first sync starts 15 minutes after you connect, so you have time to change the [settings](#settings) first. To let agents use the transcripts, add the Gong data to a [Space](/docs/user-documentation/admins/spaces-management).
   </Step>
 </Steps>
 
@@ -41,8 +41,8 @@ For each transcript, Dust syncs:
 
 Admins can change these settings by opening the Gong connection in **Spaces** > **Connections**:
 
-- **Participant filter**: only sync the calls that a Gong permission profile can access. **All participants** syncs every call.
-- **Exclude calls by title keywords**: skip calls whose title contains one of your keywords. You can add up to 50 keywords, case-insensitive, of up to 100 characters each. Adding a keyword removes the transcripts that already match it.
+- **Participant filter**: only sync calls involving the users listed in the **Specific Teams** section of a Gong permission profile. **All participants** syncs every call. A change only applies to future syncs.
+- **Exclude calls by title keywords**: skip calls whose title contains one of your keywords. Separate keywords with commas. You can add up to 50 keywords, case-insensitive, of up to 100 characters each. Adding a keyword removes the transcripts that already match it, while removing one only applies to future syncs.
 - **Retention period**: keep transcripts for a set number of days. Dust deletes older transcripts every day. Leave it empty to keep everything.
 - **Enable trackers (keyword and smart)**: add the trackers triggered in each call as labels.
 - **Sync account metadata**: add the CRM accounts linked to each call as labels.
@@ -51,7 +51,7 @@ Trackers and account metadata are off by default. They only apply to transcripts
 
 ## Sync times
 
-The first sync starts as soon as you connect. How long it takes depends on how many transcripts you have. After that, a new transcript shows up in Dust within an hour.
+The first sync starts 15 minutes after you connect. How long it takes depends on how many transcripts you have. After that, a new transcript shows up in Dust within an hour.
 
 ## Labels
 

@@ -89,12 +89,14 @@ A service principal signs in as the app itself (OAuth client credentials), not a
     - **Tenant ID**: the Directory (tenant) ID of the app registration.
     - **Client ID**: the Application (client) ID of the app registration.
     - **Service account secret**: the secret value from the previous step.
-    - The selected SharePoint sites (optional): the IDs of the sites Dust can sync, one per line. Use this with `Sites.Selected`.
+    - **Selected SharePoint sites Dust will have access to (one per line)**: the IDs of the sites Dust can sync, one per line. This field is optional. Use it with `Sites.Selected`.
   </Step>
   <Step title="Grant access to each site">
     With `Sites.Selected`, grant the app access to each site in SharePoint. This is usually done in PowerShell with the `Grant-PnPAzureADAppSitePermission` command, or with the [Microsoft Graph API](https://developer.microsoft.com/en-us/graph/graph-explorer). See the Microsoft documentation on [selected permissions](https://learn.microsoft.com/en-us/graph/permissions-selected-overview?tabs=http) and on [granting site permissions with PnP PowerShell](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins-modernize/understanding-rsc-for-msgraph-and-sharepoint-online#granting-permissions-via-pnp-powershell).
   </Step>
 </Steps>
+
+To add a site later, first grant the app access to it in SharePoint. Then click **Manage Microsoft** > **Edit permissions**, add the site ID to the list, keep the existing ones, and enter the secret again.
 
 ## What Dust syncs
 
@@ -103,12 +105,13 @@ A service principal signs in as the app itself (OAuth client credentials), not a
 | Word (`.docx`), PowerPoint (`.pptx`), text (`.txt`), Markdown (`.md`) | Yes |
 | Excel (`.xlsx`) | Yes. Each worksheet is available for [table queries](/docs/user-documentation/agents/knowledge/table-queries). |
 | PDF | Only when **Enable PDF syncing** is on in the connection settings. |
+| SharePoint custom lists | Yes, as tables for [table queries](/docs/user-documentation/agents/knowledge/table-queries). Lists with more than 50,000 items are skipped. |
 | CSV | Not by default. Contact [support@dust.tt](mailto:support@dust.tt) if you need CSV files synced. |
 | Older Office formats (`.doc`, `.xls`, `.ppt`), archives (`.zip`), images, and other formats | No |
 
 Dust skips files in other formats without showing an error. To use an older Office file, save it in the newer format (`.docx`, `.xlsx`, or `.pptx`). Archives aren't unpacked, so extract the files into a synced folder.
 
-Dust also skips files with more than 750 KB of extracted text.
+Dust also skips files larger than 256 MB, and files with more than 750,000 characters of extracted text.
 
 ## Sync times
 
@@ -124,7 +127,6 @@ Dust syncs the custom columns of SharePoint document libraries as **labels** on 
 - Columns with several values are synced as one label, with the values separated by commas.
 - A file can have up to 32 labels. A label longer than 64 characters, column name included, can't be used as a filter, but its value is still in the document content for semantic search.
 - Labels are updated the next time the file syncs. A newly created column can take about 10 minutes to be picked up.
-- If your connection only syncs files with allowed sensitivity labels, custom columns aren't synced as labels.
 
 ## Related
 

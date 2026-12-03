@@ -60,7 +60,7 @@ The connection is built for questions about what tickets and articles say, such 
 
 ## Settings
 
-Admins can change these settings in **Spaces** > **Connections** > **Zendesk** > **Manage**:
+Admins can change these settings in **Spaces** > **Connections** > **Zendesk** > **Manage Zendesk**:
 
 - **Sync unresolved tickets**: also sync tickets that aren't solved or closed yet. This greatly increases the number of tickets, which can slow down the sync and add noise to agent answers.
 - **Hide customer information**: don't sync customer names and email addresses in ticket and article metadata, such as the requester's name. Text inside tickets isn't changed. With this on, agents don't know who the users are.
@@ -84,7 +84,7 @@ Every day, Dust removes tickets older than the retention period, and the tickets
 
 ## Labels
 
-Dust syncs the tags set on tickets in Zendesk as labels, and adds them above the ticket content. It also adds these labels:
+Dust syncs the tags set on tickets in Zendesk as labels, and adds them above the ticket content. It also adds these labels, in `key:value` format, for example `priority:urgent` or `hasIncidents:Yes`:
 
 - `priority`
 - `ticketType`

@@ -30,6 +30,8 @@ These BigQuery terms come up during setup:
     - `roles/bigquery.user`, to run queries.
     - `roles/bigquery.dataViewer`, to read the data.
 
+    If agents query views built on tables that require a partition filter (`require_partition_filter`), also add `roles/bigquery.metadataViewer` on the datasets of those tables. It only gives access to metadata, not data, and lets Dust check the views.
+
     Some storage types need more roles, for example [Delta Lake tables in Cloud Storage](https://cloud.google.com/bigquery/docs/create-delta-lake-table#iam-permissions).
   </Step>
   <Step title="Create a key">
@@ -63,7 +65,10 @@ BigQuery doesn't allow cross-location queries. A query can't use tables from dat
 
 ## Settings
 
-Turn on **Use descriptions** to let agents read the table and column descriptions set in BigQuery. They help agents understand your data without extra documentation.
+Admins can change these settings in **Spaces** > **Connections** > **BigQuery** > **Manage BigQuery**:
+
+- **Use descriptions**: let agents read the table and column descriptions set in BigQuery. They help agents understand your data without extra documentation.
+- **Maximum bytes billed**: the most a single query run by Dust can bill in BigQuery, in GB. Leave it empty or set it to 0 for no limit.
 
 ## Add tables after setup
 
@@ -72,7 +77,7 @@ Turn on **Use descriptions** to let agents read the table and column description
     Go to **Spaces** > **Connections**, open the BigQuery connection, and click **Manage BigQuery**. Select the new tables, or the dataset that holds them, and save.
   </Step>
   <Step title="Add the tables to Spaces">
-    After the next sync, the new tables appear under **Connection Admin**. Add them to the Spaces where agents need them.
+    After the next sync, the new tables appear in **Spaces** > **Connections**. Add them to the Spaces where agents need them.
   </Step>
 </Steps>
 

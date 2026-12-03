@@ -103,8 +103,10 @@ The connection must stay read-only, so agents can never change your data. Dust r
 | Tables, views, and other table types (external, dynamic, event, hybrid, Iceberg), materialized views, streams | `SELECT`, `REFERENCES` |
 | Warehouses, databases | `USAGE`, `READ`, `MONITOR` |
 | Schemas | `USAGE`, `READ`, `MONITOR`, `CREATE WORKSPACE` |
-| File formats, functions, integrations, procedures, stages, sequences, models | `USAGE`, `READ` |
-| Roles | `USAGE` |
+| Snowsight workspaces | `READ`, `WRITE` |
+| File formats, functions, integrations, procedures, stages, sequences, models, Cortex Search services, Cortex Agent servers | `USAGE`, `READ` |
+| Resource monitors, compute pools, failover groups, replication groups, users, alerts, pipes, services, tasks | `MONITOR` |
+| Roles, database roles | `USAGE` |
 
 ### Set up key pair authentication
 
@@ -132,7 +134,7 @@ openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
 
 Extract the public key value (remove the header and footer lines):
 ```bash
-cat rsa_key.pub | grep -v "BEGIN PUBLIC" | grep -v "END PUBLIC" | tr -d '\n ; echo'
+cat rsa_key.pub | grep -v "BEGIN PUBLIC" | grep -v "END PUBLIC" | tr -d '\n'; echo
 ```
 
 Copy the output and assign it to your Snowflake user:
