@@ -1,291 +1,238 @@
 ---
 title: "Slack Troubleshooting"
+description: "Fix common issues with the Slack connection, @Dust in Slack, and Slack tools."
 ---
 
+Dust works with Slack through three features, each with its own Slack app. Find the feature you use below, then the symptom you see.
 
-## How Dust's Slack Integration Works
+## How Dust connects to Slack
 
-Dust's Slack integration has two layers: **Slack Apps** and **Features**.
+Each Slack app is installed and invited separately, so one feature can work while another doesn't.
 
-### Understanding Slack Apps
+| Feature | Slack app | Bot to invite | What it does |
+| --- | --- | --- | --- |
+| [Slack connection](/docs/user-documentation/admins/connections-management/slack) | Dust Data Sync | `@Dust Data Sync` | Syncs the channels you select, so agents can search them. |
+| [Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index) | Dust | `@Dust` | Lets members call agents from Slack. |
+| [Slack tools](/docs/user-documentation/agents/tools/slack-tools) | Dust Slack Tools | None | Lets agents search and post in Slack with each member's own account. |
 
-A Slack app is the foundation. When you install a Slack app, it creates a bot user in your workspace. Without the app installed, there's no bot to invite. Without the bot invited, there's no feature to use.
-
-| Slack App            | What It Creates       | What It Enables                                                                                    |
-| -------------------- | --------------------- | -------------------------------------------------------------------------------------------------- |
-| **Dust Data Sync**   | `@Dust Data Sync` bot | Message syncing to Dust (your channels become searchable by agents) with Dust Slack **Connection** |
-| **Dust**             | `@Dust` bot           | Interactive chat with agents **directly in Slack**                                                 |
-| **Dust Slack Tools** | -                     | **Slack Tool** or **Slack Bot Tool** capability in Dust                                            |
-
-<Info>
-**Why three Slack Apps?**
-
-Each app has a distinct job. **Dust Data Sync** reads and indexes your messages so agents can search them later (see [Slack Connection](/docs/user-documentation/data-sources/connections)). **Dust** is the interactive bot that responds when you mention it (see [Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index)). Separating these keeps permissions clear and lets you control each independently.
-</Info>
-
-### Understanding the Features
-
-| Feature             | Slack App Required | Additional Step                           | What Happens                                   |
-| ------------------- | ------------------ | ----------------------------------------- | ---------------------------------------------- |
-| **Message sync**    | Dust Data Sync     | Select channel in Dust connection manager | Messages flow into your Dust data sources      |
-| **Semantic search** | Dust Data Sync     | None (automatic once synced)              | Agents search your Slack history intelligently |
-| **@Dust chat**      | Dust               | Invite `@Dust` to the channel             | Chat with agents directly in Slack             |
-| **Slack tools**     | Dust Slack Tools   | Personal OAuth flow in Dust               | Agents search/post Slack on your behalf        |
-
-Now that the basics are clear, let's dive into the troubleshooting usual suspects!
-
-## Slack Connection Issues
+## Slack connection
 
 ### Private channel not appearing
 
-**Why this happens:** Slack apps cannot see private channels until explicitly invited. This is a Slack security feature: private means private until you grant access.
+Slack apps can't see private channels until someone invites them.
 
-**How to fix it:**
+<Steps>
+  <Step title="Invite the bot">In the private channel in Slack, type `/invite @Dust Data Sync` and press **Enter**.</Step>
+  <Step title="Refresh Dust">Wait a few minutes, then refresh the connection page in Dust.</Step>
+  <Step title="Select the channel">Go to **Spaces** > **Connections** > **Slack**, click **Manage Slack**, and select the channel.</Step>
+</Steps>
 
-1. Open the private channel in Slack
-2. Type `/invite @Dust Data Sync` and press **Enter**
-3. Wait 2–5 minutes for Slack to propagate the change
-4. Refresh the connection manager in Dust
-
-<Info>
-**Inviting is not the same as syncing**
-
-Inviting the bot makes the channel visible in Dust's connection manager. But messages only sync after you explicitly select that channel in **Spaces > Connections > Slack > Add / Remove data** ([Connections](/docs/user-documentation/data-sources/connections)). This gives you control over exactly what data enters Dust.
-</Info>
+Inviting the bot only makes the channel visible in Dust. Its messages sync once you select it.
 
 ### Channel not syncing
 
-**Why this happens:** Either the bot isn't in the channel, or the channel isn't selected in Dust's connection manager.
+Either the bot isn't in the channel, or the channel isn't selected in Dust.
 
-**How to fix it:**
-
-1. In Slack, type `/invite @Dust Data Sync` and press **Enter**
-2. In Dust, go to **Spaces > Connections > Slack > Add / Remove data** (see [Slack Connection](/docs/user-documentation/data-sources/connections))
-3. Verify the channel appears and is selected
-4. If already selected but not syncing, unselect it, save, then re‑select it
-
-**To check if the bot is in a channel:** Click the channel name in Slack, go to **Integrations**, and look for `Dust Data Sync` in the list.
+<Steps>
+  <Step title="Check the bot is in the channel">In Slack, click the channel name and open **Integrations**. If `Dust Data Sync` isn't listed, type `/invite @Dust Data Sync` in the channel.</Step>
+  <Step title="Check the channel is selected">In Dust, go to **Spaces** > **Connections** > **Slack**, click **Manage Slack**, and check that the channel is selected.</Step>
+  <Step title="Select it again">If the channel is selected but still doesn't sync, unselect it, save, then select it again.</Step>
+</Steps>
 
 ### Historical messages missing
 
-**Why this happens:** Slack's API only provides messages from after the bot joined the channel. This is a Slack platform limitation, not a Dust limitation. Slack doesn't expose historical messages to newly‑invited bots.
+Sync starts from the moment the bot joined the channel. Slack doesn't give apps the messages posted before that, so older messages can't sync.
 
 ### "Failed to retrieve permissions" error
 
-**Why this happens:** When you first load the connection manager on a large workspace (1000+ channels), Dust needs to cache the full channel list. This takes time, and the error appears while that cache is building.
+Dust shows this message when it can't load your Slack channels.
 
-**How to fix it:** Wait 5 minutes, then refresh the page. The cache should be populated.
+- If the message mentions a revoked authorization, go to **Spaces** > **Connections** > **Slack** and click **Manage Slack** > **Edit permissions** to authorize Dust again.
+- If it mentions an unexpected error, wait a few minutes and refresh the page. If the error stays, [contact Support](#contact-support).
 
-### Can't see Slack integration toggle
+### Can't turn on the Slack bot
 
-**Why this happens:** Either you don't have admin permissions in Dust, or your Slack connection predates December 2024 and needs migration.
+Only Dust workspace admins can turn on @Dust, under **Admin** > **Integrations**.
 
-**How to fix it:**
+- If you don't see **Integrations**, ask a workspace admin to turn on the bot.
+- If Dust says another Dust workspace has already enabled the Slack bot for your Slack workspace, turn it off in that Dust workspace first. One Slack workspace works with @Dust in one Dust workspace at a time.
 
-* Verify you're a Dust workspace admin
-* If your connection was set up before December 2024, follow the [Slack Connection setup guide](/docs/user-documentation/data-sources/connections) to create your own Slack App.
-* To enable the interactive bot, go to **Admin > Integrations**, open the **Messaging** tab, and turn on **Slack bot** ([Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index)).
-
-## @Dust Bot Issues
+## @Dust in Slack
 
 ### @Dust not responding
 
-**Why this happens:** The Slack bot isn't turned on in Dust, the bot isn't in the channel, or you're trying to use it in a DM.
+Installing the Dust app and inviting @Dust aren't enough: the Slack bot also needs to be on in Dust. Without it, @Dust joins channels but never answers.
 
-Installing the **Dust** app in Slack and inviting `@Dust` to a channel isn't enough: the Slack bot must also be turned on in Dust. Otherwise, `@Dust` can join channels but never answers.
+<Steps>
+  <Step title="Turn on the Slack bot">In Dust, go to **Admin** > **Integrations**, open the **Messaging** tab, and check that **Slack bot** is on.</Step>
+  <Step title="Invite @Dust">In the Slack channel, type `/invite @Dust` and press **Enter**.</Step>
+  <Step title="Mention the bot">Write `@Dust your question`. In a direct message with the Dust app, you don't need the mention.</Step>
+</Steps>
 
-**How to fix it:**
-
-1. In Dust, go to **Admin > Integrations**, open the **Messaging** tab, and check that **Slack bot** is turned on ([Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index)).
-2. In the Slack channel, type `/invite @Dust` and press **Enter**
-3. Mention the bot: `@Dust your question here`
-
-**To remove the bot from a channel:** Type `/remove @Dust` and press **Enter**.
-
-<Info>
-**DMs are not supported**
-
-`@Dust` works in public and private channels only. It does not respond in direct messages ([Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index)). This is by design: channels provide shared context that makes agent responses more useful to everyone.
-</Info>
+To remove the bot from a channel, type `/remove @Dust`.
 
 ### Slack workflow doesn't trigger the agent
 
-**Why this happens:** A Slack workflow posts as a bot, not as a person. Dust ignores these messages until the workflow is allowed in Dust.
+A Slack workflow can post a message that mentions @Dust. The agent only answers if the workflow is allowed in Dust. Otherwise the message is ignored, with no error in Slack.
 
-**How to fix it:**
-
-1. Check that the workflow is allowed. On credit-priced plans, admins allow workflows in **Admin > Automations > Slack workflows**, and Dust Support can also do it for you. On legacy plans, there's no **Slack workflows** tab: email `support@dust.tt`. See [Who can allow a workflow](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows#who-can-allow-a-workflow).
-2. Check that the allowed name matches the sender name on the workflow's Slack messages exactly, including capitalization and emojis. If the workflow was renamed in Slack, allow it again under its new name.
-3. Check that the workflow can reach every Space or Pod the agent uses data from. Company Data is always included. Otherwise, the agent stays silent. The **Slack workflows** tab only lists Spaces: to grant a Pod, email `support@dust.tt`.
-4. Check that the workflow's message mentions `@dust` followed by the agent, as in `@dust +agentName`.
-5. Check that `@Dust` is invited to the channel, the agent is published, and the agent uses the **Slack Bot** tool rather than personal Slack tools.
+<Steps>
+  <Step title="Find the workflow ID">In Slack, open the workflow's latest message, click the sender name, and copy the ID from its profile. It starts with `B`.</Step>
+  <Step title="Add the workflow in Dust">Go to **Admin** > **Automations** > **Slack workflows** and click **Add workflow**.</Step>
+  <Step title="Save it">Paste the ID, give the workflow a name, and save.</Step>
+</Steps>
 
 <Tip>
-To open the **Slack workflows** tab directly, press **⌘K** (Mac) or **Ctrl+K** (Windows and Linux) and search for "Slack workflows".
+To open **Admin** > **Automations** directly, press **⌘K** on Mac or **Ctrl+K** on Windows and Linux, then search "Slack workflows". You can also type `/` in a conversation to open the command menu.
 </Tip>
 
-### Bot doesn't see full conversation
+For step-by-step setup and examples, see [Slack workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows).
 
-**Why this happens:** When you mention `@Dust`, it only receives the thread it's mentioned in, not the entire channel history. This keeps responses fast and focused.
+### Bot doesn't see the full conversation
 
-**What you can do:**
+When you mention @Dust, it reads the thread it's mentioned in, not the whole channel.
 
-* Include relevant context directly in your message
-* Use Slack threads: mention `@Dust` within a thread so it sees all the thread's messages
-* Reference specific details: "Based on the pricing we discussed above, what's our discount policy?"
+- Mention @Dust inside the thread, so it reads every message in it.
+- Add the context the agent needs to your message, for example: "Based on the pricing we discussed above, what's our recommended approach?"
 
 ### Calling a specific agent
 
-**How to do it:** Use `+` or `~` before the agent name:
+Type `+` or `~` and the agent's name right after @Dust:
 
 ```
 @Dust +sales-helper What's our discount policy?
 @Dust ~hr-helper What's the PTO policy?
 ```
 
-**For public channels:** You can set a default agent in the agent's settings (the agent must be published). When anyone mentions `@Dust` in that channel, your chosen agent responds automatically ([Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index)).
+Without an agent name, the channel's default agent answers if an admin set one, otherwise @dust answers. Admins link an agent to channels from **Slack preferences** in the Agent Builder. Private channels appear in that list once the admin is a member and @Dust is invited, as described in [Slack Auto-Reply without @mention](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply#private-channels).
 
-<Warning>
-**Private channel limitation**
+### Auto-reply without a mention
 
-You cannot set a default agent for private channels. In private channels, always use the `+agent-name` or `~agent-name` syntax to call specific agents.
-</Warning>
+An admin can make an agent answer every message in a channel, without a mention. It's set per agent and per channel, and only works in public channels.
 
-### Auto‑reply without @mention
+<Steps>
+  <Step title="Open Slack preferences">In the Agent Builder, go to **Settings** > **Editors & access** and click **Slack preferences**.</Step>
+  <Step title="Turn on auto-reply">Select the channels and turn on **Respond to all messages in channel**.</Step>
+  <Step title="Skip thread replies">To answer new posts only, also turn on **Top-level posts only**.</Step>
+</Steps>
 
-**Why this might not work:** Auto‑reply must be enabled per agent and per channel by a workspace admin.
+For details, see [Slack Auto-Reply without @mention](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply). To trigger an agent from other Slack events, such as an emoji reaction or a form, use [Slack workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows).
 
-**Options:**
-
-1. **Agent settings:** In the agent's **Slack Channel Settings**, select the channel(s) and turn on **Respond to all messages in channel**. Optionally check **Top-level posts only** to skip replies within threads. Available in every workspace; see [Slack Auto-Reply without @mention](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply).
-2. **Slack Workflows:** Use [Slack Workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows) to trigger agents based on events like emoji reactions or schedules.
-
-<Warning>
-**Workflows must be allowed in Dust**
-
-Dust ignores messages posted by a Slack workflow until the workflow is allowed. On credit-priced plans, admins allow workflows themselves in **Admin > Automations > Slack workflows**, and Dust Support can also do it for you. On legacy plans, email [support@dust.tt](mailto:support@dust.tt). Either way, include every Space or Pod the agent uses data from, in addition to Company Data. See [Slack Workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows).
-</Warning>
-
-## Slack Tools Issues
+## Slack tools
 
 ### Poor search results
 
-**Why this happens:** Search quality depends on which search method is available in your Slack workspace.
+Search quality depends on which search tool your Slack workspace supports.
 
-| Tool                         | What It Requires        | How It Works                                       |
-| ---------------------------- | ----------------------- | -------------------------------------------------- |
-| **Semantic Search Messages** | Slack AI add‑on enabled | Uses natural language understanding for better results |
-| **Search Messages**          | Nothing                 | Keyword matching only, less accurate               |
+| Tool | Available when | How it searches |
+| --- | --- | --- |
+| **Semantic search messages** | Slack AI is enabled in your Slack workspace | Understands natural language |
+| **Search messages** | Always | Matches keywords |
 
-**What you can do:**
+With keyword search, write queries with the exact words you expect in the messages, and try a few combinations.
 
-* Check if your Slack workspace has the AI add‑on enabled
-* When using keyword search, be specific and exact
-* Try multiple searches with different keyword combinations
+### Actions appear under my name
 
-### Actions appear from my name
+Slack tools use your personal Slack account, so anything the agent posts shows your name. The agent can only do what you can do in Slack.
 
-**Why this happens:** Slack tools use your personal OAuth credentials. When an agent posts a message or performs an action, Slack sees it as coming from you. This is intentional: it means agents can only do what you're allowed to do ([Slack Tools](/docs/user-documentation/agents/tools/slack-tools)).
+To post as the Dust bot instead, use the [Slack Bot tool](/docs/user-documentation/agents/tools/slack-bot). An admin adds it under **Spaces** > **Tools**, then you add it to the agent. It only reads and posts in channels the Dust app was added to.
 
-**If you need bot identity:** A workspace admin can enable the **Slack Bot** tool under **Admin** > **Tools**, then attach it to the relevant Space under **Spaces** > **Tools**, and add it to agents in the Agent Builder. The bot posts as a bot identity instead of you, and only works in channels where the bot has been invited.
+### Tool not appearing in the Agent Builder
 
-### Tool not appearing in agent builder
+Slack tools need to be added to the workspace once, then each member connects their own Slack account.
 
-**Why this happens:** You haven't connected your personal Slack credentials to Dust's tools yet.
+<Steps>
+  <Step title="Add Slack to the workspace">Ask a workspace admin to add **Slack** under **Spaces** > **Tools** > **Add tools**.</Step>
+  <Step title="Connect your account">When an agent first uses the tool, connect your personal Slack account.</Step>
+</Steps>
 
-**How to fix it:**
-
-1. Go to **Spaces > Tools > Add tools**
-2. Select **Slack** from the list
-3. Complete the OAuth flow with your Slack account
-4. The Slack tools now appear when building agents ([Slack Tools](/docs/user-documentation/agents/tools/slack-tools)).
+For the full setup, see [Slack tools](/docs/user-documentation/agents/tools/slack-tools).
 
 ### Dust keeps asking me to connect Slack
 
-**Why this happens:** On Slack Enterprise Grid with app approval, the **Dust Slack Tools** app needs a new approval when Dust adds permissions. Until a Slack org admin approves them, users can't connect.
+Each member connects their own Slack account, and this connection is separate from the workspace Slack connection. Your connection may have expired, or Slack may have revoked it.
 
-**How to fix it:** See [Slack Enterprise Grid](/docs/user-documentation/agents/tools/slack-tools#slack-enterprise-grid) in Slack tools for the approval steps and the scopes Dust requests.
+<Steps>
+  <Step title="Connect again">Click the authentication prompt and connect your Slack account again.</Step>
+  <Step title="Reset the tool">If the prompt keeps coming back, ask a workspace admin to remove the Slack tool and add it again.</Step>
+</Steps>
 
-## Setup and Migration Issues
+If your Slack runs on Enterprise Grid, see [Slack Enterprise Grid](/docs/user-documentation/agents/tools/slack-tools#slack-enterprise-grid).
 
-### Can't create Slack app
+## Setup
 
-**Why this happens:** You don't have the required Slack permissions, the manifest was modified, or you selected the wrong workspace.
+### Can't create the Slack app
 
-**How to fix it:**
+Creating and installing a Slack app takes a Slack Owner or Admin role. In Slack, click your workspace name and go to **Settings & administration** > **Manage members** to see your role.
 
-1. Verify you're a Slack **Owner** or **Admin** (not just a member)
-2. Copy the manifest exactly as provided in the Dust docs; do not edit it ([Connections](/docs/user-documentation/data-sources/connections))
-3. When Slack prompts you to select a workspace, choose the correct one
+- If you aren't a Slack Owner or Admin, ask one to create the app, or to grant you the role.
+- Copy the manifest from the [Slack connection](/docs/user-documentation/admins/connections-management/slack) page exactly as it is.
+- If Slack doesn't appear in your list of connections, or Dust asks you to contact us, [contact Support](#contact-support) to make the connection available in your workspace.
 
-**How to check your Slack role:**
+### Connection broke after editing the app
 
-1. Click your workspace name in Slack (top‑left corner)
-2. Go to **Settings & administration > Manage members**
-3. Search for your name; your role appears next to it
+Changing the app's OAuth scopes, redirect URLs, or credentials in Slack breaks the connection.
 
-### Connection broke after editing app
+- To restore it, put back the values from the manifest.
+- If you rotated the credentials, go to **Spaces** > **Connections** > **Slack** and click **Manage Slack** > **Edit permissions** to enter the new ones. The connection resumes once you save them.
 
-**Why this happens:** Certain Slack app settings are critical to the Dust connection. Changing them breaks the authentication flow.
-
-**Settings you must not change:**
-
-* OAuth scopes or permissions
-* Redirect URLs
-* Credentials (Client ID, Client Secret, Signing Secret)
-
-**If you rotated credentials for security reasons:** Update them immediately in **Spaces > Connections > Slack > Manage > Edit** ([Connections](/docs/user-documentation/data-sources/connections)). Enter the new credentials from your Slack app's Basic Information page. The connection should resume automatically.
-
-### Legacy connection migration
-
-**Why this matters:** Slack connections created before December 2024 use a shared Dust app. These connections work until **March 3, 2026**, but must be migrated to your own Slack app before that deadline ([Connections](/docs/user-documentation/data-sources/connections)).
-
-**How to fix it:** Follow the [Slack Connection setup guide](/docs/user-documentation/data-sources/connections). The process takes about 2 minutes and involves creating your own Slack app from a manifest.
-
-## Permission Issues
+## Permissions
 
 ### App pending approval
 
-**Why this happens:** Your Slack workspace has an app approval workflow enabled. New apps require admin approval before they can be used.
-
-**How to fix it:** Ask your Slack admin to approve the app in **Slack Admin > Manage Apps > App Requests**.
+Your Slack workspace requires approval before new apps are installed. Ask a Slack admin to approve the request under **Manage Apps** > **App Requests**, then check the app shows as **Approved**.
 
 ### Can't see all channels
 
-**Why this happens:** Dust has its own permission layer that controls who can select which channels for syncing.
+What you see depends on two layers of permissions:
 
-**How to fix it:** Check **Spaces > Connections > Slack** to see access restrictions and which spaces receive which data ([Connections](/docs/user-documentation/data-sources/connections)).
+- **Slack**: the app only sees public channels and the private channels it was invited to.
+- **Dust**: admins choose which channels sync, and which Spaces they're added to. You only see the channels added to Spaces you belong to.
+
+To check what syncs where, go to **Spaces** > **Connections** > **Slack**.
 
 ### "You don't have permission" error
 
-**Why this happens:** The action requires a Slack role you don't have.
+Each Slack action needs a specific role:
 
-| Action                  | Required Slack Role          |
-| ----------------------- | ---------------------------- |
-| Install apps            | Owner or Admin               |
-| Manage existing apps    | Owner, Admin, or App Manager |
-| Invite bots to channels | Any member of that channel   |
+| Action | Required Slack role |
+| --- | --- |
+| Install apps | Owner or Admin |
+| Approve apps | Owner, Admin, or App Manager |
+| Create apps | Owner or Admin |
 
-## Known Limitations
+Ask your Slack workspace owner for the role you need.
 
-| Limitation                                 | Why It Exists                                                                                                                                                                                                                        |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **One interactive bot per Dust workspace** | You can sync multiple Slack workspaces as data sources, but only one can have the `@Dust` bot active. This prevents confusion about which bot responds.                                                                              |
-| **Bot messages not synced**                | Messages from `@Dust` and other bots are intentionally excluded from sync. This prevents AI‑generated content from being treated as source material, which could propagate mistakes. ([Connections](/docs/user-documentation/data-sources/connections)) |
-| **No default agent in private channels**   | Slack's Terms of Service restrict certain bot behaviors in private channels. Use `@Dust +agent-name` syntax instead.                                                                                                                 |
-| **Thread links sometimes approximate**     | When messages aren't threaded, Dust links to the approximate location in the channel rather than the exact message. Use threads for precise linking. ([Connections](/docs/user-documentation/data-sources/connections))                       |
+## Known limitations
 
-<Info>
-**Best practice: Use threads**
+| Limitation | Details |
+| --- | --- |
+| Bot messages don't sync | Messages posted by bots or apps are skipped. |
+| Links outside threads are approximate | Messages that aren't in a thread link to an approximate spot in the channel, not the exact message. Threads get exact links. |
+| One Dust workspace per Slack workspace for @Dust | The Slack bot can be on in only one Dust workspace at a time. |
+| Auto-reply in public channels only | In private channels, the agent answers @Dust mentions only. |
 
-Post your topic as the first message, then continue the conversation in a thread. This improves Dust's ability to retrieve relevant context and provides accurate message links ([Connections](/docs/user-documentation/data-sources/connections)).
-</Info>
+## Contact support
 
-## Still Stuck?
+If none of the above fixes your issue, email [support@dust.tt](mailto:support@dust.tt) with:
 
-Email **[support@dust.tt](mailto:support@dust.tt)** with:
+- Your workspace name
+- Which feature you're using: Slack connection, @Dust in Slack, or Slack tools
+- The error message or a screenshot
+- The steps you already tried
 
-* What you did, what you expected, what happened instead
-* **Dust URL where you see the issue**
-* **Slack message, thread, or channel URL**
-* **Any error message**
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Slack" href="/docs/user-documentation/admins/connections-management/slack">
+    Set up the Slack connection and choose which channels sync.
+  </Card>
+  <Card title="Dust in Slack" href="/docs/user-documentation/agents/integrations/dust-in-slack/index">
+    Call agents from Slack.
+  </Card>
+  <Card title="Slack tools" href="/docs/user-documentation/agents/tools/slack-tools">
+    Let an agent search, read, or post in Slack.
+  </Card>
+  <Card title="Slack workflows" href="/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows">
+    Trigger an agent from a Slack workflow.
+  </Card>
+</CardGroup>
