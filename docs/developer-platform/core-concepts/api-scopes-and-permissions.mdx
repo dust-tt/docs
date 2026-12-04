@@ -27,7 +27,7 @@ With another scope, these calls return `403`. Unless the details say otherwise, 
 | --- | --- |
 | [Update agent configuration](/api-reference/agents/update-agent-configuration) | Applies to every field. `userFavorite` also needs a signed-in user. |
 | [Archive agent configuration](/api-reference/agents/archive-agent-configuration) | |
-| [Get agent configuration](/api-reference/agents/get-agent-configuration) | Needed for unpublished agents, and for agents the key can't read otherwise. |
+| [Get agent configuration](/api-reference/agents/get-agent-configuration) | Needed for unpublished agents, and for agents the key can't read otherwise. For an unpublished agent, the response leaves out its instructions and tools. |
 | [List agents](/api-reference/agents/list-agents) | Only with `view=all_unrestricted`. |
 | [Import agent configuration](/api-reference/agents/import-agent-configuration) | Other keys can import when **Create agents** is set to **Everyone** in **Admin > Governance**, the default. A signed-in user needs the **Create agents** permission. |
 | [Export workspace analytics](/api-reference/analytics/export-workspace-analytics) | Managers can view Analytics in Dust, but this export needs the Admin scope or role. |
@@ -37,6 +37,10 @@ With another scope, these calls return `403`. Unless the details say otherwise, 
 | [Archive a skill](/api-reference/skills/archive-a-skill) | A signed-in user can also archive a skill they edit. |
 | [Update a data source view](/api-reference/datasourceviews/update-a-data-source-view) | |
 | [Delete a table](/api-reference/datasources/delete-a-table) | Older **Read & write** keys also work. |
+
+## Unpublished agents
+
+You can't run an unpublished agent with an API key, whatever its scope: only the agent's editors can run it. A message that mentions it returns `400` with the error type `agent_inaccessible`. To run the agent through the API, publish it first.
 
 ## Calls that write to a Space or a Pod
 
