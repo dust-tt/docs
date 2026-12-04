@@ -1,13 +1,9 @@
 ---
 title: "Optimize credit consumption"
+description: "Find what drives credit consumption in your workspace and keep agents, tools, and automations efficient as usage grows."
 ---
 
-
-Credit optimization is not about using Dust less. It is about making sure each agent does the right amount of work for the value it creates.
-
-As your team starts using Dust for real work, credit usage may increase. That can be a good sign. It often means agents are helping your team draft, search, summarize, update, route, analyze, and automate work that used to be manual.
-
-This guide explains how to understand where usage comes from and how to keep it efficient as your workspace scales.
+This guide helps admins and builders see where credit usage comes from and keep it efficient as the workspace scales. The goal isn't to use Dust less, but to make sure each agent does the right amount of work for the value it creates.
 
 ## What affects credit consumption
 
@@ -24,7 +20,7 @@ A good workflow uses the right model, the right context, the right tools, and th
 
 ## Review usage in Analytics
 
-Workspace admins can review credit consumption from **Admin > Analytics**. Select the current cycle, the last 7 days, the last 30 days, or the last 90 days. Then compare consumption with the workspace cap, inspect changes over time, and attribute credits to agents, members, groups, models, tools, skills, sources, or API keys. See [Analytics](/analytics) for details.
+Admins and Managers can review credit consumption from **Admin** > **Analytics**. Select **This cycle**, **Last 7 days**, **Last 30 days**, or **Last 90 days**. Then compare consumption with the workspace cap, inspect changes over time, and attribute credits to agents, members, groups, models, tools, skills, sources, or API keys. See [Analytics](/analytics) for details.
 
 Start with these questions:
 
@@ -35,7 +31,7 @@ Start with these questions:
 | **Models, tools, and skills** | Which workflow components account for the most credits or the highest average consumption? |
 | **Sources and API keys** | Is programmatic consumption growing or coming from an unexpected origin? |
 | **Daily and cumulative trends** | Did consumption increase gradually, or did it spike suddenly? |
-| **Vs Prev** | Which contributors changed most compared with the preceding period? |
+| **Vs prev** | Which contributors changed most compared with the preceding period? |
 
 Analytics exports metadata only, not message content.
 
@@ -45,7 +41,7 @@ Programmatic usage should be reviewed separately from regular human usage.
 
 Dust defines programmatic usage as messages sent through a custom Dust API key, or messages that are not manually typed and sent by a person. Examples include API usage, automated workflows in Slack, Zapier or n8n, and batch operations in Google Sheets or Excel. Manually typed messages in the web app, browser extension, Slack, or Teams are not considered programmatic in the usual case.
 
-Workspace admins can review programmatic credit consumption in **Admin > Credits**, **Settings** tab. For details on how programmatic usage draws credits and how to configure the monthly cap, see [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management).
+Admins can review programmatic credit consumption in **Admin** > **Credits** > **Settings**. For details on how programmatic usage draws credits and how to configure the monthly cap, see [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management).
 
 When reviewing programmatic usage, check:
 
@@ -58,7 +54,7 @@ When reviewing programmatic usage, check:
 | **Timing**     | Are there unexpected spikes or off-hours runs?                                                |
 | **Ownership**  | Does every automation have a clear owner?                                                     |
 
-If programmatic credits reach zero, programmatic usage is blocked until credits are added, unless Enterprise pay-as-you-go is enabled. Regular usage through the web app, Slack, or browser extension is not affected by programmatic credit depletion.
+If programmatic credits reach zero, programmatic usage is blocked until credits are added, unless Enterprise pay-as-you-go is enabled. Manual messages in the web app, Slack, or browser extension are not affected by programmatic credit depletion.
 
 ## Optimize model fit
 
@@ -107,7 +103,7 @@ Focusing on relevant, high-quality information rather than overwhelming the agen
 
 ## Keep tool use intentional
 
-Tools let agents do work beyond chat. They can search, query, update, notify, create, enrich, and act. Workspace admins can view, add, remove, and configure tools available to users from **Spaces > Tools**.
+Tools let agents do work beyond chat. They can search, query, update, notify, create, enrich, and act. Workspace admins can view, add, remove, and configure tools available to users from **Spaces** > **Tools**.
 
 The goal is not to remove tools for the sake of removing tools. A useful tool can make an agent more efficient because it helps the agent get the right answer faster. The issue is unclear or unnecessary tool use.
 
@@ -167,7 +163,7 @@ Use Go Deep when the question requires broad investigation or synthesis across m
 
 Automations can create a lot of value, but they can also scale faster than expected.
 
-Two settings keep them in check. [Rate limits](/docs/user-documentation/agents/triggers/webhooks/rate-limiting) cap how often a webhook trigger runs, 42 times per 24 hours by default, and its editor can adjust that. The [credit pool](/docs/user-documentation/agents/triggers/credits-usage) decides who pays: the trigger's editor, or the workspace. Put high-volume automations on the workspace pool, where you see their cost under **Admin > Automations** and cap it with the monthly programmatic limit.
+Two settings keep them in check. [Rate limits](/docs/user-documentation/agents/triggers/webhooks/rate-limiting) cap how often a webhook trigger runs, 42 times per 24 hours by default, and its editor can adjust that. The [credit pool](/docs/user-documentation/agents/triggers/credits-usage) decides who pays: the trigger's editor, or the workspace. Put high-volume automations on the workspace pool, where you see their cost under **Admin** > **Automations** and cap it with the monthly programmatic limit.
 
 ### Before scaling an automation
 
@@ -193,7 +189,7 @@ Two settings keep them in check. [Rate limits](/docs/user-documentation/agents/t
 - What volume would be surprising?
 - Who should be alerted if usage spikes?
 
-If a legitimate automation needs higher limits, workspace admins can contact Dust support with the use case and expected daily volume.
+If a legitimate automation needs higher limits, workspace admins can contact [Dust support](mailto:support@dust.tt) with the use case and expected daily volume.
 
 ## Keep conversations clean with compaction
 
@@ -237,11 +233,19 @@ Admins do not need to inspect every message. Most optimization comes from review
 | **Automations**        | Do recurring workflows still have an owner and expected volume?               |
 | **Conversations**      | Are users starting fresh when topics change and compacting long-running work? |
 
-## Summary
+## Related
 
-Good AI adoption creates usage.
-
-Good credit optimization makes that usage explainable, governed, and worth scaling.
-
-The goal is not less AI. The goal is better-designed workflows.
-
+<CardGroup cols={2}>
+  <Card title="Credits" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    How Dust counts credits for messages, tools, and Frames.
+  </Card>
+  <Card title="Analytics" href="/analytics">
+    See what drives credit consumption in your workspace.
+  </Card>
+  <Card title="Credit management" href="/docs/user-documentation/admins/usage-seats-and-credits/credit-management">
+    How credits are drawn from seats, the workspace pool, and overage.
+  </Card>
+  <Card title="Train your team on credit optimization" href="/docs/user-documentation/admins/usage-seats-and-credits/train-team-credit-optimization">
+    Teach members and builders the habits that keep usage efficient.
+  </Card>
+</CardGroup>
