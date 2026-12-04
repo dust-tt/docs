@@ -28,6 +28,8 @@ Action credits are a fixed amount charged per tool action, regardless of respons
 | **Basic** | 1 credit | **Orchestration:** run agent, create plan, schedule wakeup, create schedule<br />**Web Search:** browse a list of websites, web search from query<br />**Frames:** editing, exporting, publishing, retrieving, reverting a Frame<br />**Pods:** create Pod, semantic search, retrieve recent documents, start task agent<br />**Analytics:** usage, credits, top agents/users/skills/tools |
 | **Advanced** | 3 credits | **Knowledge & Retrieval:** Search, Query Tables, Data Warehouses, Include Data, Extract Data, Files, HTTP Client<br />**Frame Creation**<br />**Output Generation:** Image Generation, Sound Studio, Speech Generator, Interactive Content (Frames), Slideshow<br />**Connected tools:** Gmail, Slack, GitHub, Notion, Google Drive, Jira, HubSpot, Salesforce, Zendesk, Fathom, Gong, Monday, Confluence, Ashby, and more<br />**All third-party and custom MCP servers** |
 
+Action credits are capped at 20 per tool for each agent message. Once a tool reaches 20 credits in one agent message, its next calls in that message are free. The call that reaches or crosses 20 is still billed in full, so 7 calls to an Advanced tool cost 21 credits. The count starts again with each new agent message, including each sub-agent's message.
+
 ### Frame backend credits
 
 Some Frames have a backend with functions. Running these functions consumes credits:
@@ -38,13 +40,15 @@ Some Frames have a backend with functions. Running these functions consumes cred
 | **Tool calls from functions** | Same as in a conversation, see [Action credits](#action-credits) |
 | **LLM calls from functions** | 1 credit per call (a Basic action), plus [token credits](#token-credits) for the model’s input and output, at the same rate as in a conversation |
 
+When a signed-in member runs a Frame backend, it uses their credits by default. Visitors on a public link aren't signed in, so their runs use the workspace credit pool and count toward the programmatic usage cap.
+
 ### Inference hook credits
 
 Dust bills hooks separately from the agent run. Hook charges come from your workspace credit pool rather than a member’s credits.
 
 | Hook | Dust credits |
 | --- | --- |
-| Dust: Prompt injection | 5 credits per 1 million agent tokens the hook protects. Available on credit-based plans. |
+| Dust: Prompt injection | 5 credits per 1 million agent tokens the hook protects. Available on credit-priced plans. |
 | Dust: Sensitive data | 0 credits |
 | Custom webhook | 0 credits. You may still pay to run your endpoint or process events. |
 | Datadog AI Guard (private beta) | 0 credits during the beta. Datadog bills for AI Guard separately. |
@@ -57,7 +61,7 @@ When an agent runs sub-agents in the background, each sub-agent's credit cost is
 
 ## Credit spend checkpoint
 
-To help prevent a single long-running task from using excessive credits, Dust pauses a root task started from the web app or browser extension when its cumulative AI spend reaches 600 credits. Spend from sub-agents in the same task counts toward the checkpoint.
+To help prevent a single long-running task from using excessive credits, Dust pauses a root task started from the web app, the mobile app, the browser extension, or the Excel, PowerPoint, or Word add-ins when its cumulative AI spend reaches 600 credits. Spend from sub-agents in the same task counts toward the checkpoint.
 
 When Dust pauses a task, it marks the conversation as requiring action and displays a checkpoint card:
 
@@ -65,7 +69,7 @@ When Dust pauses a task, it marks the conversation as requiring action and displ
 - **No, stop** cancels the task and prevents it from using more credits.
 - If you are viewing the conversation but did not start the task, Dust waits for the person who started it to decide.
 
-This checkpoint applies to root tasks started from the web app or browser extension. It does not pause sub-agent messages or tasks started from other origins. The checkpoint counts token credits only, not action credits.
+This checkpoint applies to root tasks started from those apps. It does not pause sub-agent messages or tasks started from other origins. The checkpoint counts token credits only, not action credits.
 
 The checkpoint is on by default for every workspace. Admins can turn it off for the whole workspace in **Admin** > **Credits** > **Settings** with the **Credit spend checkpoint** toggle. The 600-credit threshold is fixed.
 
