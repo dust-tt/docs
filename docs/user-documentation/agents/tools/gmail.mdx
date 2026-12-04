@@ -17,6 +17,7 @@ With the Gmail tool, your agents can search and read your emails, write drafts a
 | Edit drafts | Changes the recipients, subject, body, or attachments of an existing draft. | Yes |
 | Send emails | Sends a new email right away, or sends a saved draft as it is. Emails can carry attachments from the conversation or Pod. | Yes |
 | Organize emails | Adds or removes labels to mark an email read or unread, star it, archive it, or move it back to the inbox. | Yes |
+| Manage labels | Creates labels, nests them under a parent with "/", and renames, recolors, or deletes custom labels. Deleting a label can't be undone: it comes off every email, and the emails stay. | Yes |
 | Delete drafts | Deletes a draft. | Yes |
 
 The list in Dust is the source of truth, and it can change before this page does. To see every Gmail tool, go to **Spaces** > **Tools**, select **Gmail**, and open **Tools & stakes**.
@@ -63,7 +64,7 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
   </Step>
 </Steps>
 
-By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels is at **Low**, creating or editing a draft is at **Medium**, and sending an email, sending a draft, or deleting a draft is at **High**. Admins can change the level of each tool, or turn a tool off, in **Spaces** > **Tools** > **Gmail** > **Tools & stakes**:
+By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels and creating or updating a label are at **Low**. Creating or editing a draft is at **Medium**. Sending an email, sending a draft, deleting a draft, or deleting a label is at **High**. Admins can change the level of each tool, or turn a tool off, in **Spaces** > **Tools** > **Gmail** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the draft tools offer it: a saved confirmation applies to the same recipients for a new draft, and to the same draft for an edit.
