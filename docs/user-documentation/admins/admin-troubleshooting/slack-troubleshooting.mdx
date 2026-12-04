@@ -29,6 +29,8 @@ Slack apps can't see private channels until someone invites them.
 
 Inviting the bot only makes the channel visible in Dust. Its messages sync once you select it.
 
+Syncing private channels also needs a separate enablement for your workspace. If private channels still don't appear after you invite the bot, [contact Support](#contact-support).
+
 ### Channel not syncing
 
 Either the bot isn't in the channel, or the channel isn't selected in Dust.
@@ -73,13 +75,17 @@ To remove the bot from a channel, type `/remove @Dust`.
 
 ### Slack workflow doesn't trigger the agent
 
-A Slack workflow can post a message that mentions @Dust. The agent only answers if the workflow is allowed in Dust. Otherwise the message is ignored, with no error in Slack.
+A Slack workflow posts as a bot, so the agent only answers once the workflow is allowed in Dust. Until then, @Dust replies in Slack that the workflow isn't allowed to call Dust agents yet.
+
+On credit-priced plans, an admin allows the workflow:
 
 <Steps>
-  <Step title="Find the workflow ID">In Slack, open the workflow's latest message, click the sender name, and copy the ID from its profile. It starts with `B`.</Step>
-  <Step title="Add the workflow in Dust">Go to **Admin** > **Automations** > **Slack workflows** and click **Add workflow**.</Step>
-  <Step title="Save it">Paste the ID, give the workflow a name, and save.</Step>
+  <Step title="Open Slack workflows">Go to **Admin** > **Automations** > **Slack workflows** and click **Allow a workflow**.</Step>
+  <Step title="Enter the workflow name">In **Workflow name**, enter the sender name shown on the workflow's messages in Slack, exactly as written, including capitalization and emojis.</Step>
+  <Step title="Choose the Spaces">Under **Spaces it can reach**, click **Add spaces** to add the Spaces holding the data your agent uses. Company Data is always included. Then click **Allow**.</Step>
 </Steps>
+
+If you don't see the **Slack workflows** tab, your workspace is on a legacy plan: email [support@dust.tt](mailto:support@dust.tt) to allow the workflow. Support also needs to allow it when the agent uses data from a Pod. If you rename the workflow in Slack, allow it again under its new name.
 
 <Tip>
 To open **Admin** > **Automations** directly, press **⌘K** on Mac or **Ctrl+K** on Windows and Linux, then search "Slack workflows". You can also type `/` in a conversation to open the command menu.
@@ -134,7 +140,7 @@ With keyword search, write queries with the exact words you expect in the messag
 
 Slack tools use your personal Slack account, so anything the agent posts shows your name. The agent can only do what you can do in Slack.
 
-To post as the Dust bot instead, use the [Slack Bot tool](/docs/user-documentation/agents/tools/slack-bot). An admin adds it under **Spaces** > **Tools**, then you add it to the agent. It only reads and posts in channels the Dust app was added to.
+To post as the Dust bot instead, use the [Slack Bot tool](/docs/user-documentation/agents/tools/slack-bot). **Slack Bot** is a separate tool from **Slack**: an admin adds it under **Spaces** > **Tools** > **Add tools**, then you add it to the agent. It only reads and posts in channels the Dust app was added to.
 
 ### Tool not appearing in the Agent Builder
 
@@ -153,7 +159,8 @@ Each member connects their own Slack account, and this connection is separate fr
 
 <Steps>
   <Step title="Connect again">Click the authentication prompt and connect your Slack account again.</Step>
-  <Step title="Reset the tool">If the prompt keeps coming back, ask a workspace admin to remove the Slack tool and add it again.</Step>
+  <Step title="Pick the right Slack workspace">On Slack's sign-in page, check that you picked your company's Slack workspace. If you belong to several, Slack may suggest another one.</Step>
+  <Step title="Contact Support">If the prompt keeps coming back, [contact Support](#contact-support) rather than removing the Slack tool, since that affects everyone in the workspace.</Step>
 </Steps>
 
 If your Slack runs on Enterprise Grid, see [Slack Enterprise Grid](/docs/user-documentation/agents/tools/slack-tools#slack-enterprise-grid).
