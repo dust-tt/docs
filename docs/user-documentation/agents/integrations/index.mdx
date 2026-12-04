@@ -1,6 +1,6 @@
 ---
 title: "Integrations"
-description: "Use your Dust agents from the tools your team already works in."
+description: "Use your Dust agents in the apps your team already works in, and run them from your automations."
 ---
 
 Integrations bring your agents to the places your team already works, and let other apps call them. They're different from [Tools](/docs/user-documentation/agents/tools/index), which let agents act in other apps, and from [Connections](/docs/user-documentation/admins/connections-management/index), which sync company data into Dust.
@@ -11,28 +11,50 @@ Integrations bring your agents to the places your team already works, and let ot
 | --- | --- |
 | [Dust in Slack](/docs/user-documentation/agents/integrations/dust-in-slack/index) | Call agents from Slack channels, threads, and direct messages |
 | [Slack auto-reply](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-reply) | Let an agent answer every message in a Slack channel, without an `@Dust` mention |
-| [Dust in Teams](/docs/user-documentation/agents/integrations/dust-in-teams) | Call agents from Microsoft Teams |
-| [Browser extension](/docs/user-documentation/agents/integrations/browser-extension) | Use agents from a side panel in Chrome, Firefox, and Chromium-based browsers, with the current tab as context |
-| [Raycast extension](/docs/user-documentation/agents/integrations/raycast-extension) | Run an agent on text you've selected anywhere on your Mac |
-| [Send and forward email to agents](/docs/user-documentation/agents/integrations/send-and-forward-email-to-agents) | Email an agent, copy it on a thread, or forward it a message |
-| [Google Sheets add-on](/docs/user-documentation/agents/integrations/google-sheets-add-on) | Use agents in your spreadsheets |
+| [Dust in Teams](/docs/user-documentation/agents/integrations/dust-in-teams) | Call agents from Teams channels, group chats, and direct messages |
+| [Browser extension](/docs/user-documentation/agents/integrations/browser-extension) | Use agents from a side panel in Chrome, Firefox, and Chromium-based browsers, with the page you're on as context |
+| [Raycast extension](/docs/user-documentation/agents/integrations/raycast-extension) | Chat with agents from Raycast, or replace text you've selected anywhere on your Mac with an agent's answer |
+| [Send and forward email to agents](/docs/user-documentation/agents/integrations/send-and-forward-email-to-agents) | Email an agent, copy it on a thread, or forward it a message, and get its answer by email |
+| [Google Sheets add-on](/docs/user-documentation/agents/integrations/google-sheets-add-on) | Run an agent on each row of a range and write the answers to a column |
 | [Microsoft Office add-in](/docs/user-documentation/agents/integrations/microsoft-office-add-in) | Use agents from a side panel in Excel, PowerPoint, and Word |
-| [Dust in Zendesk](/docs/user-documentation/agents/integrations/dust-in-zendesk) | Use agents from inside Zendesk |
+| [Dust in Zendesk](/docs/user-documentation/agents/integrations/dust-in-zendesk) | Use agents on tickets, without leaving Zendesk |
 | [Dust MCP Server](/docs/user-documentation/agents/integrations/dust-mcp-server) | Use Dust from MCP clients such as IDEs and AI assistants |
 
 ## Automate with other apps
 
 | Integration | What it does |
 | --- | --- |
-| [Zapier](/docs/user-documentation/agents/integrations/zapier) | Run an agent from a Zap |
+| [Zapier](/docs/user-documentation/agents/integrations/zapier) | Run an agent or upload documents to Dust from a Zap |
 | [Make.com](/docs/user-documentation/agents/integrations/make-com) | Run an agent from a Make scenario |
-| [n8n](/docs/user-documentation/agents/integrations/n8n) | Run an agent from an n8n workflow |
-| [Power Automate](/docs/user-documentation/agents/integrations/power-automate) | Run an agent from a Power Automate flow |
+| [n8n](/docs/user-documentation/agents/integrations/n8n) | Run an agent or upload documents to Dust from an n8n workflow |
+| [Power Automate](/docs/user-documentation/agents/integrations/power-automate) | Run an agent or upload documents to Dust from a Power Automate flow |
 | [Slack workflows](/docs/user-documentation/agents/integrations/dust-in-slack/slack-workflows) | Run an agent from Slack Workflow Builder |
-| [Slack auto-join](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-join) | Sync new public Slack channels into Dust when their names match a rule |
 
-To run agents on a schedule or on events from GitHub, Jira, Linear, Zendesk, Fathom, or a custom webhook without a third-party tool, use [Triggers](/docs/user-documentation/agents/triggers/index).
+Zapier, Make, n8n, Power Automate, and the Google Sheets add-on use a Dust API key, which an admin creates in **Admin** > **Developers** > **API keys**.
 
-## Meetings
+To run agents on a schedule or on events from GitHub, Jira, Linear, Zendesk, Fathom, or a custom webhook without a third-party app, use [Triggers](/docs/user-documentation/agents/triggers/index).
 
-[Meeting transcripts](/docs/user-documentation/agents/integrations/meeting-transcripts) explains how to connect notetaker apps such as Granola or Fathom, so agents can work with your meetings.
+## Sync new Slack channels automatically
+
+[Slack auto-join](/docs/user-documentation/agents/integrations/dust-in-slack/slack-auto-join) adds new public Slack channels to your Slack connection when their names match a rule, so agents can use their messages. It's available on request: email [support@dust.tt](mailto:support@dust.tt) to turn it on for your workspace.
+
+## Work with meeting transcripts
+
+To let agents summarize calls or find what was said in them, connect the tool your team records meetings with, such as Granola, Fathom, Gong, or Zoom. [Meeting transcripts](/docs/user-documentation/agents/integrations/meeting-transcripts) lists every supported tool.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" href="/docs/user-documentation/agents/tools/index">
+    Let agents search, create, and update data in other apps.
+  </Card>
+  <Card title="Triggers" href="/docs/user-documentation/agents/triggers/index">
+    Run an agent on a schedule or when something happens in another app.
+  </Card>
+  <Card title="API keys" href="/docs/user-documentation/admins/api-keys">
+    Create the key that automation apps and the Google Sheets add-on use.
+  </Card>
+  <Card title="Connections Management" href="/docs/user-documentation/admins/connections-management/index">
+    Sync your company's platforms into Dust.
+  </Card>
+</CardGroup>
