@@ -1,105 +1,98 @@
 ---
-title: "Datasources"
+title: "Data sources"
+description: "Add, update, delete, and search documents in Dust folders with the API, and find the Space and data source IDs each call needs."
 ---
 
-Dust's Data Sources provide a fully managed semantic search solution. A Data Source is a managed store of documents on which semantic searches can be performed. Documents can be ingested by API or uploaded manually from the Dust interface.
+A data source holds the content agents search: a folder, a website, or a connection synced from a tool like Notion or Google Drive. With the API, you can search any data source your key can read, and add, update, or delete documents in folders.
 
-Once uploaded, documents are automatically chunked, embedded and indexed. Searches can be performed against the documents of a Data Source using the [Datasource block](/docs/developer-platform/legacy-dust-apps/blocks/core-blocks#datasource-block) which, given a query, automatically embeds it and performs a vector search operation to retrieve the most semantically relevant documents and associated chunks.
+## Find the IDs
 
-<Info>
-**What is semantic search?** Semantic search, generally based on embedding models, is important to large language model apps because of the limited context size of models. It enables the retrieval of chunks of valuable information that fit in context to perform a particular task. This is called *Retrieval-Augmented Generation (RAG)*.
-</Info>
+Data source calls take your workspace ID, a Space ID, and a data source ID. To get them for a folder:
 
-Data sources enable apps to perform semantic searches over large collections of documents, only retrieving the chunks of information that are the most relevant to the app's task, without having to manage the complexity of setting up a vector search database, chunking documents, embedding chunks, and finally performing vector search queries.
+1. Open the Space and find the folder in the list.
+2. Click the folder's **...** menu, then **Use from API**.
 
-## Data Source creation
+The panel shows the Space ID and the data source ID, with ready-to-copy cURL commands to add a document and search the folder. **Use from API** shows to people who can write in the Space.
 
-Creating a Data Source simply consists in providing a name and a description.
-
-### Parameters
-
-- `name`: string. The name of the new Data Source. It should be short and can only contain lowercase alphanumerical characters as well as `-`.
-- `description`: optional string.
-
-Data sources are created empty. Their description can be edited from the Settings panel. They cannot be renamed but they can be deleted from the same panel.
-
-## Document insertion
-
-Once a Data Source is created, documents can be inserted from the Dust interface or by API. When a document is inserted, the following happens automatically:
-
-- **Chunking**: The document is pre-processed to remove repeated whitespaces (helps semantic search) and chunked using `max_chunk_size` tokens per chunk.
-- **Embedding**: Each chunk is embedded (in parallel, with retries) using the embedding model `text-embedding-3-large` from OpenAI. Enterprise plan customers can ask for a different embedding model of their choice.
-- **Indexing**: Each resulting embedding vector is inserted in a vector search database along with metadata about the document and the original chunk text.
-
-The following parameters are accepted when inserting a document:
-
-### Parameters
-
-- `document_id`: string. A unique ID for the document. The semantics of the insertion really is an upsertion. Inserting with a `document_id` that does not exist will create that document; it will otherwise replace the previous document version (removing previous chunks from the vector search database and replacing by the updated document's).
-- `text`: string.
-
-See the [Upsert a document in a data source](/api-reference/datasources/upsert-a-document-in-a-data-source) API reference to learn how to insert documents by API. Data sources need to be created from the Dust interface.
-
-### Uploading directories of files to your Data Source
-
-We also have a script you can use to upload a directory's contents to your data source. Copy the following code into `upload.py` and then fill in the values for your Dust API key, the workspace ID you are in, and the data source you want to upload to. Then run `python upload.py <dir>`, where `dir` is the directory from which you want to upload the documents.
-
-```python
-#!/usr/bin/env python
-import requests
-import pathlib
-import pdftotext
-import sys
-
-# The three following variables need to be set with your own Dust API key (can be found in the interface),
-# Workspace ID (can be found in the workspace URL) and Data Source ID:
-DUST_API_KEY=""
-DUST_WORKSPACE_ID=""
-DUST_DATA_SOURCE_ID=""
-ENDPOINT= f"https://dust.tt/api/v1/w/{DUST_WORKSPACE_ID}/data_sources/{DUST_DATA_SOURCE_ID}/documents/"
-
-def upload(text, file):
-    url = ENDPOINT + file.stem
-    r = requests.post(url, headers={'Authorization': "Bearer " + DUST_API_KEY}, json={
-        "text": text,
-    })
-    return r
-
-directory = sys.argv[1]
-
-# iterate through all files and upload text or pdf2text
-for file in pathlib.Path(directory).rglob("*"):
-    if file.is_file():
-        if file.suffix == ".pdf":
-            resp = upload("\n\n".join(pdftotext.PDF(file.open("rb"))) , file)
-        elif file.suffix in [".txt", ".md"]:
-            resp = upload(file.read_text(), file)
-        else: continue
-        if resp.status_code == 200:
-            print("Uploaded", file)
-        else:
-            print("Error uploading", file)
-            print(resp.text)
-```
-
-Example usage, once values are filled in: `python upload.py test_dir/`.
-
-## Document deletion
-
-When deleting a document, all associated chunks are automatically removed from the vector search database of the Data Source. Documents can be deleted from the Dust interface or by API.
+For websites and connections, list the data sources of a Space with [Get data sources](/api-reference/datasources/get-data-sources).
 
 <Note>
-Data sources can be deleted from the Dust interface. When deleted, all associated data (all documents and associated chunks) are deleted from our systems.
+You can't create a data source through the API. Create a [folder](/docs/user-documentation/data-sources/folders) in the Space first, then send documents to it.
 </Note>
 
-See the [Delete a document from a data source](/api-reference/datasources/delete-a-document-from-a-data-source) API reference to learn how to delete documents by API.
+## Add or update a document
 
-## Querying a Data Source
+[Upsert a document](/api-reference/datasources/upsert-a-document-in-a-data-source) creates the document when its ID is new, and replaces it otherwise. Use a stable document ID, such as the file path or the record ID in your system, so that sending the same content again updates the document instead of adding a copy.
 
-Querying a Data Source is done using the [Datasource block](/docs/developer-platform/legacy-dust-apps/blocks/core-blocks#datasource-block). The `data_source` block returns a list of [Document](/api-reference/datasources/retrieve-a-document-from-a-data-source) objects. Each document may include one or more chunks (the chunks returned by the semantic search are aggregated per document). See [Chunks and Documents](/docs/developer-platform/core-concepts/chunks-and-documents) for more details.
+```bash
+curl -X POST "https://dust.tt/api/v1/w/{wId}/spaces/{spaceId}/data_sources/{dsId}/documents/{documentId}" \
+  -H "Authorization: Bearer $DUST_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Q4 sales report",
+    "text": "Q4 revenue grew 12% compared with Q3...",
+    "source_url": "https://intranet.example.com/reports/q4",
+    "tags": ["sales", "2026"]
+  }'
+```
 
-When a query is run the following happens automatically:
+Workspaces in the EU region use `https://eu.dust.tt`. The commands in **Use from API** already use the right address.
 
-- **Embedding**: The query is embedded using the embedding model set on the Data Source.
-- **Search**: A vector search query is run against the embedding vectors of the Data Source's documents' chunks.
-- **Union**: Most relevant chunks' documents are retrieved and chunks are associated to their original document object.
+| Field | Description |
+| --- | --- |
+| `text` | Content of the document. |
+| `title` | Title shown in Dust. |
+| `source_url` | Link to the original document. |
+| `tags` | Labels you can filter on when you search. |
+| `timestamp` | Date of the document, as a Unix timestamp in milliseconds. You can filter on it when you search. |
+| `async` | Set to `true` to queue the upsert and get an answer right away. |
+
+Dust splits each document into chunks, embeds them, and indexes them for search. See [Chunks and documents](/docs/developer-platform/core-concepts/chunks-and-documents) for how that works.
+
+To send structured data, such as a CSV, use [Upsert a table](/api-reference/datasources/upsert-a-table) instead. Agents query tables with [table queries](/docs/user-documentation/agents/knowledge/table-queries).
+
+### Limits
+
+- You can only write to folders. Calls that write to a connection or a website fail, because Dust syncs those itself.
+- Each workspace can upsert up to 120 documents per minute. Past that, calls return a `429` error: see [Rate limits](/docs/developer-platform/core-concepts/rate-limits).
+- Your plan sets a maximum document size, and your workspace has a total storage quota based on its number of seats. Calls over either limit fail with an error that says which one.
+
+## Search a data source
+
+[Search the data source](/api-reference/datasources/search-the-data-source) returns the documents that best match a query, with their matching chunks. It works on folders, websites, and connections.
+
+```bash
+curl "https://dust.tt/api/v1/w/{wId}/spaces/{spaceId}/data_sources/{dsId}/search?query=Q4%20revenue&top_k=10&full_text=false" \
+  -H "Authorization: Bearer $DUST_API_KEY"
+```
+
+| Parameter | Description |
+| --- | --- |
+| `query` | What to search for. |
+| `top_k` | Number of results to return. |
+| `full_text` | Set to `true` to get the full text of each document, not only the matching chunks. |
+| `tags_in`, `tags_not` | Keep or exclude documents with these tags. |
+| `timestamp_gt`, `timestamp_lt` | Keep documents after or before a date, as a Unix timestamp in milliseconds. |
+
+## Delete a document
+
+[Delete a document](/api-reference/datasources/delete-a-document-from-a-data-source) removes it and its chunks from the folder, so agents stop finding it. To delete a whole folder, open it in Dust, click **Edit folder**, then **Delete folder**.
+
+To import many files at once, see [Import data with Dust Labs scripts](/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Folders" icon="folder-arrow-up" href="/docs/user-documentation/data-sources/folders">
+    Create folders and upload files from the Dust interface.
+  </Card>
+  <Card title="Chunks and documents" icon="scissors" href="/docs/developer-platform/core-concepts/chunks-and-documents">
+    How Dust splits, embeds, and searches your documents.
+  </Card>
+  <Card title="API scopes and permissions" icon="shield-keyhole" href="/docs/developer-platform/core-concepts/api-scopes-and-permissions">
+    Which API calls need write access to a Space.
+  </Card>
+  <Card title="Rate limits" icon="gauge-high" href="/docs/developer-platform/core-concepts/rate-limits">
+    Limits on upserts and runs, and how to handle them.
+  </Card>
+</CardGroup>

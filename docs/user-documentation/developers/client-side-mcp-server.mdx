@@ -1,208 +1,144 @@
 ---
-title: "Client Side MCP Server (Preview)"
+title: "Client-side MCP server"
+description: "Give Dust agents tools that run inside your own app, with the signed-in user's session, by registering a client-side MCP server through the Dust API."
 ---
 
+A client-side MCP server lets an app you build give Dust agents tools that run inside the app itself, for example in the user's browser tab or terminal. Your app registers the server when it starts, and agents can call its tools in the conversations your app creates.
 
-Client-side MCP server enables you to dynamically expose tools to Dust conversations through your client applications that interact with Dust's Conversation API. When your application creates a conversation or post a message, it can register local tools that will be available for that specific interaction. These tools execute in your client's environment (e.g., user's browser).
+<Info>
+Client-side MCP servers are in preview. They only work in apps you build on the Dust API: you can't add one to the Dust web app or the browser extension. The [Dust CLI](/docs/developer-platform/dust-cli/dust-cli) uses one to give agents its file system tools.
+</Info>
 
-**Note**: All client-side MCP tools are considered low-stakes by default. This means users can choose to remember their approval choice, making subsequent tool executions frictionless.
+## Client-side or remote MCP server
 
-## Important Note
+|  | Client-side MCP server | [Remote MCP server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) |
+| --- | --- | --- |
+| **Where tools run** | In your app, on the user's device | On a server you host |
+| **Who sets it up** | Your app, when it starts | An admin, in **Spaces** > **Tools** |
+| **Available in** | Conversations your app creates with the server ID | Agents that have the tools added |
+| **Lifetime** | While your app runs | Until an admin removes it |
+| **Access** | The signed-in user's session and local data | The credentials configured on the server |
 
-Client-side MCP servers require custom development and cannot be used directly in:
+Use a client-side server when tools need what only your app has: the page the user has open, local files, or a session that never leaves their device.
 
-* Dust Web Application
-* Official Dust browser extensions
+## Before you start
 
-This feature is designed for developers building their own applications/extensions that integrate with Dust through our public API.
+- Your app calls the API as a signed-in user, with an OAuth access token. API keys can't register a client-side MCP server: see [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
+- A server belongs to the user who registered it. Other users can't use it.
+- Each user can register up to 100 servers per minute.
 
-## What It Enables
+## Build a server with the JavaScript SDK
 
-This client-side integration pattern allows you to:
-
-* Expose local tools and functionality to Dust conversations at runtime through your client applications
-* Keep sensitive operations and data within your control by executing tools in your client's environment
-* Dynamically register and provide tools based on the user's context or permissions
-* Integrate internal services and systems with Dust while maintaining full control over the execution environment
-
-## Key Concepts
-
-* **Client-side Execution**: Unlike custom MCP servers that run as standalone services, client-side MCP tools execute directly in your client application's environment when it interacts with Dust through the Conversations API.
-* **Dynamic Registration**: Tools are registered at runtime when your application creates or updates a conversation, allowing you to dynamically control which tools are available based on the user's context.
-* **Conversation-scoped**: The tools you register are available specifically for the conversations created by your client application, ensuring proper isolation and control.
-
-## Implementation Requirements
-
-1. Development skills in TypeScript/JavaScript (recommended) or other languages supporting the MCP protocol
-2. Access to Dust's public API with OAuth authentication
-
-## Authentication & Security
-
-* Only works with OAuth personal access tokens
-* API Keys are not supported
-
-## Implementation
-
-Our [SDK](https://www.npmjs.com/package/@dust-tt/client) provides a `DustMcpServerTransport` that handles all the communication complexity with Dust. This lets you focus solely on implementing your tools' business logic. For other languages see below.
-
-## Real-World Example: Integrating Dust in Your Application's Interface
-
-Let's say you're building a ticketing system web application and want to expose its functionality to Dust agents directly from your application's interface. This example shows how to create a client-side MCP server that exposes the same actions available in your UI to Dust:
+The [JavaScript SDK](/docs/developer-platform/overview/javascript-sdk) handles registration, heartbeats, and tool calls for you with `DustMcpServerTransport`. Define your tools with the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk):
 
 ```typescript
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { DustMcpServerTransport } from "@dust-tt/client";
 import { z } from "zod";
 
-// Create the server.
-const server = new McpServer({
-  name: "ticket-cli",
-  version: "1.0.0",
-});
+// dustAPI is a DustAPI client signed in with the user's access token.
+const server = new McpServer({ name: "ticketing", version: "1.0.0" });
 
-// Expose ticket management tools.
-server.tool(
+server.registerTool(
   "search_tickets",
-  "Search tickets in the internal system",
   {
-    query: z.string().describe("Search query (e.g., 'status:open priority:high')"),
-    limit: z.number().describe("Maximum number of results").default(10)
+    description: "Search tickets in the ticketing system",
+    inputSchema: {
+      query: z.string().describe("Search query, for example 'status:open priority:high'"),
+      limit: z.number().default(10).describe("Maximum number of results"),
+    },
   },
   async ({ query, limit }) => {
-    // Your implementation using internal ticket system API.
     const tickets = await ticketSystem.search(query, limit);
-    return { tickets };
+    return { content: [{ type: "text", text: JSON.stringify(tickets) }] };
   }
 );
 
-server.tool(
-  "update_ticket",
-  "Update ticket status and assignee",
+server.registerTool(
+  "close_ticket",
   {
-    ticketId: z.string().describe("Ticket ID"),
-    status: z.enum(["open", "in_progress", "blocked", "resolved"]),
-    assignee: z.string().optional().describe("User ID to assign the ticket to"),
-    comment: z.string().optional().describe("Optional comment to add")
+    description: "Close a ticket",
+    inputSchema: { ticketId: z.string().describe("ID of the ticket to close") },
+    // Ask the user to approve every call.
+    _meta: { dust: { stake: "high" } },
   },
-  async (params) => {
-    // Your implementation using ticket system API.
-    const ticket = await ticketSystem.update(params);
-    return {
-      ticketId: ticket.id,
-      status: ticket.status,
-      assignee: ticket.assignee
-    };
+  async ({ ticketId }) => {
+    await ticketSystem.close(ticketId);
+    return { content: [{ type: "text", text: `Closed ticket ${ticketId}` }] };
   }
 );
 
-// Connect to Dust.
-const transport = new DustMcpServerTransport(dustAPI);
+let serverId: string | undefined;
+const transport = new DustMcpServerTransport(
+  dustAPI,
+  (id) => {
+    // Called when the server registers, and again if it has to register again.
+    serverId = id;
+  },
+  "ticketing" // Server name shown in Dust
+);
 await server.connect(transport);
-
-// Get the server ID to use in conversations.
-const serverId = transport.getServerId();
 ```
 
-### Using the Server in Conversations/Messages
-
-When starting a conversation or posting a message with Dust, include the server ID you received from getServerId():
+Then pass the server ID in the message context, so the agent can use the tools in that conversation:
 
 ```typescript
-const message = {
-  content: "Can you help me find all high-priority open tickets?",
-  context: {
-    clientSideMCPServerIds: [serverId]
-  }
-};
+const conversationResult = await dustAPI.createConversation({
+  title: null,
+  visibility: "unlisted",
+  message: {
+    content: "Find the open high-priority tickets",
+    mentions: [{ configurationId: agent.sId }],
+    context: {
+      timezone: "UTC",
+      username: "jane",
+      email: "jane@example.com",
+      fullName: "Jane Doe",
+      profilePictureUrl: null,
+      origin: "api",
+      clientSideMCPServerIds: [serverId],
+    },
+  },
+});
 ```
 
-Now Dust can:
+When your app shuts down, call `transport.close()`. The transport stops sending heartbeats, and Dust drops the server within 10 minutes.
 
-* Search your ticket system
-* Update ticket statuses
-* Reassign tickets
-* Add comments
+### Tool approval
 
+Tools of a client-side server ask for approval at the **Low** level by default: users approve calls and can choose to stop being asked. To change the level of a tool, set `_meta.dust.stake` when you register it:
 
-In this example:
+- `"high"`: asks for approval on every call.
+- `"low"`: asks for approval, and users can stop confirmations.
+- `"never_ask"`: runs without asking.
 
-1. When a user opens your ticketing system UI, your application creates a new client-side MCP server instance
-2. The server exposes a subset of your UI's capabilities as tools (searching and updating tickets)
-3. Each client (browser tab/window) maintains its own server instance
-4. When the user navigates away or closes the tab, the server instance is terminated
+## Build a server in another language
 
-This means that tools are always executed in the context of the user's active session in your application, with access to the same permissions and state as your UI.
+If you don't use the JavaScript SDK, call these endpoints yourself:
 
+| Step | Endpoint | What to do |
+| --- | --- | --- |
+| Register | [Register a client-side MCP server](/api-reference/mcp/register-a-client-side-mcp-server) | Send a `serverName` and keep the `serverId` you get back. |
+| Stay registered | [Update heartbeat](/api-reference/mcp/update-heartbeat-for-a-client-side-mcp-server) | A registration expires after 10 minutes. Send a heartbeat every 5 minutes. |
+| Receive tool calls | [Stream MCP tool requests](/api-reference/mcp/stream-mcp-tool-requests-for-a-workspace) | Open the event stream with your `serverId`. When it ends, reconnect with the `lastEventId` of the last event you got. |
+| Send results | [Submit tool execution results](/api-reference/mcp/submit-mcp-tool-execution-results) | Post each result with your `serverId`. |
+| Stop | [Deregister](/api-reference/mcp/deregister-a-client-side-mcp-server) | Remove the server when your app closes. |
 
-## Technical Architecture
+Register one server per running instance of your app, such as each browser tab, so that tool calls reach the right place.
 
-Client-side MCP servers follow a distributed architecture where:
+## Related
 
-* **Per-Client Instances**: Each client (browser tab, application window) runs its own independent server instance
-* **Session Binding**: Server instances are bound to your application's user session and execution context
-* **Instance Lifecycle**: Servers exist only while your client application is running and are automatically terminated when the client closes
-* **Independent Communication**: Each instance maintains its own connection with Dust through:
-  * Server-Sent Events (SSE) for receiving requests
-  * HTTP POST endpoints for registration, heartbeat, and sending results
-
-While our SDK abstracts this complexity, developers using other languages will need to implement a custom  [transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports) that maintains this per-client isolation model.
-
-## Implementing Your Own Transport
-
-If you're not using our TypeScript/JavaScript SDK, you'll need to implement the following protocol:
-
-### 1. Server Registration
-
-Each server is registered by providing a name. The server will be registered for the currently authenticated user. The registration is valid for 5 minutes unless the server continuously sends heartbeats (see endpoint documentation):
-
-```http http
-POST /api/v1/w/:workspaceId/mcp/register
-Content-Type: application/json
-
-{
-  "serverName": "your-server-name"
-}
-```
-
-The response includes a `serverId` that you'll need for all subsequent calls.
-
-### 2.Heartbeat Mechanism
-
-To keep the server active so Dust knows that it can be used by your agent, the transport must implement heartbeat behavior. There must be no more than 5 minutes between two heartbeats. This is required so Dust knows that the server is still active and can still be used:
-
-```http http
-POST /api/v1/w/:workspaceId/mcp/heartbeat
-Content-Type: application/json
-
-{
-  "serverId": "your-server-id"
-}
-```
-
-The `serverId` retrieved from the registration must be used in the body of this API call.
-
-### 3. Listening for Requests
-
-Connect to the SSE endpoint to receive tool execution requests:
-
-```http http
-GET /api/v1/w/:workspaceId/mcp/requests?serverId=your-server-id
-```
-
-Every time an agent wants to use your server, events will be propagated to this endpoint and wired directly in your transport. For each event, you must call `transport.onmessage()` with the event payload.
-
-### 4. Sending Results
-
-To post back results, the `send` function of the transport must POST results to:
-
-```http http
-POST /api/v1/w/:workspaceId/mcp/results
-Content-Type: application/json
-
-{
-  "serverId": "your-server-id",
-  "result": {
-    // Your tool's execution results
-  }
-}
-```
+<CardGroup cols={2}>
+  <Card title="JavaScript SDK" icon="js" href="/docs/developer-platform/overview/javascript-sdk">
+    Install the SDK and send your first message to an agent.
+  </Card>
+  <Card title="Dust CLI" icon="rectangle-terminal" href="/docs/developer-platform/dust-cli/dust-cli">
+    A client-side MCP server in practice: file tools in your terminal.
+  </Card>
+  <Card title="API scopes and permissions" icon="shield-keyhole" href="/docs/developer-platform/core-concepts/api-scopes-and-permissions">
+    Which API calls need a signed-in user instead of an API key.
+  </Card>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Connect a remote MCP server that all agents can use.
+  </Card>
+</CardGroup>
