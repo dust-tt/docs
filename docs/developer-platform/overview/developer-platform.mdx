@@ -1,50 +1,49 @@
 ---
 title: "Developer platform"
+description: "Build on Dust from your own code with the Dust API, the JavaScript SDK, and the Dust CLI."
 ---
 
-Dust is a platform powered by the top frontier models on the market, from providers including OpenAI, Anthropic, Google, and Mistral, alongside open-source models. It's designed to help teams work better with AI: agents help anyone in the company answer questions in your company's context, draft documents, analyze data, and act in connected systems.
+The developer platform lets you call agents, manage data sources, and automate your workspace from your own code. It's for developers who build integrations, scripts, or apps on top of Dust.
 
-Our mission: we think people don't get up to go to work to use the enterprise search portal or to have a better knowledge solution but to get stuff done. We build Dust to make work work better. You can [read more here](https://blog.dust.tt/2023-05-11-work-doesnt-work).
+## Ways to build
 
-The developer platform lets you build on Dust programmatically through the [Dust API](/docs/developer-platform/dust-api-documentation/openapi-and-postman), the [JavaScript SDK](/docs/developer-platform/overview/javascript-sdk), and the [Dust CLI](/docs/developer-platform/dust-cli/dust-cli).
+| Option | Use it to |
+| --- | --- |
+| [Dust API](/docs/developer-platform/dust-api-documentation/openapi-and-postman) | Call Dust over HTTP from any language. |
+| [JavaScript SDK](/docs/developer-platform/overview/javascript-sdk) | Call the Dust API from JavaScript or TypeScript with a typed client. |
+| [Dust CLI](/docs/developer-platform/dust-cli/dust-cli) | Work with Dust from your terminal. |
+| [Client-side MCP server](/docs/user-documentation/developers/client-side-mcp-server) | Give agents tools that run in your own app, for conversations your app creates through the API. |
+| [Dust Labs repository](/docs/developer-platform/dust-labs/dust-labs-repository) | Start from ready-made scripts, like importing data into Dust. |
 
-### Agents
+## Authenticate
 
-An agent combines a model with instructions, tools, and company knowledge. Every workspace includes the default `@dust` agent, and members can build [custom agents](/docs/user-documentation/agents/create-your-first-agent) for specific tasks, like answering support questions or generating SQL from company data. Several agents can work together in the same conversation.
+Your apps and scripts call the API with an API key. Workspace admins create API keys and choose each key's access scope and the Spaces and Pods it can write to. A key acts with its own access, not with the permissions of the person using your app. See [API keys](/docs/user-documentation/admins/api-keys) and [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
 
-### Models
+Signing in as a user, for example with `dust login` in the Dust CLI, is reserved for Dust's own apps. Third-party integrations can't get an OAuth token for the Dust API.
 
-Every agent runs on a model. The [model picker](/docs/user-documentation/agents/model-selection) offers specific models from each provider plus three auto models (Basic, Standard, Premium) that Dust benchmarks and keeps up to date. Admins can restrict which models members can use with [model access tiers](/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers).
+## Key concepts
 
-### Conversations
+- **Workspace**: where members talk to agents. Admins invite members, assign roles (Admin, Manager, Member), and organize data access in open or restricted [Spaces](/docs/user-documentation/admins/spaces-management).
+- **Agents**: a model combined with instructions, tools, and company knowledge. Every workspace includes the `@dust` agent, and members build [custom agents](/docs/user-documentation/agents/create-your-first-agent) for specific tasks.
+- **Models**: every agent runs on a model. The [model picker](/docs/user-documentation/agents/model-selection) offers models from each provider plus three auto models (Basic, Standard, Premium). Admins can restrict models with [model access tiers](/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers).
+- **Conversations**: where you ask agents questions or make requests. Several agents can work in the same conversation, and you can [share a conversation](/docs/developer-platform/core-concepts/conversation-sharing) with colleagues.
+- **Data sources**: make company knowledge available to agents. They include [connections](/docs/user-documentation/data-sources/connections) that sync automatically (Google Drive, Notion, Slack, Confluence, and more), public websites, folders of documents and tables you upload yourself or through the API, and custom connections you build. See the [data sources overview](/docs/user-documentation/data-sources/overview).
+- **Tools**: let agents act in third-party systems (Slack, Salesforce, Gmail, HubSpot, and more) through MCP servers.
+- **Knowledge tools**: how agents read data sources. **Search** runs a semantic search, **Include data** adds the most recent documents up to the context window limit, **Query tables** turns a question into SQL, and **Extract data** pulls structured information following a schema. See [Knowledge](/docs/user-documentation/agents/knowledge/index).
 
-You interact with agents through conversations, where you ask questions or make requests. Share a conversation to let colleagues join and work with you and the agents. Create a new conversation for each new topic to keep agents focused.
+## Related
 
-### Workspaces
-
-A workspace is where members talk to agents and customize Dust for their team's needs. Admins invite members, assign roles (Admin, Manager, Member), and organize data access through open or restricted [spaces](/docs/user-documentation/admins/spaces-management).
-
-### Data sources
-
-Data sources make company knowledge available to agents:
-
-- **Connections**: managed integrations (Google Drive, Notion, Slack, Confluence, and more), synced automatically.
-- **Tools**: access and act on third-party systems (Slack, Salesforce, Gmail, HubSpot, and more) via MCP servers.
-- **Public websites**: content ingested with the Dust web crawler.
-- **Folders**: static documents and tables, uploaded manually or by API.
-- **Custom connections**: connections you build yourself with the Dust API or ready-made scripts.
-
-Learn more in the [data sources overview](/docs/user-documentation/data-sources/overview).
-
-### Synchronizing
-
-[Connections](/docs/user-documentation/data-sources/connections) sync automatically, and updates usually appear in Dust within a few minutes. Admins have granular control over what is synced, down to specific Slack channels, Google Drive folders, or Notion pages.
-
-### Retrieve
-
-Agents retrieve information from data sources using [Knowledge](/docs/user-documentation/agents/knowledge/index) tools:
-
-- **Search**: semantic search across selected data sources (RAG).
-- **Include data**: include documents exhaustively, most recent first, up to the context window limit.
-- **Query tables**: turn a question into a SQL query against structured data.
-- **Extract data**: pull structured information following a schema you define.
+<CardGroup cols={2}>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create the keys every API call needs.
+  </Card>
+  <Card title="API scopes and permissions" icon="shield-keyhole" href="/docs/developer-platform/core-concepts/api-scopes-and-permissions">
+    What each key can access.
+  </Card>
+  <Card title="Data sources API" icon="file-code" href="/docs/developer-platform/core-concepts/datasources">
+    Add documents and tables to Dust through the API.
+  </Card>
+  <Card title="Rate limits" icon="gauge-high" href="/docs/developer-platform/core-concepts/rate-limits">
+    How many calls you can make, and what to do when you hit a limit.
+  </Card>
+</CardGroup>

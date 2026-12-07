@@ -1,34 +1,45 @@
 ---
-title: "Chunks and Documents"
+title: "Chunks and documents"
+description: "How Dust stores documents in a data source, splits them into chunks, and finds the right chunks for a search."
 ---
+
+Dust stores the content of a data source as documents, and splits each document into chunks that agents can search. This page is for developers who add documents through the API and want to know how search results are built.
 
 ## Documents
 
-The document is the unit of ingestion in a Data Source. Documents can be inserted from the Dust interface or by API, and are identified by a unique `document_id`. Insertion is an upsertion: inserting with an existing `document_id` replaces the previous version of the document.
+A document is the unit you add to a data source, from the Dust interface or through the API. Each document has a unique `document_id`. Adding a document with an existing `document_id` replaces the previous version.
 
-When a document is inserted, it is automatically pre-processed and prepared for semantic search. See [Datasources](/docs/developer-platform/core-concepts/datasources) for the full insertion lifecycle.
+Dust prepares every new document for semantic search. See [Data sources API](/docs/developer-platform/core-concepts/datasources) for the full lifecycle, and [Retrieve a document from a data source](/api-reference/datasources/retrieve-a-document-from-a-data-source) to read a document back.
 
 ## Chunks
 
-Documents are too large to fit in a language model's context window as-is, so Dust splits them into **chunks**:
+A whole document is often too large for a model's context window, so Dust splits it into chunks:
 
-- Each document is pre-processed (repeated whitespace removed) and split into chunks of at most `max_chunk_size` tokens.
-- Each chunk is embedded using the embedding model set on the Data Source (`text-embedding-3-large` from OpenAI by default; Enterprise plan customers can request a different embedding model).
-- Each embedding vector is indexed in a vector search database along with metadata about the document and the original chunk text.
+1. Dust removes repeated whitespace and splits the document into chunks of at most 512 tokens.
+2. It embeds each chunk with the data source's embedding model: OpenAI `text-embedding-3-large` by default. Enterprise plan customers can request a different embedding model.
+3. It stores each embedding in a vector database, with the chunk text and the document's metadata.
 
-## How chunks are retrieved
+## How search finds chunks
 
-When a semantic search query runs against a Data Source:
+When an agent or an API call searches a data source:
 
-1. The query is embedded using the same embedding model as the Data Source.
-2. A vector search retrieves the most semantically relevant chunks.
-3. Chunks are aggregated per document: the search returns a list of document objects, each including only the chunks that matched the search.
-4. Documents are sorted by decreasing order of the maximum score of their retrieved chunks.
+1. Dust embeds the query with the data source's embedding model.
+2. A vector search finds the chunks closest in meaning to the query.
+3. Dust groups the chunks by document: each result is a document with only its matching chunks.
+4. Documents are sorted by the score of their best chunk, highest first.
 
-This structure enables Retrieval-Augmented Generation (RAG): only the most relevant chunks of information are placed into the model's context to perform a task, instead of entire documents.
+This is how retrieval-augmented generation (RAG) works in Dust: the model gets only the most relevant chunks, not entire documents. To run this search yourself, call [Search the data source](/api-reference/datasources/search-the-data-source).
 
 ## Related
 
-- [Datasources](/docs/developer-platform/core-concepts/datasources)
-- [Search the data source](/api-reference/datasources/search-the-data-source) API reference
-- [Retrieve a document from a data source](/api-reference/datasources/retrieve-a-document-from-a-data-source) API reference
+<CardGroup cols={2}>
+  <Card title="Data sources API" icon="file-code" href="/docs/developer-platform/core-concepts/datasources">
+    Add, update, and delete documents through the API.
+  </Card>
+  <Card title="Understanding RAG" icon="book-open-reader" href="/docs/user-documentation/agents/llm-best-practices/understanding-rag">
+    Why agents read chunks instead of whole documents.
+  </Card>
+  <Card title="Search tool" icon="magnifying-glass" href="/docs/user-documentation/agents/knowledge/search-data-sources">
+    How agents search your data sources.
+  </Card>
+</CardGroup>

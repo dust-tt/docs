@@ -1,14 +1,11 @@
 ---
-title: "Rate Limits"
+title: "Rate limits"
+description: "How many messages, document upserts, and app runs the Dust API accepts, and what happens when you go over."
 ---
 
-API calls are rate limited. Here are our current rate limits.
+The Dust API limits how many messages, document upserts, and Dust app runs you can make in a given time. This page is for developers who call the API from apps or scripts. Every limit uses a sliding window: a one-minute limit counts the last 60 seconds, not the current calendar minute.
 
-<Info>
-Rate limits are considered on a sliding window (minute, hour, day, etc.).
-</Info>
-
-## Conversations
+## Conversation messages
 
 - `100 messages` per minute
 - `3,000 messages` per hour
@@ -23,10 +20,28 @@ When you go over either limit, the API returns HTTP `403` with the error type `r
 A `rate_limit_error` doesn't always mean you reached these message limits. API requests also get this error type when your workspace is low on credits, when it reaches its [shared automation cap](/docs/user-documentation/admins/usage-seats-and-credits/credit-management#programmatic-usage), or when an API key is near or at its [monthly cap](/docs/user-documentation/admins/api-keys#cap-what-a-key-can-consume). Those thresholds depend on your remaining credits and caps, not on a fixed number of messages.
 </Note>
 
-## Datasources
+## Data source documents
 
 - `120 document upserts` per minute per workspace
 
-## Dust apps runs
+When you go over, the API returns HTTP `429` with the error type `rate_limit_error`.
 
-- `10,000 requests` per day per app
+## Dust app runs
+
+- `10,000 runs` per day per app
+
+When you go over, the API returns HTTP `429` with the error type `rate_limit_error`.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Set a monthly cap on what each key can consume.
+  </Card>
+  <Card title="Credit management" icon="wallet" href="/docs/user-documentation/admins/usage-seats-and-credits/credit-management">
+    The credit thresholds that also block API requests.
+  </Card>
+  <Card title="Data sources API" icon="file-code" href="/docs/developer-platform/core-concepts/datasources">
+    Add documents to Dust through the API.
+  </Card>
+</CardGroup>

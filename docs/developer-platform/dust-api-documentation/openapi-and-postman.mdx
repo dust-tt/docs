@@ -1,15 +1,13 @@
 ---
-title: "OpenAPI & Postman"
+title: "OpenAPI and Postman"
+description: "Get the OpenAPI definition or the Postman collection of the Dust API to call it from your own tools."
 ---
 
+The Dust API is described in an OpenAPI 3.0 definition, also available as a Postman collection. Use them to generate a client, test calls, or explore every endpoint outside these docs.
 
-Our API is documented using the OpenAPI 3.0 standard.
+## OpenAPI definition
 
-If you want to interact with our API using other tools than our documentation, you can use our OpenAPI definition or Postman Collection to do so.
-
-## OpenAPI file
-
-[openapi.json](https://dust.tt/api/doc)
+Download the definition at [https://dust.tt/api/doc](https://dust.tt/api/doc). It lists two servers: `https://dust.tt` for workspaces in the US region, and `https://eu.dust.tt` for workspaces in the EU region.
 
 ## Postman collection
 
@@ -19,3 +17,17 @@ If you want to interact with our API using other tools than our documentation, y
 >
   Run in Postman →
 </a>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="JavaScript SDK" icon="js" href="/docs/developer-platform/overview/javascript-sdk">
+    Call the API from JavaScript or TypeScript.
+  </Card>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create the key every call needs.
+  </Card>
+  <Card title="Rate limits" icon="gauge-high" href="/docs/developer-platform/core-concepts/rate-limits">
+    How many calls the API accepts.
+  </Card>
+</CardGroup>
