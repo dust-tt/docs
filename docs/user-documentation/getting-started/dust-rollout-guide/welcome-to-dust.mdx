@@ -1,70 +1,49 @@
 ---
 title: "Welcome to Dust"
+description: "What Dust is, what teams do with it, where they use it, and how it keeps your company data under your control. A starting point to share before a rollout."
 ---
 
+Dust is a platform that connects AI models to your company's knowledge and tools. Teams build agents that know your context and work in the tools they already use.
 
-## Overview of Dust
+## What teams do with Dust
 
-Dust is an enterprise AI platform that connects AI models to your company's internal knowledge, tools, and workflows. Where standalone AI tools work without company context, Dust lets teams create contextualized AI agents that understand and interact with your company's data and systems.
+Agents search the data you connect, such as Slack, Google Drive, Notion, Confluence, or GitHub, and answer with their sources. Each person only gets answers from the data they can access.
 
-## Core value proposition
+Teams also build their own agents for their workflows, without code. In the Agent Builder, [Sidekick](/docs/user-documentation/agents/default-agents/agent-builder-sidekick) drafts the instructions and suggests tools, skills, and knowledge. Beyond search, agents can query spreadsheets and databases with [table queries](/docs/user-documentation/agents/knowledge/table-queries), turn results into charts and dashboards with [Frames](/docs/user-documentation/agents/frames/overview), and act in connected tools, for example to create a ticket or update a record.
 
-**1. Unified AI workspace**
+Dust works with models from several providers, such as Anthropic, OpenAI, Google, and Mistral. Each agent uses the model that fits its task, and anyone can [pick another model](/docs/user-documentation/agents/model-selection) for a single message.
 
-- Connects to existing enterprise tools and data sources (Slack, Google Drive, Notion, Confluence, GitHub, etc.)
-- Creates a centralized hub for AI-assisted work while maintaining data security and governance.
-- Enables natural language interaction with company knowledge and systems.
+## Where teams use Dust
 
-**2. Builder-centric platform**
+| Where | How |
+| --- | --- |
+| Web app | Chat with agents, build them, and manage the workspace at [dust.tt](https://dust.tt). |
+| [Browser extension](/docs/user-documentation/agents/integrations/browser-extension) | Ask agents about the page you're on. |
+| [Slack](/docs/user-documentation/agents/integrations/dust-in-slack) | Mention agents in channels and threads. |
+| [Microsoft Teams](/docs/user-documentation/agents/integrations/dust-in-teams) | Mention agents in chats and channels. |
+| [API and SDK](/docs/developer-platform/overview/developer-platform) | Call agents from your own apps and scripts. |
 
-- Supports a community of internal builders who create custom AI agents.
-- Recommends agents and skills to each team from the homepage, and offers Sidekick‑guided creation for quick deployment.
-- Supports both technical and non-technical users in creating AI workflows.
+## Security and control
 
-**3. Enterprise-grade security & control**
+- Dust doesn't train models on your company data.
+- [Spaces](/docs/user-documentation/admins/spaces-management) decide which data and tools each group of people and agents can use.
+- Admins manage members, sign-in with SSO, connections, and usage from the admin console.
 
-- Maintains strict data privacy with no training on company data.
-- Offers admin controls and usage analytics.
-- Supports SSO integration, access control policy and role-based access management.
+For certifications and security documents, see the [Dust Trust Center](https://trust.dust.com).
 
-**4. Advanced technical capabilities**
+## Related
 
-- Retrieval Augmented Generation (RAG) for accurate, context-aware responses.
-- Quantitative analysis tools, like Table Query, to combine semantic search capabilities with SQL to analyze data.
-- Multi-modal capabilities, including image analysis and data visualization.
-- Extensible platform through Dust Apps for custom integration and LLM orchestration.
-
-## Key differentiators
-
-**1. Unmatched flexibility & integration**
-
-- Model-agnostic approach ensures access to the best AI models for each task and avoids overfitting risks.
-- Integration with existing enterprise tools and workflows via native Connections or the Dust API.
-- Chrome extension and API access to bring Dust agents right in the tools you work in.
-
-**2. More capable agents through context**
-
-- Deep integration with company knowledge bases and data sources.
-- Real-time synchronization ensures agents always work with current information.
-- Advanced tools for complex tasks (transcripts/feedback analysis, visualization, table queries).
-- Ability to handle structured and unstructured data across multiple sources.
-
-**3. Customization without compromise**
-
-- No-code agents creation and customization in minutes.
-- Granular control over instructions, data sources, and tool selection.
-- Builder community to access knowledge sharing and best practices.
-- Continuous improvement through user feedback loops.
-- White-glove success and onboarding support.
-
-**4. Enterprise-grade extensibility**
-
-- Developer platform for creating custom apps and integrations.
-- API-first architecture enables deep workflow automation.
-
-**5. Measurable business impact**
-
-- Proven ROI through automated workflows and time savings.
-- Reduced dependency on multiple-point solutions.
-- Accelerated decision-making through contextual and advanced intelligence.
-- Scalable approach to AI implementation across teams.
+<CardGroup cols={2}>
+  <Card title="Launch strategy" icon="map" href="/docs/user-documentation/getting-started/dust-rollout-guide/launch-strategy">
+    Set your vision and estimate the value of a use case.
+  </Card>
+  <Card title="Intro to Dust" icon="compass" href="/docs/user-documentation/getting-started/intro-to-dust">
+    Ask your first question, pick a model, and search with Command K.
+  </Card>
+  <Card title="Connections" icon="plug" href="/docs/user-documentation/data-sources/connections">
+    The tools you can sync into Dust as company data.
+  </Card>
+  <Card title="Spaces management" icon="planet-ringed" href="/docs/user-documentation/admins/spaces-management">
+    Control which data and tools each group can use.
+  </Card>
+</CardGroup>
