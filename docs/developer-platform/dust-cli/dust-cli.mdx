@@ -1,156 +1,148 @@
 ---
 title: "Dust CLI"
+description: "Chat with Dust agents from your terminal, send single messages from scripts with a JSON answer, and let coding agents like Claude Code call your Dust agents."
 ---
 
-## Installation
+The Dust CLI lets you chat with your agents from a terminal, with tools that read and edit the files of the folder you run it in. You can also send single messages from scripts or coding agents and get the answer back as JSON.
 
-Install the Dust CLI globally via `npm`:
+## Install the CLI
 
-```
+Install the CLI globally with `npm`:
+
+```bash
 npm install -g @dust-tt/dust-cli
 ```
 
-### Linux
+The CLI stores your sign-in in your system keychain with [`keytar`](https://www.npmjs.com/package/keytar). On Linux, `keytar` needs `libsecret`:
 
-The CLI depends on [`keytar`](https://www.npmjs.com/package/keytar) for storing credentials. On Linux, `keytar` requires `libsecret`:
-
-- **Debian / Ubuntu:** `sudo apt-get install libsecret-1-dev`
+- **Debian or Ubuntu:** `sudo apt-get install libsecret-1-dev`
 - **Red Hat-based:** `sudo yum install libsecret-devel`
 - **Arch Linux:** `sudo pacman -S libsecret`
 
-## Usage
-
-```
-dust [command] [options]
-```
-
-When no command is provided, the `chat` command runs by default, opening an interactive chat with `@Dust` with access to your local filesystem.
-
-## Available commands
-
-### `login`
-
-Authenticate with your Dust account.
-
-```
-dust login
-dust login --force    # Force re-authentication even if already logged in
-```
-
-### `status`
-
-Check your current authentication status.
-
-```
-dust status
-```
-
-### `logout`
-
-Log out from your Dust account.
-
-```
-dust logout
-```
-
-### `chat`
-
-Chat with a Dust agent. This is the **default command**: running `dust` with no arguments opens an interactive chat session.
-
-```
-dust chat
-dust              # equivalent
-```
-
-**Flags:**
-
-| Flag                    | Short | Description                                                                             |
-| ----------------------- | ----- | --------------------------------------------------------------------------------------- |
-| `--sId <sId>`           | `-s`  | Select an agent by its sId (system identifier).                                         |
-| `--agent <name>`        | `-a`  | Select an agent by name (e.g. `--agent "My Agent"`).                                    |
-| `--auto`                |       | Automatically accept all file edit operations without prompting.                        |
-| `--message <text>`      | `-m`  | Send a single message in **non-interactive mode** and return a JSON response to stdout. |
-| `--conversationId <id>` | `-c`  | Continue an existing conversation (non-interactive mode only).                          |
-
-**Examples:**
+## Sign in
 
 ```bash
-# Interactive: pick an agent by name
-dust chat --agent "My Agent"
-
-# Non-interactive: single message, JSON response on stdout
-dust chat --agent "My Agent" --message "Summarize Q4 metrics"
-
-# Non-interactive: continue an existing conversation
-dust chat -a "My Agent" -m "Add a bullet for next steps" -c <conversationId>
+dust login
 ```
+
+The CLI opens your browser to sign in with your Dust account and picks your workspace region for you. If the browser doesn't open, or you're on a machine without one, go to the address shown in the terminal from any device and enter the code it displays.
+
+| Command | What it does |
+| --- | --- |
+| `dust login` | Signs you in. Add `--force` to sign in again when you already are. |
+| `dust status` | Shows who you're signed in as. |
+| `dust logout` | Signs you out and deletes the saved tokens. |
+
+## Chat in the terminal
+
+Run `dust` or `dust chat` from the folder you want agents to work in. The chat opens with `@Dust`. To start with another agent, pass its name or ID:
+
+```bash
+dust chat --agent "Sales analyst"
+```
+
+| Flag | Short | Description |
+| --- | --- | --- |
+| `--agent <name>` | `-a` | Picks an agent by name. |
+| `--sId <id>` | `-s` | Picks an agent by its ID. |
+| `--resume <id>` | `-r` | Resumes a conversation by ID. To pick one from a list, use `/resume` in the chat, or get IDs with `dust conversations`. |
+| `--projectName <name>` | | Creates the conversation in a Pod, by name. |
+| `--projectId <id>` | | Creates the conversation in a Pod, by ID. |
+| `--auto` | | Accepts file edits without asking. |
+| `--allow-path <path>` | | Lets file system tools reach a folder outside the current one. You can repeat it. |
+| `--dangerously-disable-sandbox` | | Lets file system tools reach any folder on your machine. |
+
+### In-chat commands
+
+Type these commands in the chat:
+
+| Command | Description |
+| --- | --- |
+| `/help` | Shows commands and keyboard shortcuts. |
+| `/switch` | Switches to another agent. |
+| `/new` | Starts a new conversation. |
+| `/resume` | Resumes a recent conversation. |
+| `/attach` | Opens a file picker to attach a file. |
+| `/clear-files` | Removes the attached files. |
+| `/auto` | Turns automatic approval of file edits on or off. **Shift+Tab** does the same. |
+| `/exit` | Closes the chat. |
+
+### File system tools
+
+In an interactive chat, agents get tools to read files, search file names and content, edit files, and run shell commands. They only reach the folder you started the CLI in, unless you add `--allow-path` or `--dangerously-disable-sandbox`.
+
+The CLI asks you before each file edit, unless you turn on `/auto` or start with `--auto`. It asks before every shell command, even with `/auto` on.
+
+## Send a message from a script
+
+Add `--message` and `--agent` to send one message without opening the chat. The CLI prints the answer as JSON and exits:
+
+```bash
+dust chat --agent "Sales analyst" --message "Summarize Q4 metrics"
+```
+
+```json
+{
+  "agentId": "...",
+  "agentAnswer": "...",
+  "conversationId": "...",
+  "messageId": "..."
+}
+```
+
+| Flag | Short | Description |
+| --- | --- | --- |
+| `--message <text>` | `-m` | Sends one message. Needs `--agent`. |
+| `--conversationId <id>` | `-c` | Continues an existing conversation. |
+| `--details` | `-d` | Adds the full message and its events to the JSON. |
+| `--messageId <id>` | | Shows an existing message. Use it with `--conversationId`. |
+| `--with-tools` | `-t` | Gives the agent the file system tools. |
+
+`--projectName` and `--projectId` also work with `--message`, to start the conversation in a Pod.
+
+To continue a conversation, pass the `conversationId` from the previous answer:
+
+```bash
+dust chat -a "Sales analyst" -m "Add a line on next steps" -c <conversationId>
+```
+
+<Warning>
+With `--with-tools`, the CLI approves every tool call without asking, including file edits and shell commands. Only use it in a folder and on a machine where that's safe.
+</Warning>
 
 <Info>
-**Billing note:** Interactive CLI chat (typing in the terminal UI) counts as regular human usage. How non-interactive messages (`--message`) are billed depends on your plan:
+**Billing:** interactive CLI chat counts as regular human usage. How messages sent with `--message` are billed depends on your plan:
 
-- **Credit-priced plans**: they also count as your own usage. They use the same [credit sources and limits](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) as your other messages, and they don't count toward the **Shared automation cap**.
-- **Non-credit-priced plans**: they count as [programmatic usage](/docs/user-documentation/admins/usage-seats-and-credits/credit-management#programmatic-usage) and consume credits.
+- **Credit-priced plans:** they also count as your own usage. They use the same [credit sources and limits](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) as your other messages, and they don't count toward the **Shared automation cap**.
+- **Non-credit-priced plans:** they count as [programmatic usage](/docs/user-documentation/admins/usage-seats-and-credits/credit-management#programmatic-usage) and consume credits.
 </Info>
 
-### `skill:init`
+## Let coding agents use Dust
 
-Set up a [Claude Code / Anthropic skill](https://code.claude.com/docs/en/skills) on your local coding agent (Claude Code, Codex, etc.) that teaches it how to use the Dust CLI to talk to Dust agents.
-
-```
+```bash
 dust skill:init
 ```
 
-Running this scaffolds a `SKILL.md` in the appropriate `.claude/skills/` directory. Once installed, your coding agent gains a skill explaining how to call Dust agents non-interactively (e.g. `dust chat -a <agent> -m "..."`), making it easy to pull context from Dust, post Slack messages, read Notion pages, and more, all from within your coding workflow.
+This command installs a `dust` skill for your coding agent: Claude Code (`~/.claude/skills/`), Codex (`~/.agents/skills/`), or GitHub Copilot (`~/.copilot/skills/`). The skill teaches the coding agent to call your Dust agents with `dust chat --agent ... --message ...`, so it can pull context from your company knowledge or act in your connected tools without leaving your coding session.
 
-<Note>
-For more on how Dust Skills relate to Anthropic/Claude Skills, see the [Skills documentation](/docs/user-documentation/agents/skills/skill-examples) and the [Anthropic skills repository](https://github.com/anthropics/skills).
-</Note>
+## Other commands
 
-### `cache:clear`
+| Command | Description |
+| --- | --- |
+| `dust conversations` | Lists your 20 most recent conversations. |
+| `dust cache:clear` | Clears the saved list of agents. Run it when a new agent doesn't show up. |
+| `dust help` | Shows all commands and flags. |
+| `dust --version` | Shows the installed version. |
 
-Clear the local CLI cache used for faster startup.
+## Sign in with an API key
 
-```
-dust cache:clear
-```
-
-### `help`
-
-Display help information.
-
-```
-dust help
-```
-
-## In-chat commands
-
-While in an interactive chat session, type these with a forward slash:
-
-| Command        | Description                                                                   |
-| -------------- | ----------------------------------------------------------------------------- |
-| `/exit`        | Exit the chat session.                                                        |
-| `/switch`      | Switch to a different agent.                                                  |
-| `/resume`      | Resume a previous conversation.                                               |
-| `/attach`      | Open a file selector to attach a local file.                                  |
-| `/clear-files` | Clear any attached files.                                                     |
-| `/auto`        | Toggle auto-approval of file edits on/off (also available via **Shift+Tab**). |
-
-## Global options
-
-| Flag              | Description                               |
-| ----------------- | ----------------------------------------- |
-| `-v`, `--version` | Display the installed CLI version.        |
-| `--help`          | Display help information for any command. |
-
-## Headless authentication
-
-If you can't sign in through a browser, you can sign in with an API key instead. Run `dust login` with your API key and workspace ID:
+You can also sign in with an [API key](/docs/user-documentation/admins/api-keys) and your workspace ID:
 
 ```bash
 dust login --key sk-your_api_key_here --workspaceId ws_abc123
 ```
 
-You can also set environment variables, then run `dust login`:
+Or set environment variables, then run `dust login`:
 
 ```bash
 export DUST_API_KEY="sk-your_api_key_here"
@@ -159,21 +151,27 @@ export DUST_WORKSPACE_ID="ws_abc123"
 dust login
 ```
 
-| Parameter    | Env variable        | CLI flag        | Description                      |
-| ------------ | ------------------- | --------------- | -------------------------------- |
-| API key      | `DUST_API_KEY`      | `--key`         | Your API key for authentication. |
-| Workspace ID | `DUST_WORKSPACE_ID` | `--workspaceId` | Your workspace ID.               |
+Only `dust login` reads the key and workspace ID. Other commands use the credentials it saved. When you set both, the flags win over the environment variables.
 
 <Note>
-Only `dust login` reads these flags and environment variables. Other commands, such as `dust chat`, use the credentials that `dust login` saved. Command-line flags take precedence over environment variables.
+For now, chat doesn't work after an API key sign-in. Interactive `dust chat` stops with "File system access requires OAuth authentication", and `dust chat --message` and `dust status` return an authentication error, because they need a signed-in user. API key sign-in also always connects to the US region. To chat, sign in with `dust login` without an API key.
 </Note>
 
-### What works with an API key
+Keep your key safe: prefer environment variables over flags, which can show up in process lists, and never commit a key to version control.
 
-After signing in with an API key, interactive `dust chat` works. Commands that need your user profile return an authentication error, including non-interactive messages (`dust chat --message`) and `dust status`. To use them, sign in with `dust login` without an API key.
+## Related
 
-### Security considerations
-
-- Prefer environment variables over CLI flags; flags may be visible in process listings.
-- Store API keys securely; avoid committing them to version control.
-- Use `.env` files locally and proper secrets management in CI/CD.
+<CardGroup cols={2}>
+  <Card title="Developer platform" icon="code" href="/docs/developer-platform/overview/developer-platform">
+    Ways to build on Dust, from the API to the SDK and the CLI.
+  </Card>
+  <Card title="Client-side MCP server" icon="laptop" href="/docs/user-documentation/developers/client-side-mcp-server">
+    How the CLI gives agents tools that run on your machine.
+  </Card>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create and manage the keys that call the Dust API.
+  </Card>
+  <Card title="Credit management" icon="wallet" href="/docs/user-documentation/admins/usage-seats-and-credits/credit-management">
+    How messages from the CLI and the API use credits.
+  </Card>
+</CardGroup>

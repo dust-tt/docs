@@ -3,12 +3,12 @@ title: "API scopes and permissions"
 description: "Which calls need an Admin API key, write access to a Space or Pod, or a signed-in user."
 ---
 
-You can call the Dust API in two ways:
+What an API call can do depends on the API key's scope and the Spaces and Pods added to it, or on the signed-in user's access. Most calls work with any API key: this page lists the ones that don't.
+
+## Two ways to call the API
 
 - **With an API key.** The key acts on its own, not as a person. What it can do depends on its access scope and on the Spaces and Pods added to it. Admins create keys in **Admin > Developers**: see [API keys](/docs/user-documentation/admins/api-keys).
 - **As a signed-in user**, for example after `dust login` in the [Dust CLI](/docs/developer-platform/dust-cli/dust-cli). The request can do what that person can do in Dust, based on their [role and permissions](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions).
-
-Most calls work with any API key. This page lists the ones that don't.
 
 ## API key scopes
 
@@ -64,3 +64,20 @@ API keys can't make these calls, whatever their scope. They return `400`, `401`,
 ## Conversations
 
 Which conversations a key can open depends on who they're shared with. See [Conversation sharing](/docs/developer-platform/core-concepts/conversation-sharing).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create keys and choose their scope, Spaces, and Pods.
+  </Card>
+  <Card title="Developer platform" icon="code" href="/docs/developer-platform/overview/developer-platform">
+    Ways to build on Dust and how to authenticate.
+  </Card>
+  <Card title="Client-side MCP server" icon="laptop" href="/docs/user-documentation/developers/client-side-mcp-server">
+    Give agents tools that run in your app, as a signed-in user.
+  </Card>
+  <Card title="Rate limits" icon="gauge-high" href="/docs/developer-platform/core-concepts/rate-limits">
+    Limits on upserts and runs, and how to handle them.
+  </Card>
+</CardGroup>
