@@ -44,8 +44,8 @@ dust chat --agent "Sales analyst"
 | Flag | Short | Description |
 | --- | --- | --- |
 | `--agent <name>` | `-a` | Picks an agent by name. |
-| `--sId <id>` | `-s` | Picks an agent by its ID. You can repeat it. |
-| `--resume [id]` | `-r` | Resumes a conversation by ID. Without an ID, you pick from your recent conversations. |
+| `--sId <id>` | `-s` | Picks an agent by its ID. |
+| `--resume <id>` | `-r` | Resumes a conversation by ID. To pick one from a list, use `/resume` in the chat, or get IDs with `dust conversations`. |
 | `--projectName <name>` | | Creates the conversation in a Pod, by name. |
 | `--projectId <id>` | | Creates the conversation in a Pod, by ID. |
 | `--auto` | | Accepts file edits without asking. |
@@ -97,6 +97,8 @@ dust chat --agent "Sales analyst" --message "Summarize Q4 metrics"
 | `--details` | `-d` | Adds the full message and its events to the JSON. |
 | `--messageId <id>` | | Shows an existing message. Use it with `--conversationId`. |
 | `--with-tools` | `-t` | Gives the agent the file system tools. |
+
+`--projectName` and `--projectId` also work with `--message`, to start the conversation in a Pod.
 
 To continue a conversation, pass the `conversationId` from the previous answer:
 
@@ -151,9 +153,9 @@ dust login
 
 Only `dust login` reads the key and workspace ID. Other commands use the credentials it saved. When you set both, the flags win over the environment variables.
 
-<Warning>
+<Note>
 For now, chat doesn't work after an API key sign-in. Interactive `dust chat` stops with "File system access requires OAuth authentication", and `dust chat --message` and `dust status` return an authentication error, because they need a signed-in user. API key sign-in also always connects to the US region. To chat, sign in with `dust login` without an API key.
-</Warning>
+</Note>
 
 Keep your key safe: prefer environment variables over flags, which can show up in process lists, and never commit a key to version control.
 

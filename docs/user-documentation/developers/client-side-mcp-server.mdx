@@ -3,10 +3,10 @@ title: "Client-side MCP server"
 description: "Give Dust agents tools that run inside your own app, with the signed-in user's session, by registering a client-side MCP server through the Dust API."
 ---
 
-A client-side MCP server lets an app you build give Dust agents tools that run inside the app itself, for example in the user's browser tab or terminal. Your app registers the server when it starts, and agents can call its tools in the conversations your app creates.
+A client-side MCP server lets an app give Dust agents tools that run inside the app itself, for example in the user's terminal or browser tab. The app registers the server when it starts, and agents can call its tools in the conversations the app creates.
 
 <Info>
-Client-side MCP servers are in preview. They only work in apps you build on the Dust API: you can't add one to the Dust web app or the browser extension. The [Dust CLI](/docs/developer-platform/dust-cli/dust-cli) uses one to give agents its file system tools.
+Client-side MCP servers are in preview. Registering one needs a signed-in user, and signing in to the Dust API is reserved for Dust's own apps, such as the [Dust CLI](/docs/developer-platform/dust-cli/dust-cli), which uses one for its file system tools. Apps that call the API with a workspace API key can't register a client-side MCP server for now.
 </Info>
 
 ## Client-side or remote MCP server
@@ -23,7 +23,7 @@ Use a client-side server when tools need what only your app has: the page the us
 
 ## Before you start
 
-- Your app calls the API as a signed-in user, with an OAuth access token. API keys can't register a client-side MCP server: see [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
+- The app calls the API as a signed-in user. With an API key, registration returns `403`: see [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
 - A server belongs to the user who registered it. Other users can't use it.
 - Each user can register up to 100 servers per minute.
 
@@ -78,6 +78,10 @@ const transport = new DustMcpServerTransport(
   "ticketing" // Server name shown in Dust
 );
 await server.connect(transport);
+
+if (!serverId) {
+  throw new Error("The MCP server didn't register");
+}
 ```
 
 Then pass the server ID in the message context, so the agent can use the tools in that conversation:
@@ -88,7 +92,7 @@ const conversationResult = await dustAPI.createConversation({
   visibility: "unlisted",
   message: {
     content: "Find the open high-priority tickets",
-    mentions: [{ configurationId: agent.sId }],
+    mentions: [{ configurationId: "dust" }],
     context: {
       timezone: "UTC",
       username: "jane",

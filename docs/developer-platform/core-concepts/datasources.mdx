@@ -9,8 +9,14 @@ A data source holds the content agents search: a folder, a website, or a connect
 
 Data source calls take your workspace ID, a Space ID, and a data source ID. To get them for a folder:
 
-1. Open the Space and find the folder in the list.
-2. Click the folder's **...** menu, then **Use from API**.
+<Steps>
+  <Step title="Find the folder">
+    Open the Space and find the folder in the list.
+  </Step>
+  <Step title="Open Use from API">
+    Click the folder's **...** menu, then **Use from API**.
+  </Step>
+</Steps>
 
 The panel shows the Space ID and the data source ID, with ready-to-copy cURL commands to add a document and search the folder. **Use from API** shows to people who can write in the Space.
 
@@ -40,7 +46,7 @@ Workspaces in the EU region use `https://eu.dust.tt`. The commands in **Use from
 
 | Field | Description |
 | --- | --- |
-| `text` | Content of the document. |
+| `text` | Content of the document. Required. |
 | `title` | Title shown in Dust. |
 | `source_url` | Link to the original document. |
 | `tags` | Labels you can filter on when you search. |
@@ -68,9 +74,9 @@ curl "https://dust.tt/api/v1/w/{wId}/spaces/{spaceId}/data_sources/{dsId}/search
 
 | Parameter | Description |
 | --- | --- |
-| `query` | What to search for. |
-| `top_k` | Number of results to return. |
-| `full_text` | Set to `true` to get the full text of each document, not only the matching chunks. |
+| `query` | What to search for. Required. |
+| `top_k` | Number of results to return. Required. |
+| `full_text` | Set to `true` to get the full text of each document, not only the matching chunks. Required. |
 | `tags_in`, `tags_not` | Keep or exclude documents with these tags. |
 | `timestamp_gt`, `timestamp_lt` | Keep documents after or before a date, as a Unix timestamp in milliseconds. |
 
