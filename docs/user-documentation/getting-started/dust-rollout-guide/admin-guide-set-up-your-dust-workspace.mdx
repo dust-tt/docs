@@ -1,46 +1,58 @@
 ---
 title: "Admin guide: set up your Dust workspace"
+description: "Set up your Dust workspace before the launch: sign-in and members, Spaces and permissions, connected data, usage tracking, and the security facts to share."
 ---
 
-## Connections
+Before you invite your teams, set up how people sign in, who can do what, and which data agents can reach. Follow these steps in order, with links to the detailed guides.
 
-Connecting Data to Dust is a crucial step of your journey. But you also need to make that data available to your users.
+## Set up your workspace
 
-Learn more about [Connections and data sources in Dust here](/docs/user-documentation/data-sources/overview)
+<Steps>
+  <Step title="Set up sign-in">
+    Verify your company domain and set up Single Sign-On (SSO) in **Admin** > **Security** > **Domains & SSO**. See [SAML SSO](/docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso).
+  </Step>
+  <Step title="Add members">
+    Invite members from **Admin** > **Members**, or sync users and groups from your identity provider with SCIM. See [Users and groups provisioning](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning).
+  </Step>
+  <Step title="Set roles and permissions">
+    Choose who manages the workspace, and which groups can create and publish agents and skills. See [Workspace governance](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions).
+  </Step>
+  <Step title="Organize Spaces">
+    Create Spaces for your teams or projects, and add the right members to each. Spaces decide which data and tools people and agents can use. See [Spaces management](/docs/user-documentation/admins/spaces-management) and [Access controls and permissions](/docs/user-documentation/admins/admin-governance/access-controls-and-permissions).
+  </Step>
+  <Step title="Connect your data">
+    Connect the tools your teams use, then add their data to the Spaces that need it. Connected data isn't open to everyone: each Space only gets the data you add to it. See [Data sources overview](/docs/user-documentation/data-sources/overview).
+  </Step>
+  <Step title="Track usage">
+    Follow which agents, members, and groups use Dust in **Admin** > **Analytics**. See [Analytics](/analytics).
+  </Step>
+</Steps>
 
-In Dust, you own and control all your business data. We don't train models on your company data, and your usage doesn't affect how our models learn. Our platform is SOC 2 compliant, with all conversations encrypted both in transit and at rest.
+## Security and privacy
 
-With the admin console, managing team members is simple. You can also use domain verification, SSO, and access usage insights.
+Share these facts with your security team:
 
-## Enterprise-grade security and privacy
+- Dust doesn't use your prompts or company data to train models.
+- Data is encrypted at rest (AES-256) and in transit (TLS 1.2 or higher).
+- Dust is SOC 2 and GDPR compliant.
 
-- Customer prompts and company data are not used for training models.
-- Data encryption at rest (AES 256) and in transit (TLS 1.2+)
-- Certified SOC 2 compliant
-- GDPR compliant
+For certifications and security documents, see the [Dust Trust Center](https://trust.dust.com).
 
-**For more information, please visit our [Trust Center](https://trust.dust.com) or contact us.**
+To connect your own apps and scripts to Dust, see the [Developer platform](/docs/developer-platform/overview/developer-platform).
 
-## User management and role-based access control
+## Related
 
-- [Setting up Single Sign On:](/docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso) Setting up identity and provisioning for your Dust workspace
-- [SCIM integration:](/docs/user-documentation/admins/admin-governance/users-and-groups-provisioning) Automate the provisioning and de-provisioning of user accounts in Dust.
-- [Workspace governance: roles, groups, and permissions](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions): Manage workspace members, roles, and permissions.
-
-## Access Controls and Permissions
-
-- Understanding [Access Controls and Permissions](/docs/user-documentation/admins/admin-governance/access-controls-and-permissions) in Dust.
-
-## Workspace management
-
-[User activity and usage metrics](/analytics)
-
-Guide to understanding the user and usage information.
-
-[Dust Apps](/docs/developer-platform/legacy-dust-apps/what-is-a-dust-app)
-
-Understand how you can achieve more with Dust by creating LLM apps to power custom workflow and deeper integrations.
-
-[Dust API](/docs/developer-platform/dust-api-documentation/openapi-and-postman)
-
-Our API is documented using the OpenAPI 3.0 standard
+<CardGroup cols={2}>
+  <Card title="Spaces management" icon="planet-ringed" href="/docs/user-documentation/admins/spaces-management">
+    Control which data and tools each group can use.
+  </Card>
+  <Card title="Workspace governance" icon="sitemap" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
+    Roles, groups, and who can create and publish agents.
+  </Card>
+  <Card title="Data sources overview" icon="database" href="/docs/user-documentation/data-sources/overview">
+    Connections, folders, and websites you can add to Dust.
+  </Card>
+  <Card title="SAML SSO" icon="id-card" href="/docs/user-documentation/admins/admin-governance/single-sign-on-sso/saml-sso">
+    Set up Single Sign-On for your workspace.
+  </Card>
+</CardGroup>
