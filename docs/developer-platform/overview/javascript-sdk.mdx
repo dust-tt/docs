@@ -1,7 +1,108 @@
 ---
 title: "JavaScript SDK"
+description: "Call the Dust API from JavaScript or TypeScript with the official client."
 ---
 
-We provide a client SDK as an [npm package](https://www.npmjs.com/package/@dust-tt/client) to make using the Dust API easier.
+The JavaScript SDK is a typed client for the Dust API, published on npm as [`@dust-tt/client`](https://www.npmjs.com/package/@dust-tt/client). Use it in Node.js or TypeScript projects to list agents, start conversations, and read agent answers. The npm page has the full, up-to-date reference.
 
-You will find the up-to-date documentation directly on the npm package page.
+## Before you start
+
+You need:
+
+- **An API key:** see [API keys](/docs/user-documentation/admins/api-keys).
+- **Your workspace ID:** shown when you create the API key, or the part after `/w/` in your browser's address bar when you're in Dust.
+
+## Install the SDK
+
+```bash
+npm install @dust-tt/client
+```
+
+## Set up a client
+
+```js
+import { DustAPI } from "@dust-tt/client";
+
+const dustAPI = new DustAPI(
+  { url: "https://dust.tt" },
+  { workspaceId: "YOUR_WORKSPACE_ID", apiKey: "YOUR_API_KEY" },
+  console
+);
+```
+
+If your workspace is in the EU region, use `https://eu.dust.tt` as the `url`.
+
+Every method returns a result instead of throwing: check `isErr()` before reading `value`.
+
+## List agents
+
+```js
+const r = await dustAPI.getAgentConfigurations();
+
+if (r.isErr()) {
+  throw new Error(`API Error: ${r.error.message}`);
+}
+
+const agents = r.value.filter((agent) => agent.status === "active");
+```
+
+## Start a conversation and read the answer
+
+Create a conversation that mentions an agent, then stream the agent's answer.
+
+```js
+const r = await dustAPI.createConversation({
+  title: null,
+  visibility: "unlisted",
+  message: {
+    content: "Hello! What can you do for me?",
+    mentions: [{ configurationId: agent.sId }],
+    context: {
+      timezone: "UTC",
+      username: "jane",
+      email: "jane@example.com",
+      fullName: "Jane Doe",
+      profilePictureUrl: null,
+      origin: "api",
+    },
+  },
+});
+
+if (r.isErr()) {
+  throw new Error(r.error.message);
+}
+
+const { conversation, message } = r.value;
+
+const stream = await dustAPI.streamAgentAnswerEvents({
+  conversation,
+  userMessageId: message.sId,
+});
+
+if (stream.isErr()) {
+  throw new Error(stream.error.message);
+}
+
+let answer = "";
+for await (const event of stream.value.eventStream) {
+  if (event?.type === "agent_message_success") {
+    answer = event.message.content ?? "";
+  }
+}
+```
+
+Keep `origin` set to `"api"`: other origins are reserved for Dust's own integrations. The stream also sends `generation_tokens` events as the answer is written, and `agent_error` or `user_message_error` events when something fails.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="OpenAPI and Postman" icon="brackets-curly" href="/docs/developer-platform/dust-api-documentation/openapi-and-postman">
+    The OpenAPI spec and Postman collection for every endpoint.
+  </Card>
+  <Card title="API keys" icon="key" href="/docs/user-documentation/admins/api-keys">
+    Create the key the client needs.
+  </Card>
+  <Card title="Client-side MCP server" icon="laptop" href="/docs/user-documentation/developers/client-side-mcp-server">
+    Give agents tools that run in your own app.
+  </Card>
+</CardGroup>
