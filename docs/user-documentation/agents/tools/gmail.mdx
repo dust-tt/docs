@@ -107,7 +107,7 @@ When someone connects Gmail, Dust asks Google for the permissions (OAuth scopes)
 | :--- | :--- |
 | Agents can draft emails but never send them | An admin may have turned off the send tool. Go to **Spaces** > **Tools** > **Gmail** > **Tools & stakes** and check that it's turned on. |
 | An email fails to send from another address | The address must be a "Send mail as" alias in the Gmail settings of the person sending. Add it in Gmail, then try again. |
-| Changing labels fails on an older Gmail setup, even after clicking **Refresh** | **Refresh** keeps the permissions Google granted at first, and older setups don't have `gmail.modify`. To load the new permissions, an admin opens **Spaces** > **Tools** > **Gmail**, clicks **Deactivate**, then **Activate**. Everyone is then signed out of Gmail, and each person clicks **Connect** again the next time an agent uses it. Gmail stays on the agents. |
+| Your agent asks you to connect Gmail again, or says the Gmail connection is missing a permission | The connection lacks a permission the action needs, like an older setup without `gmail.modify`, or a box left unchecked on Google's consent screen. With **Personal accounts**, click **Connect Gmail** on the card and allow every permission Google asks for, and the agent continues. With a **Shared account**, an admin reconnects Gmail. **Refresh** keeps the permissions Google granted at first, so the admin opens **Spaces** > **Tools** > **Gmail**, clicks **Deactivate**, then **Activate**. Gmail stays on the agents. |
 
 ## Related
 
