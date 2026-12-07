@@ -1,33 +1,29 @@
 ---
 title: "Intro to Dust"
+description: "Ask your first question to an agent, pick a model, talk to the agents your team built, and find anything in Dust with Command K."
 ---
 
-
-## What is Dust?
-
-Dust is a platform that enables teams to **create customizable and secure AI agents powered by leading large language models**. These agents **integrate with company data sources to enhance productivity** and improve work processes across various domains.
+Dust is a platform where your company builds AI agents connected to its data and tools. This page covers your first steps: asking a question, choosing a model, and finding agents and conversations.
 
 ## Ask your first question
 
-To use an agent, simply type your message and mention the agent with "**@**".
+Type your message in the composer on your [homepage](/docs/user-documentation/getting-started/homepage) and press **Enter**. To talk to a specific agent, type **@** followed by its name.
 
-### Ask @dust to find information within your company knowledge base
+### Ask @dust about your company knowledge
 
-Start asking questions to **@dust**. This agent is set up by default and will use all of the internal documentation integrated to Dust to generate the answer.
+**@dust** is available by default. It searches the company data and tools you have access to, so you can start asking questions about your company right away. See [@dust](/docs/user-documentation/agents/default-agents/dust).
 
-### Use the best LLMs
+### Pick a model
 
-Dust acts as a replacement for ChatGPT, Gemini and other similar tools. To use a specific model, click the model icon in the composer and choose **More models**, or type `/` in the composer and select **Pick model**. Your choice applies to your next message only. See [Auto models and the model picker](/docs/user-documentation/agents/model-selection).
+To use a specific model, click the model icon in the composer and choose **More models**, or type `/` in the composer and select **Pick model**. Your choice stays selected for the rest of the conversation until you click **Revert to default**. See [Auto models and the model picker](/docs/user-documentation/agents/model-selection).
 
-[Best 500+ prompts for GPT, Claude and Gemini](https://app.notion.com/p/dust-tt/Best-Prompts-for-GPT-Claude-Gemini-8144f61f2ee04b72811b40b60fa7b85e?assetsVersion=23.13.20260715.0322&clientBuildTarget=client)
+### Talk to agents built by your team
 
-### Talk to specialized agents built by you or your colleagues
+Browse the agents and skills your team already created in **Discover**, below the composer on your homepage, or start creating your own. Click **Details** on any agent to see its instructions and tools.
 
-Browse the agents and skills your team already created in **Discover**, below the composer on your [homepage](/docs/user-documentation/getting-started/homepage), or start creating your own. Click **Details** on any agent to see its instructions and tools.
+### Talk to several agents in one conversation
 
-### Talk to multiple agents in the same conversation
-
-Dust allows you to call multiple agents in one discussion and have them work together to achieve a given task.
+You can mention different agents in the same conversation. Each one reads the conversation so far, so an agent can build on the answer of another.
 
 ## Search with Command K
 
@@ -42,9 +38,19 @@ Search matches conversations in two ways:
 
 **For admins:** search also has a **Settings** category. Type the name of a setting, such as "Slack workflows", to jump straight to the right admin page. The **Search** item at the top of the admin sidebar opens search with **Settings** already selected.
 
-## What's Next
+## Related
 
-Now, you probably want to know how to build your first agent. Discover our use cases & tutorials to make it happen.
-
-- [Create your first agent](/docs/user-documentation/agents/create-your-first-agent)
-- [Use Cases & Guides](/docs/user-documentation/getting-started/use-cases-and-guides/sales)
+<CardGroup cols={2}>
+  <Card title="@dust" icon="at" href="/docs/user-documentation/agents/default-agents/dust">
+    The default agent, and what it can search.
+  </Card>
+  <Card title="Your homepage" icon="house" href="/docs/user-documentation/getting-started/homepage">
+    The composer, Discover, and the agents your workspace features.
+  </Card>
+  <Card title="Create your first agent" icon="robot" href="/docs/user-documentation/agents/create-your-first-agent">
+    Build an agent for your own workflow in a few minutes.
+  </Card>
+  <Card title="Auto models and the model picker" icon="brain" href="/docs/user-documentation/agents/model-selection">
+    How Dust picks a model, and how to choose your own.
+  </Card>
+</CardGroup>
