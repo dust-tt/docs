@@ -3,7 +3,7 @@ title: "JavaScript SDK"
 description: "Call the Dust API from JavaScript or TypeScript with the official client."
 ---
 
-The JavaScript SDK is a typed client for the Dust API, published on npm as [`@dust-tt/client`](https://www.npmjs.com/package/@dust-tt/client). Use it in Node.js or TypeScript projects to list agents, start conversations, and read agent answers. The npm page has the full, up-to-date reference.
+The JavaScript SDK is a typed client for the Dust API, published on npm as [`@dust-tt/client`](https://www.npmjs.com/package/@dust-tt/client). Use it in Node.js or TypeScript projects to list agents, start conversations, and read agent answers. For every endpoint the API offers, see [OpenAPI and Postman](/docs/developer-platform/dust-api-documentation/openapi-and-postman).
 
 ## Before you start
 
@@ -23,27 +23,28 @@ npm install @dust-tt/client
 ```js
 import { DustAPI } from "@dust-tt/client";
 
-const dustAPI = new DustAPI(
-  { url: "https://dust.tt" },
-  { workspaceId: "YOUR_WORKSPACE_ID", apiKey: "YOUR_API_KEY" },
-  console
-);
+const dustAPI = new DustAPI({
+  workspaceId: "YOUR_WORKSPACE_ID",
+  apiKey: "YOUR_API_KEY",
+  baseUrl: "https://dust.tt",
+});
 ```
 
-If your workspace is in the EU region, use `https://eu.dust.tt` as the `url`.
+If your workspace is in the EU region, use `https://eu.dust.tt` as the `baseUrl`.
 
 Every method returns a result instead of throwing: check `isErr()` before reading `value`.
 
 ## List agents
 
 ```js
-const r = await dustAPI.getAgentConfigurations();
+const agentsResult = await dustAPI.getAgentConfigurations({});
 
-if (r.isErr()) {
-  throw new Error(`API Error: ${r.error.message}`);
+if (agentsResult.isErr()) {
+  throw new Error(`API Error: ${agentsResult.error.message}`);
 }
 
-const agents = r.value.filter((agent) => agent.status === "active");
+const agents = agentsResult.value.filter((agent) => agent.status === "active");
+const agent = agents[0];
 ```
 
 ## Start a conversation and read the answer
@@ -51,7 +52,7 @@ const agents = r.value.filter((agent) => agent.status === "active");
 Create a conversation that mentions an agent, then stream the agent's answer.
 
 ```js
-const r = await dustAPI.createConversation({
+const conversationResult = await dustAPI.createConversation({
   title: null,
   visibility: "unlisted",
   message: {
@@ -68,11 +69,14 @@ const r = await dustAPI.createConversation({
   },
 });
 
-if (r.isErr()) {
-  throw new Error(r.error.message);
+if (conversationResult.isErr()) {
+  throw new Error(conversationResult.error.message);
 }
 
-const { conversation, message } = r.value;
+const { conversation, message } = conversationResult.value;
+if (!message) {
+  throw new Error("No message returned");
+}
 
 const stream = await dustAPI.streamAgentAnswerEvents({
   conversation,

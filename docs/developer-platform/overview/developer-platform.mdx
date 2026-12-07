@@ -17,7 +17,9 @@ The developer platform lets you call agents, manage data sources, and automate y
 
 ## Authenticate
 
-Call the API with an API key, or as a signed-in user, for example after `dust login` in the Dust CLI. Workspace admins create API keys and choose each key's access scope and the Spaces and Pods it can write to. See [API keys](/docs/user-documentation/admins/api-keys) and [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
+Your apps and scripts call the API with an API key. Workspace admins create API keys and choose each key's access scope and the Spaces and Pods it can write to. A key acts with its own access, not with the permissions of the person using your app. See [API keys](/docs/user-documentation/admins/api-keys) and [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
+
+Signing in as a user, for example with `dust login` in the Dust CLI, is reserved for Dust's own apps. Third-party integrations can't get an OAuth token for the Dust API.
 
 ## Key concepts
 
