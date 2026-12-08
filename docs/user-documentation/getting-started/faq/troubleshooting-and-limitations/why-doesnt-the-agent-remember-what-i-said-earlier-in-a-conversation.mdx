@@ -1,6 +1,24 @@
 ---
 title: "Why doesn't the agent remember what I said earlier in a conversation?"
+description: "A model reads a limited amount of text at once. In a long conversation, compact it or start a new one so the agent keeps track."
 ---
 
+Each model can only read a limited amount of text at once, called its context window. In a long conversation, the context fills up, and the agent can lose track of details from earlier messages.
 
-Agents have a limited memory for conversation context. They may forget earlier parts of a long chat, which can result in incorrect responses. As Dust and Large Language Models (LLMs) evolve, agents' ability to handle longer conversations will improve.
+The context indicator in the message input shows how full the context is. To keep the agent on track:
+
+- **Compact the conversation.** Once the context is at least 33% full, click the context indicator, then **Compact now**. Dust summarizes the earlier messages to free up space. See [Context Compaction](/docs/user-documentation/agents/context-compaction).
+- **Start a new conversation.** For a new topic, a fresh conversation gives the agent a clean context.
+
+To have an agent remember things from one conversation to the next, add [Agent Memory](/docs/user-documentation/agents/tools/agent-memory) to it.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Context Compaction" icon="compress" href="/docs/user-documentation/agents/context-compaction">
+    Summarize a long conversation to free up context.
+  </Card>
+  <Card title="Agent Memory" icon="memory" href="/docs/user-documentation/agents/tools/agent-memory">
+    Let an agent remember your preferences across conversations.
+  </Card>
+</CardGroup>
