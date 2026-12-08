@@ -1,5 +1,6 @@
 ---
 title: "What AI models are available in Dust?"
+description: "Dust offers models from OpenAI, Anthropic, Google, Mistral, and other providers, plus three auto models maintained by Dust."
 ---
 
 Dust gives you access to models from OpenAI, Anthropic, Google, Mistral, and other providers, plus three **auto models**: **Basic**, **Standard**, and **Premium**. Each auto model is an ordered list of model and reasoning-effort combinations maintained by Dust. Dust periodically benchmarks and updates those lists, then uses the first available candidate on the selected list when you send a message.
@@ -8,7 +9,7 @@ Auto models do not choose a different model for each request based on the task. 
 
 Dust also offers open-weights models such as DeepSeek, Kimi, GLM, and Inkling. DeepSeek V4.1 Flash is served through Mistral. Kimi K3.1 Pro, GLM-5.3 Flash, and Inkling are served through Fireworks AI in the US. GLM-5.3 is served through Fireworks AI in the US and through Mistral in the EU. For details on the Fireworks models available in Dust, see [Fireworks models in Dust](https://app.dust.tt/share/frame/1584dd3b-4e52-48bb-b78d-7aa328665735).
 
-You choose a model in two places: the model picker in the composer, and **Advanced** > **Model selection** in Agent Builder.
+You choose a model in two places: the model picker in the message input, and the model picker in the **Instructions** section of the Agent Builder.
 
 For the current auto-model lists and guidance on which one to use, see [Auto models](/docs/user-documentation/agents/model-selection#auto-models).
 
@@ -16,5 +17,13 @@ Administrators can cap which models, reasoning efforts, and auto models each mem
 
 The exact list of available models changes as providers ship new models and as Dust updates its curated lists. The picker always shows what is currently available to you.
 
-- For security-related questions, check: [Dust security](https://dust.tt/home/security)
-- To better understand what models to use, see [Create your first agent](/docs/user-documentation/agents/create-your-first-agent)
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Auto models and the model picker" icon="brain" href="/docs/user-documentation/agents/model-selection">
+    How auto models work and how to choose a model.
+  </Card>
+  <Card title="Model access tiers" icon="layer-group" href="/docs/user-documentation/admins/usage-seats-and-credits/model-access-tiers">
+    Control which models each member can use.
+  </Card>
+</CardGroup>
