@@ -1,32 +1,40 @@
 ---
-title: "📈 Data Analytics"
+title: "Data Analytics"
+description: "Agents data teams build with Dust: help with SQL and your data model, self-serve answers for non-technical teammates, charts, and answers about your data tools."
 ---
 
+Data teams use Dust to write and debug SQL faster, and to let the rest of the company answer data questions without waiting for an analyst. Each use case below relies on the data you connect, such as your data warehouse, your data model documentation, and your spreadsheets.
 
-As a data practitioner, Dust can accelerate multiple aspects of your workflows in order to have you focus on where you bring the most value.
+## Use cases
 
-Below are some typical use cases from our customers, and user guides to help you get started.
+| Use case | What the agent does |
+| --- | --- |
+| SQL and data model help | Writes, debugs, and optimizes SQL queries using your schemas and data model documentation. |
+| Self-serve analytics | Answers data questions from non-technical teammates by querying your tables, so they don't wait for an analyst. |
+| Charts and dashboards | Turns query results into charts and dashboards you can share as a Frame. |
+| Data tools FAQ | Answers questions about your data tools from their documentation, so people learn to use them without asking the data team. |
 
-| Use Case                    | Mission                                                                                                                                       |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| SQL & Data Model Assistance | Help users write, debug, and optimize SQL queries to explore, clean and analyze their data, with the context of their data schemas.           |
-| Analytics Self-Service      | Enable your non-technical stakeholders to write self-serve SQL queries and get immediate data insights without disrupting their data analyst. |
-| Data Tools FAQ              | Get a conversational interface to the documentation or FAQ of any external tool, to be guided through how to use it without hassle.           |
+## Customer stories
 
-## 1. SQL & Data Model Assistance
+- [How Dailymotion made cloud & LLM cost a question anyone can ask](https://dust.tt/customers/dailymotion-cloud-and-llm-costs-question-anyone-can-ask)
 
-Help users write, debug, and optimize SQL queries to explore, clean and analyze their data, with the context of their data schemas.
+## Tools data agents use
 
-Follow this [User Guide](https://dust-tt.notion.site/SQL-Data-Model-Assistance-73461cec3b454fceb2046a442cbc3313)
+Agents query your data with [table queries](/docs/user-documentation/agents/knowledge/table-queries) on tables, spreadsheets, and databases from your connections, or directly in your warehouse with [Snowflake](/docs/user-documentation/agents/tools/snowflake), [BigQuery](/docs/user-documentation/agents/tools/bigquery), or [Databricks](/docs/user-documentation/agents/tools/databricks). They also work with your analytics tools, such as [Hex](/docs/user-documentation/agents/tools/hex), [Amplitude](/docs/user-documentation/agents/tools/amplitude), and [Power BI](/docs/user-documentation/agents/tools/power-bi) (available on request). To share results, agents build charts and dashboards as [Frames](/docs/user-documentation/agents/frames/overview).
 
-## 2. Analytics Self-Service
+## Related
 
-Enable your non-technical stakeholders to write self-serve SQL queries and get immediate data insights without disrupting their data analyst.
-
-Follow this [User Guide](https://dust-tt.notion.site/Analytics-Self-Service-79c9e5cd0de5403ebc482dd2ec350511?pvs=25)
-
-## 3. Data Tools FAQ
-
-Get a conversational interface to the documentation or FAQ of any external tool, to be guided through how to use it without hassle.
-
-Follow this [User Guide](https://dust-tt.notion.site/Data-Tools-FAQ-5e353edb81f846849d97b29d0b5e280b?pvs=4)
+<CardGroup cols={2}>
+  <Card title="Use cases and guides" icon="grid-2" href="/docs/user-documentation/getting-started/use-cases-and-guides/index">
+    Use cases for every team, based on what customers build.
+  </Card>
+  <Card title="Designing use cases" icon="pen-ruler" href="/docs/user-documentation/getting-started/dust-rollout-guide/designing-use-cases">
+    Find and prioritize the first use cases to build.
+  </Card>
+  <Card title="Table queries" icon="table" href="/docs/user-documentation/agents/knowledge/table-queries">
+    Let agents run queries on your tables, spreadsheets, and databases.
+  </Card>
+  <Card title="Frames" icon="frame" href="/docs/user-documentation/agents/frames/overview">
+    Turn agent outputs into charts, dashboards, and small apps you can share.
+  </Card>
+</CardGroup>

@@ -1,5 +1,6 @@
 ---
-title: "🧑‍🤝‍🧑 Collaboration"
+title: "Collaboration"
+description: "How people and agents work together in Dust: mentions, conversation sharing, agent escalation, and your inbox."
 ---
 
 
@@ -7,16 +8,14 @@ title: "🧑‍🤝‍🧑 Collaboration"
 
 In Dust, users and AI agents work together in shared conversations through mentions, notifications, and conversation sharing. These features keep everyone in the loop and let agents escalate to the right people when needed.
 
-| Use Case                                     | Mission                                                                                                                     |
+| Use case                                     | Mission                                                                                                                     |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Mention colleagues in conversations          | Bring team members into a conversation by `@mentioning` them, automatically adding them as participants and notifying them. |
 | Share conversations with your team           | Share a conversation with colleagues, groups, or your whole workspace so they can read it and work alongside you.           |
 | Agent escalation to users                    | Configure agents to identify when human input is needed and mention the right person to handle it.                          |
 | Track conversations requiring your attention | Use your inbox to see unread conversations and those requiring your action, so nothing falls through the cracks.            |
 
-## Tutorial & Guides
-
-## 1. Mention Colleagues in Conversations
+## 1. Mention colleagues in conversations
 
 Bring team members into a conversation by `@mentioning` them. When you mention someone, they're automatically added as a participant and receive a notification.
 
@@ -25,9 +24,9 @@ Bring team members into a conversation by `@mentioning` them. When you mention s
 1. In the composer, type `@` to open the mention picker
 2. Search for a colleague by name
 3. Select their name to insert the mention
-4. Send your message - they'll be notified instantly
+4. Send your message. They're notified instantly
 
-## 2. Share Conversations with Your Team
+## 2. Share conversations with your team
 
 Share a conversation so colleagues can read it and collaborate with you and the agents. People you share it with see the full conversation history and can reply.
 
@@ -48,7 +47,7 @@ The link only opens the conversation for people it's shared with. Anyone else se
 
 **Tip:** Combine sharing with mentions to notify specific people that a conversation needs their attention.
 
-## 3. Agent Escalation to Users
+## 3. Agent escalation to users
 
 Configure agents to identify situations requiring human input and mention the appropriate team member. This is ideal for support escalations, approval workflows, or when expert knowledge is needed.
 
@@ -61,20 +60,20 @@ Configure agents to identify situations requiring human input and mention the ap
 
 ```
 When you encounter a question you cannot answer confidently, or when the user
-explicitly requests human help look for human help
+explicitly requests human help, look for human help.
 
 For technical questions, ping @engineer. For billing questions, ping @finance person.
 ```
 
-## 4. Track Conversations Requiring Your Attention
+## 4. Track conversations requiring your attention
 
 Your conversation sidebar shows visual indicators to help you quickly identify what needs attention:
 
 | Indicator        | Meaning                                             |
 | ---------------- | --------------------------------------------------- |
-| Blue dot         | Unread - new messages since you last viewed         |
-| Yellow indicator | Action required - someone is waiting for your input |
-| No indicator     | Read - you're up to date                            |
+| Blue dot         | Unread: new messages since you last viewed         |
+| Yellow indicator | Action required: someone is waiting for your input |
+| No indicator     | Read: you're up to date                            |
 
 **Managing your conversations:**
 
@@ -85,20 +84,20 @@ Your conversation sidebar shows visual indicators to help you quickly identify w
 
   **Email notifications:** If you have unread messages, you'll receive an email digest with links to conversations needing your attention. You can set up your notification preferences in your Profile.
 
-## 5. Who Has Access to My Conversation?
+## 5. Who has access to my conversation?
 
 Understanding who can see your conversations helps you work confidently and share appropriately.
 
-### Access Rules
+### Access rules
 
-| Scenario                  | Who Can Access                                                                                                         |
+| Scenario                  | Who can access                                                                                                         |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Standard conversation** | Only you, unless you share it or mention someone                                                                       |
 | **Shared conversation**   | You, plus the people and groups you shared it with (or everyone in the workspace)                                      |
 | **Mentioned colleagues**  | You are asked to confirm before they are added. Once confirmed, they see the full history and can reply               |
 | **Pod conversation**      | The Pod's members                                                                                                     |
 
-### Key Points
+### Key points
 
 - **Your conversations are private by default.** When you start a conversation, only you can see it.
 - **Sharing a link isn't enough.** A colleague can only open the conversation once it's shared with them, directly, through a group, or with everyone.
@@ -106,11 +105,11 @@ Understanding who can see your conversations helps you work confidently and shar
 - **Mentions require your approval.** When an agent mentions a colleague, you'll see a prompt asking "Do you want to invite them?". They are only added once you approve, and get access to the conversation.
 - **See who has access.** Open **Share** to see everyone the conversation is shared with.
 
-### What Admins Can See
+### What admins can see
 
 Workspace administrators can view aggregate usage analytics (like message counts and active users). They can't open a conversation that isn't shared with them, unless they use **Access as admin**, which gives them access and is recorded in the workspace's audit log.
 
-## Best Practices
+## Best practices
 
 **For users:**
 
@@ -124,3 +123,20 @@ Workspace administrators can view aggregate usage analytics (like message counts
 - Only enable user mention tools when escalation is a key part of the workflow
 - Include clear instructions on when agents should mention users
 - Consider using mentions for: escalation workflows, approval requests, and expert consultations
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Use cases and guides" icon="grid-2" href="/docs/user-documentation/getting-started/use-cases-and-guides/index">
+    Use cases for every team, based on what customers build.
+  </Card>
+  <Card title="Designing use cases" icon="pen-ruler" href="/docs/user-documentation/getting-started/dust-rollout-guide/designing-use-cases">
+    Find and prioritize the first use cases to build.
+  </Card>
+  <Card title="Pods" icon="folder" href="/docs/user-documentation/pods/overview">
+    Work with your team and agents in a shared space.
+  </Card>
+  <Card title="Create your first agent" icon="robot" href="/docs/user-documentation/agents/create-your-first-agent">
+    Build an agent for your own workflow in a few minutes.
+  </Card>
+</CardGroup>
