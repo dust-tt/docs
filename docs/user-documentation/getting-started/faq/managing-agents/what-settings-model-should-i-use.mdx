@@ -1,10 +1,12 @@
 ---
 title: "What settings / model should I use?"
+description: "Start with clear instructions and the Standard auto model. Pick a specific model and reasoning effort only when you need to."
 ---
 
+Two settings shape most of an agent's answers: its instructions and its model.
 
-- **Instructions**: write clear, detailed prompts for the agent. Check [Prompting 101: How to Talk to Your Agents](/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions) for more advice.
-- **Advanced** > **Model selection**: choose the model the agent runs on, and its reasoning effort.
+- **Instructions**: write clear, detailed prompts for the agent. See [How to write effective instructions](/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions).
+- **Model**: choose the model the agent runs on, and its reasoning effort, with the model picker in the **Instructions** section of the Agent Builder.
 
 ## Which model should I choose?
 
@@ -12,7 +14,7 @@ Start with an auto model, and use **Standard** unless you have a reason not to. 
 
 Pick a specific model when you need the agent to use that model rather than follow an auto-model list. Pinning a model does not guarantee identical responses.
 
-Auto models also handle fallback for new messages during detected provider outages. Pinned models do not switch automatically, even when unstable. See [Provider outages and automatic fallback](/docs/user-documentation/agents/model-selection#provider-outages-and-automatic-fallback).
+Auto models also handle fallback for new messages during detected provider outages. Pinned models do not switch automatically, even when unstable. See [When a model has issues](/docs/user-documentation/agents/model-selection#when-a-model-has-issues).
 
 ## What reasoning effort should I set?
 
@@ -20,5 +22,15 @@ Reasoning effort only applies when you pick a specific model, and only the level
 
 ## Can I change the model without editing the agent?
 
-Yes. Use the model picker in the composer. It applies to your next message in that conversation only and leaves the agent untouched.
+Yes. Use the model picker in the message input. It applies to your next message in that conversation only and leaves the agent untouched.
 
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Auto models and the model picker" icon="brain" href="/docs/user-documentation/agents/model-selection">
+    How auto models work and how to choose a model.
+  </Card>
+  <Card title="How to write effective instructions" icon="pen-nib" href="/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions">
+    Write clear instructions for your agents.
+  </Card>
+</CardGroup>

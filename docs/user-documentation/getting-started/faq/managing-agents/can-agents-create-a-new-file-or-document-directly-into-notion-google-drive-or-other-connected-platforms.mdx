@@ -1,12 +1,25 @@
 ---
 title: "Can agents create a new file or document directly into Notion, Google Drive or other connected platforms?"
+description: "Yes. With the right tool, agents create and edit Google Docs, Sheets, and Slides, Notion pages, and files in SharePoint and OneDrive."
 ---
 
+Yes, when the agent has a tool that can write to that service. Add the tool to the agent in the Agent Builder:
 
-To move text to Notion or Google Docs:
+- [Google Drive](/docs/user-documentation/agents/tools/google-drive): create and edit Google Docs, Sheets, and Slides.
+- [Notion](/docs/user-documentation/agents/tools/notion): create and update pages and databases.
+- [Microsoft SharePoint and OneDrive](/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive): upload files and edit Word documents.
 
-- Write the text in Dust.
-- Copy it.
-- Paste it into a new Notion page or Google Doc.
+An admin adds these tools to the workspace first, in **Spaces** > **Tools**.
 
-**Important Note: Agents can't create documents in connected platforms or write in your documents for you.**
+Agents can also create files right in the conversation: spreadsheets, decks, and PDFs with [Computer](/docs/user-documentation/agents/tools/computer), or interactive pages with [Frames](/docs/user-documentation/agents/frames/overview).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Connected tools" icon="link" href="/docs/user-documentation/agents/tools/connected-tools">
+    Tools built by Dust that connect agents to the services your team uses.
+  </Card>
+  <Card title="Tools" icon="screwdriver-wrench" href="/docs/user-documentation/agents/tools/index">
+    See which tools agents can use and how to add them.
+  </Card>
+</CardGroup>
