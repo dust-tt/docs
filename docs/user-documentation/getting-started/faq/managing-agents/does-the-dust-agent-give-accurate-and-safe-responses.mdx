@@ -1,8 +1,31 @@
 ---
 title: "Does the Dust agent give accurate and safe responses?"
+description: "Agents can make mistakes, so check the sources they cite. Clear instructions and the right knowledge make their answers more reliable."
 ---
 
+Agents run on models from providers like Anthropic, OpenAI, and Google. These models can make mistakes, so check important answers before you use them.
 
-Agents are experimental and their responses may not always be correct. Always check the `Retrieved` bar under your question `Tools Inspection` and above the answer.
+## Check an answer
 
-Although agents have safety controls and feedback mechanisms according to our [Product Constitution](https://blog.dust.tt/2023-05-15-product-constitution), they can sometimes provide wrong information or statements.
+When an agent uses your company data or the web, its answer cites its sources. Open them to check what the answer is based on.
+
+## Get more reliable answers
+
+- Write clear [instructions](/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions): what the agent does, which sources it uses, and what it does when it doesn't know.
+- Give the agent the knowledge and tools it needs, and nothing more.
+- If answers go wrong, see [Troubleshooting your agent](/docs/user-documentation/agents/troubleshooting-your-agent).
+
+## Your data
+
+Dust doesn't use your data to train models. See [How does Dust handle user data?](/docs/user-documentation/getting-started/faq/general-questions/how-does-dust-handle-user-data).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Troubleshooting your agent" icon="stethoscope" href="/docs/user-documentation/agents/troubleshooting-your-agent">
+    Fix wrong sources, made-up facts, and inconsistent formats.
+  </Card>
+  <Card title="How to write effective instructions" icon="pen-nib" href="/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions">
+    Write clear instructions for your agents.
+  </Card>
+</CardGroup>
