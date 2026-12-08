@@ -1,8 +1,26 @@
 ---
 title: "What tools are available in Dust?"
+description: "Agents use tools to search the web, run code, create Frames, and read or update the services your team uses, like Slack, GitHub, or HubSpot."
 ---
 
+Tools let an agent do more than answer from the model: search the web, run code, create Frames, or read and update the services your team uses. You add tools to an agent in the Agent Builder.
 
-Dust offers several built-in tools: Knowledge Search (RAG on unstructured data), Data Structuration (converting unstructured to structured data), Table Query (SQL-like querying), Visualization (graph generation), Web Navigation and Reasoning.
+Dust has four types of tools:
 
-See details at [Tools & capabilities](/docs/user-documentation/agents/tools/index)
+- **Default tools** are ready in every workspace, like Web Search & Browse, Computer, Frames, and Create Images. See [Default tools](/docs/user-documentation/agents/tools/default-tools).
+- **Connected tools** are built by Dust and connect to services like GitHub, Gmail, HubSpot, Jira, Slack, and Zendesk. See [Connected tools](/docs/user-documentation/agents/tools/connected-tools).
+- **Third-party MCP servers** are built by other companies, like Linear, Notion, Stripe, and Intercom. See [Third-party MCP servers](/docs/user-documentation/agents/tools/preconfigured-mcp-servers).
+- **Custom tools** are MCP servers your team adds by URL. See [Adding an MCP server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server).
+
+An admin adds connected, third-party, and custom tools to the workspace in **Spaces** > **Tools**.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Tools" icon="screwdriver-wrench" href="/docs/user-documentation/agents/tools/index">
+    See which tools agents can use and how to add them.
+  </Card>
+  <Card title="Default tools" icon="toolbox" href="/docs/user-documentation/agents/tools/default-tools">
+    The tools that are ready in every workspace.
+  </Card>
+</CardGroup>
