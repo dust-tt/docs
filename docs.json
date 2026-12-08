@@ -14,7 +14,7 @@
   },
   "topbarLinks": [
     {
-      "name": "Use Cases & Guides",
+      "name": "Use cases",
       "url": "/docs/user-documentation/getting-started/use-cases-and-guides"
     }
   ],
@@ -27,7 +27,7 @@
         ]
       },
       {
-        "group": "Use cases",
+        "group": "Getting started",
         "pages": [
           "docs/user-documentation/getting-started/intro-to-dust",
           "docs/user-documentation/getting-started/homepage",
@@ -46,7 +46,7 @@
             ]
           },
           {
-            "group": "Use Cases & Guides",
+            "group": "Use cases",
             "root": "docs/user-documentation/getting-started/use-cases-and-guides/index",
             "pages": [
               "docs/user-documentation/getting-started/use-cases-and-guides/sales",
