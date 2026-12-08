@@ -1,13 +1,34 @@
 ---
 title: "Can Dust remember and incorporate my feedback in the future?"
+description: "Agents don't learn from your conversations. Add Agent Memory to keep your preferences, and update the instructions to change how an agent answers."
 ---
 
+Not on its own. An agent doesn't learn from your conversations, and each new conversation starts without what you said before. There are three ways to make your feedback last.
 
-Agents have a short memory and don't recall past conversations.
+## Let the agent remember you
 
-You can't "train" the agent to answer better by talking with it, but you can improve the agent's performance by:
+Add the [Agent Memory](/docs/user-documentation/agents/tools/agent-memory) tool to the agent. It saves facts about you, like your role or how you like answers formatted, and uses them in later conversations. Your memories are private to you.
 
-- **iterating** and **continuously improving your agent's prompt**: the more you iterate and make it tailored to your needs, the better!
-  - To give agents guidance on your writing or thinking style, include a "constitution" list of rules and principles in the agent's instructions for instance.
-  - You can also add examples of good answers in your prompt.
-- improving your **data sources:** the clearer your documentation is, the more accurate your agent's answers will be.
+## Update the instructions
+
+To change how an agent answers for everyone, its editors update the instructions:
+
+- Add the rules and principles it follows, such as your writing style.
+- Add examples of good answers.
+
+Clear, up-to-date documents in your data sources also make answers more accurate. See [How to write effective instructions](/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions).
+
+## Rate the answers
+
+Give an answer a thumbs up or thumbs down, and add a comment. The agent's editors see this feedback in the agent's **Insights** tab and can use it to improve the instructions.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Agent Memory" icon="memory" href="/docs/user-documentation/agents/tools/agent-memory">
+    Let an agent remember your preferences across conversations.
+  </Card>
+  <Card title="How to write effective instructions" icon="pen-nib" href="/docs/user-documentation/agents/llm-best-practices/how-to-write-effective-instructions">
+    Write instructions that get the answers you want.
+  </Card>
+</CardGroup>

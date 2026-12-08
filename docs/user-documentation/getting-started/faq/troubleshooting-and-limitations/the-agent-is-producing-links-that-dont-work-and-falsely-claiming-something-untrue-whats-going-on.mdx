@@ -1,10 +1,29 @@
 ---
 title: "The agent is producing links that don't work and falsely claiming something untrue, what's going on?"
+description: "Models can make up links and facts when they don't have the information. Check the sources the agent cites, and give it the knowledge it needs."
 ---
 
+Agents run on models that predict likely text. When a model doesn't have the information, it can write a link or a claim that looks right but isn't. This is called a hallucination.
 
-- Agents are limited to text responses and can't browse the internet or use unapproved tools. They rely on approved data sources and Admin permissions.
-- GPT4 and Claude are transformer-based models. They're trained to predict the next word in a sentence using probability, not grammar. For example, if you input 'chair', it predicts the next word based on patterns. But it doesn't really "understand" what a chair is. That's why the agent might sometimes make mistakes or "hallucinate".
-- **About links in particular**, we recommend NOT to ask for links in your prompts. Models tend to make them up. Use the citation numbers instead (purple numbers)
+## Links that don't work
 
-- Learn more about how to optimize your prompts in [How to optimize your agents](/docs/user-documentation/agents/troubleshooting-your-agent)
+Don't ask an agent to write links from memory: models often make them up. Open the sources the agent cites in its answer instead. They link to the documents or web pages it actually used.
+
+## Claims that aren't true
+
+- **Check the sources.** Before you rely on an answer, open the sources it cites.
+- **Give the agent what it needs.** Add the knowledge the agent needs to answer. For current information from the web, add [Web Search & Browse](/docs/user-documentation/agents/tools/web-search-and-browse).
+- **Allow it to not know.** Add an instruction like "If you don't find the answer in the documents, say you don't know."
+
+For more fixes, see [Troubleshooting your agent](/docs/user-documentation/agents/troubleshooting-your-agent).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Troubleshooting your agent" icon="stethoscope" href="/docs/user-documentation/agents/troubleshooting-your-agent">
+    Fix the most common agent problems.
+  </Card>
+  <Card title="Web Search & Browse" icon="globe" href="/docs/user-documentation/agents/tools/web-search-and-browse">
+    Let your agents search the web and read web pages.
+  </Card>
+</CardGroup>

@@ -1,16 +1,30 @@
 ---
 title: "Is Dust down?"
+description: "Check status.dust.tt for incidents. If a model provider has issues, auto models switch models for you. If only you see errors, turn off browser translation."
 ---
 
+Check the [Dust Status page](https://status.dust.tt) for current incidents and scheduled maintenance. You can subscribe there to get updates.
 
-Check and subscribe to [https://dust.statuspage.io/](https://dust.statuspage.io/) for real-time status updates.
+## When a model provider has issues
 
-## What if an AI model provider is having an outage?
+An outage at one provider can affect some models while others keep working. When a model has issues, the model picker shows an icon next to it.
 
-A provider outage can affect one model while others remain available in Dust. If you use **Basic**, **Standard**, or **Premium**, no action is required: Dust skips degraded models for new messages. The model picker shows when your auto model uses a temporary replacement.
+- If you use an auto model (**Basic**, **Standard**, or **Premium**), you don't need to do anything. It skips that model and uses another model of the same tier.
+- If you chose a specific model, it stays selected. Choose an auto model or another model in the model picker.
 
-If you selected a specific model, Dust warns you but does not switch it automatically. You can choose an auto model or another available model. For failed messages and retry precautions, see [Provider outages and automatic fallback](/docs/user-documentation/agents/model-selection#provider-outages-and-automatic-fallback).
+If a message fails, the error message can offer to retry with another model tier. See [When a model has issues](/docs/user-documentation/agents/model-selection#when-a-model-has-issues).
 
-## What if Dust shows an error or a blank page only for me?
+## When only you see an error or a blank page
 
-If the status page shows no incident, check whether your browser is translating the page. Browser translation, such as the **Translate** option in Google Chrome, can make the Dust interface crash. Turn it off for Dust and reload the page. See [Don't use your browser's translation](/docs/user-documentation/getting-started/faq/general-questions/how-to-change-the-language-in-dust#dont-use-your-browsers-translation).
+If the status page shows no incident, check whether your browser is translating the page. Browser translation, such as **Translate** in Google Chrome, can make the Dust interface crash. Turn it off for Dust and reload the page. See [Don't use your browser's translation](/docs/user-documentation/getting-started/faq/general-questions/how-to-change-the-language-in-dust#dont-use-your-browsers-translation).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Auto models and the model picker" icon="brain" href="/docs/user-documentation/agents/model-selection">
+    How auto models work and how to choose a model.
+  </Card>
+  <Card title="Why is Dust slow or my agent taking too long to respond?" icon="hourglass-half" href="/docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-is-dust-slow-or-my-agent-taking-too-long-to-respond">
+    Find out why answers are slow and what to do.
+  </Card>
+</CardGroup>

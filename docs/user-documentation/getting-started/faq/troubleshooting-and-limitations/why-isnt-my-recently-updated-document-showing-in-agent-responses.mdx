@@ -1,85 +1,84 @@
 ---
 title: "Why isn't my recently updated document showing in agent responses?"
+description: "Wait for the next sync, check that Dust syncs the document, then start a new conversation so the agent searches again."
 ---
 
+An agent only sees a change after Dust syncs it from the source tool. In an existing conversation, the agent can also reuse results it found earlier. Check these in order.
 
-If you updated a document but the agent isn't using the new information, here's how to diagnose:
+## Wait for the next sync
 
-## Check sync timing
+How fast a change reaches Dust depends on the connection:
 
-1. Verify when the document was last updated
-2. Check the connection's sync status (admins only: `Spaces` > `Connection Admin`). See [What the sync status tells you](#what-the-sync-status-tells-you).
-3. Wait for the appropriate sync interval:
-   - **Notion**: 15-30 minutes
-   - **Google Drive**: 30-60 minutes
-   - **Slack**: Within minutes
-   - **Confluence**: 1-2 hours
+| Connection | When changes show up |
+| :--- | :--- |
+| Notion | Within seconds to minutes. New top pages: once a day. |
+| Google Drive | Within a few minutes. |
+| Microsoft | Within about 5 minutes. |
+| Slack | Almost as soon as messages are posted. |
+| Confluence | About every 2 hours. |
+| Zendesk | Within 30 minutes. |
+| Intercom | Conversations every 20 minutes. Help Center articles once a day. |
+| BigQuery | Once a day. |
 
-## Verify the document is actually synced
+For details, and for other connections such as GitHub, see the Sync times section of each connection's page in [Connections](/docs/user-documentation/data-sources/connections).
 
-**As an admin:**
+## Check that the document is synced
 
-- Go to `Spaces` > `Connection Admin` > Select connection > `Manage`
-- Navigate to the document in the hierarchy
-- If it's not listed, it wasn't selected for syncing
+- **As a member:** go to **Spaces**, open the Space, then **Connected data**. If the document isn't there, ask an admin to add it.
+- **As an admin:** go to **Spaces** > **Connections**, open the connection, and look for the document. If it isn't there, it isn't selected for syncing.
 
-**As a member:**
+Some content isn't synced at all, like external files or files over a size limit. See what Dust syncs from [Notion](/docs/user-documentation/admins/connections-management/notion#limits), [Google Drive](/docs/user-documentation/admins/connections-management/google-drive#what-dust-syncs), and [Slack](/docs/user-documentation/admins/connections-management/slack#what-dust-syncs).
 
-- Go to `Spaces` > Select space > `Connected Data`
-- Look for your document in the list
-- If not visible, ask your admin to add it
+## Start a new conversation
 
-## What the sync status tells you
+After the document has synced, start a new conversation. In an existing one, the agent can reuse results it retrieved in earlier messages instead of searching again.
 
-In `Spaces` > `Connection Admin`, each connection shows a sync status:
+## Check the sync status
+
+<Info>
+This section is for admins.
+</Info>
+
+In **Spaces** > **Connections**, each connection shows a sync status:
 
 - **A time, such as "2 hours ago"**: the last time Dust finished a sync for this connection.
 - **Synchronizing**: a sync is running.
 - **Pending**: Dust hasn't finished a sync for this connection yet.
 - **Paused**: syncing is paused. New content isn't synced until it's resumed.
-- **Re-authorization required**, **Synchronization delayed**, **Synchronization failed** or **Quota exceeded**: Dust can't sync right now. Hover over the status to see why.
+- **Re-authorization required**, **Synchronization delayed**, **Synchronization failed**, or **Quota exceeded**: Dust can't sync right now. Hover over the status to see why.
 
-The status covers the connection as a whole, not each folder, channel or repository. One part of a connection can fall behind while the status still shows a recent time. For example, on GitHub, the time updates each time Dust syncs an issue or pull request, even if a repository's code hasn't synced. Files that Dust skips, such as files over the size limit, don't show as errors either.
+The status covers the connection as a whole, not each folder, channel, or repository. One part of a connection can fall behind while the status still shows a recent time. For example, on GitHub, the time updates each time Dust syncs an issue or pull request, even if a repository's code hasn't synced. Files that Dust skips, such as files over the size limit, don't show as errors either.
 
 To check whether a specific part of a connection is up to date:
 
-1. Go to `Spaces` > `Connection Admin` and open the connection.
-2. Open the folder, channel or repository you want to check.
-3. Sort by **Last updated** so the most recent items are at the top.
-4. Compare the most recent date with your latest changes in the source tool. If it's much older, Dust hasn't picked up those changes yet.
+<Steps>
+  <Step title="Open the connection">
+    Go to **Spaces** > **Connections** and open the connection.
+  </Step>
+  <Step title="Open the part to check">
+    Open the folder, channel, or repository you want to check.
+  </Step>
+  <Step title="Sort by Last updated">
+    Sort by **Last updated** so the most recent items are at the top.
+  </Step>
+  <Step title="Compare with the source tool">
+    Compare the most recent date with your latest changes in the source tool. If it's much older, Dust hasn't picked up those changes yet.
+  </Step>
+</Steps>
 
 <Warning>
-Don't uninstall the Dust app or revoke Dust's access in the source tool to force a new sync. It doesn't fix a stalled sync, and it can cut Dust's access to your data. For GitHub, see [Updating the Connection and Managing Permissions](/docs/user-documentation/admins/connections-management/github#updating-the-connection-and-managing-permissions).
+Don't uninstall the Dust app or revoke Dust's access in the source tool to force a new sync. It doesn't fix a stalled sync, and it can cut Dust's access to your data. For GitHub, see [Change the connection](/docs/user-documentation/admins/connections-management/github#change-the-connection).
 </Warning>
 
-If part of a connection is behind, contact `support@dust.tt`. Include the connection, the folder or repository, and an example of a document that's missing or out of date.
+If part of a connection is behind, contact [support@dust.tt](mailto:support@dust.tt). Include the connection, the folder or repository, and an example of a document that's missing or out of date.
 
-## Force a conversation refresh
+## Related
 
-After data has synced:
-
-- **Start a new conversation**. In an existing conversation, the agent can reuse results it retrieved in earlier messages instead of searching again.
-
-## Check document format
-
-Some content isn't indexed:
-
-**Notion:**
-
-- External files not indexed
-- Content behind URLs not indexed
-- Databases must be in table format
-
-**Google Drive:**
-
-- Files over 1MB extracted text not indexed
-- Images in documents not read
-- Shortcuts to documents not followed
-
-**Slack:**
-
-- External files not indexed
-- URLs not indexed
-- Workflow messages not indexed
-
-See full limitations: [Connections Management - What kind of data cannot be read](/docs/user-documentation/data-sources/connections#what-kind-of-data-cannot-be-read-by-my-agents)
+<CardGroup cols={2}>
+  <Card title="Connections Management" icon="sliders" href="/docs/user-documentation/admins/connections-management/index">
+    Manage, re-authorize, or remove your connections.
+  </Card>
+  <Card title="Connections" icon="plug" href="/docs/user-documentation/data-sources/connections">
+    The tools you can connect to Dust.
+  </Card>
+</CardGroup>

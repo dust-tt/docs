@@ -1,14 +1,29 @@
 ---
 title: "I try to create an agent using the Table Query tool, but it doesn't work"
+description: "Start each table with a header row, sync every related Notion database, and explain in the instructions how your tables relate."
 ---
 
+In the Agent Builder, table queries use **Analytics**. When they don't work, check three things: the table format, the related tables Dust syncs, and how well the instructions explain your tables.
 
-The Table Query tool can't automatically create a relation between tables. You need to explicitly set the relationships in your instructions. Clearly explain the structure of your data to the agent. Describe how tables are related and where to find specific information.
+## Start each table with a header row
 
-Table Format:
+For a CSV file or a Google Sheets tab, the first row must hold the column names. Dust reads the first row as headers and the rows below it as data. It can't skip a title, notes, or an empty row above the headers, so remove them.
 
-**If you are using a CSV or a GSheet:** Verify that the first line of your CSV or Google Spreadsheet is a header row made of columns and isn't made of raw text (i.e., guidance for reading the document) or isn't empty.
+## Sync every related Notion database
 
-The Dust CSV parsing logic focuses on identifying the header row and the subsequent data rows. It doesn't have built-in functionality to recognize and handle introductory text or guidance information that precedes the actual CSV structure.
+A Notion database can point to other databases through relation and rollup properties. Dust only reads the databases it syncs. For example, an `Item Purchased` relation points to a separate items database, so Dust needs that database too. Ask an admin to sync it, then add it to the agent's knowledge.
 
-**You are using a Notion Database:** Table view in Notion doesn't mean Dust has access to all the databases your view is using. Ensure all related Notion databases are within Dust's indexed data scope. To identify related databases, look at the "Relations & rollups" properties in your Notion Database. For example, an `Item Purchased` relation column points to a separate items database, which Dust also needs access to.
+## Explain how your tables relate
+
+The agent works out joins from column names when they're obvious. When they aren't, describe in the instructions what each table contains and which columns link them, for example: "Join the users and orders tables on users.email and orders.user_email." See [Join tables](/docs/user-documentation/agents/knowledge/table-queries#join-tables).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Table queries" icon="table" href="/docs/user-documentation/agents/knowledge/table-queries">
+    Set up Analytics and describe your tables so agents query them well.
+  </Card>
+  <Card title="Notion" icon="notion" href="/docs/user-documentation/admins/connections-management/notion">
+    What Dust syncs from Notion and its limits.
+  </Card>
+</CardGroup>

@@ -1,6 +1,30 @@
 ---
 title: "When asking a question about data within Slack, the link to the thread isn't always the right one"
+description: "Messages outside a thread get an approximate link to the channel. Post the topic first, then reply in a thread to get exact links."
 ---
 
+When a Slack message isn't in a thread, Dust links to the approximate spot in the channel rather than to the exact message. Dust syncs messages outside threads in groups, and the link points to the first message of the group. Messages in a thread link to the thread.
 
-When messages are not threaded, Dust points to the window of the channel message that represents the chunk whose URL is the first message. To optimize Dust synchronization and retrieval of Slack messages, we recommend formatting Slack threads as is: first message with the title and then create a thread.
+## Get exact links
+
+<Steps>
+  <Step title="Post the topic in the channel">
+    Start with one message that says what the discussion is about.
+  </Step>
+  <Step title="Continue in a thread">
+    Post the details and replies in a thread under that message.
+  </Step>
+</Steps>
+
+Threads also give better search results. See [What Dust syncs](/docs/user-documentation/admins/connections-management/slack#what-dust-syncs) from Slack.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Slack" icon="slack" href="/docs/user-documentation/admins/connections-management/slack">
+    What Dust syncs from Slack and how to set up the connection.
+  </Card>
+  <Card title="Search data sources" icon="magnifying-glass" href="/docs/user-documentation/agents/knowledge/search-data-sources">
+    How agents search the data you give them.
+  </Card>
+</CardGroup>

@@ -1,18 +1,37 @@
 ---
 title: "File size limits"
+description: "In a conversation, upload files up to 50 MB, CSV and Excel files up to 350 MB, images up to 20 MB, and audio up to 100 MB."
 ---
 
+The size limit depends on the file type and on where you upload it.
 
-In-conversation file uploads:
+## In a conversation
 
-- Images: 20 MB
-- Audio files: 100 MB
-- Data files (txt, pdf, doc, json, etc.): 50 MB
-- Code files: 50 MB
-- Delimited files (csv, tsv, xls, xlsx): 350 MB
+| File type | Max size |
+| :--- | :--- |
+| Images | 20 MB |
+| Audio | 100 MB |
+| Documents and data, such as txt, pdf, docx, or json | 50 MB |
+| Code | 50 MB |
+| Tables: csv, tsv, xls, xlsx | 350 MB |
+
+## In Pods and folders
+
+Tables (csv, tsv, xls, xlsx) are limited to 50 MB.
 
 ## Supported audio formats
 
-Direct in-conversation upload supports audio files only: `mp3`, `m4a`, `wav`, `ogg`, and `webm`.
+You can upload these audio formats to a conversation: `mp3`, `m4a`, `wav`, `ogg`, and `webm`.
 
-Video files (`mp4`, `mov`) cannot be uploaded directly to a conversation. To transcribe video content, give the agent a link from a supported platform (YouTube, Vimeo, Loom, Zoom, Google Drive, SharePoint, OneDrive, Dropbox, Slack, and most meeting recording platforms), or extract the audio track and upload that instead.
+You can't upload video files (`mp4`, `mov`) to a conversation. To transcribe a video, give the agent a link from a supported platform (YouTube, Vimeo, Loom, Zoom, Google Drive, SharePoint, OneDrive, Dropbox, Slack, and most meeting recording platforms), or extract the audio track and upload that instead.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Conversation Files" icon="paperclip" href="/docs/user-documentation/data-sources/conversation-files/conversation-files">
+    Attach files to a conversation and see what agents do with them.
+  </Card>
+  <Card title="Files" icon="files" href="/docs/user-documentation/pods/files">
+    Upload files and organize them in a Pod.
+  </Card>
+</CardGroup>
