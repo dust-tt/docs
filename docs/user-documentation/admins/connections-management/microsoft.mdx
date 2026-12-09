@@ -117,6 +117,34 @@ Dust also skips files larger than 256 MB, and files with more than 750,000 chara
 
 Dust checks for changes every 5 minutes. Files created, changed, or deleted since the last check show up after the next one. When many files change at once, the sync takes longer.
 
+## Filter files by sensitivity label
+
+<Info>
+This setting is available on request: email [support@dust.tt](mailto:support@dust.tt) to turn it on for your workspace.
+</Info>
+
+If your organization uses Microsoft Purview sensitivity labels, you can choose which labeled files Dust syncs. The list only applies to the files this connection syncs, not to the Microsoft tools.
+
+- Files with an allowed label sync.
+- Files with any other label don't sync, and Dust removes the ones it already synced.
+- Files without a sensitivity label always sync.
+
+<Steps>
+  <Step title="Open the connection settings">
+    Go to **Spaces** > **Connections**, open **Microsoft**, and click **Manage Microsoft**.
+  </Step>
+  <Step title="Choose the allowed labels">
+    Open **Advanced** and turn on **Allowed labels**. Type the name of a label and select it, then repeat for each label Dust can sync.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Dust runs a full sync of the connection to apply the list.
+  </Step>
+</Steps>
+
+While the filter is on, Dust checks the labels of your files every 12 hours. It removes files whose label is no longer allowed. Files whose label is now allowed, or was removed, sync again. To sync every file again, turn off **Allowed labels** and click **Save**.
+
+Dust reads your labels with the `SensitivityLabels.Read.All` permission. If the label list doesn't load, click **Manage Microsoft** > **Edit permissions** and sign in again with the same Microsoft account, so Dust can request it.
+
 ## Labels
 
 Dust syncs the custom columns of SharePoint document libraries as **labels** on each file, in the form `Column name:value`. They are also added at the top of the document content.
