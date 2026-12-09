@@ -227,7 +227,21 @@ To limit a single API key instead, set a monthly credit cap on it. See [API keys
 ### Notifications
 
 * **Workspace credit pool threshold alert**: admins receive an email when the remaining workspace credit pool balance drops below the configured amount. Set to 0 to disable.
-* **Upgrade request emails**: when enabled, workspace admins and managers receive an email whenever a member requests a spend-limit upgrade. When a member asks for a higher personal limit, the [group managers](/docs/user-documentation/admins/admin-governance/group-managers) of their groups also receive it.
+* **Upgrade request emails**: when enabled, workspace admins and managers receive an email when a member requests a higher limit, a group budget raise, or a seat. When a member asks for a higher personal limit, the [group managers](/docs/user-documentation/admins/admin-governance/group-managers) of their groups also receive it. Each admin and manager can choose to get only the requests from the groups they manage. See [Choose which upgrade requests you get](#choose-which-upgrade-requests-you-get). When this setting is off, no one receives these emails.
+
+#### Choose which upgrade requests you get
+
+By default, workspace admins and managers get an email for every upgrade request. To get only the requests from the groups you manage, open **Personal settings** > **Notifications** and, under **Upgrade requests**, set **Email me about requests from** to **Groups I manage**. Your choice applies to the current workspace only.
+
+With **Groups I manage**, you still get the requests that no group manager can handle:
+
+* **Higher personal limit**: you get the request when you manage one of the requester's groups. You also get it when none of their groups has a manager other than the requester, or when the requester belongs to no group.
+* **Group budget raise**: you get the request when you manage the group whose budget is used up. You also get it when no workspace admin or manager manages that group, because only they can raise a group budget.
+* **Seat**: you get every request from a member without a seat.
+
+When **Upgrade request emails** is off, the setting is disabled and no one receives these emails.
+
+Group managers who aren't workspace admins or managers don't have this setting. They get the higher personal limit requests from members of their groups.
 
 ## Members table
 
