@@ -13,6 +13,7 @@ With the Salesforce tool, your agents can find objects and fields, run read-only
 | :--- | :--- | :--- |
 | Find objects | Lists standard and custom objects, and reads an object's fields, relationships, record types, and picklist values. | No |
 | Query records | Runs read-only SOQL queries to search, filter, count, or retrieve records. | No |
+| Read report definitions | Reads how a saved report is set up from its report ID: report type, filters, columns, and groupings. It doesn't run the report or return its rows. | No |
 | Read attachments | Lists the attachments and files on a record, and reads their content, up to 50 MB per file. | No |
 | Create records | Creates one or more records, for example accounts, contacts, leads, opportunities, or custom objects. | Yes |
 | Update records | Updates one or more existing records. | Yes |
@@ -129,7 +130,7 @@ The External Client App needs these OAuth scopes.
 
 ## Limits
 
-- **No saved reports:** agents run SOQL queries, not Salesforce reports. When asked about a report, an agent writes its own query, which can return different numbers. Paste or export the report instead, or put the exact SOQL query and field names in the agent's instructions.
+- **No saved reports:** agents can't run Salesforce reports or get their results. They can read a report's filters, columns, and groupings, then write their own SOQL query, which can still return different numbers. For a joined report, they don't see the filters, columns, and groupings set on each block. When numbers must match a report, paste or export the report, or put the exact SOQL query and field names in the agent's instructions.
 - **No Tooling API:** objects only available through the Tooling API, such as `ApexClass`, `ApexTrigger`, or `FlowDefinition`, aren't supported. To query them, host a small MCP server that runs read-only queries against `/services/data/vXX/tooling/query`, and connect it as a [remote MCP server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server). It works alongside the Salesforce tool.
 - **No deletion:** agents can read, create, and update records, but not delete them.
 - **Attachments:** agents read attachments and files up to 50 MB each, and can't upload files.
