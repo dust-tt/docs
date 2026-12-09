@@ -1,38 +1,67 @@
 ---
-title: "What is a Dust App?"
+title: "Legacy Dust Apps"
+description: "Maintain the Dust Apps your workspace already uses, run them from an agent or through the API, and move their work to agents."
 ---
 
-<Warning>
-**Dust Apps are deprecated.** Only Dust Apps created before October 2025 are accessible. The creation of new Dust Apps is deactivated. For building on top of Dust, see the [Developer Platform](/docs/developer-platform/overview/developer-platform).
-</Warning>
+A Dust App chains model calls, code, and calls to external services into one task with structured inputs and outputs. Dust Apps are deprecated: this page helps you maintain the apps your workspace already uses, run them, and move their work to agents, tools, and Frames.
 
-A Dust App is a chain of one or more prompted calls to models or external services (such as APIs or Data Sources) designed to perform a particular task. A Dust App is an orchestration layer that sits on top of a model to specialize its behavior for a specific task.
+<Info>
+Dust Apps are only available in workspaces that already use them, and not on bring your own key (BYOK) plans. To build an app for your team, see [Build apps with Frames](/docs/user-documentation/agents/frames/apps).
+</Info>
 
-## Core idea
+## How a Dust App works
 
-The design of a Dust App is the process of defining prompts and chains of large language model calls or external service calls to expose a structured API with predictable behavior. Dust Apps are composed of [Blocks](/docs/developer-platform/legacy-dust-apps/blocks/core-blocks) executed sequentially. Each block produces outputs and can reference the outputs of previously executed blocks.
+An app is a list of blocks that run one after the other. Each block can read the outputs of the blocks before it, using [Tera](https://keats.github.io/tera/docs/#templates) templating such as `{{INPUT.currentCompany}}`. See [Core Blocks](/docs/developer-platform/legacy-dust-apps/blocks/core-blocks) for each block type.
 
-## Example apps
+- **The `input` block** is the entry point. While you edit the app, it runs the app once for each entry of its dataset. When an agent or the API runs the app, it receives the arguments passed to it.
+- **Datasets** are collections of JSON objects. They hold the test inputs of the `input` block and the few-shot examples that `data` blocks return.
 
-### Translation (Easy)
+## Edit and test an app
 
-Translation can be encoded using a few-shot prompt. A Dust App for translation consists of:
+Open the app from its Space, change its blocks, and click **Run**. The app runs once for each dataset entry, and you can click a block to check its output.
 
-- An `input` block to receive the text to translate
-- A `data` block that returns few-shot examples from a dataset
-- An `llm` block that parametrizes the call to the model
-- A `code` block to process the model output
+The model and service providers your apps call, with their API keys, are set up in **Admin** > **Models**, in the **App credentials** tab.
 
-### Recursive Summarization (Medium)
+## Run an app from an agent
 
-Recursive summarization handles text that is too long for a single model context. The technique splits the text into chunks, summarizes each separately, then concatenates and produces a final summary.
+Add the **Run Dust App** tool to an agent, choose the Space, and select the app. The agent fills in the app's inputs and gets its result back in the conversation.
 
-### Multi-step Research (Advanced)
+## Run an app through the API
 
-Multi-step apps chain several model calls, data source queries, and code blocks together to perform complex research or reasoning tasks.
+1. Run the app successfully at least once in the editor.
+2. Click **Use with API** to get a `curl` request with your workspace, Space, and app IDs filled in.
+3. Add a workspace API key, then send the request with your inputs.
+
+The request includes a `specification_hash`, which points to the version of the app from your last successful run. Keep it to always run the version you tested, or set it to `latest` to run the latest version of the app, including later edits. Each app accepts up to 10,000 API runs in 24 hours.
+
+See [Create an app run](/api-reference/apps/create-an-app-run) in the API reference for every parameter.
+
+## Delete an app
+
+Dust doesn't delete an app while an agent still uses it, and the error lists those agents. Remove the **Run Dust App** tool from each of them, then delete the app.
+
+## Move away from Dust Apps
+
+Most apps map to something agents now do directly:
+
+- To search or query company data, give an agent [Search](/docs/user-documentation/agents/knowledge/search-data-sources) or [Table queries](/docs/user-documentation/agents/knowledge/table-queries). The blocks that searched data sources or queried databases no longer run.
+- To call your own services or APIs, connect a [custom MCP server](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) and add it to an agent as a tool.
+- To repeat the same multi-step process, write it as a [skill](/docs/user-documentation/agents/skills/skills-overview).
+- To give your team a small tool with its own interface, [build an app with Frames](/docs/user-documentation/agents/frames/apps).
 
 ## Related
 
-- [Core Blocks](/docs/developer-platform/legacy-dust-apps/blocks/core-blocks)
-- [Dust Apps: Core Concepts](/docs/developer-platform/legacy-dust-apps/dust-apps-core-concepts)
-- [Build your first Dust App](/docs/developer-platform/legacy-dust-apps/build-your-first-dust-app)
+<CardGroup cols={2}>
+  <Card title="Core Blocks" icon="code" href="/docs/developer-platform/legacy-dust-apps/blocks/core-blocks">
+    The specification and configuration of each block type.
+  </Card>
+  <Card title="Build apps with Frames" icon="laptop-code" href="/docs/user-documentation/agents/frames/apps">
+    Build apps for your team with Frames.
+  </Card>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Connect your own services to Dust as tools.
+  </Card>
+  <Card title="Skills overview" icon="puzzle-piece" href="/docs/user-documentation/agents/skills/skills-overview">
+    Turn a repeated process into a skill agents can use.
+  </Card>
+</CardGroup>
