@@ -540,27 +540,12 @@
       {
         "group": "Deprecated",
         "pages": [
-          {
-            "group": "[LEGACY] Dust Apps",
-            "pages": [
-              "docs/user-documentation/deprecated/legacy-dust-apps/creating-google-calendar-events-from-a-dust-agent",
-              "docs/user-documentation/deprecated/legacy-dust-apps/allowing-an-agent-to-send-an-email"
-            ]
-          },
-          "docs/user-documentation/deprecated/dev-pre-configuring-a-custom-mcp-server",
           "docs/user-documentation/agents/tools/google-sheets-deprecated",
           {
-            "group": "[Legacy] Dust Apps",
+            "group": "Dust Apps",
             "pages": [
               "docs/developer-platform/legacy-dust-apps/what-is-a-dust-app",
-              "docs/developer-platform/legacy-dust-apps/dust-apps-core-concepts",
-              "docs/developer-platform/legacy-dust-apps/build-your-first-dust-app",
-              {
-                "group": "Blocks",
-                "pages": [
-                  "docs/developer-platform/legacy-dust-apps/blocks/core-blocks"
-                ]
-              }
+              "docs/developer-platform/legacy-dust-apps/blocks/core-blocks"
             ]
           }
         ]
@@ -831,7 +816,7 @@
     },
     {
       "source": "/docs/allowing-an-assistant-to-send-an-email",
-      "destination": "/docs/user-documentation/deprecated/legacy-dust-apps/allowing-an-agent-to-send-an-email"
+      "destination": "/docs/user-documentation/agents/tools/gmail"
     },
     {
       "source": "/docs/asana",
@@ -947,7 +932,7 @@
     },
     {
       "source": "/docs/creating-google-calendar-events-from-a-dust-assistant",
-      "destination": "/docs/user-documentation/deprecated/legacy-dust-apps/creating-google-calendar-events-from-a-dust-agent"
+      "destination": "/docs/user-documentation/agents/tools/google-calendar"
     },
     {
       "source": "/docs/credit-management",
@@ -979,7 +964,7 @@
     },
     {
       "source": "/docs/dev-pre-configuring-a-custom-mcp-server",
-      "destination": "/docs/user-documentation/deprecated/dev-pre-configuring-a-custom-mcp-server"
+      "destination": "/docs/user-documentation/admins/tools-management/adding-an-mcp-server"
     },
     {
       "source": "/docs/do-the-agents-have-access-to-the-internet",
@@ -1671,7 +1656,7 @@
     },
     {
       "source": "/docs/dust-apps-core-concepts",
-      "destination": "/docs/developer-platform/legacy-dust-apps/dust-apps-core-concepts"
+      "destination": "/docs/developer-platform/legacy-dust-apps/what-is-a-dust-app"
     },
     {
       "source": "/docs/getting-started",
@@ -1911,7 +1896,7 @@
     },
     {
       "source": "/docs/core-blocks",
-      "destination": "/docs/user-documentation/getting-started/use-cases-and-guides"
+      "destination": "/docs/developer-platform/legacy-dust-apps/blocks/core-blocks"
     },
     {
       "source": "/docs/integration-blocks",
@@ -2424,6 +2409,26 @@
     {
       "source": "/changelog/changelog-update-8",
       "destination": "/docs/changelog"
+    },
+    {
+      "source": "/docs/user-documentation/deprecated/legacy-dust-apps/creating-google-calendar-events-from-a-dust-agent",
+      "destination": "/docs/user-documentation/agents/tools/google-calendar"
+    },
+    {
+      "source": "/docs/user-documentation/deprecated/legacy-dust-apps/allowing-an-agent-to-send-an-email",
+      "destination": "/docs/user-documentation/agents/tools/gmail"
+    },
+    {
+      "source": "/docs/user-documentation/deprecated/dev-pre-configuring-a-custom-mcp-server",
+      "destination": "/docs/user-documentation/admins/tools-management/adding-an-mcp-server"
+    },
+    {
+      "source": "/docs/developer-platform/legacy-dust-apps/dust-apps-core-concepts",
+      "destination": "/docs/developer-platform/legacy-dust-apps/what-is-a-dust-app"
+    },
+    {
+      "source": "/docs/developer-platform/legacy-dust-apps/build-your-first-dust-app",
+      "destination": "/docs/developer-platform/legacy-dust-apps/what-is-a-dust-app"
     }
   ],
   "thumbnails": {

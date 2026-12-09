@@ -2,11 +2,11 @@
 title: "Core Blocks"
 ---
 
-<Warning>
-**Dust Apps are being deprecated.** Only Dust Apps that were created before October 2025 are accessible to users. The creation of new Dust Apps is now deactivated.
-</Warning>
+<Info>
+Dust Apps are only available in workspaces that already use them, and not on bring your own key (BYOK) plans. To build an app for your team, see [Build apps with Frames](/docs/user-documentation/agents/frames/apps).
+</Info>
 
-Dust apps are composed of [Blocks](/docs/developer-platform/overview/developer-platform) which are executed sequentially. Each block produces outputs and can refer to the outputs of previously executed blocks.
+Dust Apps are made of blocks, which run one after the other. See [Legacy Dust Apps](/docs/developer-platform/legacy-dust-apps/what-is-a-dust-app) for how apps work. Each block produces outputs and can refer to the outputs of previously executed blocks.
 
 For each block we describe its *specification* parameters and *configuration* parameters.
 
@@ -41,7 +41,7 @@ The `code` block executes the Javascript code provided by the user. The code mus
 - **map**: An optional object set only in the context of a block being executed as part of a `map` `reduce` pair. If set, contains a field `name` set to the name of the current `map` block and a field `iteration` which is the index of the element being executed as part of the `map` `reduce`.
 - **config**: The configuration with which the app is currently run. An object whose keys are block names and values are the associated configuration values.
 
-## Chat block (LLM)
+## Chat block
 
 The `chat` block provides a standardized interface to chat-based Large Language Models such as OpenAI's `gpt-4o` ([Chat API](https://platform.openai.com/docs/guides/chat)) or Anthropic's `claude-3.5-sonnet`. It has templated instructions that serve as initial prompt and exposes a `messages` code block to output previous messages (generally passed to the app as input). It is used to build chat-based experiences where the model is exposed with previous interactions and generates a new message in response.
 
@@ -107,30 +107,17 @@ The `end` block does not take any argument and has the same name as its associat
 - **condition**: A Javascript function `_fun` which takes a single argument `env` (see the [Code block](#code-block) documentation for details) and returns a boolean value. If the value is `true` the loop continues, otherwise it stops.
 - **max_iterations**: The maximum number of iterations to execute the blocks in between the `while` and `end` blocks. Must be set and has a maximum value of **32**.
 
-## DataSource block
+## Blocks that no longer run
 
-The `data_source` block provides an interface to query a [Datasource](/docs/developer-platform/core-concepts/datasources) and return chunks that are semantically similar to the query provided. When executed, the query is embedded using the embedding model set on the Data Source and the resulting embedding vector is used to perform semantic search on the Data Source's chunks.
+The `data_source`, `database`, and `database_schema` blocks no longer run. An app that uses one of them stops at that block with an error. To search or query company data, give an agent [Search](/docs/user-documentation/agents/knowledge/search-data-sources) or [Table queries](/docs/user-documentation/agents/knowledge/table-queries) instead.
 
-The output of the `data_source` block is a list of document objects. Each document may include one or more chunks (only those that were returned from the search). The documents are sorted by decreasing order of the max of their retrieved chunks score. Please refer to the [Datasources overview](/docs/developer-platform/core-concepts/datasources) for more details about how documents are chunked to enable semantic search.
+## Related
 
-### Specification
-
-- **query**: The query to embed and use to perform semantic search against the data source. The query can be templated using the [Tera](https://keats.github.io/tera/docs/#templates) templating language (see the [Chat block](#chat-block-llm) documentation for more details on templating).
-- **full_text**: Whether to return the full text of the retrieved documents (in addition to each chunk text). If true, each returned document object will have a `text` property containing the full text of the document.
-
-### Configuration
-
-- **top_k**: The number of chunks to return. The resulting number of document objects may be smaller if multiple chunks from the same document are among the `top_k` retrieved chunks.
-- **data_sources**: An array of objects representing the Data Sources to query. Note that the Dust interface currently only supports adding one Data Source to a block, but you can pass many by API. The objects must have the following properties: `workspace_id`, the id of the workspace who owns the Data Source, and `data_source_id`, the name of the Data Source.
-- **filter**: An object representing the filters to apply to the query. The `tags` field is an object with properties `in` and `not`, both arrays of strings (the tags to filter on). The documents' tags must match at least one of the tags specified in `in` and none of the ones specified in `not`. The `timestamp` field is an object with properties `gt` and `lt`. The query will only return chunks from documents whose timestamp is greater than `gt` and lower than `lt`. The timestamp values are represented as epoch in ms. The filter configuration is optional, and each of the fields in `tags` or `timestamp` are also optional.
-
-  Example filter:
-
-  ```json
-  {
-    "tags": {"in": ["tag1", "tag2"], "not": null},
-    "timestamp": {"gt": 1675215950729, "lt": 1680012404017}
-  }
-  ```
-
-  The `tags.in` and `tags.not` values can be templated using the [Tera](https://keats.github.io/tera/docs/#templates) templating language (see the [Chat block](#chat-block-llm) documentation for more details on templating).
+<CardGroup cols={2}>
+  <Card title="Legacy Dust Apps" icon="code" href="/docs/developer-platform/legacy-dust-apps/what-is-a-dust-app">
+    Maintain, run, and delete the Dust Apps your workspace uses.
+  </Card>
+  <Card title="Create an app run" icon="terminal" href="/api-reference/apps/create-an-app-run">
+    Run an app through the API.
+  </Card>
+</CardGroup>
