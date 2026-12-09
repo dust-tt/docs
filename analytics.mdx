@@ -166,6 +166,31 @@ The active Attribution tab, table search, and table sort order do not restrict t
 Analytics and raw-data exports do not include message content.
 </Info>
 
+## Export agent, skill, Pod, and tool lists
+
+<Info>
+Only workspace admins can export these lists.
+</Info>
+
+You can download the agents, skills, Pods, and tools of your workspace as CSV files, to review them in one place instead of opening each one.
+
+<Steps>
+  <Step title="Open the Export tab">
+    Go to **Admin** > **Analytics**, then select the **Export** tab.
+  </Step>
+  <Step title="Download a list">
+    Under **Export agent, skill, Pod and tool lists**, select **Agents**, **Skills**, **Pods**, or **Tools**.
+  </Step>
+</Steps>
+
+The agent, skill, and Pod lists only include what you have access to. They show details such as editors, tools, description, and instructions.
+
+The tool list has one row per tool function, such as Gmail's `send_mail`. Each row shows whether the function is enabled, the stake level your agents run it at (`high`, `medium`, `low`, or `never_ask`), and the Spaces where the tool is available. Use it to check which functions run without asking across the workspace.
+
+The tool list covers the tools listed in **Spaces** > **Tools**, so always-on tools like Search are not included. The `spaces` column leaves out Spaces you can't access.
+
+Each download adds an event to [audit logs](/docs/user-documentation/admins/audit-logs/audit-logs-events-reference), such as `mcp_server.list_exported` for the tool list.
+
 ## Metric definitions
 
 | Metric | Meaning |
