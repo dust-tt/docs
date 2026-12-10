@@ -9,7 +9,7 @@ Discover Tools lets an agent find the tools your workspace has set up and turn o
 
 | Capability | What it does |
 | :--- | :--- |
-| List available tools | Sees the tools in **Company Data** and in the other Spaces the agent uses, if they can be added during a conversation. |
+| List available tools | Sees the tools of **Company Data** and of the other Spaces you have access to, if they can be added during a conversation. These are the same tools you can add from the message bar. |
 | Turn on a tool | Turns on the tool it needs, for the current conversation. |
 | Use the tool | Calls the tool's actions to read live data or make changes in another app. |
 
@@ -51,6 +51,7 @@ When a request needs data from another app, like a Jira ticket or a HubSpot deal
 ## Limits
 
 - Discover Tools only finds tools that were already added in **Spaces** > **Tools**. It can't connect a new app.
+- In conversations from Slack or Microsoft Teams, Discover Tools only finds the tools of **Company Data**.
 - If a tool uses personal accounts, each person is asked to connect their own account the first time they use it. These tools aren't available in runs started without a person, like scheduled or webhook triggers.
 
 ## Related

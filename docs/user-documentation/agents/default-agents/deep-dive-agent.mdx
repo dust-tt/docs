@@ -20,9 +20,9 @@ Mention `@deep-dive` in a conversation and ask your question. While it works, th
 
 ## What @deep-dive can use
 
-`@deep-dive` uses the knowledge and tools of the Company Data Space:
+`@deep-dive` uses the knowledge and tools of the Company Data Space and of the other [Spaces](/docs/user-documentation/admins/spaces-management) you have access to:
 
-- **Company data:** it searches, browses, and reads the documents from your connected data sources, like Slack channels, Notion pages, or GitHub repositories.
+- **Company data:** it searches, browses, and reads the documents from your data sources, like Slack channels, Notion pages, GitHub repositories, or websites.
 - **Data warehouses:** it explores the tables of your connected data warehouses, like [Snowflake](/docs/user-documentation/agents/tools/snowflake) or [BigQuery](/docs/user-documentation/agents/tools/bigquery), and runs SQL queries to answer quantitative questions. You don't need to know which table holds the data.
 - **Web search and browse:** it searches the web and reads pages for up-to-date external information.
 - **Other tools:** when a task needs a tool that your workspace has, like a CRM or a project management tool, it gives that task to a sub-agent that uses the tool.
@@ -50,7 +50,7 @@ For quick questions, [`@dust`](/docs/user-documentation/agents/default-agents/du
 ## Limitations
 
 - `@deep-dive` can't query tables from spreadsheets or Notion databases.
-- `@deep-dive` only uses the knowledge of the Company Data Space. It doesn't search other Spaces. To use a document or a folder from another Space, attach it to your message.
+- In conversations from Slack or Microsoft Teams, `@deep-dive` only uses the Company Data Space.
 
 ## Turn @deep-dive on or off
 
