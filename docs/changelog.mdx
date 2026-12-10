@@ -3,6 +3,15 @@ title: "Changelog"
 description: "New updates and improvements to Dust"
 ---
 
+<Update label="December 10th, 2026" tags={["Added"]} rss={{ title: "Skip email verification on public Frames with backends", description: "Visitors to a publicly shared Frame with a backend can now use it without a one-time email code, once an admin allows it." }}>
+## Skip email verification on public Frames with backends
+
+Frames with backends shared with "Anyone with the link" now have a "Require email verification" toggle in the Share menu, on by default. Turn it off and visitors use the Frame right away without a one-time code, which suits an event RSVP or a quick poll. Unsharing turns verification back on.
+
+Admins must first turn on the "Public Frames with backends without email verification" switch, off by default, under Frames on the Governance page. A separate "External sharing of Frames with backends" switch, when turned off, keeps these Frames workspace-only.
+
+</Update>
+
 <Update label="December 10th, 2026" tags={["Deprecated"]} rss={{ title: "New workspaces no longer include Deep Dive", description: "Workspaces created from December 10th, 2026 run in-depth research through @dust and the Go Deep skill, while existing workspaces keep Deep Dive for now." }}>
 ## New workspaces no longer include Deep Dive
 
