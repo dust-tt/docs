@@ -91,6 +91,7 @@ Most of the following permissions are managed in **Admin > Governance**. **Acces
 | Manage skill availability | Yes | When granted | When granted |
 | Make skills discoverable to agents | Yes | When granted | When granted |
 | Charge automations to the workspace | Yes | When granted | When granted |
+| Subscribe others to automations | Yes | When granted | When granted |
 | Create Frames with backends | Yes when the switch is on | When granted if the switch is on | When granted if the switch is on |
 | Access billing features | Yes by default | When granted | When granted |
 | Access security features | Yes by default | When granted | When granted |
@@ -102,13 +103,15 @@ Most of the following permissions are managed in **Admin > Governance**. **Acces
 | Manage group budgets and their order | Yes | Yes | No |
 | Appoint and remove group managers | Yes | Yes | No |
 
-In a new workspace, **Create agents**, **Publish agents**, **Create Frames with backends**, **Invite people by email**, and **Share by public link** are set to **Everyone**. Frames and documents each have their own **Invite people by email** and **Share by public link** permissions. **Create skills**, **Manage skill availability**, **Make skills discoverable to agents**, and **Charge automations to the workspace** are **Admin only** until an Admin or Manager changes them. **Access billing features** and **Access security features** can only be granted to groups, by an Admin.
+In a new workspace, **Create agents**, **Publish agents**, **Create Frames with backends**, **Invite people by email**, and **Share by public link** are set to **Everyone**. Frames and documents each have their own **Invite people by email** and **Share by public link** permissions. **Create skills**, **Manage skill availability**, **Make skills discoverable to agents**, **Charge automations to the workspace**, and **Subscribe others to automations** are **Admin only** until an Admin or Manager changes them. **Access billing features** and **Access security features** can only be granted to groups, by an Admin.
 
 <Note>
 This matrix covers people using Dust. API keys don't have a role: what a key can call depends on its access scope. For example, Managers can view Analytics in Dust, but exporting analytics through the API needs a key with the **Admin** scope, or a key limited to specific groups. See [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions).
 </Note>
 
 **Charge automations to the workspace** lets people run their triggers on the workspace credit pool instead of their own credits. See [Credits usage](/docs/user-documentation/agents/triggers/credits-usage).
+
+**Subscribe others to automations** lets people subscribe other people and groups to the triggers they have access to, so each of them gets their own run. See [Sharing and subscribers](/docs/user-documentation/agents/triggers/sharing-and-subscribers).
 
 **Create Frames with backends** lets people build Frames that run functions and use a database. It only applies when an Admin turns on the **Frames with backends** switch, which is available on credit-priced plans. See [Build apps with Frames](/docs/user-documentation/agents/frames/apps).
 

@@ -5,7 +5,7 @@ description: "Run an agent when an event happens in another system, like a new t
 
 A **webhook trigger** runs an agent each time another system sends an event to Dust: a ticket is created, a pull request is opened, an issue changes status. The agent can receive the event data and act on it.
 
-Setting one up takes two steps: a workspace admin creates a **webhook source**, then members add triggers that use it to their agents.
+Setting one up takes two steps: a workspace admin creates a **webhook source**, then members create triggers that use it.
 
 ## Built-in and custom sources
 
@@ -37,11 +37,11 @@ Only workspace admins can create webhook sources.
 
 A new source is available to all workspace members. To limit it to members of specific Spaces, open the source's **Sharing** tab.
 
-## Add a webhook trigger to an agent
+## Create a webhook trigger
 
 <Steps>
   <Step title="Pick the source">
-    In the Agent Builder, go to **Triggers** > **Add triggers** and pick the source.
+    In **Automations**, click **Create trigger**, pick the source, then pick the agent.
   </Step>
   <Step title="Set up the trigger">
     - **Listen for** (built-in sources): the event that runs the agent.
@@ -52,12 +52,12 @@ A new source is available to all workspace members. To limit it to members of sp
     - **Rate limits**: the maximum number of runs over 24 hours. See [Rate limiting](/docs/user-documentation/agents/triggers/webhooks/rate-limiting).
     - **Credits** and **Where to create this conversation? (optional)**: see [Triggers](/docs/user-documentation/agents/triggers/index).
   </Step>
-  <Step title="Save the agent">
-    The trigger starts once you save the agent.
+  <Step title="Save">
+    Click **Save**. The trigger starts right away, with you as its first subscriber.
   </Step>
 </Steps>
 
-Without a filter, every matching event runs the agent, up to the rate limit.
+Without a filter, every matching event runs the agent, up to the rate limit. Each event runs once for each subscriber, and a subscriber who can't use the webhook source is skipped. The rate limit counts events, not runs. See [Sharing and subscribers](/docs/user-documentation/agents/triggers/sharing-and-subscribers).
 
 ## Related
 
