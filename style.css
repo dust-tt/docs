@@ -7,20 +7,3 @@ body:has(#changelog-filters) #sidebar {
 .dark img[src="/branding/dust-logo-mono.svg"] {
   filter: invert(1);
 }
-
-/* Navbar: show the Talk to us link as a dark button, next to the blue Go to Dust button. */
-#navbar li.navbar-link a[href="https://dust.tt/home/contact"] {
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  background-color: #111827;
-  color: #ffffff;
-}
-
-#navbar li.navbar-link a[href="https://dust.tt/home/contact"]:hover {
-  opacity: 0.9;
-}
-
-.dark #navbar li.navbar-link a[href="https://dust.tt/home/contact"] {
-  background-color: #ffffff;
-  color: #111827;
-}
