@@ -546,6 +546,10 @@
       {
         "label": "Community",
         "href": "https://community.dust.tt"
+      },
+      {
+        "label": "Talk to us",
+        "href": "https://dust.tt/home/contact"
       }
     ],
     "primary": {
