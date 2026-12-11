@@ -471,12 +471,7 @@
                   "docs/user-documentation/admins/usage-seats-and-credits/train-team-credit-optimization"
                 ]
               },
-              {
-                "group": "Billing",
-                "pages": [
-                  "docs/user-documentation/admins/billing/subscriptions-and-payments"
-                ]
-              },
+              "docs/user-documentation/admins/billing/subscriptions-and-payments",
               {
                 "group": "Admin Troubleshooting",
                 "pages": [
@@ -505,45 +500,30 @@
         "tab": "Developers",
         "groups": [
           {
-            "group": "Developers",
+            "group": "Overview",
             "pages": [
+              "docs/developer-platform/overview/developer-platform",
+              "docs/developer-platform/overview/javascript-sdk",
+              "docs/developer-platform/dust-cli/dust-cli",
               "docs/user-documentation/developers/client-side-mcp-server",
-              {
-                "group": "Overview",
-                "pages": [
-                  "docs/developer-platform/overview/developer-platform",
-                  "docs/developer-platform/overview/javascript-sdk"
-                ]
-              },
-              {
-                "group": "Core Concepts",
-                "pages": [
-                  "docs/developer-platform/core-concepts/datasources",
-                  "docs/developer-platform/core-concepts/chunks-and-documents",
-                  "docs/developer-platform/core-concepts/rate-limits",
-                  "docs/developer-platform/core-concepts/conversation-sharing",
-                  "docs/developer-platform/core-concepts/api-scopes-and-permissions"
-                ]
-              },
-              {
-                "group": "Dust API Documentation",
-                "openapi": "https://dust.tt/api/doc",
-                "pages": [
-                  "docs/developer-platform/dust-api-documentation/openapi-and-postman"
-                ]
-              },
-              {
-                "group": "Dust Labs",
-                "pages": [
-                  "docs/developer-platform/dust-labs/dust-labs-repository"
-                ]
-              },
-              {
-                "group": "Dust CLI",
-                "pages": [
-                  "docs/developer-platform/dust-cli/dust-cli"
-                ]
-              }
+              "docs/developer-platform/dust-labs/dust-labs-repository"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "docs/developer-platform/core-concepts/datasources",
+              "docs/developer-platform/core-concepts/chunks-and-documents",
+              "docs/developer-platform/core-concepts/rate-limits",
+              "docs/developer-platform/core-concepts/conversation-sharing",
+              "docs/developer-platform/core-concepts/api-scopes-and-permissions"
+            ]
+          },
+          {
+            "group": "Dust API Documentation",
+            "openapi": "https://dust.tt/api/doc",
+            "pages": [
+              "docs/developer-platform/dust-api-documentation/openapi-and-postman"
             ]
           }
         ]
@@ -577,7 +557,9 @@
   "footer": {
     "socials": {
       "website": "https://dust.tt",
-      "x": "https://x.com/dust4ai",
+      "x": "https://x.com/DustHQ",
+      "linkedin": "https://www.linkedin.com/company/dust-tt",
+      "youtube": "https://www.youtube.com/@dust-tt",
       "github": "https://github.com/dust-tt"
     }
   },
