@@ -4,16 +4,16 @@ description: "Choose whether a trigger's runs use your own credits or the worksp
 ---
 
 
-A trigger run costs credits like any other agent run. The **Credits** setting on each trigger decides whose credits pay for it: the trigger editor's, or the workspace. It does not change anything else about how the trigger behaves.
+A trigger run costs credits like any other agent run. The **Credits** setting on each trigger decides whose credits pay for it: each subscriber's own, or the workspace. It does not change anything else about how the trigger behaves.
 
 ## Set the pool on a trigger
 
-Open the trigger in the Agent Builder and pick from the **Credits** dropdown:
+Open the trigger in **Automations** and pick from the **Credits** dropdown:
 
-- **My credits** bills the run to the trigger editor's credits, as if they had sent the message themselves. It is the default on credit-priced plans. **On legacy plans, new triggers can no longer use it**: only triggers created before September 1, 2026 and still on **My credits** keep it (see [Pools on legacy plans](#pools-on-legacy-plans)).
+- **My credits** bills each run to the credits of the subscriber it runs for, as if they had sent the message themselves. It is the default on credit-priced plans. **On legacy plans, new triggers can no longer use it**: only triggers created before September 1, 2026 and still on **My credits** keep it (see [Pools on legacy plans](#pools-on-legacy-plans)).
 - **Workspace credits** bills the run to the workspace as programmatic usage, alongside API calls and other automations. It is not attributed to any member. On legacy plans, all new triggers must use this pool.
 
-To change the setting you must be the creator of the trigger, or an admin or manager, and have access to the workspace pool, which an admin grants (see [Grant access to the workspace pool](#grant-access-to-the-workspace-pool)). Without that access, you can see the setting but not change it. Admins and managers can also change it from the Automations page. Your changes are automatically picked up starting from the next run.
+To change the setting you must be an editor of the trigger, or an admin or manager, and have access to the workspace pool, which an admin grants (see [Grant access to the workspace pool](#grant-access-to-the-workspace-pool)). Without that access, you can see the setting but not change it. Admins and managers can also change it from the Automations page. Your changes are automatically picked up starting from the next run.
 
 ## Pools on legacy plans
 
@@ -28,7 +28,7 @@ Legacy plans still use message quotas instead of credits. Since September 1, 202
 
 Put a trigger on workspace credits when it serves the team rather than one person: PR reviews, ticket triage, alert routing, anything running dozens of times a day. Charging that to one member's seat credits exhausts them on work the team benefits from.
 
-Leave a trigger on personal credits when its editor is also the one who reads the output, like a morning digest or a weekly report. Volume stays low and the cost sits with the person who asked for it.
+Leave a trigger on personal credits when each subscriber reads their own output, like a morning digest or a weekly report. Volume stays low and each person pays for their own runs.
 
 On legacy plans, this choice only applies to triggers already on **My credits**. New triggers use workspace credits.
 
@@ -44,7 +44,7 @@ Removing the access does not move existing triggers back to personal credits. Tr
 
 On credit-priced plans:
 
-- **My credits** uses the editor's seat credits first, then the workspace credit pool if their seat has access and their personal spend limit allows it. [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) covers that order in detail.
+- **My credits** uses the subscriber's seat credits first, then the workspace credit pool if their seat has access and their personal spend limit allows it. [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management) covers that order in detail.
 - **Workspace credits** uses the workspace credit pool, then Pay As You Go on Enterprise plans. It counts against the **Shared automation cap** in **Admin > Credits**, **Settings** tab and has no free credit baseline.
 
 On legacy plans, which still use message quotas instead of credits:
@@ -53,14 +53,14 @@ On legacy plans, which still use message quotas instead of credits:
 - **Workspace credits** uses programmatic usage credits, the balance shown in **Admin > Credits**, **Programmatic usage** tab, and counts against the monthly programmatic limit.
 
 <Note>
-A trigger stops running once the pool it charges is out: its editor's credits or personal spend limit on **My credits**, the workspace pool or the monthly cap on **Workspace credits**. Admins can add credits from **Admin > Credits** and raise the monthly cap under **Admin > Credits**, **Settings** tab. The trigger starts running again once the limit resets or the balance goes back up, and runs missed in the meantime are not replayed.
+A trigger stops running once the pool it charges is out: a subscriber's credits or personal spend limit on **My credits**, for that subscriber's runs only, the workspace pool or the monthly cap on **Workspace credits**. Admins can add credits from **Admin > Credits** and raise the monthly cap under **Admin > Credits**, **Settings** tab. The trigger starts running again once the limit resets or the balance goes back up, and runs missed in the meantime are not replayed.
 </Note>
 
 ## Review your triggers
 
 Admins and managers see every trigger in the workspace under **Admin** > **Automations**, with its agent, its credit consumption over the selected period, and a **Billing** column showing *Member* or *Shared*. On legacy plans, this column is called **Pool** and shows *Member* or *Workspace*.
 
-Members can review their own automations from **Automations** in the user menu. This view lists the automations they created, with filters and an expandable per-trigger credit breakdown for the current billing cycle. On each row, they can turn the automation on or off with the **Enabled** toggle, change its pool, or click **Manage** to open the agent in the Agent Builder and edit or delete the trigger.
+Members review their triggers from **Automations** in the sidebar. The **Subscribed** view lists the triggers they get runs from, and **All** lists every trigger shared with them, with its number of runs over the last 30 days. Click a trigger you edit to open it, or use the row menu to edit, delete, or unsubscribe.
 
 Select several rows to move them to another pool in one go, which is the quickest way to migrate a batch of triggers after changing your policy.
 

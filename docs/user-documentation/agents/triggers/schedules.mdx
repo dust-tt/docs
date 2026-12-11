@@ -5,11 +5,11 @@ description: "Run an agent at set times, like every weekday morning or the first
 
 A **schedule** runs an agent automatically at the times you choose, for example a daily digest, a weekly report, or a monthly review. You describe when it should run in plain language, and Dust turns it into a schedule.
 
-## Add a schedule to an agent
+## Create a schedule
 
 <Steps>
-  <Step title="Open the agent's triggers">
-    Open the agent in the **Agent Builder**. In the **Triggers** section, click **Add triggers**, then pick **Schedule**.
+  <Step title="Create the trigger">
+    In **Automations**, click **Create trigger**, pick **Schedule**, then pick the agent.
   </Step>
   <Step title="Describe when it runs">
     Give the trigger a **Name**. In **Scheduler**, describe the timing in plain language, like _"every weekday at 8 AM"_ or _"the first Monday of each month at 9 AM"_. The schedule uses your timezone unless you name another one.
@@ -21,10 +21,10 @@ A **schedule** runs an agent automatically at the times you choose, for example 
     In **Message (optional)**, tell the agent what to do on each run, like _"Summarize yesterday's new support tickets."_
   </Step>
   <Step title="Choose credits and where runs appear">
-    Pick whose credits pay for the runs under **Credits**. See [Credits usage](/docs/user-documentation/agents/triggers/credits-usage). To share the runs with your team, pick a Pod under **Where to create this conversation? (optional)**. Otherwise, runs appear in your own conversations.
+    Pick whose credits pay for the runs under **Credits**. See [Credits usage](/docs/user-documentation/agents/triggers/credits-usage). To share the runs with your team, pick a Pod under **Where to create this conversation? (optional)**. Otherwise, runs appear in each subscriber's own conversations.
   </Step>
-  <Step title="Save the agent">
-    The schedule starts once you save the agent.
+  <Step title="Save">
+    Click **Save**. The schedule starts right away, with you as its first subscriber. To share it, see [Sharing and subscribers](/docs/user-documentation/agents/triggers/sharing-and-subscribers).
   </Step>
 </Steps>
 

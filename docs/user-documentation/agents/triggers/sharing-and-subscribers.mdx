@@ -1,0 +1,87 @@
+---
+title: "Sharing and subscribers"
+description: "Share a trigger with your team, choose who can edit it, and subscribe people and groups so each of them gets their own run."
+---
+
+One trigger can serve a whole team. Instead of copying the same agent and trigger for each person, you share the trigger and subscribe the people who need its results. Each subscriber gets their own run, with their own tools and data.
+
+For example, a sales team shares one meeting prep trigger. Every rep subscribes to it, and each morning every rep gets a briefing built from their own calendar and their own CRM access.
+
+## Who can do what
+
+A trigger has three kinds of people:
+
+| Role | What they can do |
+| --- | --- |
+| **Editor** | Change the trigger, delete it, and choose who it's shared with. A trigger can have several editors. Whoever creates a trigger is its first editor. |
+| **Viewer** | See the trigger and subscribe to it. |
+| **Subscriber** | Receive a run each time the trigger fires. Editors and viewers can both be subscribers. |
+
+Workspace admins can delete any trigger and manage who it's shared with, even when they aren't one of its editors. Admins and managers can also turn any trigger on or off and change its credit pool. Neither role lets them change a trigger's message or agent: that stays with its editors.
+
+## Share a trigger
+
+<Steps>
+  <Step title="Open the trigger">
+    In **Automations**, click the trigger you want to share. You must be one of its editors.
+  </Step>
+  <Step title="Open the Sharing tab">
+    Under **Share this trigger**, search for a person or a group.
+  </Step>
+  <Step title="Pick a role">
+    Pick **Viewer** to let them see and subscribe to the trigger, or **Editor** to let them change it too.
+  </Step>
+</Steps>
+
+A new trigger is shared with no one but its creator. Sharing a trigger doesn't subscribe anyone: viewers decide whether to subscribe.
+
+## Subscribe to a trigger
+
+In **Automations**, the **Subscribed** view lists the triggers you receive runs from. Switch to **All** to see every trigger shared with you, then click **Subscribe** on the one you want.
+
+To stop receiving runs, click **Unsubscribe**. You keep access to the trigger, so you can subscribe again later.
+
+To subscribe, you need access to the trigger's agent, as you would to talk to it.
+
+## Subscribe people and groups
+
+You can subscribe other people, or whole groups, from the trigger's **Who gets the results** section. Subscribing someone also gives them access to the trigger as a viewer. They keep that access if you unsubscribe them later.
+
+Subscribing others needs the **Subscribe others to automations** permission. Only admins have it by default. Admins and managers can grant it to everyone or to selected groups in **Admin** > **Governance** > **Pods, Frames & Files**. See [Roles, groups and permissions](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions).
+
+When you subscribe a group, everyone in it gets a run, including people who join the group later. A group member who doesn't want the runs can unsubscribe themselves: their choice wins over the group's subscription. Someone subscribed both directly and through one or more groups still gets one run each time the trigger fires.
+
+## How runs work
+
+Each time the trigger fires, it runs once for each subscriber:
+
+- The run happens as that subscriber, with their own tools, connections, and access to data.
+- For a trigger that doesn't post in a Pod, the conversation is private to that subscriber. Other subscribers don't see it.
+- On **My credits**, each run uses its subscriber's credits. On **Workspace credits**, every run uses the workspace pool. See [Credits usage](/docs/user-documentation/agents/triggers/credits-usage).
+
+A subscriber who can't access the trigger, use its agent, or use its webhook source is skipped for that run. Nothing changes for the other subscribers, and the skipped person gets their runs back as soon as they regain access. If no subscriber can run the trigger, it's turned off.
+
+## Triggers that post in a Pod
+
+A trigger that creates its conversations in a Pod has a single subscriber. Pod members can already read every conversation of the Pod, so the runs are shared with the team without subscribing anyone else. You can't subscribe a group or a second person to it.
+
+## When someone leaves
+
+A trigger keeps running when one of its editors leaves the workspace. The other editors keep managing it, and admins can add new editors if none is left. People who leave stop receiving runs.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Triggers" icon="bolt" href="/docs/user-documentation/agents/triggers/index">
+    See all the ways to run an agent automatically.
+  </Card>
+  <Card title="Credits usage" icon="receipt" href="/docs/user-documentation/agents/triggers/credits-usage">
+    Choose whose credits pay for each run.
+  </Card>
+  <Card title="Pod conversations" icon="comments" href="/docs/user-documentation/pods/conversations">
+    Share trigger runs with your team in a Pod.
+  </Card>
+  <Card title="Roles, groups and permissions" icon="users" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
+    Grant the permission to subscribe others.
+  </Card>
+</CardGroup>

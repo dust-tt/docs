@@ -316,6 +316,7 @@
                 "group": "Triggers",
                 "root": "docs/user-documentation/agents/triggers/index",
                 "pages": [
+                  "docs/user-documentation/agents/triggers/sharing-and-subscribers",
                   "docs/user-documentation/agents/triggers/credits-usage",
                   "docs/user-documentation/agents/triggers/schedules",
                   {
