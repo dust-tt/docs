@@ -8,7 +8,7 @@ Rate limits cap how often a webhook trigger can run, so a busy webhook source do
 
 ## Per-trigger limit
 
-Each webhook trigger runs at most **42 times per 24 hours** by default. The window slides: it does not reset at midnight.
+Each webhook trigger runs at most **100 times per 24 hours** by default. The window slides: it does not reset at midnight.
 
 Editors change the limit in the **Rate limits** field of the trigger sheet. Raise it for a trigger that legitimately fires often, such as a PR review bot on a busy repository. Lower it while you test a new webhook source.
 
