@@ -1,53 +1,89 @@
 ---
 title: Dust Docs
-description: Dust's documentation, user guides, developer platform and latest update.
+description: "Learn to use Dust, build agents, set up your workspace, and build on the Dust API."
 mode: "wide"
 ---
 
-<Columns cols={1}>
-    <Card
-    title="Latest Update"
-    icon="bell"
-    href="/docs/changelog"
-    arrow={true}
-    color="#0C84FE"
-  >
-    See the latest changes and updates to Dust
+Dust is a platform where your company builds AI agents connected to its data and tools. Start with the guide that fits your role, or browse by topic.
+
+## Get started
+
+<CardGroup cols={3}>
+  <Card title="Intro to Dust" icon="compass" href="/docs/user-documentation/getting-started/intro-to-dust">
+    Ask your first question, pick a model, and find the agents your team built.
   </Card>
-  <Card
-    title="User Documentation"
-    icon="book"
-    href="/docs/user-documentation/getting-started/intro-to-dust"
-    arrow={true}
-    color="#FE9C1A"
-  >
-    All you need to create and use your first AI agents
+  <Card title="Create your first agent" icon="robot" href="/docs/user-documentation/agents/create-your-first-agent">
+    Give an agent instructions, tools, and knowledge, then share it with your team.
   </Card>
-  <Card
-    title="Use cases"
-    icon="grid-2"
-    href="/docs/user-documentation/getting-started/use-cases-and-guides/index"
-    arrow={true}
-    color="#418B5C"
-  >
-    See how teams apply Dust to their specific needs
+  <Card title="Use cases" icon="grid-2" href="/docs/user-documentation/getting-started/use-cases-and-guides">
+    See the agents teams build for sales, support, engineering, and more.
   </Card>
-  <Card
-    title="Developer Platform"
-    icon="code"
-    href="/docs/developer-platform/overview/developer-platform"
-    arrow={true}
-    color="#E14322"
-  >
-    API Reference and technical documentation
+  <Card title="Quickstart" icon="rocket" href="/docs/user-documentation/admins/quickstart">
+    For admins: invite your team, connect company data, and decide who sees what.
   </Card>
-  <Card
-    title="Community Support"
-    icon="users"
-    href="https://community.dust.tt"
-    arrow={true}
-    color="#9FDBFF" 
-  >
-    Join the Dust Slack community and get insights from other members
+  <Card title="Dust Rollout Guide" icon="route" href="/docs/user-documentation/getting-started/dust-rollout-guide">
+    Plan the rollout of Dust in your company, from launch to measuring impact.
   </Card>
-</Columns>
+  <Card title="Developer platform" icon="code" href="/docs/developer-platform/overview/developer-platform">
+    Build on Dust with the Dust API, the JavaScript SDK, and the Dust CLI.
+  </Card>
+</CardGroup>
+
+## Explore by topic
+
+<CardGroup cols={3}>
+  <Card title="Skills" icon="puzzle-piece" href="/docs/user-documentation/agents/skills/skills-overview">
+    Package instructions, knowledge, and tools once, then reuse them across agents.
+  </Card>
+  <Card title="Pods" icon="folder" href="/docs/user-documentation/pods/overview">
+    Work with people and agents on shared conversations, tasks, and files.
+  </Card>
+  <Card title="Knowledge" icon="book" href="/docs/user-documentation/agents/knowledge">
+    Give agents access to your company data and choose how they read it.
+  </Card>
+  <Card title="Tools" icon="screwdriver-wrench" href="/docs/user-documentation/agents/tools">
+    See which tools your agents can use and how to add them to an agent.
+  </Card>
+  <Card title="Triggers" icon="bolt" href="/docs/user-documentation/agents/triggers">
+    Run an agent on a schedule or when something happens in another tool.
+  </Card>
+  <Card title="Frames" icon="frame" href="/docs/user-documentation/agents/frames/overview">
+    Turn agent outputs into interactive content and small apps you can share.
+  </Card>
+  <Card title="Integrations" icon="grid-2-plus" href="/docs/user-documentation/agents/integrations">
+    Use your agents in Slack, Teams, your browser, and your automations.
+  </Card>
+  <Card title="Models" icon="brain" href="/docs/user-documentation/agents/model-selection">
+    Pick a model for a conversation or an agent, or let Dust choose with an auto model.
+  </Card>
+  <Card title="Credits" icon="coins" href="/docs/user-documentation/admins/usage-seats-and-credits/credits">
+    See how Dust counts credits for messages, tools, and Frames.
+  </Card>
+</CardGroup>
+
+## Help and updates
+
+<CardGroup cols={3}>
+  <Card title="Changelog" icon="bell" href="/docs/changelog">
+    See what shipped in Dust, filter by area, or follow the RSS feed.
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/docs/user-documentation/getting-started/faq">
+    Short answers about plans, data, models, agents, and troubleshooting.
+  </Card>
+  <Card title="Dust community" icon="user-group" href="https://community.dust.tt">
+    Ask questions and share what you build with other Dust users on Slack.
+  </Card>
+  <Card title="Dust status" icon="heart-pulse" href="https://status.dust.tt">
+    Check whether Dust is up and follow incident updates.
+  </Card>
+  <Card title="Trust Center" icon="shield-halved" href="https://trust.dust.com">
+    Find Dust's certifications, security reports, and privacy practices.
+  </Card>
+  <Card title="Contact support" icon="envelope" href="mailto:support@dust.tt">
+    Email the Dust support team at support@dust.tt.
+  </Card>
+</CardGroup>
+
+<Tip>
+Using an AI assistant? Point it to [llms.txt](https://docs.dust.tt/llms.txt), the list of every page in these docs. Every page is also available as Markdown: add `.md` to its URL.
+</Tip>
