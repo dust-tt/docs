@@ -586,7 +586,7 @@
       {
         "title": "Ask Dust",
         "description": "Open Dust and ask your question to an agent",
-        "src": "/branding/favicon.svg",
+        "icon": "/branding/dust-logo-mono.svg",
         "href": "https://app.dust.tt"
       }
     ]
