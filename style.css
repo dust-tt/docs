@@ -1,0 +1,4 @@
+/* Changelog: hide the sidebar, which only lists the changelog page itself. */
+body:has(#changelog-filters) #sidebar {
+  display: none;
+}

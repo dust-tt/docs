@@ -583,10 +583,12 @@
   },
   "contextual": {
     "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude"
+      {
+        "title": "Ask Dust",
+        "description": "Open Dust and ask your question to an agent",
+        "src": "/branding/favicon.svg",
+        "href": "https://app.dust.tt"
+      }
     ]
   },
   "redirects": [
