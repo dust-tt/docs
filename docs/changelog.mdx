@@ -3,6 +3,15 @@ title: "Changelog"
 description: "New updates and improvements to Dust"
 ---
 
+<Update label="December 11th, 2026" tags={["Improved"]} rss={{ title: "Group budget columns in consumption exports", description: "Raw consumption downloads and the consumption export API now name the group budget each line's credits were charged to." }}>
+## Group budget columns in consumption exports
+
+Each line of a consumption export now ends with two columns, `budgetGroupId` and `budgetGroupName`, naming the group budget its credits counted against, as recorded when they were charged. Both columns appear in Analytics > Consumption > Download raw data and in the consumption export API.
+
+Exports used to list every group a member belongs to, so when a member was in several budget groups, you couldn't tell which budget their spend counted against. Available to admins and managers of workspaces that use group budgets. No action is required.
+
+</Update>
+
 <Update label="December 11th, 2026" tags={["Added"]} rss={{ title: "Create a brand image skill for decks and Frames", description: "Dust collects your logo, template, colors, and fonts and builds a skill that keeps your PowerPoint decks and Frames on brand." }}>
 ## Create a brand image skill for decks and Frames
 
