@@ -247,7 +247,6 @@
                   "docs/user-documentation/agents/tools/snowflake",
                   "docs/user-documentation/agents/tools/statuspage",
                   "docs/user-documentation/agents/tools/ukg-ready",
-                  "docs/user-documentation/agents/tools/val-town",
                   "docs/user-documentation/agents/tools/vanta",
                   "docs/user-documentation/agents/tools/zendesk"
                 ]
@@ -1496,7 +1495,11 @@
     },
     {
       "source": "/docs/val-town",
-      "destination": "/docs/user-documentation/agents/tools/val-town"
+      "destination": "/docs/user-documentation/agents/tools/connected-tools"
+    },
+    {
+      "source": "/docs/user-documentation/agents/tools/val-town",
+      "destination": "/docs/user-documentation/agents/tools/connected-tools"
     },
     {
       "source": "/docs/vanta",
