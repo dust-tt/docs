@@ -64,6 +64,29 @@ BCC isn't supported: an agent in BCC never gets the email. To ask an agent witho
 - **Usage:** emails to agents count as regular usage, not programmatic usage.
 - **Data:** email content follows Dust's standard data handling and retention policies.
 
+## Additional features
+
+### Start the email thread in a Pod
+
+By default, the conversation isn't in any Pod. To start it in one of your Pods, begin your email with `/pod` and the Pod name:
+
+```text
+/pod Marketing Ops
+Summarize the thread below.
+```
+
+You can also write your request on the same line: `/pod Marketing Ops summarize the thread below`.
+
+- **Where to write it:** put the `/pod` line first, before any other text. Dust ignores a `/pod` line further down, for example in a forwarded or quoted email.
+- **Pod names:** matching is best effort, like @mentions in Dust. Case and accents don't matter, and `/pod mkt` can match "Marketing Ops". Dust only looks at the Pods you're a member of, and skips archived Pods.
+- **Confirmation:** the agent's email reply names the Pod the conversation is in.
+- **No match:** you get an error email, and no conversation is created.
+- **Replies:** `/pod` only works in the email that starts the conversation. Replies in the same thread continue the conversation in its Pod.
+
+<Note>
+  All members of the Pod can see the conversation, including the thread and the attachments you emailed. See [Pod conversations](/docs/user-documentation/pods/conversations).
+</Note>
+
 ## Security
 
 The agent reads and acts on whatever you send it, including instructions hidden in a message (prompt injection). Forwarding emails or attachments from untrusted senders carries that risk, so check what you forward, as you would before forwarding a thread to a colleague.
