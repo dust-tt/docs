@@ -537,21 +537,29 @@
             ]
           },
           {
-            "group": "Core Concepts",
+            "group": "Core concepts",
             "pages": [
               "docs/developer-platform/core-concepts/datasources",
               "docs/developer-platform/core-concepts/chunks-and-documents",
-              "docs/developer-platform/core-concepts/rate-limits",
-              "docs/developer-platform/core-concepts/conversation-sharing",
-              "docs/developer-platform/core-concepts/api-scopes-and-permissions"
+              "docs/developer-platform/core-concepts/conversation-sharing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "docs/developer-platform/dust-api-documentation/openapi-and-postman",
+              "docs/developer-platform/core-concepts/api-scopes-and-permissions",
+              "docs/developer-platform/core-concepts/rate-limits"
             ]
           },
           {
-            "group": "Dust API Documentation",
-            "openapi": "https://dust.tt/api/doc",
-            "pages": [
-              "docs/developer-platform/dust-api-documentation/openapi-and-postman"
-            ]
+            "group": "Endpoints",
+            "openapi": "https://dust.tt/api/doc"
           }
         ]
       },
