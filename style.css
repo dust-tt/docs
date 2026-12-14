@@ -3,9 +3,9 @@ body:has(#changelog-filters) #sidebar {
   display: none;
 }
 
-/* Ask Dust button: show the black Dust logo in white in dark mode. */
-.dark img[src="/branding/dust-logo-mono.svg"] {
-  filter: invert(1);
+/* Ask Dust button: show the color Dust logo in light mode and a white one in dark mode. */
+.dark img[src="/branding/dust-logo-color.svg"] {
+  filter: brightness(0) invert(1);
 }
 
 /* Changelog: filters drawer. changelog-filters.js adds the toggle button. */
