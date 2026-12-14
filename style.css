@@ -3,7 +3,94 @@ body:has(#changelog-filters) #sidebar {
   display: none;
 }
 
-/* Ask Dust button: show the black Dust logo in white in dark mode. */
-.dark img[src="/branding/dust-logo-mono.svg"] {
-  filter: invert(1);
+/* Ask Dust button: show the color Dust logo in light mode and a white one in dark mode. */
+.dark img[src="/branding/dust-logo-color.svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* Changelog: filters drawer. changelog-filters.js adds the toggle button. */
+#changelog-filters-toggle {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  #changelog-filters-toggle {
+    position: fixed;
+    top: 9.25rem;
+    right: 2rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgb(var(--gray-200));
+    border-radius: 0.75rem;
+    background: rgb(var(--background-light, 255 255 255));
+    color: rgb(var(--gray-700));
+    cursor: pointer;
+    transition: right 0.3s ease, background-color 0.15s ease;
+  }
+
+  #changelog-filters-toggle:hover {
+    background-color: rgb(var(--gray-600) / 0.05);
+  }
+
+  .dark #changelog-filters-toggle {
+    border-color: rgb(255 255 255 / 0.07);
+    background: rgb(var(--background-dark, 12 13 16));
+    color: rgb(var(--gray-300));
+  }
+
+  .dark #changelog-filters-toggle:hover {
+    background-color: rgb(var(--gray-200) / 0.05);
+  }
+
+  [data-banner-state="visible"] #changelog-filters-toggle {
+    top: 11.75rem;
+  }
+
+  #changelog-filters-toggle .icon-show,
+  html[data-changelog-filters="closed"] #changelog-filters-toggle .icon-hide {
+    display: none;
+  }
+
+  html[data-changelog-filters="closed"] #changelog-filters-toggle .icon-show {
+    display: block;
+  }
+
+  [data-layout-item="side-panel"]:has(#changelog-filters) {
+    max-width: 19rem;
+    overflow: hidden;
+    transition: max-width 0.3s ease, opacity 0.2s ease;
+  }
+
+  html[data-changelog-filters="closed"] [data-layout-item="side-panel"]:has(#changelog-filters) {
+    max-width: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  html[data-changelog-filters="closed"] [data-layout-item="side-panel"]:has(#changelog-filters) ~ [data-layout-item="content"] {
+    width: 100%;
+  }
+}
+
+/* Changelog: show each entry's tags as chips, like the filters. */
+[data-component-part="update-tag-list"] {
+  padding-left: 0;
+}
+
+[data-component-part="update-tag"] {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: rgb(var(--gray-100));
+  color: rgb(var(--gray-700));
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.dark [data-component-part="update-tag"] {
+  background-color: rgb(var(--gray-900));
+  color: rgb(var(--gray-300));
 }
