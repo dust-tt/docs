@@ -24,26 +24,26 @@ body:has(#changelog-filters) #sidebar {
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    border: 1px solid rgb(229 231 235);
+    border: 1px solid rgb(var(--gray-200));
     border-radius: 0.75rem;
     background: rgb(var(--background-light, 255 255 255));
-    color: rgb(55 65 81);
+    color: rgb(var(--gray-700));
     cursor: pointer;
     transition: right 0.3s ease, background-color 0.15s ease;
   }
 
   #changelog-filters-toggle:hover {
-    background-color: rgb(243 244 246);
+    background-color: rgb(var(--gray-600) / 0.05);
   }
 
   .dark #changelog-filters-toggle {
     border-color: rgb(255 255 255 / 0.07);
     background: rgb(var(--background-dark, 12 13 16));
-    color: rgb(209 213 219);
+    color: rgb(var(--gray-300));
   }
 
   .dark #changelog-filters-toggle:hover {
-    background-color: rgb(255 255 255 / 0.05);
+    background-color: rgb(var(--gray-200) / 0.05);
   }
 
   [data-banner-state="visible"] #changelog-filters-toggle {
@@ -74,4 +74,23 @@ body:has(#changelog-filters) #sidebar {
   html[data-changelog-filters="closed"] [data-layout-item="side-panel"]:has(#changelog-filters) ~ [data-layout-item="content"] {
     width: 100%;
   }
+}
+
+/* Changelog: show each entry's tags as chips, like the filters. */
+[data-component-part="update-tag-list"] {
+  padding-left: 0;
+}
+
+[data-component-part="update-tag"] {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: rgb(var(--gray-100));
+  color: rgb(var(--gray-700));
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.dark [data-component-part="update-tag"] {
+  background-color: rgb(var(--gray-900));
+  color: rgb(var(--gray-300));
 }
