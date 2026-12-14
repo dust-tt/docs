@@ -1,6 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "Multiplayer AI",
+  "description": "Learn how to use Dust, multiplayer AI for human-agent collaboration. Guides for building agents and skills, setting up your workspace, and using the Dust API.",
   "theme": "mint",
   "logo": {
     "light": "/branding/logo/light.svg",
@@ -11,6 +12,32 @@
     "primary": "#0C84FE",
     "light": "#9FDBFF",
     "dark": "#0C84FE"
+  },
+  "seo": {
+    "organization": {
+      "name": "Dust",
+      "url": "https://dust.com",
+      "sameAs": [
+        "https://x.com/DustHQ",
+        "https://www.linkedin.com/company/dust-tt",
+        "https://www.youtube.com/@dust-tt",
+        "https://github.com/dust-tt"
+      ]
+    }
+  },
+  "search": {
+    "prompt": "Search agents, tools, and settings..."
+  },
+  "banner": {
+    "content": "**2026 in review:** the biggest Dust launches of the year. [See the highlights](/docs/changelog#2026-in-review)",
+    "dismissible": true
+  },
+  "errors": {
+    "404": {
+      "redirect": false,
+      "title": "Page not found",
+      "description": "This page moved or no longer exists. Search the docs, or start from the [home page](/) or [What's new](/docs/changelog). For help, ask the [Dust community](https://community.dust.tt)."
+    }
   },
   "navigation": {
     "tabs": [
