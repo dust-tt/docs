@@ -7,3 +7,71 @@ body:has(#changelog-filters) #sidebar {
 .dark img[src="/branding/dust-logo-mono.svg"] {
   filter: invert(1);
 }
+
+/* Changelog: filters drawer. changelog-filters.js adds the toggle button. */
+#changelog-filters-toggle {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  #changelog-filters-toggle {
+    position: fixed;
+    top: 9.25rem;
+    right: 2rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgb(229 231 235);
+    border-radius: 0.75rem;
+    background: rgb(var(--background-light, 255 255 255));
+    color: rgb(55 65 81);
+    cursor: pointer;
+    transition: right 0.3s ease, background-color 0.15s ease;
+  }
+
+  #changelog-filters-toggle:hover {
+    background-color: rgb(243 244 246);
+  }
+
+  .dark #changelog-filters-toggle {
+    border-color: rgb(255 255 255 / 0.07);
+    background: rgb(var(--background-dark, 12 13 16));
+    color: rgb(209 213 219);
+  }
+
+  .dark #changelog-filters-toggle:hover {
+    background-color: rgb(255 255 255 / 0.05);
+  }
+
+  [data-banner-state="visible"] #changelog-filters-toggle {
+    top: 11.75rem;
+  }
+
+  #changelog-filters-toggle .icon-show,
+  html[data-changelog-filters="closed"] #changelog-filters-toggle .icon-hide {
+    display: none;
+  }
+
+  html[data-changelog-filters="closed"] #changelog-filters-toggle .icon-show {
+    display: block;
+  }
+
+  [data-layout-item="side-panel"]:has(#changelog-filters) {
+    max-width: 19rem;
+    overflow: hidden;
+    transition: max-width 0.3s ease, opacity 0.2s ease;
+  }
+
+  html[data-changelog-filters="closed"] [data-layout-item="side-panel"]:has(#changelog-filters) {
+    max-width: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  html[data-changelog-filters="closed"] [data-layout-item="side-panel"]:has(#changelog-filters) ~ [data-layout-item="content"] {
+    width: 100%;
+  }
+}
