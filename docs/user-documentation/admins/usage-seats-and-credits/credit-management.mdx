@@ -79,7 +79,8 @@ By default, all members with workspace pool access can draw from it without indi
 The personal spend limit applies **on top of** a member's individual seat credits: it restricts access to the workspace pool, not the seat credits themselves.
 
 * A group's **Limit per member** caps what each member of that group can spend. A personal spend limit takes priority over limits per member. Without a personal limit, the highest limit per member among the member's groups applies, then the workspace default if none of their groups sets one. If none of these limits is set, the member has unlimited pool access.
-* When a member reaches their cap, they are blocked from further pool usage and receive an in-app notification.
+* When a member reaches their cap, they are blocked from further pool usage.
+* Members receive an email and an in-app notification when their usage reaches 80% of their cap, and when a message is refused because they reached it. Each is sent once per billing cycle. Members on a Free seat don't receive them, and members don't receive the 80% one when **Auto-upgrade seats** is on.
 * Dust checks the limit before each message starts. A message's credits count toward the limit once the message finishes, so a message that starts below the limit can take the member past it. They are then blocked from sending new messages. To limit how much a single long task can spend, see [Credit-spend checkpoints](/docs/user-documentation/admins/usage-seats-and-credits/credits#credit-spend-checkpoints).
 * Admins can set a workspace-wide default limit. When the default is updated, only members currently on the previous default are affected.
 
@@ -189,7 +190,15 @@ Free seat members can't run automations charged to workspace credits. Dust refus
 
 ### Shared automation cap
 
-Admins can set a monthly cap, the **Shared automation cap**, from **Admin** > **Credits**, **Settings** tab. It covers automations charged to workspace credits, API calls, and integrations such as Zapier, Make, n8n, or Google Sheets. An email notification is sent when 80% of the cap is reached.
+Admins can set a monthly cap, the **Shared automation cap**, from **Admin** > **Credits**, **Settings** tab. It covers automations charged to workspace credits, API calls, and integrations such as Zapier, Make, n8n, or Google Sheets.
+
+Workspace admins receive an email:
+
+* When usage reaches 80% of the cap.
+* When the cap is reached and blocks an API call or an automation.
+* When the cap is 0 and blocks an automation charged to workspace credits.
+
+Each email is sent once per billing cycle, or at most once every 90 days for a cap of 0. After you change the cap, admins can receive these emails again. When the cap is above 0, admins also see a banner at the top of the app from 80% of the cap.
 
 ## Tracking usage
 
