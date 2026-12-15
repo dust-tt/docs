@@ -1,66 +1,81 @@
 ---
 title: "Your inbox"
-description: "Inbox brings all your work with agents into one place, so you can run more in parallel and never miss what needs you."
+description: "Track what your agents are working on, catch up on replies, and find requests that need your input."
 ---
 
-Agents now work for longer, and you often run many conversations at once. Keeping track of all of them has become hard. Inbox shows you, in one view, what's running, what's done and what needs you, across conversations, Pods and documents.
+Click **Inbox** in the sidebar to see what's running, what's done, and what needs your attention across conversations, [Pods](/docs/user-documentation/pods/overview), and documents. The number next to **Inbox** counts unread items. The list updates as you work.
 
 ## What changes
 
-- **Your conversations now live in Inbox.** They are no longer listed in the sidebar. Inbox is where you find every conversation that is not in a [Pod](/docs/user-documentation/pods/overview).
-- **Wake-ups and triggers moved to Automations.** Click **Automations** in the sidebar to see conversations started by triggers, upcoming wake-ups, and to manage your triggers.
-- **Nothing is lost.** Your conversations, agents, Pods, data sources and permissions all stay the same.
+- **Your conversations now live in Inbox.** It replaces the conversation list in the sidebar. You can still open a Pod to see its conversations.
+- **Wake-ups and triggers moved to [Automations](#automations).** Open **Automations** from the sidebar to check upcoming wake-ups, review runs, or manage triggers.
+- **Nothing is lost.** Your conversations, agents, Pods, data sources, and permissions stay the same.
+
+Use **New** in the sidebar to start a conversation. To find an older one by name, click **Search** or press **⌘K** on Mac or **Ctrl+K** on Windows and Linux.
 
 ## What appears in your Inbox
 
-Each item is one conversation, one document or one Pod. New activity on it moves it to the top. Ten new messages in a conversation make one item with a count of 10, not ten items.
+Dust groups updates into one item per conversation, document, or Pod. When you send a message, the conversation moves up the list as read.
 
-| Type | You get an item when… |
-|---|---|
-| **Conversations** | Someone mentions you, an agent replies, or an agent needs your approval or input in a conversation you take part in. |
-| **Automations** | A conversation started by a trigger or a schedule has new activity for you. |
-| **Documents** | Someone mentions you in a comment, replies in a thread you wrote in, or shares the document with you. You also get an item when an agent needs your approval in a comment thread, or when the transcript of your meeting is ready. |
-| **Pods** | Someone adds or removes you as a member or as an editor. |
-
-You never get an item for your own actions. When you write in a conversation, it comes back to the top of your Inbox as read, so you can find it again easily.
+| Type | What appears |
+| :--- | :--- |
+| **Conversations** | Messages, mentions, agent replies, and requests for your input. You also see new conversations in Pods where you chose **All activity**. |
+| **Automations** | Conversations started by triggers. By default, only blocked runs appear in Inbox. |
+| **Skills** | Suggestions to improve a skill and replies in the same conversation. |
+| **Documents** | Direct shares, mentions in comments, replies in threads you joined, requests for approval, and meeting transcripts when they're ready. |
+| **Pods** | Changes to your membership or editor role. |
 
 ## Item states
 
-| State | What you see | Meaning |
-|---|---|---|
-| Unread | Blue dot | New activity since you last opened it. A counter shows how many updates. |
-| Read | Grey background | You have seen everything. |
-| Working | "Working…" in the preview | An agent is working on it now. These items appear first, under **In progress**. |
-| Blocked | Yellow dot | An agent waits for you (an approval, a connection, file access) or ran into an error. |
+Items under **In progress** appear first. Dust groups the rest by date, most recent first.
 
-Opening a conversation or a document anywhere in Dust marks its item as read. Inbox updates live: you do not need to refresh it.
+| Status | What you see |
+| :--- | :--- |
+| **Working** | The preview shows what the agent is doing or says **Working…**. |
+| **Blocked** | An amber dot means an agent needs your input or ran into an error. Open the item to see what happened. |
+| **Unread** | A blue dot marks an unread item. For multiple updates, you see the count since you last read it. |
+| **Read** | The title is no longer bold and the unread indicator disappears. |
+
+Opening an item marks it as read, even outside Inbox. If the item is blocked, the **Blocked** dot stays until the issue clears.
 
 ## Work through your Inbox
 
+Click an item to open it beside the list. For a document comment, Dust takes you to the thread. When you close or archive the open item, Dust opens the next item and marks it as read.
+
 ### Quick actions
 
-Hover over an item to **Mark as read**, **Mark as unread** or **Archive** it. Right-click for more options, for example to move a conversation to a Pod. To act on many items at once, select them first, then use **Mark as** or **Archive**.
+Hover over an item to **Mark as read**, **Mark as unread**, or **Archive** it. Right-click for more options. For example, choose **Move to Pod** on a conversation you started, or **Notifications for this Pod** on an item from a Pod you belong to.
 
 ### Archive
 
-Archiving removes an item from your Inbox without deleting anything. Find it again in the **Archived** tab. If there is new activity on an archived item, it comes back to your Inbox as unread.
+**Archive** moves an item to **Archived** without deleting it. New activity brings the item back to **Inbox**. To restore an item yourself, open **Archived** and click **Unarchive**. This keeps its read or unread status.
+
+### Update several items at once
+
+1. Open **Select items** next to the checkbox above the list. Choose **Select all**, **Select read**, or **Select unread**. To pick individual items, choose **Custom select**.
+2. To include results beyond those already loaded, use the selection bar at the bottom. For example, **Select all matches** includes every item matching your filters in the current tab.
+3. Click **Mark as** and choose **Read**, **Unread**, or **Archived**. In the **Archived** tab, choose **Unarchived** to restore the selection.
 
 ## Filter your Inbox
 
-**Blocked** and **Unread** are always shown above the list, with their counts. Click one to show only those items. Click it again to see everything.
+Click **Blocked** or **Unread** above the list to toggle that filter. An item can count toward both totals. In that case, you see the **Blocked** dot.
 
-Click the filter button to filter by one or more of:
+Click **Filter** to choose a **Status**, **Type**, **Pod**, **Member**, or **Agent**. Type in the menu to search the available choices. You can select several values. For example, select two Pods and **Unread** to see unread items from either Pod.
 
-- **Status**: Working, Blocked, Unread or Read
-- **Type**: Conversations, Automations, Skills, Pods or Documents
-- **Pod**, **Member** or **Agent**
+Switching between **Inbox** and **Archived** keeps your filters. Click **Clear filters** to remove them. If Dust pauses after checking recent results, click **Search older conversations** to keep looking.
 
-In **Inbox settings**, turn on **Hide automations** to keep automation items out of the list. Turn off **Always show status filter** to hide the Blocked and Unread buttons.
+## Inbox settings
+
+Click the sliders icon next to **Archived** to open **Inbox settings**.
+
+- **Hide automations** is on by default. Turn it off to see trigger runs even when they aren't blocked. Clearing filters keeps this setting.
+- **Always show status filter** is on by default. Turn it off to hide the **Blocked** and **Unread** shortcuts.
+- **Layout** lets you choose **Default**, **Large**, or **Compact** to change how much fits on screen.
 
 ## Automations
 
-Click **Automations** in the sidebar to follow everything your agents do on their own:
+Open **Automations** in the sidebar to see three tabs.
 
-- **Triggers**: conversations started by your [triggers](/docs/user-documentation/agents/triggers).
-- **Wake-ups**: conversations where an agent plans to come back later. See [Wake-ups](/docs/user-documentation/agents/tools/wake-ups).
-- **Manage**: your triggers and their settings.
+- **Triggers** lists conversations started by [triggers](/docs/user-documentation/agents/triggers/index), including runs hidden from Inbox.
+- **Wake-ups** shows when agents will [return to existing conversations](/docs/user-documentation/agents/tools/wake-ups). Search by conversation title or description. To cancel one, click **Dismiss wake-up** and confirm.
+- **Manage** lets you create and edit triggers. Clear the **Enabled** filter to include disabled triggers.
