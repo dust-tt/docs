@@ -79,57 +79,6 @@
                   "docs/user-documentation/getting-started/use-cases-and-guides/product-and-design",
                   "docs/user-documentation/getting-started/use-cases-and-guides/collaboration"
                 ]
-              },
-              {
-                "group": "FAQ",
-                "root": "docs/user-documentation/getting-started/faq/index",
-                "pages": [
-                  {
-                    "group": "General questions",
-                    "pages": [
-                      "docs/user-documentation/getting-started/faq/general-questions/what-data-sources-can-be-connected-to-dust",
-                      "docs/user-documentation/getting-started/faq/general-questions/what-ai-models-are-available-in-dust",
-                      "docs/user-documentation/getting-started/faq/general-questions/what-tools-are-available-in-dust",
-                      "docs/user-documentation/getting-started/faq/general-questions/what-are-the-pricing-plans-for-dust",
-                      "docs/user-documentation/getting-started/faq/general-questions/how-does-dust-handle-user-data",
-                      "docs/user-documentation/getting-started/faq/general-questions/can-i-move-my-workspace-to-another-region",
-                      "docs/user-documentation/getting-started/faq/general-questions/how-to-change-the-language-in-dust",
-                      "docs/user-documentation/getting-started/faq/how-to-change-your-email-address-in-dust"
-                    ]
-                  },
-                  {
-                    "group": "Agents and conversations",
-                    "pages": [
-                      "docs/user-documentation/getting-started/faq/managing-agents/i-dont-know-how-to-start-creating-an-agent-what-should-i-do",
-                      "docs/user-documentation/getting-started/faq/managing-agents/how-do-i-edit-a-custom-agent",
-                      "docs/user-documentation/getting-started/faq/managing-agents/what-settings-model-should-i-use",
-                      "docs/user-documentation/getting-started/faq/managing-agents/can-agents-create-a-new-file-or-document-directly-into-notion-google-drive-or-other-connected-platforms",
-                      "docs/user-documentation/getting-started/faq/managing-agents/what-data-do-the-agents-have-access-to",
-                      "docs/user-documentation/getting-started/faq/managing-agents/do-the-agents-have-access-to-the-internet",
-                      "docs/user-documentation/getting-started/faq/managing-agents/does-the-dust-agent-give-accurate-and-safe-responses",
-                      "docs/user-documentation/getting-started/faq/managing-agents/is-there-a-dust-conversation-api",
-                      "docs/user-documentation/getting-started/faq/managing-agents/can-i-share-a-conversation",
-                      "docs/user-documentation/getting-started/faq/managing-agents/can-i-delete-or-rename-a-conversation",
-                      "docs/user-documentation/getting-started/faq/managing-agents/can-i-use-the-dust-agents-in-different-languages",
-                      "docs/user-documentation/getting-started/faq/managing-agents/how-can-i-find-the-id-of-an-agent"
-                    ]
-                  },
-                  {
-                    "group": "Troubleshooting & limitations",
-                    "pages": [
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/when-asking-a-question-about-data-within-slack-the-link-to-the-thread-isnt-always-the-right-one",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/i-havent-received-a-login-or-i-am-having-trouble-logging-in",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/i-try-to-create-an-agent-using-the-table-query-tool-but-it-doesnt-work",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/the-agent-is-producing-links-that-dont-work-and-falsely-claiming-something-untrue-whats-going-on",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-doesnt-the-agent-remember-what-i-said-earlier-in-a-conversation",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-isnt-my-recently-updated-document-showing-in-agent-responses",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/can-dust-remember-and-incorporate-my-feedback-in-the-future",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/is-dust-down",
-                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-is-dust-slow-or-my-agent-taking-too-long-to-respond",
-                      "docs/user-documentation/getting-started/faq/file-size-limits"
-                    ]
-                  }
-                ]
               }
             ]
           },
@@ -169,8 +118,7 @@
                   "docs/user-documentation/agents/context-compaction",
                   "docs/user-documentation/agents/tools/jit-tools"
                 ]
-              },
-              "docs/user-documentation/agents/troubleshooting-your-agent"
+              }
             ]
           },
           {
@@ -515,7 +463,64 @@
                   "docs/user-documentation/admins/usage-seats-and-credits/train-team-credit-optimization",
                   "docs/user-documentation/admins/billing/subscriptions-and-payments"
                 ]
+              }
+            ]
+          },
+          {
+            "group": "FAQ and troubleshooting",
+            "pages": [
+              {
+                "group": "FAQ",
+                "root": "docs/user-documentation/getting-started/faq/index",
+                "pages": [
+                  {
+                    "group": "General questions",
+                    "pages": [
+                      "docs/user-documentation/getting-started/faq/general-questions/what-data-sources-can-be-connected-to-dust",
+                      "docs/user-documentation/getting-started/faq/general-questions/what-ai-models-are-available-in-dust",
+                      "docs/user-documentation/getting-started/faq/general-questions/what-tools-are-available-in-dust",
+                      "docs/user-documentation/getting-started/faq/general-questions/what-are-the-pricing-plans-for-dust",
+                      "docs/user-documentation/getting-started/faq/general-questions/how-does-dust-handle-user-data",
+                      "docs/user-documentation/getting-started/faq/general-questions/can-i-move-my-workspace-to-another-region",
+                      "docs/user-documentation/getting-started/faq/general-questions/how-to-change-the-language-in-dust",
+                      "docs/user-documentation/getting-started/faq/how-to-change-your-email-address-in-dust"
+                    ]
+                  },
+                  {
+                    "group": "Agents and conversations",
+                    "pages": [
+                      "docs/user-documentation/getting-started/faq/managing-agents/i-dont-know-how-to-start-creating-an-agent-what-should-i-do",
+                      "docs/user-documentation/getting-started/faq/managing-agents/how-do-i-edit-a-custom-agent",
+                      "docs/user-documentation/getting-started/faq/managing-agents/what-settings-model-should-i-use",
+                      "docs/user-documentation/getting-started/faq/managing-agents/can-agents-create-a-new-file-or-document-directly-into-notion-google-drive-or-other-connected-platforms",
+                      "docs/user-documentation/getting-started/faq/managing-agents/what-data-do-the-agents-have-access-to",
+                      "docs/user-documentation/getting-started/faq/managing-agents/do-the-agents-have-access-to-the-internet",
+                      "docs/user-documentation/getting-started/faq/managing-agents/does-the-dust-agent-give-accurate-and-safe-responses",
+                      "docs/user-documentation/getting-started/faq/managing-agents/is-there-a-dust-conversation-api",
+                      "docs/user-documentation/getting-started/faq/managing-agents/can-i-share-a-conversation",
+                      "docs/user-documentation/getting-started/faq/managing-agents/can-i-delete-or-rename-a-conversation",
+                      "docs/user-documentation/getting-started/faq/managing-agents/can-i-use-the-dust-agents-in-different-languages",
+                      "docs/user-documentation/getting-started/faq/managing-agents/how-can-i-find-the-id-of-an-agent"
+                    ]
+                  },
+                  {
+                    "group": "Troubleshooting & limitations",
+                    "pages": [
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/when-asking-a-question-about-data-within-slack-the-link-to-the-thread-isnt-always-the-right-one",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/i-havent-received-a-login-or-i-am-having-trouble-logging-in",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/i-try-to-create-an-agent-using-the-table-query-tool-but-it-doesnt-work",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/the-agent-is-producing-links-that-dont-work-and-falsely-claiming-something-untrue-whats-going-on",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-doesnt-the-agent-remember-what-i-said-earlier-in-a-conversation",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-isnt-my-recently-updated-document-showing-in-agent-responses",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/can-dust-remember-and-incorporate-my-feedback-in-the-future",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/is-dust-down",
+                      "docs/user-documentation/getting-started/faq/troubleshooting-and-limitations/why-is-dust-slow-or-my-agent-taking-too-long-to-respond",
+                      "docs/user-documentation/getting-started/faq/file-size-limits"
+                    ]
+                  }
+                ]
               },
+              "docs/user-documentation/agents/troubleshooting-your-agent",
               {
                 "group": "Admin troubleshooting",
                 "pages": [
