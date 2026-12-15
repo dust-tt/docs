@@ -57,11 +57,11 @@
                 "pages": [
                   "docs/user-documentation/getting-started/dust-rollout-guide/welcome-to-dust",
                   "docs/user-documentation/getting-started/dust-rollout-guide/launch-strategy",
-                  "docs/user-documentation/getting-started/dust-rollout-guide/team-onboarding-material",
-                  "docs/user-documentation/getting-started/dust-rollout-guide/build-your-builder-community",
                   "docs/user-documentation/getting-started/dust-rollout-guide/admin-guide-set-up-your-dust-workspace",
                   "docs/user-documentation/getting-started/dust-rollout-guide/designing-use-cases",
+                  "docs/user-documentation/getting-started/dust-rollout-guide/build-your-builder-community",
                   "docs/user-documentation/getting-started/dust-rollout-guide/educate-activate",
+                  "docs/user-documentation/getting-started/dust-rollout-guide/team-onboarding-material",
                   "docs/user-documentation/getting-started/dust-rollout-guide/measure-expand"
                 ]
               },
