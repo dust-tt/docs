@@ -1,0 +1,69 @@
+---
+title: "Monotype"
+description: "Let your agents find your organization's licensed brand fonts and get web-ready CSS from Monotype Fonts."
+---
+
+With the Monotype tool, your agents can find the approved, licensed fonts of your organization, identify fonts from images, and get web-ready CSS from your Monotype Fonts web projects. Monotype builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Monotype
+
+Monotype maintains the list of actions, and it can change at any time. See [Monotype's documentation](https://www.monotype.com/products/monotype-enterprise-connector) for the current list. The tools listed in **Spaces** > **Tools** > **Monotype** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Monotype.
+- **In Monotype:** you sign in with your Monotype Fonts account. The Monotype MCP server is in beta and covers web font kits for web and HTML content.
+
+## Connect Monotype
+
+<Info>
+Only workspace admins can connect Monotype.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Monotype">
+    Select **Monotype**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Monotype account.
+  </Step>
+</Steps>
+
+## Add Monotype to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Monotype**.
+  </Step>
+  <Step title="Say which fonts to use">
+    In the instructions, say which brand or web project the agent should work with, and what to produce, like a font list or the CSS for a page.
+  </Step>
+</Steps>
+
+By default, tools that search, identify, recommend, and read fonts, assets, and web projects run without asking (**Never ask**). Tools that create or update font lists and web projects, or sync and unsync fonts, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Monotype** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Monotype adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Third-party MCP servers" icon="plug-circle-plus" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" icon="user-lock" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
