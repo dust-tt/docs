@@ -11,7 +11,7 @@ When you remove a member from the workspace, or when user provisioning removes t
 | --- | --- |
 | Conversations | Stay in Dust. People who have access to a conversation keep it. |
 | Frames | Stay where they were created. Anyone with access to that conversation or Pod can still edit them. |
-| Agents | Stay. Published agents keep working for everyone, but unpublished agents can only be used by their editors. |
+| Agents and skills | Stay. Published agents keep working for everyone, but unpublished agents can only be used by their editors. |
 | Triggers | Keep running for their other subscribers. A trigger whose last subscriber left is turned off the next time it fires. |
 | Wake-ups | Deleted, because they run as the member who scheduled them. |
 
@@ -21,10 +21,11 @@ Admins can't open a member's conversations or move them for them, before or afte
 
 Ask the member to hand over their work, or go through it with them:
 
-- **Conversations**: they move the ones worth keeping into a Pod, so its members can open them. Only the person who started a conversation can move it. See [Conversations](/docs/user-documentation/pods/conversations).
-- **Frames**: for a Frame that others will keep updating, ask the agent to save it to a Pod. See [Frames in Pods](/docs/user-documentation/pods/frames).
-- **Agents**: add another editor to the agents they edit, especially unpublished ones.
-- **Triggers**: add another editor to the triggers they manage, and check that the people who need the runs are subscribers. See [Sharing and subscribers](/docs/user-documentation/agents/triggers/sharing-and-subscribers).
+- **Conversations**: they move the ones worth keeping into a Pod, so its members can open them. For a personal conversation, only the person who started it can move it into a Pod. See [Conversations](/docs/user-documentation/pods/conversations).
+- **Frames**: a Frame that a team keeps updating belongs in a Pod, where every Pod editor can edit it. For a Frame in a personal conversation, the member moves the conversation into a Pod first, then saves the Frame to the Pod. See [Frames in Pods](/docs/user-documentation/pods/frames).
+- **Agents and skills**: add another editor to the agents and skills they edit, especially unpublished agents.
+- **Triggers**: add another editor to the triggers they manage, and check that the people who need the runs are subscribers. A trigger that posts in a Pod has a single subscriber: if the member is that subscriber, the trigger turns off the next time it fires after they leave. See [Sharing and subscribers](/docs/user-documentation/agents/triggers/sharing-and-subscribers).
+- **Pods**: add another editor to the Pods they edit. An admin who joins a Pod with **Access as admin** becomes a member, not an editor. See [Admin controls](/docs/user-documentation/pods/admin-controls).
 - **Wake-ups**: whoever needs the scheduled work sets up their own wake-ups. See [Wake-ups](/docs/user-documentation/agents/tools/wake-ups).
 
 ## If no editor is left
