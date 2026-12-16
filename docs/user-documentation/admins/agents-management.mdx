@@ -63,15 +63,9 @@ The same applies to skills: admins can view any skill in the Skill Builder and c
 
 ## Before removing a member
 
-When you remove a member from the workspace, or when user provisioning (SCIM) removes them, Dust permanently deletes every trigger they created. Deleted triggers can't be restored.
+When you remove a member from the workspace, or when user provisioning (SCIM) removes them, their agents stay. Unpublished agents can only be used by their editors, so add another editor to the agents they edit before removing someone. To add yourself, see [Become an editor as an admin](#become-an-editor-as-an-admin).
 
-Before removing someone:
-
-1. Under **Programmatic Usage > Automations**, look for their name in the **Owner** column and note the triggers you want to keep.
-2. Add another editor to the agents they edit. Unpublished agents can only be used by their editors. To add yourself, see [Become an editor as an admin](#become-an-editor-as-an-admin).
-3. After the removal, recreate the triggers you need. A recreated trigger runs on behalf of the person who creates it, so they need access to the agent and must connect their own accounts for tools that use personal credentials.
-
-On plans with [audit logs](/docs/user-documentation/admins/audit-logs/audit-logs), each deleted trigger appears as a `trigger.deleted` event with its name and agent, but not its schedule or instructions.
+Their triggers keep running for their other subscribers. For triggers, conversations, Frames, and wake-ups, see [When a member leaves](/docs/user-documentation/admins/admin-governance/when-a-member-leaves).
 
 ## Feature agents and skills on the homepage
 
