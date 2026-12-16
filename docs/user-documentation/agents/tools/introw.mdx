@@ -1,0 +1,69 @@
+---
+title: "Introw"
+description: "Let your agents search partners, CRM deals, and commissions in Introw, and manage partner tasks, forms, courses, and assets."
+---
+
+With the Introw tool, your agents can search your partners, CRM deals, commissions, tasks, and form submissions, prepare partner business reviews, and manage partner tasks, forms, courses, and assets. Introw builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Introw
+
+Introw maintains the list of actions, and it can change at any time. See [Introw's MCP server documentation](https://docs.introw.com/features/developer/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Introw** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Introw.
+- **In Introw:** you sign in with your Introw account. Agents only reach the data your Introw user can already see.
+
+## Connect Introw
+
+<Info>
+Only workspace admins can connect Introw.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Introw">
+    Select **Introw**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Introw account.
+  </Step>
+</Steps>
+
+## Add Introw to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Introw**.
+  </Step>
+  <Step title="Say which partners to work with">
+    In the instructions, say which partners, tiers, or deals the agent should work with, and what to prepare for them.
+  </Step>
+</Steps>
+
+By default, tools that search and read partners, CRM records, commissions, goals, activity, form submissions, content, courses, and assets run without asking (**Never ask**). Tools that create or update partner tasks, update CRM properties, submit partner forms, or open upload slots use **Low**. Tools that change partner fields, process form submissions, comment to partners, or change courses and content that partners see ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Introw** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Introw adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Third-party MCP servers" icon="plug-circle-plus" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" icon="user-lock" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

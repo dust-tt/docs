@@ -1,0 +1,73 @@
+---
+title: "Zapier"
+description: "Let your agents run actions in the apps connected to your Zapier account, and build and run Zapier workflows."
+---
+
+With the Zapier tool, your agents can discover, enable, and run actions in the apps connected to your Zapier account, and build and run Zapier workflows and skills. Zapier builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+<Info>
+This page covers Zapier actions in your agents. To call Dust agents from a Zap, see [Zapier](/docs/user-documentation/agents/integrations/zapier).
+</Info>
+
+## What your agent can do in Zapier
+
+Zapier maintains the list of actions, and it can change at any time. See [Zapier's MCP server documentation](https://docs.zapier.com/mcp/home) for the current list. The tools listed in **Spaces** > **Tools** > **Zapier** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Zapier.
+- **In Zapier:** you sign in with your Zapier account. Each successful tool call uses a task from your Zapier plan, and apps must be connected in Zapier before your agents can run their actions.
+
+## Connect Zapier
+
+<Info>
+Only workspace admins can connect Zapier.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Spaces** > **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Zapier">
+    Select **Zapier**, then click **Next**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with your Zapier account.
+  </Step>
+</Steps>
+
+## Add Zapier to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Zapier**.
+  </Step>
+  <Step title="Say which actions to run">
+    In the instructions, say which apps and actions the agent should use, and when to run them.
+  </Step>
+</Steps>
+
+By default, tools that discover and inspect actions, run read actions, and read connections, skills, workflows, runs, and triggers run without asking (**Never ask**). Tools that change something, like enabling or disabling actions, running write actions, or managing connections, ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Zapier** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Zapier adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Third-party MCP servers" icon="plug-circle-plus" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" icon="user-lock" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>

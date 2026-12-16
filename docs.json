@@ -308,12 +308,14 @@
                       "docs/user-documentation/agents/tools/guru",
                       "docs/user-documentation/agents/tools/hex",
                       "docs/user-documentation/agents/tools/intercom",
+                      "docs/user-documentation/agents/tools/introw",
                       "docs/user-documentation/agents/tools/lemlist",
                       "docs/user-documentation/agents/tools/linear",
                       "docs/user-documentation/agents/tools/lokalise",
                       "docs/user-documentation/agents/tools/miro",
                       "docs/user-documentation/agents/tools/mobbin",
                       "docs/user-documentation/agents/tools/modjo",
+                      "docs/user-documentation/agents/tools/monotype",
                       "docs/user-documentation/agents/tools/n8n",
                       "docs/user-documentation/agents/tools/napta",
                       "docs/user-documentation/agents/tools/netsuite",
@@ -324,6 +326,7 @@
                       "docs/user-documentation/agents/tools/praiz",
                       "docs/user-documentation/agents/tools/qobra",
                       "docs/user-documentation/agents/tools/qonto",
+                      "docs/user-documentation/agents/tools/rillet",
                       "docs/user-documentation/agents/tools/semrush",
                       "docs/user-documentation/agents/tools/siit",
                       "docs/user-documentation/agents/tools/spendesk",
@@ -335,6 +338,7 @@
                       "docs/user-documentation/agents/tools/webflow",
                       "docs/user-documentation/agents/tools/x-ads",
                       "docs/user-documentation/agents/tools/youtrust",
+                      "docs/user-documentation/agents/tools/zapier",
                       "docs/user-documentation/agents/tools/zoom"
                     ]
                   }
