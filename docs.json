@@ -50,6 +50,7 @@
               "index",
               "docs/user-documentation/getting-started/intro-to-dust",
               "docs/user-documentation/getting-started/homepage",
+              "docs/user-documentation/getting-started/inbox",
               {
                 "group": "Dust Rollout Guide",
                 "root": "docs/user-documentation/getting-started/dust-rollout-guide/index",
