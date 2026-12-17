@@ -5,17 +5,16 @@ description: "Track what your agents are working on, catch up on replies, and fi
 
 import { InboxDemo } from "/snippets/inbox-demo.jsx";
 
-Click **Inbox** in the sidebar to see what's running, what's done, and what needs your attention across conversations, [Pods](/docs/user-documentation/pods/overview), and documents. The number next to **Inbox** counts unread items. The list updates as you work.
+**Inbox** shows what your agents are working on, what's done, and what needs your attention across conversations, [Pods](/docs/user-documentation/pods/overview), and documents. Click **Inbox** in the sidebar to open it: the number next to it counts your unread items.
 
 <InboxDemo />
 
-## What changes
+## Find your conversations and automations
 
-- **Your conversations now live in Inbox.** It replaces the conversation list in the sidebar. You can still open a Pod to see its conversations.
-- **Wake-ups and triggers moved to [Automations](#automations).** Open it from the sidebar to check upcoming wake-ups, review runs, or manage triggers.
-- **Nothing is lost.** Your conversations, agents, Pods, data sources, and permissions stay the same.
+- **Conversations**: your conversations live in **Inbox**, in place of a conversation list in the sidebar. To see the conversations of a Pod, open the Pod.
+- **Wake-ups and triggers**: open [Automations](#automations) from the sidebar to check upcoming wake-ups, review runs, or manage triggers.
 
-Use **New** in the sidebar to start a conversation. To find an older one by name, click **Search** or press **⌘K** on Mac or **Ctrl+K** on Windows and Linux.
+To start a conversation, click **New conversation** in the sidebar. To find an older one by name, click **Search** or press **⌘K** on Mac or **Ctrl+K** on Windows and Linux.
 
 ## What appears in your Inbox
 
@@ -37,7 +36,7 @@ When an agent is working, its conversation appears at the top under **In progres
 | :--- | :--- |
 | **Working** | The preview text shimmers while the agent works. It shows the current task or **Working…**. |
 | **Blocked** | An amber dot means an agent needs your input or ran into an error. Open the item to see what happened. |
-| **Unread** | A blue dot marks an unread item. A number appears instead when you have multiple unread updates. |
+| **Unread** | A blue dot marks an unread item. A number appears instead when you have several unread updates. |
 | **Read** | The title is no longer bold and the unread indicator disappears. |
 
 Opening an item marks it as read, even outside Inbox. If the item is blocked, the **Blocked** dot stays until the issue clears.
@@ -56,9 +55,17 @@ Hover over an item to **Mark as read**, **Mark as unread**, or **Archive** it. R
 
 ### Update several items at once
 
-1. Click the arrow next to the checkbox above the list to open **Select items**. Choose **Select all** for the items already loaded, or **Custom select** to pick individual items. **Select read** and **Select unread** also change the status filter.
-2. To include items that haven't loaded yet, use the selection bar at the bottom. With filters on, click **Select all matches** to select every matching item in the current tab.
-3. Click **Mark as** and choose **Read**, **Unread**, or **Archived**. In the **Archived** tab, choose **Unarchived** to restore the selection.
+<Steps>
+  <Step title="Select the items">
+    Click the arrow next to the checkbox above the list to open **Select items**. Choose **Select all** for the items already loaded, or **Custom select** to pick individual items. **Select read** and **Select unread** also change the status filter.
+  </Step>
+  <Step title="Include items that haven't loaded yet">
+    Use the selection bar at the bottom. With filters on, click **Select all matches** to select every matching item in the current tab.
+  </Step>
+  <Step title="Update the selection">
+    Click **Mark as** and choose **Read**, **Unread**, or **Archived**. In the **Archived** tab, choose **Unarchived** to restore the selection.
+  </Step>
+</Steps>
 
 ## Filter your Inbox
 
@@ -81,5 +88,22 @@ Click the sliders icon next to **Archived** to open **Inbox settings**.
 Open **Automations** in the sidebar to see three tabs.
 
 - **Triggers** lists conversations started by [triggers](/docs/user-documentation/agents/triggers/index), including runs hidden from Inbox.
-- **Wake-ups** shows when agents will [return to existing conversations](/docs/user-documentation/agents/tools/wake-ups). Search by conversation title or wake-up description. To cancel one, click **Dismiss wake-up** and confirm.
+- **Wake-ups** shows when agents will [return to existing conversations](/docs/user-documentation/agents/tools/wake-ups). Search by conversation title or wake-up description. To cancel one, click **Cancel wake-up**, then **Yes**.
 - **Manage** lets you edit your triggers or click **Create trigger** to add one. Clear the **Enabled** filter to include disabled triggers.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Your homepage" icon="house" href="/docs/user-documentation/getting-started/homepage">
+    The composer, Discover, and the agents your workspace features.
+  </Card>
+  <Card title="Pods" icon="folder" href="/docs/user-documentation/pods/overview">
+    Work with your team in shared Pods.
+  </Card>
+  <Card title="Triggers" icon="bolt" href="/docs/user-documentation/agents/triggers/index">
+    Run an agent on a schedule or when something happens.
+  </Card>
+  <Card title="Wake-ups" icon="alarm-clock" href="/docs/user-documentation/agents/tools/wake-ups">
+    Let an agent pick a conversation back up later.
+  </Card>
+</CardGroup>
