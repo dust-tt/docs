@@ -53,20 +53,7 @@ BCC isn't supported: an agent in BCC never gets the email. To ask an agent witho
 - Send a contract to `saleslogistics@dust.team`: "Register this contract in our systems."
 - Send a report to `projectbutler@dust.team`: "Give me an exec summary with expected revenue and risks."
 
-## Behavior and limits
-
-- **Agent names:** matching is best effort, so `issuebot@dust.team`, `issue-bot@dust.team`, and `IssueBot@dust.team` reach the same agent, unless you have separate agents with those names. If no agent matches, you get an error email.
-- **Attachments:** the agent only reads the attachments in the email you sent. When you forward a thread, the attachments of the last message come along, not earlier ones. Re-attach older files if the agent needs them.
-- **Recipients:** the agent replies to the actual sender only, ignores custom Reply-To addresses, and can't change the recipient list.
-- **Errors:** if something goes wrong, you get the error by email.
-- **No outgoing emails:** agents only reply when you email them. They can't start an email.
-- **Several workspaces:** an agent address resolves to one workspace. If your email address belongs to several workspaces, Dust uses the most recently created paying workspace where **Email agents** is turned on.
-- **Usage:** emails to agents count as regular usage, not programmatic usage.
-- **Data:** email content follows Dust's standard data handling and retention policies.
-
-## Additional features
-
-### Start the email thread in a Pod
+## Start the conversation in a Pod
 
 By default, the conversation isn't in any Pod. To start it in one of your Pods, begin your email with `/pod` and the Pod name:
 
@@ -77,7 +64,7 @@ Summarize the thread below.
 
 You can also write your request on the same line: `/pod Marketing Ops summarize the thread below`.
 
-- **Where to write it:** put the `/pod` line first, before any other text. Dust ignores a `/pod` line further down, for example in a forwarded or quoted email.
+- **Where to write it:** put the `/pod` line first, before any other text. A `/pod` line further down, for example in a forwarded or quoted email, stays plain text.
 - **Pod names:** matching is best effort, like @mentions in Dust. Case and accents don't matter, and `/pod mkt` can match "Marketing Ops". Dust only looks at the Pods you're a member of, and skips archived Pods.
 - **Confirmation:** the agent's email reply names the Pod the conversation is in.
 - **No match:** you get an error email, and no conversation is created.
@@ -86,6 +73,17 @@ You can also write your request on the same line: `/pod Marketing Ops summarize 
 <Note>
   All members of the Pod can see the conversation, including the thread and the attachments you emailed. See [Pod conversations](/docs/user-documentation/pods/conversations).
 </Note>
+
+## Behavior and limits
+
+- **Agent names:** matching is best effort, so `issuebot@dust.team`, `issue-bot@dust.team`, and `IssueBot@dust.team` reach the same agent, unless you have separate agents with those names. If no agent matches, you get an error email.
+- **Attachments:** the agent only reads the attachments in the email you sent. When you forward a thread, the attachments of the last message come along, not earlier ones. Re-attach older files if the agent needs them.
+- **Recipients:** the agent replies to the actual sender only, ignores custom Reply-To addresses, and can't change the recipient list.
+- **Errors:** if something goes wrong, you get the error by email.
+- **No outgoing emails:** agents only reply when you email them. They can't start an email.
+- **Several workspaces:** an agent address resolves to one workspace. If your email address belongs to several workspaces, Dust uses the most recently created paying workspace where **Email agents** is turned on.
+- **Usage:** emails to agents count as regular usage, not programmatic usage.
+- **Data:** email content follows Dust's standard data handling and retention policies.
 
 ## Security
 
