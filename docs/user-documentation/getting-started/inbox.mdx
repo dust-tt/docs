@@ -16,7 +16,7 @@ import { InboxDemo } from "/snippets/inbox-demo.jsx";
 - **Conversations**: your conversations live in **Inbox**, in place of a conversation list in the sidebar. To see the conversations of a Pod, open the Pod.
 - **Wake-ups and triggers**: open [Automations](#automations) from the sidebar to check upcoming wake-ups, review runs, or manage triggers.
 
-To start a conversation, click **New conversation** in the sidebar. To find an older one by name, click **Search** or press **⌘K** on Mac or **Ctrl+K** on Windows and Linux.
+To start a conversation, click **New conversation** in the sidebar or press **C**. To find an older one by name, click **Search** or press **⌘K** on Mac or **Ctrl+K** on Windows and Linux.
 
 ## What appears in your Inbox
 
@@ -45,52 +45,60 @@ Opening an item marks it as read, even outside Inbox. If the item is blocked, th
 
 ## Work through your Inbox
 
-Click a conversation to open it beside the list. Open a document notification to jump to the relevant comment thread, if there is one. When you close or archive the open item, Dust opens the next item in the list and marks it as read.
+Click a conversation to open it beside the list. Hold **⌘** on Mac or **Ctrl** on Windows and Linux while you click to open it in a new tab instead. Open a document notification to jump to the relevant comment thread, if there is one. Open a Pod notification to preview the Pod, then click **Go to Pod** to open it. When you close or archive the open item, Dust opens the next item in the list and marks it as read.
+
+When nothing is left in your Inbox, you see **You're all caught up**.
 
 ### Quick actions
 
-Hover over an item to **Mark as read**, **Mark as unread**, or **Archive** it. Right-click for more options. For example, choose **Move to Pod** on a conversation you started, or **Notifications for this Pod** on an item from a Pod you belong to.
+Hover over an item to **Mark as read**, **Mark as unread**, or **Archive** it. Click **...** or right-click the item for more options:
+
+- **Filter by this Pod** shows only the items from the item's Pod.
+- **Notifications for this Pod** appears on items from a Pod you belong to.
+- **Move to Pod** moves a conversation into a Pod. If the conversation isn't in a Pod yet, only its creator can move it.
+- **Leave the conversation** removes you from a conversation.
+- **Delete the conversation** is available only to the conversation's creator.
 
 ### Archive
 
-**Archive** moves an item to **Archived** without deleting it. New activity brings the item back to **Inbox**. To restore an item yourself, open **Archived** and click **Unarchive**. This keeps its read or unread status.
+**Archive** moves an item to **Archived** without deleting it. New activity brings the item back to **Inbox**. To see your archived items, click **Archived** next to the **Inbox** title. Click it again to go back. To restore an item yourself, hover over it in **Archived** and click **Unarchive**. This keeps its read or unread status.
 
 ### Update several items at once
 
 <Steps>
   <Step title="Select the items">
-    Click the arrow next to the checkbox above the list to open **Select items**. Choose **Select all** for the items already loaded, or **Custom select** to pick individual items. **Select read** and **Select unread** also change the status filter.
+    Click the arrow next to the checkbox above the list to open **Select items**. Choose **Select all** for the items already loaded, or **Custom select** to pick individual items. **Select read** and **Select unread** also change the status filter. The title shows how many items you selected.
   </Step>
   <Step title="Include items that haven't loaded yet">
-    Use the selection bar at the bottom. With filters on, click **Select all matches** to select every matching item in the current tab.
+    Use the selection bar at the bottom. Click **Select all in Inbox**, or **Select all archived items** in **Archived**. With filters on, click **Select all matches** to select every matching item.
   </Step>
   <Step title="Update the selection">
-    Click **Mark as** and choose **Read**, **Unread**, or **Archived**. In the **Archived** tab, choose **Unarchived** to restore the selection.
+    Click **Mark as** and choose **Read**, **Unread**, or **Archived**. In **Archived**, choose **Unarchived** to restore the selection.
   </Step>
 </Steps>
 
 ## Filter your Inbox
 
-Click **Blocked** or **Unread** above the list to toggle that filter. Select both to see items that match either status. An item can count toward both totals, but only the **Blocked** dot appears.
+Click **Filter** above the list to choose a **Status**, **Type**, **Pod**, **Member**, or **Agent**. Under **Status**, **Blocked** and **Unread** show how many items they match. Type in the menu to search the available choices, including the **Working** and **Read** statuses. You can select several values. For example, select two Pods and **Unread** to see unread items from either Pod.
 
-Click **Filter** to choose a **Status**, **Type**, **Pod**, **Member**, or **Agent**. Type in the menu to search the available choices. You can select several values. For example, select two Pods and **Unread** to see unread items from either Pod.
+Your filters appear as chips above the list. Remove a chip to drop that filter, or click **Clear** to remove them all. **Inbox** and **Archived** each keep their own filters. If you see **Search older conversations** at the bottom of the list, click it to keep looking.
 
-Switching between **Inbox** and **Archived** keeps your filters. Click **Clear filters** to remove them. If you see **Search older conversations** at the bottom of the list, click it to keep looking.
+To keep the status filters one click away, turn on **Always show status filter** in [Inbox settings](#inbox-settings). **All**, **Unread**, and **Blocked** then appear above the list, with their counts. Click **Unread** or **Blocked** to toggle that filter. Select both to see items that match either status. Click **All** to remove the status filter. An item can count toward both totals, but only the **Blocked** dot appears.
 
 ## Inbox settings
 
 Click the sliders icon next to **Archived** to open **Inbox settings**.
 
 - **Hide automations** is on by default. Turn it off to see trigger runs even when they aren't blocked. Clearing filters keeps this setting.
-- **Always show status filter** is on by default. Turn it off to hide the **Blocked** and **Unread** shortcuts.
+- **Always show status filter** is off by default. Turn it on to show the **All**, **Unread**, and **Blocked** shortcuts above the list.
 - **Layout** lets you choose **Default**, **Large**, or **Compact** to change how much fits on screen.
 
 ## Automations
 
 Open **Automations** in the sidebar to see three tabs.
 
-- **Triggers** lists conversations started by [triggers](/docs/user-documentation/agents/triggers/index), including runs hidden from Inbox.
-- **Wake-ups** shows when agents will [return to existing conversations](/docs/user-documentation/agents/tools/wake-ups). Search by conversation title or wake-up description. To cancel one, click **Cancel wake-up**, then **Yes**.
+- **Triggers** lists conversations started by [triggers](/docs/user-documentation/agents/triggers/index), including runs hidden from Inbox. Click **Filters** to filter runs by **Status**, **Member**, or **Agent**. Select runs to mark them as read or unread.
+- **Wake-ups** shows when agents will [return to existing conversations](/docs/user-documentation/agents/tools/wake-ups). Search by conversation title, reason, or agent. To cancel one, click **Cancel wake-up**, then **Yes**.
 - **Manage** lets you edit your triggers or click **Create trigger** to add one. Clear the **Enabled** filter to include disabled triggers.
 
 ## Related
