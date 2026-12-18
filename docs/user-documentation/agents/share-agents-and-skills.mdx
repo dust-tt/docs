@@ -1,0 +1,96 @@
+---
+title: "Share agents and skills"
+description: "Choose who can edit and who can use each agent and skill, by sharing it with people, groups, or the whole workspace."
+---
+
+You share each agent and skill directly with the people and groups who need it. Only the people it's shared with can find it, use it, or change it.
+
+For example, you build a sales agent and share it with the Sales group so every rep can use it, and you let two sales ops colleagues edit it with you.
+
+## Who can do what
+
+Each person or group an agent or skill is shared with gets one of two roles:
+
+| Role | Agent | Skill |
+| --- | --- | --- |
+| **Can edit** | Use the agent, change it, delete it, and choose who it's shared with. | Use the skill, change it, and choose who it's shared with. |
+| **Can use** | Find the agent and talk to it, in Dust, Slack, and the other places agents run. | Find the skill, add it to a conversation, and add it to the agents they build. |
+
+When you create an agent or a skill, it's shared with you only, with **Can edit**. Nobody else can find it until you share it.
+
+The agents and skills built by Dust, like **@dust**, are available to every member and can't be shared.
+
+Workspace admins can change who any agent or skill is shared with, even when it isn't shared with them. See [View hidden agents as an admin](/docs/user-documentation/admins/agents-management#view-hidden-agents-as-an-admin).
+
+<Tip>
+  You can also manage who can edit or use an agent or skill with [conversational building](/docs/user-documentation/agents/conversational-building). Try asking “Add Sarah as an editor and share this agent with the Sales team.” Review and accept the suggestion to apply the changes.
+</Tip>
+
+## Share an agent
+
+<Steps>
+  <Step title="Open the access settings">
+    Open the agent in the Agent Builder. In **Settings** > **Editors & access**, click **Manage access**. You must be one of its editors or an admin.
+  </Step>
+  <Step title="Add people or groups">
+    Under **Share with people or groups**, search for a person or a group, and click **Add**. New people and groups appear at the top of **Who has access**, with a **New** label.
+  </Step>
+  <Step title="Pick a role">
+    Next to each person or group, pick **Can use** or **Can edit**. To stop sharing with someone, remove them from the list.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The changes apply right away.
+  </Step>
+</Steps>
+
+The **Editors & access** section shows who has each role: **Editors** lists the people and groups who can edit the agent, and **Users** the ones who can use it.
+
+## Share a skill
+
+Open the skill in the skill builder. In **Editors & access**, click **Manage access**, then follow the same steps as for an agent.
+
+Sharing a skill decides who can use it. To also let agents find it and turn it on by themselves, see [Skill discoverability](/docs/user-documentation/agents/skill-discoverability).
+
+## Share with groups or the whole workspace
+
+To share with many people at once, share with a [group](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions). People who join the group later get access, and people who leave it lose it.
+
+To share with everyone in the workspace, add **All workspace members**. The whole workspace can only get **Can use**: to let more people edit, add them by name or through a group.
+
+Sharing with a group, including **All workspace members**, needs a permission:
+
+- **Share agents with groups**, for agents.
+- **Share skills with groups**, for skills.
+
+By default, every member has **Share agents with groups**, and only admins have **Share skills with groups**. If you don't have the permission, the panel says **Share with people** instead of **Share with people or groups**, and you can only share with people one by one. Admins choose who has these permissions in **Admin** > **Governance**.
+
+## What people need to use what you share
+
+Sharing an agent or a skill doesn't share what it relies on. Each person still needs access to its tools, skills, and data:
+
+- **Tools**: if someone can't use one of the agent's tools, the agent can't call that tool for them. Admins choose who can use each tool. See [Tools](/docs/user-documentation/agents/tools/index).
+- **Skills**: the agent only uses the skills that are shared with the person talking to it.
+- **Data**: the agent only searches the Spaces and Pods the person is a member of, and skips the others. See [Spaces management](/docs/user-documentation/admins/spaces-management).
+
+When you share an agent or a skill with people who are missing some of its tools or skills, the builder warns you: "Some users may not be able to fully use this agent because they are missing access to some of its capabilities." The warning lists, for each person or group, the tools and skills they can't use. Ask an admin to share those tools, or share the skills with them.
+
+## Get access to an agent or a skill
+
+You only see the agents and skills shared with you. To use one that isn't, ask one of its editors, or an admin, to share it with you.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Create your first agent" icon="robot" href="/docs/user-documentation/agents/create-your-first-agent">
+    Build an agent and choose who can use it.
+  </Card>
+  <Card title="Skill discoverability" icon="toggle-on" href="/docs/user-documentation/agents/skill-discoverability">
+    Let agents find a skill and turn it on by themselves.
+  </Card>
+  <Card title="Agents management" icon="users-gear" href="/docs/user-documentation/admins/agents-management">
+    Find, filter, and update agents in bulk.
+  </Card>
+  <Card title="Roles, groups and permissions" icon="sitemap" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
+    Choose who can create and share agents and skills.
+  </Card>
+</CardGroup>
