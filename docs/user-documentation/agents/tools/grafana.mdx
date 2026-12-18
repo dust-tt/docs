@@ -7,7 +7,7 @@ With the Grafana tool, your agents can query metrics, logs, and traces, and read
 
 ## What your agent can do in Grafana
 
-Grafana maintains the list of actions, and it can change at any time. See [Grafana's MCP server documentation](https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/) for the current list. The tools listed in **Spaces** > **Tools** > **Grafana** are the ones your agents can use.
+Grafana maintains the list of actions, and it can change at any time. See [Grafana's MCP server documentation](https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/) for the current list. The tools listed in **Tools** > **Grafana** are the ones your agents can use.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Only workspace admins can connect Grafana.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Grafana">
     Select **Grafana**, then click **Next**.
@@ -46,7 +46,7 @@ Only workspace admins can connect Grafana.
   </Step>
 </Steps>
 
-By default, tools that read data run without asking (**Never ask**) or with a confirmation users can turn off (**Low**). Most tools that change Grafana, like `update_dashboard` or `create_incident`, ask for approval every time (**High**). So do `ask_assistant`, `query_clickhouse`, `query_influxdb`, and `query_sql`, since raw SQL queries can change data. Admins can change the level of each tool in **Spaces** > **Tools** > **Grafana** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**) or with a confirmation users can turn off (**Low**). Most tools that change Grafana, like `update_dashboard` or `create_incident`, ask for approval every time (**High**). So do `ask_assistant`, `query_clickhouse`, `query_influxdb`, and `query_sql`, since raw SQL queries can change data. Admins can change the level of each tool in **Tools** > **Grafana** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

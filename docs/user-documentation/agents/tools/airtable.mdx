@@ -7,7 +7,7 @@ With the Airtable tool, your agents can search and update records, read and chan
 
 ## What your agent can do in Airtable
 
-Airtable maintains the list of actions, and it can change at any time. See [Airtable's MCP server documentation](https://airtable.com/developers/agents/mcp/getting-started) for the current list. The tools listed in **Spaces** > **Tools** > **Airtable** are the ones your agents can use.
+Airtable maintains the list of actions, and it can change at any time. See [Airtable's MCP server documentation](https://airtable.com/developers/agents/mcp/getting-started) for the current list. The tools listed in **Tools** > **Airtable** are the ones your agents can use.
 
 ## Connect Airtable
 
@@ -17,7 +17,7 @@ Only workspace admins can connect Airtable.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Airtable">
     Select **Airtable**, then click **Next**.
@@ -72,7 +72,7 @@ Use this method only if Airtable rejects the connection above, for example with 
     Click **Save changes**.
   </Step>
   <Step title="Add the server in Dust">
-    Go to **Spaces** > **Tools** > **Add tools**, click **Add MCP server**, enter `https://mcp.airtable.com/mcp`, and choose **Static OAuth**. Fill in:
+    Go to **Tools** > **Add tools**, click **Add MCP server**, enter `https://mcp.airtable.com/mcp`, and choose **Static OAuth**. Fill in:
 
     - **OAuth Client ID** and **OAuth Client Secret:** from your Airtable integration.
     - **OAuth Authorization Endpoint:** `https://airtable.com/oauth2/v1/authorize`
@@ -98,7 +98,7 @@ Use this method only if Airtable rejects the connection above, for example with 
   </Step>
 </Steps>
 
-By default, tools that read data run without asking (**Never ask**). Creating or updating records and automations asks for a confirmation users can turn off (**Low**). Creating bases, deleting records or automations, changing tables or fields, building interfaces, submitting forms, testing automation webhooks, and reverting actions ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Airtable** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**). Creating or updating records and automations asks for a confirmation users can turn off (**Low**). Creating bases, deleting records or automations, changing tables or fields, building interfaces, submitting forms, testing automation webhooks, and reverting actions ask for approval every time (**High**). Admins can change the level of each tool in **Tools** > **Airtable** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

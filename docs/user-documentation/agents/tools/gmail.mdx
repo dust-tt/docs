@@ -20,7 +20,7 @@ With the Gmail tool, your agents can search and read your emails, write drafts a
 | Manage labels | Creates labels, nests them under a parent with "/", and renames, recolors, or deletes custom labels. Deleting a label can't be undone: it comes off every email, and the emails stay. | Yes |
 | Delete drafts | Deletes a draft. | Yes |
 
-The list in Dust is the source of truth, and it can change before this page does. To see every Gmail tool, go to **Spaces** > **Tools**, select **Gmail**, and open **Tools & stakes**.
+The list in Dust is the source of truth, and it can change before this page does. To see every Gmail tool, go to **Tools**, select **Gmail**, and open **Tools & stakes**.
 
 ## Before you start
 
@@ -35,7 +35,7 @@ Only workspace admins can add Gmail.
 
 <Steps>
   <Step title="Add the tool">
-    Go to **Spaces** > **Tools**, click **Add tools**, and select **Gmail**.
+    Go to **Tools**, click **Add tools**, and select **Gmail**.
   </Step>
   <Step title="Choose how people connect">
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
@@ -64,7 +64,7 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
   </Step>
 </Steps>
 
-By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels and creating or updating a label are at **Low**. Creating or editing a draft is at **Medium**. Sending an email, sending a draft, deleting a draft, or deleting a label is at **High**. Admins can change the level of each tool, or turn a tool off, in **Spaces** > **Tools** > **Gmail** > **Tools & stakes**:
+By default, tools that read emails run without asking (**Never ask**). Organizing emails with labels and creating or updating a label are at **Low**. Creating or editing a draft is at **Medium**. Sending an email, sending a draft, deleting a draft, or deleting a label is at **High**. Admins can change the level of each tool, or turn a tool off, in **Tools** > **Gmail** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the draft tools offer it: a saved confirmation applies to the same recipients for a new draft, and to the same draft for an edit.
@@ -105,9 +105,9 @@ When someone connects Gmail, Dust asks Google for the permissions (OAuth scopes)
 
 | Error or symptom | What to do |
 | :--- | :--- |
-| Agents can draft emails but never send them | An admin may have turned off the send tool. Go to **Spaces** > **Tools** > **Gmail** > **Tools & stakes** and check that it's turned on. |
+| Agents can draft emails but never send them | An admin may have turned off the send tool. Go to **Tools** > **Gmail** > **Tools & stakes** and check that it's turned on. |
 | An email fails to send from another address | The address must be a "Send mail as" alias in the Gmail settings of the person sending. Add it in Gmail, then try again. |
-| Your agent asks you to connect Gmail again, or says the Gmail connection is missing a permission | The connection lacks a permission the action needs, like an older setup without `gmail.modify`, or a box left unchecked on Google's consent screen. With **Personal accounts**, click **Connect Gmail** on the card and allow every permission Google asks for, and the agent continues. With a **Shared account**, an admin reconnects Gmail. **Refresh** keeps the permissions Google granted at first, so the admin opens **Spaces** > **Tools** > **Gmail**, clicks **Deactivate**, then **Activate**. Gmail stays on the agents. |
+| Your agent asks you to connect Gmail again, or says the Gmail connection is missing a permission | The connection lacks a permission the action needs, like an older setup without `gmail.modify`, or a box left unchecked on Google's consent screen. With **Personal accounts**, click **Connect Gmail** on the card and allow every permission Google asks for, and the agent continues. With a **Shared account**, an admin reconnects Gmail. **Refresh** keeps the permissions Google granted at first, so the admin opens **Tools** > **Gmail**, clicks **Deactivate**, then **Activate**. Gmail stays on the agents. |
 
 ## Related
 

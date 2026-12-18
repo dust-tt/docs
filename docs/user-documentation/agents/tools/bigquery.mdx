@@ -9,7 +9,7 @@ This tool is separate from the [BigQuery connection](/docs/user-documentation/ad
 
 ## What your agent can do in BigQuery
 
-Google maintains the list of actions, and it can change at any time. See [Google's BigQuery MCP server documentation](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp) for the current list. The tools listed in **Spaces** > **Tools** > **BigQuery** are the ones your agents can use.
+Google maintains the list of actions, and it can change at any time. See [Google's BigQuery MCP server documentation](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp) for the current list. The tools listed in **Tools** > **BigQuery** are the ones your agents can use.
 
 ## Before you start
 
@@ -61,7 +61,7 @@ Only workspace admins can connect BigQuery.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick BigQuery">
     Select **BigQuery**.
@@ -89,7 +89,7 @@ With **Personal accounts**, queries run with each person's own BigQuery permissi
 
 With **Personal accounts**, people click **Connect** in the conversation the first time an agent uses BigQuery, and the agent continues once they're connected.
 
-By default, tools that read data run without asking (**Never ask**), including `execute_sql_readonly`. `execute_sql`, which can change data, and `cancel_job` ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **BigQuery** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**), including `execute_sql_readonly`. `execute_sql`, which can change data, and `cancel_job` ask for approval every time (**High**). Admins can change the level of each tool in **Tools** > **BigQuery** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

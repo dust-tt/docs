@@ -19,7 +19,7 @@ This tool works on files live, as the connected person. To let agents search Sha
 | Upload files | Uploads a file from the conversation to OneDrive or SharePoint. | Yes |
 | Edit Word documents | Changes the content of an existing Word document. | Yes |
 
-The list in Dust is the source of truth, and it can change before this page does. To see every Microsoft Drive tool, go to **Spaces** > **Tools**, select **Microsoft Drive**, and open **Tools & stakes**.
+The list in Dust is the source of truth, and it can change before this page does. To see every Microsoft Drive tool, go to **Tools**, select **Microsoft Drive**, and open **Tools & stakes**.
 
 ## Before you start
 
@@ -34,7 +34,7 @@ Only workspace admins can add Microsoft Drive.
 
 <Steps>
   <Step title="Add the tool">
-    Go to **Spaces** > **Tools**, click **Add tools**, and select **Microsoft Drive**.
+    Go to **Tools**, click **Add tools**, and select **Microsoft Drive**.
   </Step>
   <Step title="Choose the permissions">
     Optional: click **Customize scopes** to turn off the optional permissions you don't want agents to use. See the permissions below.
@@ -60,7 +60,7 @@ Each person then connects their own Microsoft account the first time an agent us
   </Step>
 </Steps>
 
-By default, tools that read files and copying a file run without asking (**Never ask**), creating folders and renaming are at **Low**, and uploading a file or editing a Word document is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Microsoft Drive** > **Tools & stakes**:
+By default, tools that read files and copying a file run without asking (**Never ask**), creating folders and renaming are at **Low**, and uploading a file or editing a Word document is at **High**. Admins can change the level of each tool in **Tools** > **Microsoft Drive** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.
@@ -99,7 +99,7 @@ When someone connects Microsoft Drive, Dust asks Microsoft for the delegated per
 
 | Error or symptom | What to do |
 | :--- | :--- |
-| `Authorization Failed - User does not have valid license` | Search inside files needs a Microsoft 365 Copilot license. Add the license, or turn off **Search In Files** in **Spaces** > **Tools** > **Microsoft Drive** > **Tools & stakes**: agents then find files by name and read them. |
+| `Authorization Failed - User does not have valid license` | Search inside files needs a Microsoft 365 Copilot license. Add the license, or turn off **Search In Files** in **Tools** > **Microsoft Drive** > **Tools & stakes**: agents then find files by name and read them. |
 | People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
 
 ## Related
