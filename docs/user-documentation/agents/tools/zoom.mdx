@@ -7,7 +7,7 @@ With the Zoom tool, your agents can schedule, update, and delete meetings, and r
 
 ## What your agent can do in Zoom
 
-Zoom maintains the list of actions, and it can change at any time. See [Zoom's MCP server documentation](https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/) for the current list. The tools listed in **Spaces** > **Tools** > **Zoom** are the ones your agents can use.
+Zoom maintains the list of actions, and it can change at any time. See [Zoom's MCP server documentation](https://developers.zoom.us/docs/mcp/servers/connect-to-zoom-mcp-servers/) for the current list. The tools listed in **Tools** > **Zoom** are the ones your agents can use.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Only workspace admins can connect Zoom.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Zoom">
     Select **Zoom**. Copy the redirect URI that Dust shows, and add it to your Zoom app's OAuth redirect URL and OAuth allow list.
@@ -46,7 +46,7 @@ Only workspace admins can connect Zoom.
   </Step>
 </Steps>
 
-By default, tools that search meetings, discover capabilities, and read recordings, meeting assets, or other Zoom data run without asking (**Never ask**). The tool that creates meetings uses **Low**. Tools that update or delete meetings, or run write actions (`capabilities_invoke_write`), ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Zoom** > **Tools & stakes**:
+By default, tools that search meetings, discover capabilities, and read recordings, meeting assets, or other Zoom data run without asking (**Never ask**). The tool that creates meetings uses **Low**. Tools that update or delete meetings, or run write actions (`capabilities_invoke_write`), ask for approval every time (**High**). Admins can change the level of each tool in **Tools** > **Zoom** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

@@ -7,7 +7,7 @@ With the Stripe tool, your agents can read and manage customers, products, price
 
 ## What your agent can do in Stripe
 
-Stripe maintains the list of actions, and it can change at any time. See [Stripe's MCP server documentation](https://docs.stripe.com/mcp) for the current list. The tools listed in **Spaces** > **Tools** > **Stripe** are the ones your agents can use.
+Stripe maintains the list of actions, and it can change at any time. See [Stripe's MCP server documentation](https://docs.stripe.com/mcp) for the current list. The tools listed in **Tools** > **Stripe** are the ones your agents can use.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Only workspace admins can connect Stripe.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Stripe">
     Select **Stripe**. Under **Authentication**, paste your key in the **Stripe API key** field, then click **Save**. Everyone who uses Stripe in your workspace goes through this key.
@@ -43,7 +43,7 @@ Only workspace admins can connect Stripe.
   </Step>
 </Steps>
 
-By default, the tool that searches the Stripe docs runs without asking (**Never ask**). Tools that list customers, products, prices, invoices, payment intents, subscriptions, coupons, and disputes, or read account info, use **Low**. Tools that create or change customers, products, prices, payment links, invoices, coupons, subscriptions, refunds, and disputes, or read your balance (`retrieve_balance`), ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **Stripe** > **Tools & stakes**:
+By default, the tool that searches the Stripe docs runs without asking (**Never ask**). Tools that list customers, products, prices, invoices, payment intents, subscriptions, coupons, and disputes, or read account info, use **Low**. Tools that create or change customers, products, prices, payment links, invoices, coupons, subscriptions, refunds, and disputes, or read your balance (`retrieve_balance`), ask for approval every time (**High**). Admins can change the level of each tool in **Tools** > **Stripe** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.
