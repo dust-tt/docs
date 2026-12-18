@@ -42,6 +42,24 @@ Dust shipped 256 updates in 2026. Here are the biggest launches, newest first.
   </Card>
 </CardGroup>
 
+<Update label="December 21st, 2026" tags={["Agents", "Skills", "Tools", "Admins"]} rss={{ title: "Share agents, skills, and tools with people and groups", description: "Choose exactly who can edit and use each agent and skill, and who can use each tool, instead of publishing them or relying on Spaces." }}>
+## Share agents, skills, and tools with people and groups
+
+You now choose exactly who can edit and use each agent and skill. In the builder, **Editors & access** > **Manage access** lets you share with people, groups, or **All workspace members**, with **Can edit** or **Can use**. A new agent or skill is shared with you only until you share it. Publishing is gone, and Spaces no longer decide who can use an agent: they only decide which data it uses for each person.
+
+What else changes:
+
+- **Skills**: availability becomes a single **Discoverable by agents** toggle. Sharing decides who can use a skill.
+- **Tools**: tools leave Spaces. Admins share each tool from its **Access** tab, with **All access** or **Only via skills and agents**, and find them under **Tools** in the sidebar.
+- **Governance**: **Publish agents** and **Manage skill availability** become **Share agents with groups** and **Share skills with groups**. Without them, you can still share with people one by one.
+- **Admins**: **Hidden agents** and **Hidden skills** list the ones not shared with you. **Get access** shares one with you, and is logged.
+- **API**: admin endpoints read and change who can access an agent or a skill, and Read-only API keys run the agents listed in their **Allowed agents**.
+
+Published agents and skills start out shared with the people who could already use them, and unpublished ones with their editors only.
+
+Learn more: [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills)
+</Update>
+
 <Update label="December 21st, 2026" tags={["Frames"]} rss={{ title: "Frames that adapt to group membership", description: "Frame functions can now check which Dust groups the signed-in user belongs to, so one Frame can show different data and actions to each group." }}>
 ## Frames that adapt to group membership
 
