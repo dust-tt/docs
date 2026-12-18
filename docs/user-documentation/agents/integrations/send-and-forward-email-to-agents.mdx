@@ -66,26 +66,42 @@ BCC isn't supported: an agent in BCC never gets the email. To ask an agent witho
 
 ## Additional features
 
-### Start the email thread in a Pod
-
-By default, the conversation isn't in any Pod. To start it in one of your Pods, begin your email with `/pod` and the Pod name:
+Begin your email with commands, like the `/` commands of the Dust input bar, to choose the Pod, the model, the skills, and the tools of the conversation:
 
 ```text
-/pod Marketing Ops
-Summarize the thread below.
+/pod Marketing Ops /model sonnet
+/tool web search
+Summarize the thread below and check the latest news about this customer.
 ```
 
-You can also write your request on the same line: `/pod Marketing Ops summarize the thread below`.
+- **Where to write them:** put commands first, before any other text. A line can hold several commands, and your request can follow them on the same line: `/pod Marketing Ops summarize the thread below`. Dust ignores commands further down, for example in a forwarded or quoted email.
+- **Names:** matching is best effort, like @mentions in Dust. Case and accents don't matter, and `/pod mkt` can match "Marketing Ops".
+- **No match:** you get an error email, and the conversation isn't started or continued.
+- **Several commands:** you can turn on several skills and tools. If you write `/pod` or `/model` twice, the last one counts. An email can hold up to 10 commands.
+- **Checking:** the agent's reply names the Pod, but not the model, skills, or tools. To check them, open the conversation from the **View full conversation** link in the reply.
 
-- **Where to write it:** put the `/pod` line first, before any other text. Dust ignores a `/pod` line further down, for example in a forwarded or quoted email.
-- **Pod names:** matching is best effort, like @mentions in Dust. Case and accents don't matter, and `/pod mkt` can match "Marketing Ops". Dust only looks at the Pods you're a member of, and skips archived Pods.
-- **Confirmation:** the agent's email reply names the Pod the conversation is in.
-- **No match:** you get an error email, and no conversation is created.
+### Start the email thread in a Pod
+
+By default, the conversation isn't in any Pod. To start it in one of your Pods, use `/pod` and the Pod name, for example `/pod Marketing Ops`.
+
+- **Pods:** Dust only looks at the Pods you're a member of, and skips archived Pods.
 - **Replies:** `/pod` only works in the email that starts the conversation. Replies in the same thread continue the conversation in its Pod.
 
 <Note>
   All members of the Pod can see the conversation, including the thread and the attachments you emailed. See [Pod conversations](/docs/user-documentation/pods/conversations).
 </Note>
+
+### Choose the model
+
+By default, the agent uses its own model. To pick another one, use `/model` and the model name, for example `/model sonnet` or `/model premium`. Dust looks at the models you can choose in the Dust input bar.
+
+Replies in the same thread keep that model, unless they name another one.
+
+### Turn on skills and tools
+
+To turn on a skill or a tool, use `/skill` or `/tool` and its name, for example `/skill weekly report` or `/tool web search`. Dust looks at the skills and tools you can add from the Dust input bar.
+
+As in Dust, they stay on for the rest of the conversation, including replies in the same thread.
 
 ## Security
 
