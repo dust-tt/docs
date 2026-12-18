@@ -25,6 +25,9 @@ API keys let your scripts and integrations call the [Dust API](/docs/developer-p
   <Step title="Choose analytics access">
     Under **Analytics**, add the groups whose members' analytics the key can read. An Admin key can access all analytics.
   </Step>
+  <Step title="Choose the agents the key can run">
+    For a **Read-only** key, add under **Allowed agents** the agents it needs to run, up to 100. The key runs them with the tools they need, even when the agent isn't shared with everyone. Other agents run with the key's own access. See [Which agents a key can run](/docs/developer-platform/core-concepts/api-scopes-and-permissions#which-agents-a-key-can-run).
+  </Step>
   <Step title="Set a monthly cap">
     Optionally, set a monthly cap. Leave it empty for no cap. See [Cap what a key can consume](#cap-what-a-key-can-consume).
   </Step>
@@ -33,7 +36,7 @@ API keys let your scripts and integrations call the [Dust API](/docs/developer-p
   </Step>
 </Steps>
 
-After creation, you can only change a key's monthly cap. To change its access scope, Spaces, or Pods, create a new key and revoke the old one.
+After creation, you can only change a key's monthly cap and its **Allowed agents**, from the key's details. To change its access scope, Spaces, or Pods, create a new key and revoke the old one.
 
 ## Review your keys
 
