@@ -7,7 +7,7 @@ With the Airbyte tool, your agents can deploy and manage Airbyte Cloud connector
 
 ## What your agent can do in Airbyte
 
-Airbyte maintains the list of actions, and it can change at any time. See [Airbyte's MCP server documentation](https://docs.airbyte.com/platform/airbyte-mcp/install) for the current list. The tools listed in **Spaces** > **Tools** > **Airbyte** are the ones your agents can use.
+Airbyte maintains the list of actions, and it can change at any time. See [Airbyte's MCP server documentation](https://docs.airbyte.com/platform/airbyte-mcp/install) for the current list. The tools listed in **Tools** > **Airbyte** are the ones your agents can use.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Only workspace admins can connect Airbyte.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick Airbyte">
     Select **Airbyte**, then click **Next**.
@@ -46,7 +46,7 @@ Only workspace admins can connect Airbyte.
   </Step>
 </Steps>
 
-By default, tools that read data run without asking (**Never ask**). Tools that change Airbyte, like `deploy_connector_to_cloud`, `create_connection_on_cloud`, or `run_cloud_sync`, ask for approval every time (**High**). `execute_external_api_query` also uses **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Airbyte** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**). Tools that change Airbyte, like `deploy_connector_to_cloud`, `create_connection_on_cloud`, or `run_cloud_sync`, ask for approval every time (**High**). `execute_external_api_query` also uses **High**. Admins can change the level of each tool in **Tools** > **Airbyte** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

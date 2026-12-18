@@ -32,7 +32,7 @@ With the Outlook tools, your agents can work with your Microsoft 365 mailbox and
 | Update events | Changes an event, one occurrence, or a whole recurring series, including its categories. | Yes |
 | Delete events | Deletes an event, or a whole recurring series. | Yes |
 
-The list in Dust is the source of truth, and it can change before this page does. To see every tool, go to **Spaces** > **Tools**, select **Outlook** or **Outlook Calendar**, and open **Tools & stakes**.
+The list in Dust is the source of truth, and it can change before this page does. To see every tool, go to **Tools**, select **Outlook** or **Outlook Calendar**, and open **Tools & stakes**.
 
 ## Before you start
 
@@ -47,7 +47,7 @@ Only workspace admins can add Outlook and Outlook Calendar.
 
 <Steps>
   <Step title="Add the tools">
-    Go to **Spaces** > **Tools**, click **Add tools**, and select **Outlook**. Do the same for **Outlook Calendar** if your agents need the calendar.
+    Go to **Tools**, click **Add tools**, and select **Outlook**. Do the same for **Outlook Calendar** if your agents need the calendar.
   </Step>
   <Step title="Choose how people connect">
     For **Outlook**, keep **Personal accounts**, selected by default, or pick **Shared account** (see below). **Outlook Calendar** only uses personal accounts.
@@ -79,7 +79,7 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
   </Step>
 </Steps>
 
-By default, tools that read emails and calendars run without asking (**Never ask**). Moving emails, deleting drafts, and creating, updating, or deleting events are at **Low**. Creating a draft is at **Medium**, and sending an email or changing contacts is at **High**. Admins can change the level of each tool in **Spaces** > **Tools** > **Outlook** (or **Outlook Calendar**) > **Tools & stakes**:
+By default, tools that read emails and calendars run without asking (**Never ask**). Moving emails, deleting drafts, and creating, updating, or deleting events are at **Low**. Creating a draft is at **Medium**, and sending an email or changing contacts is at **High**. Admins can change the level of each tool in **Tools** > **Outlook** (or **Outlook Calendar**) > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only the draft and send tools offer it, and a saved confirmation applies to the same recipients.
@@ -131,12 +131,12 @@ There's no read-only Outlook setup: `Mail.ReadWrite` is required. To stop agents
 | Error or symptom | What to do |
 | :--- | :--- |
 | People are asked for an admin approval they can't give, or can't connect | A Microsoft Entra ID admin grants consent for the organization: in the Azure portal, open [Enterprise applications](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AppAppsPreview), select **Dust - Tools**, open **Permissions**, and click **Grant admin consent**. If it still fails, open [Admin consent requests](https://portal.azure.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/~/AccessRequests), click **All (preview)**, select **Dust - Tools**, and click **Review permissions and consent**. |
-| Agents draft emails but never send them | An admin may have turned off the send tool, or left out the `Mail.Send` permission. Check **Spaces** > **Tools** > **Outlook** > **Tools & stakes**, and the permissions chosen in **Customize scopes**. |
+| Agents draft emails but never send them | An admin may have turned off the send tool, or left out the `Mail.Send` permission. Check **Tools** > **Outlook** > **Tools & stakes**, and the permissions chosen in **Customize scopes**. |
 | Outlook tools fail while the tool shows **Active** | A Microsoft Entra ID Conditional Access policy may block Dust. See below. |
 
 ### Outlook tools fail while the tool shows Active
 
-In **Spaces** > **Tools**, **Active** means the tool is set up with a Microsoft connection. It doesn't check each person's own connection. In the same way, **Connected** in a person's **Tools** list only means they connected once. A connection can stop working while both still show.
+In **Tools**, **Active** means the tool is set up with a Microsoft connection. It doesn't check each person's own connection. In the same way, **Connected** in a person's **Tools** list only means they connected once. A connection can stop working while both still show.
 
 The most common cause is a Microsoft Entra ID Conditional Access policy, like one that requires a compliant device or a trusted location. Conditional Access applies each time Dust renews a person's access in the background, not only when they first connect. If a policy blocks Dust, the renewal fails with error `AADSTS53003` and Outlook tool calls fail.
 
