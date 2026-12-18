@@ -41,7 +41,7 @@ You need the **Create skills** permission. Admins and managers manage it in **Ad
 | **Instructions** | The steps and guidelines to follow when the skill runs. |
 | **Data and access** | The Spaces and Pods the skill can use data from. |
 | **Files** | Files the skill can use when it runs, like templates, schemas, scripts, or reference material. |
-| **Skill settings** | The skill's name and description, its editors, its [availability](/docs/user-documentation/agents/skill-availability), and [self-improvement](/docs/user-documentation/agents/self-improving-skills). |
+| **Skill settings** | The skill's name and description, who it's [shared with](/docs/user-documentation/agents/share-agents-and-skills), its [discoverability](/docs/user-documentation/agents/skill-discoverability), and [self-improvement](/docs/user-documentation/agents/self-improving-skills). |
 
 ### Add tools, knowledge, and other skills
 
@@ -55,15 +55,19 @@ Referencing skills lets you split a long skill into smaller ones and reuse each 
 
 ## Use a skill
 
-To add a skill to an agent, open the agent in the Agent Builder, click **Add capabilities** in **Capabilities and knowledge**, and select the skill. Members can also add a skill to a conversation by typing `/` or clicking **+** in the message bar, depending on the skill's [availability](/docs/user-documentation/agents/skill-availability).
+To add a skill to an agent, open the agent in the Agent Builder, click **Add capabilities** in **Capabilities and knowledge**, and select the skill. People the skill is shared with can also add it to a conversation by typing `/` or clicking **+** in the message bar.
 
 An agent turns on a skill only when the request needs it. Skills that don't apply stay off, which keeps the agent's context focused.
 
 ## Data and access
 
-A skill can rely on data from specific Spaces or Pods, like a Notion page in the Product Space. In **Data and access**, list the Spaces and Pods the skill needs. Only members of all of them can use the skill, and an agent can only use the skill if it has access to all of them. Changes to this list apply right away to every agent that uses the skill.
+A skill can rely on data from specific Spaces or Pods, like a Notion page in the Product Space. In **Data and access**, list the Spaces and Pods the skill needs. When the skill runs, it only uses data from the ones the person is a member of. Changes to this list apply right away to every agent that uses the skill.
 
-**Editors** can change the skill's instructions, files, and settings. You choose the editors in **Skill settings**. Admins can open any skill in view-only mode, and click **Become an editor** to make changes.
+## Share a skill
+
+A new skill is shared with you only. In **Editors & access**, click **Manage access** to share it with people or groups, with **Can use** or **Can edit**. Editors can change the skill's instructions, files, and settings. See [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills).
+
+Admins can open any skill in view-only mode, and click **Become an editor** to make changes.
 
 ## Track changes to a skill
 
@@ -77,8 +81,8 @@ Click **History** and choose a version to compare with the current one. To go ba
   <Card title="Skills management" icon="pen-to-square" href="/docs/user-documentation/agents/skills/skills-management">
     Find, filter, import, and update skills in bulk.
   </Card>
-  <Card title="Skill availability" icon="toggle-on" href="/docs/user-documentation/agents/skill-availability">
-    Choose who can find and use a skill.
+  <Card title="Share agents and skills" icon="share-nodes" href="/docs/user-documentation/agents/share-agents-and-skills">
+    Choose who can edit and use a skill.
   </Card>
   <Card title="Skill examples" icon="lightbulb" href="/docs/user-documentation/agents/skills/skill-examples">
     Three skills you can copy and adapt.
