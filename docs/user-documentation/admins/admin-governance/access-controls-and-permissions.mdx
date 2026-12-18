@@ -1,9 +1,9 @@
 ---
 title: "Access Controls and Permissions"
-description: "How Connections, Spaces, and groups decide which data people and agents can use in your workspace."
+description: "How Connections, Spaces, sharing, and groups decide which data, agents, skills, and tools people can use in your workspace."
 ---
 
-Access to data in Dust follows a simple chain: Connections bring data in, Spaces decide who can see it, and agents can only use data from the Spaces their users belong to. This page explains each piece and the admin tasks that keep it in order.
+Access to data in Dust follows a simple chain: Connections bring data in, Spaces decide who can see it, and agents only use data from the Spaces of the person talking to them. Agents, skills, and tools are shared directly with people and groups. This page explains each piece and the admin tasks that keep it in order.
 
 For workspace roles (Admin, Manager, Member) and the permissions you grant to groups, see [Workspace governance](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions).
 
@@ -11,13 +11,14 @@ For workspace roles (Admin, Manager, Member) and the permissions you grant to gr
 
 - **Workspace**: your company's environment in Dust, where people use agents, organize data in Spaces, and connect external tools. Each person has a workspace role: Admin, Manager, or Member.
 - **[Connections](/docs/user-documentation/data-sources/connections)**: managed integrations that sync data from platforms such as Slack, Notion, or Google Drive. Admins choose exactly which content each connection makes available.
-- **[Spaces](/docs/user-documentation/admins/spaces-management)**: containers that hold data and tools and control who can access them. Open Spaces are available to every workspace member. Restricted Spaces are limited to the people and groups you add.
-- **Groups**: sets of people, either synced from your identity provider or created in Dust. You can add groups to restricted Spaces, and you grant permissions to groups rather than to individual people.
+- **[Spaces](/docs/user-documentation/admins/spaces-management)**: containers that hold data and control who can access it. Open Spaces are available to every workspace member. Restricted Spaces are limited to the people and groups you add.
+- **Groups**: sets of people, either synced from your identity provider or created in Dust. You can add groups to restricted Spaces, share agents, skills, and tools with groups, and grant permissions to groups rather than to individual people.
 
-## Who can use which data
+## Who can use what
 
 - People with the **Create agents** permission can build agents with data from the Spaces they belong to.
-- People can use an agent only if they belong to every Space whose data or tools the agent uses.
+- People can use an agent or a skill only if it's shared with them. See [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills).
+- When someone talks to an agent, it only uses the data of the Spaces they belong to, and the tools shared with them. See [Tools](/docs/user-documentation/agents/tools/index).
 
 ## Admin tasks
 
@@ -32,7 +33,7 @@ For workspace roles (Admin, Manager, Member) and the permissions you grant to gr
     Add or remove data from Spaces when people ask, update Space membership, and delete Spaces you no longer need.
   </Step>
   <Step title="Govern your agents">
-    Publish company-wide agents, choose which groups can create and publish agents, and monitor agent usage.
+    Share company-wide agents with **All workspace members**, choose which groups can create agents and share them with groups, and monitor agent usage.
   </Step>
 </Steps>
 

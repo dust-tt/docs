@@ -11,13 +11,13 @@ Use the search bar to find agents by name or description. Choose a tab to browse
 
 | Tab | What you see |
 | :--- | :--- |
-| **Workspace** | Active agents created in your workspace that you can access. |
+| **Workspace** | Active agents created in your workspace that are shared with you. |
 | **Dust** | Default agents provided by Dust. |
 | **Archived** | Archived agents that you can access. |
 
 Agents are sorted by usage by default. When you search, results are sorted by relevance unless you have chosen another sort order. Click **Name**, **Usage**, or **Last edited** to sort by that column. Use the pagination controls below the table to browse more results.
 
-Hover over an agent's name to read its description. Click its row to open the details panel. The table also shows access, model, editors, and tags. To review an agent's feedback, open its details panel and go to **Insights** > **Feedback**. The **Insights** tab is available to the agent's editors and to workspace admins and managers.
+Hover over an agent's name to read its description. Click its row to open the details panel. The table also shows the agent's editors, who can access it (**Everyone**, a number of members, or **Editors only**), its model, and its tags. To review an agent's feedback, open its details panel and go to **Insights** > **Feedback**. The **Insights** tab is available to the agent's editors and to workspace admins and managers.
 
 **Usage** is the number of active users in the last 30 days. A dash means usage data is unavailable.
 
@@ -27,12 +27,12 @@ Click **Filters**, select a category, and choose the values you want. Click **Ap
 
 | Filter | Use it to find agents by |
 | :--- | :--- |
-| **Access** | **Published** or **Not published** status. |
-| **Editors** | People who can edit the agent. Select your name, marked **(You)**, to find agents you can edit. |
+| **Access** | Who the agent is shared with: **Shared with everyone**, **Shared with specific users**, **Not shared**, or a group. |
+| **Editors** | People who can edit the agent, directly or through a group. Select your name, marked **(You)**, to find agents you can edit. |
 | **Models** | The model the agent uses. |
 | **Skills** | Skills added to the agent. |
 | **Tags** | Tags assigned to the agent. |
-| **Spaces** | Spaces the agent requires access to. |
+| **Spaces** | Spaces the agent uses data from. |
 | **Usage** | A range of active users, selected with the slider. |
 
 You can combine filters with your search. Filter options reflect the agents matching your search and the other selected filters. **Access** and **Usage** are not available on the **Dust** tab.
@@ -41,13 +41,15 @@ Applied filters appear above the table. Remove a filter with its **×** button, 
 
 ### View hidden agents as an admin
 
-On the **Workspace** tab, open **Filters**, select **Hidden agents**, and click **Apply**. This includes unpublished agents from other members and agents that use restricted spaces. Admins can also see all archived workspace agents on the **Archived** tab.
+On the **Workspace** tab, open **Filters**, select **Hidden agents**, and click **Apply**. This includes the agents of other members that aren't shared with you. Admins can also see all archived workspace agents on the **Archived** tab.
+
+The content of a hidden agent stays hidden: its details say "This agent is not shared with you." To see its instructions, skills, and knowledge, click **Get access**, then **Proceed**. This shares the agent with you with **Can use**, and is logged for security.
 
 ## Manage agents
 
 Open an agent's **...** menu to edit it, copy its ID, view more information, duplicate it, or archive it. Available actions depend on your permissions.
 
-To update several agents, select their checkboxes. Use **Change tag**, **Set model**, **Unpublish**, or **Archive** in the action bar. You can select active workspace agents you edit; admins can select any active workspace agent. Tag changes also respect your workspace's publishing permissions.
+To update several agents, select their checkboxes. Use **Change tag**, **Set model**, **Stop sharing with everyone**, or **Archive** in the action bar. You can select active workspace agents you edit; admins can select any active workspace agent. **Stop sharing with everyone** removes **All workspace members** from the selected agents and keeps the people and groups they're shared with. It and protected tag changes need the **Share agents with groups** permission.
 
 The header checkbox selects eligible agents on the current page. You can add selections from other pages. Changing the search, filters, tab, or sort order clears the selection.
 
@@ -55,15 +57,15 @@ To restore an archived agent, open it from the **Archived** tab and click **Rest
 
 ### Become an editor as an admin
 
-As a workspace admin, you can open any agent in the Agent Builder, even if you are not one of its editors. In that case, the builder opens in view-only mode with a banner indicating that you are not an editor of the agent.
+As a workspace admin, you can open any agent shared with you in the Agent Builder, even if you are not one of its editors. For an agent that isn't shared with you, first use **Get access** (see [View hidden agents as an admin](#view-hidden-agents-as-an-admin)). In that case, the builder opens in view-only mode with a banner indicating that you are not an editor of the agent.
 
-To make changes, click the **Become an editor** button, available both in the banner and in the **Editors & Access** section of the agent's settings. This adds you to the agent's editors list, after which you can edit and save the agent like any other editor.
+To make changes, click the **Become an editor** button, available both in the banner and in the **Editors & access** section of the agent's settings. This shares the agent with you with **Can edit**, after which you can edit and save the agent like any other editor.
 
 The same applies to skills: admins can view any skill in the Skill Builder and click **Become an editor** to add themselves as editors before saving changes.
 
 ## Before removing a member
 
-When you remove a member from the workspace, or when user provisioning (SCIM) removes them, their agents stay. Unpublished agents can only be used by their editors, so add another editor to the agents they edit before removing someone. To add yourself, see [Become an editor as an admin](#become-an-editor-as-an-admin).
+When you remove a member from the workspace, or when user provisioning (SCIM) removes them, their agents stay. An agent keeps the people and groups it's shared with, but if they were its only editor, nobody but admins can change it. Share the agents they edit with another editor before removing someone. To add yourself, see [Become an editor as an admin](#become-an-editor-as-an-admin).
 
 Their triggers keep running for their other subscribers. For triggers, conversations, Frames, and wake-ups, see [When a member leaves](/docs/user-documentation/admins/admin-governance/when-a-member-leaves).
 
@@ -79,7 +81,7 @@ To manage them:
 4. Click **Add agent or skill** and pick up to 3 items. Drag them to change their order.
 5. Click **Save**.
 
-Each member sees the items featured for **Everyone** first, then those featured for their groups. You can feature only published agents, and only agents and skills that every member of the audience can access. If members lose access to a space an item relies on, the item stops appearing for them.
+Each member sees the items featured for **Everyone** first, then those featured for their groups. You can feature only agents and skills shared with the whole audience: with **All workspace members** for **Everyone**, or with that group. If an item stops being shared with someone, it stops appearing for them.
 
 ## Tags
 
@@ -105,7 +107,7 @@ Use the tag selector in an agent's **Tags** cell to add or remove tags. To updat
     Create Spaces and choose who can access them.
   </Card>
   <Card title="Workspace governance" icon="sitemap" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
-    Choose who can create and publish agents.
+    Choose who can create agents and share them with groups.
   </Card>
   <Card title="Analytics" icon="chart-column" href="/analytics">
     Track agent usage across your workspace.
