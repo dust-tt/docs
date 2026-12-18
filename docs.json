@@ -139,7 +139,7 @@
               },
               "docs/user-documentation/agents/skills/skills-management",
               "docs/user-documentation/agents/skills/skill-examples",
-              "docs/user-documentation/agents/skill-availability",
+              "docs/user-documentation/agents/skill-discoverability",
               "docs/user-documentation/agents/self-improving-skills"
             ]
           },
@@ -636,6 +636,10 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/docs/user-documentation/agents/skill-availability",
+      "destination": "/docs/user-documentation/agents/skill-discoverability"
+    },
     {
       "source": "/docs/user-documentation/data-sources/custom-connections/beta-import-jira-issues",
       "destination": "/docs/user-documentation/data-sources/custom-connections/import-data-with-dust-labs-scripts"
