@@ -27,20 +27,27 @@ With another scope, these calls return `403`. Unless the details say otherwise, 
 | --- | --- |
 | [Update agent configuration](/api-reference/agents/update-agent-configuration) | Applies to every field. `userFavorite` also needs a signed-in user. |
 | [Archive agent configuration](/api-reference/agents/archive-agent-configuration) | |
-| [Get agent configuration](/api-reference/agents/get-agent-configuration) | Needed for unpublished agents, and for agents the key can't read otherwise. For an unpublished agent, the response leaves out its instructions and tools. |
+| [Get agent configuration](/api-reference/agents/get-agent-configuration) | Needed for agents the key can't read otherwise (see [Which agents a key can run](#which-agents-a-key-can-run)). For those, the response leaves out the agent's instructions and tools. |
 | [List agents](/api-reference/agents/list-agents) | Only with `view=all_unrestricted`. |
+| [Get who can access an agent](/api-reference/agents/get-who-can-access-an-agent), [Change who can access an agent](/api-reference/agents/change-who-can-access-an-agent) | Lists or changes the people and groups an agent is shared with, and their role: `editor` (**Can edit**), `reader` (**Can use**), or `none` to remove them. |
 | [Import agent configuration](/api-reference/agents/import-agent-configuration) | Other keys can import when **Create agents** is set to **Everyone** in **Admin > Governance**, the default. A signed-in user needs the **Create agents** permission. |
 | [Export workspace analytics](/api-reference/analytics/export-workspace-analytics) | Managers can view Analytics in Dust, but this export needs the Admin scope or role. |
 | [Export consumption analytics](/api-reference/analytics/export-consumption-analytics) | Other keys need groups under **Analytics**, and the export only covers those groups. Only works with an API key: signed-in users get `403`. |
 | [List triggers](/api-reference/triggers/list-triggers), [Get a trigger](/api-reference/triggers/get-a-trigger) | |
 | [List skills](/api-reference/skills/list-skills) | Only with `bypassEditorVisibility=true`. |
+| [Get who can access a skill](/api-reference/skills/get-who-can-access-a-skill), [Change who can access a skill](/api-reference/skills/change-who-can-access-a-skill) | Same as for agents, on a skill. |
 | [Archive a skill](/api-reference/skills/archive-a-skill) | A signed-in user can also archive a skill they edit. |
 | [Update a data source view](/api-reference/datasourceviews/update-a-data-source-view) | |
 | [Delete a table](/api-reference/datasources/delete-a-table) | Older **Read & write** keys also work. |
 
-## Unpublished agents
+## Which agents a key can run
 
-You can't run an unpublished agent with an API key, whatever its scope: only the agent's editors can run it. A message that mentions it returns `400` with the error type `agent_inaccessible`. To run the agent through the API, publish it first.
+An API key can read and run:
+
+- The agents shared with **All workspace members**.
+- For a **Read-only** key, the agents listed in its **Allowed agents**. The key runs them with the tools they need, even tools it couldn't use on its own. See [API keys](/docs/user-documentation/admins/api-keys).
+
+A message that mentions another agent returns `400` with the error type `agent_inaccessible`. To run it through the API, share it with **All workspace members**, or add it to the key's **Allowed agents**. See [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills).
 
 ## Calls that write to a Space or a Pod
 
