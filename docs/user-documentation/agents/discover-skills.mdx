@@ -3,13 +3,13 @@ title: "Discover Skills"
 description: "Let your agent find and turn on skills from your workspace when a request matches them."
 ---
 
-Discover Skills lets an agent find skills shared with your workspace and turn one on when a request matches it. You don't need to add every skill to the agent ahead of time. **@dust** already has it, and you can add it to your own agents.
+Discover Skills lets an agent find skills in your workspace and turn one on when a request matches it. You don't need to add every skill to the agent ahead of time. **@dust** already has it, and you can add it to your own agents.
 
 ## What your agent can do with Discover Skills
 
 | Capability | What it does |
 | :--- | :--- |
-| List available skills | Sees the skills it can use: workspace skills set to **Members and agents**, the skills Dust provides, and your favorite skills. |
+| List available skills | Sees the skills it can use: discoverable workspace skills shared with you, the skills Dust provides, and your favorite skills. |
 | Turn on a skill | Turns on the skill that matches the request, for the current conversation. |
 | Use the skill | Follows the skill's instructions and uses its tools and knowledge. |
 
@@ -22,17 +22,14 @@ Add Discover Skills when:
 - Your workspace has many skills, and you don't want to add each one to the agent.
 - You want the agent to pick up new skills as your team shares them, without editing the agent.
 
-## Make a skill available to agents
+## Make a skill discoverable
 
-Agents with Discover Skills only see workspace skills set to **Members and agents**. In the skill builder, **Availability** has three options:
+Agents with Discover Skills only see workspace skills that are both:
 
-| Availability | Who can use the skill |
-| :--- | :--- |
-| **Editors only** | Only the skill's editors. |
-| **Members** | Everyone in the workspace, from the message bar and the Agent Builder. |
-| **Members and agents** | Everyone in the workspace, plus any agent with Discover Skills, including **@dust**. |
+- **Discoverable by agents**, set in the skill builder under **Discoverability**. See [Skill discoverability](/docs/user-documentation/agents/skill-discoverability).
+- Shared with the person talking to the agent. See [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills).
 
-New skills start as **Editors only**. Not everyone can set a skill to **Members and agents**. If you can't, ask an admin.
+Not everyone can make a skill discoverable. If you can't, ask an admin.
 
 ## Add Discover Skills to an agent
 

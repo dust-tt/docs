@@ -1,0 +1,49 @@
+---
+title: "Skill discoverability"
+description: "Let agents with Discover Skills, including @dust, find a skill and turn it on by themselves."
+---
+
+Discoverability decides whether agents can find a skill and turn it on by themselves when a request matches it. You set it in the skill builder, under **Discoverability**.
+
+Discoverability doesn't decide who can use the skill: sharing does. See [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills).
+
+## Make a skill discoverable
+
+In the skill builder, under **Discoverability**, turn on **Discoverable by agents**, then save the skill.
+
+Any agent with [Discover Skills](/docs/user-documentation/agents/discover-skills), including **@dust**, can then turn the skill on when a request matches it. An agent only discovers a skill that's also shared with the person talking to it.
+
+A skill that isn't discoverable still works when someone adds it to a conversation or to an agent.
+
+## Who can change discoverability
+
+Changing whether a skill is discoverable needs the **Make skills discoverable to agents** permission. By default, only admins have it. Without it, the skill builder says "You don't have permission to change whether agents can discover this skill."
+
+Admins and managers grant it in **Admin** > **Governance** > **Agents, Skills & Automations**. See [Roles, groups, and permissions](/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions).
+
+## Before you make a skill discoverable
+
+A discoverable skill can turn on in many conversations without anyone choosing it. The skill builder reminds you: "This skill has workspace-wide effects".
+
+Before you turn it on, check the skill's **When to use this skill** text and its instructions. To see which skills agents can already discover, open **Manage skills**, and filter on **Discoverability** > **Discoverable by agents**.
+
+## Change discoverability for several skills
+
+In **Manage skills**, select several skills, click **Set discoverability**, and choose **Make discoverable by agents** or **Make undiscoverable by agents**. See [Skills management](/docs/user-documentation/agents/skills/skills-management#update-several-skills).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Share agents and skills" icon="share-nodes" href="/docs/user-documentation/agents/share-agents-and-skills">
+    Choose who can edit and use a skill.
+  </Card>
+  <Card title="Discover Skills" icon="magnifying-glass-plus" href="/docs/user-documentation/agents/discover-skills">
+    Let agents find and turn on shared skills.
+  </Card>
+  <Card title="Skills management" icon="pen-to-square" href="/docs/user-documentation/agents/skills/skills-management">
+    Find, filter, and update skills in bulk.
+  </Card>
+  <Card title="Roles, groups, and permissions" icon="sitemap" href="/docs/user-documentation/admins/admin-governance/workspace-governance-roles-groups-and-permissions">
+    Who can create, share, and make skills discoverable.
+  </Card>
+</CardGroup>
