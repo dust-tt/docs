@@ -1709,6 +1709,314 @@
       "destination": "/docs/developer-platform/core-concepts/rate-limits"
     },
     {
+      "source": "/reference/delete_api-v1-w-wid-assistant-agent-configurations-sid",
+      "destination": "/api-reference/agents/archive-agent-configuration"
+    },
+    {
+      "source": "/reference/delete_api-v1-w-wid-assistant-conversations-cid-messages-mid-feedbacks",
+      "destination": "/api-reference/feedbacks/delete-feedback-for-a-specific-message"
+    },
+    {
+      "source": "/reference/delete_api-v1-w-wid-skills-skillid",
+      "destination": "/api-reference/skills/archive-a-skill"
+    },
+    {
+      "source": "/reference/delete_api-v1-w-wid-spaces-spaceid-data-sources-dsid-documents-documentid",
+      "destination": "/api-reference/datasources/delete-a-document-from-a-data-source"
+    },
+    {
+      "source": "/reference/delete_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables-tid",
+      "destination": "/api-reference/datasources/delete-a-table"
+    },
+    {
+      "source": "/reference/delete_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables-tid-rows-rid",
+      "destination": "/api-reference/datasources/delete-a-row"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-analytics-export",
+      "destination": "/api-reference/analytics/export-workspace-analytics"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-agent-configurations",
+      "destination": "/api-reference/agents/list-agents"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-agent-configurations-search",
+      "destination": "/api-reference/agents/search-agents-by-name"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-agent-configurations-sid",
+      "destination": "/api-reference/agents/get-agent-configuration"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-agent-configurations-sid-access",
+      "destination": "/api-reference/agents/get-who-can-access-an-agent"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-agent-configurations-sid-export-yaml",
+      "destination": "/api-reference/agents/export-agent-configuration-as-yaml"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid",
+      "destination": "/api-reference/conversations/get-a-conversation"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-consumption",
+      "destination": "/api-reference/conversations/get-conversation-consumption"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-events",
+      "destination": "/api-reference/conversations/get-the-events-for-a-conversation"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-feedbacks",
+      "destination": "/api-reference/feedbacks/get-feedbacks-for-a-conversation"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-files-rel",
+      "destination": "/api-reference/conversations/download-a-conversation-scoped-file-by-path"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-mentions-suggestions",
+      "destination": "/api-reference/mentions/get-mention-suggestions-for-a-conversation"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-messages-mid-events",
+      "destination": "/api-reference/conversations/get-events-for-a-message"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-conversations-cid-sharing",
+      "destination": "/api-reference/conversations/get-conversation-sharing"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-assistant-mentions-suggestions",
+      "destination": "/api-reference/mentions/get-mention-suggestions"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-mcp-requests",
+      "destination": "/api-reference/mcp/stream-mcp-tool-requests-for-a-workspace"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-pods-export",
+      "destination": "/api-reference/spaces/export-the-list-of-pods"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-pods-podid-files",
+      "destination": "/api-reference/spaces/list-the-files-in-a-pod"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-search",
+      "destination": "/api-reference/search/search-for-nodes-in-the-workspace-streaming"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-skills",
+      "destination": "/api-reference/skills/list-skills"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-skills-skillid-access",
+      "destination": "/api-reference/skills/get-who-can-access-a-skill"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces",
+      "destination": "/api-reference/spaces/list-available-spaces"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-apps",
+      "destination": "/api-reference/apps/list-apps"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-apps-aid-runs-runid",
+      "destination": "/api-reference/apps/get-an-app-run"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-source-views",
+      "destination": "/api-reference/datasourceviews/list-data-source-views"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-source-views-dsvid",
+      "destination": "/api-reference/datasourceviews/get-a-data-source-view"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-source-views-dsvid-search",
+      "destination": "/api-reference/datasourceviews/search-the-data-source-view"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources",
+      "destination": "/api-reference/datasources/get-data-sources"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-check-upsert-queue",
+      "destination": "/api-reference/datasources/check-the-upsert-queue-status-for-a-data-source"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-documents",
+      "destination": "/api-reference/datasources/get-documents"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-documents-documentid",
+      "destination": "/api-reference/datasources/retrieve-a-document-from-a-data-source"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-search",
+      "destination": "/api-reference/datasources/search-the-data-source"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables",
+      "destination": "/api-reference/datasources/get-tables"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables-tid",
+      "destination": "/api-reference/datasources/get-a-table"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables-tid-rows",
+      "destination": "/api-reference/datasources/list-rows"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables-tid-rows-rid",
+      "destination": "/api-reference/datasources/get-a-row"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-spaces-spaceid-mcp-server-views",
+      "destination": "/api-reference/tools/list-available-mcp-server-views"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-triggers",
+      "destination": "/api-reference/triggers/list-triggers"
+    },
+    {
+      "source": "/reference/get_api-v1-w-wid-triggers-tid",
+      "destination": "/api-reference/triggers/get-a-trigger"
+    },
+    {
+      "source": "/reference/patch_api-v1-w-wid-assistant-agent-configurations-sid",
+      "destination": "/api-reference/agents/update-agent-configuration"
+    },
+    {
+      "source": "/reference/patch_api-v1-w-wid-assistant-agent-configurations-sid-access",
+      "destination": "/api-reference/agents/change-who-can-access-an-agent"
+    },
+    {
+      "source": "/reference/patch_api-v1-w-wid-assistant-conversations-cid",
+      "destination": "/api-reference/conversations/update-a-conversation"
+    },
+    {
+      "source": "/reference/patch_api-v1-w-wid-assistant-conversations-cid-sharing",
+      "destination": "/api-reference/conversations/update-conversation-sharing"
+    },
+    {
+      "source": "/reference/patch_api-v1-w-wid-skills-skillid-access",
+      "destination": "/api-reference/skills/change-who-can-access-a-skill"
+    },
+    {
+      "source": "/reference/patch_api-v1-w-wid-spaces-spaceid-data-source-views-dsvid",
+      "destination": "/api-reference/datasourceviews/update-a-data-source-view"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-analytics-consumption-export",
+      "destination": "/api-reference/analytics/export-consumption-analytics"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-agent-configurations-import",
+      "destination": "/api-reference/agents/import-agent-configuration"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations",
+      "destination": "/api-reference/conversations/create-a-new-conversation"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-cancel",
+      "destination": "/api-reference/conversations/cancel-message-generation-in-a-conversation"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-content-fragments",
+      "destination": "/api-reference/conversations/create-a-content-fragment"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-messages",
+      "destination": "/api-reference/conversations/create-a-message"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-messages-mid-answer-question",
+      "destination": "/api-reference/conversations/answer-a-user-question-in-a-conversation-message"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-messages-mid-edit",
+      "destination": "/api-reference/conversations/edit-an-existing-message-in-a-conversation"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-messages-mid-feedbacks",
+      "destination": "/api-reference/feedbacks/submit-feedback-for-a-specific-message-in-a-conversation"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-conversations-cid-messages-mid-validate-action",
+      "destination": "/api-reference/conversations/validate-an-action-in-a-conversation-message"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-assistant-mentions-parse",
+      "destination": "/api-reference/mentions/parse-mentions-in-markdown-text"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-files",
+      "destination": "/api-reference/conversations/create-a-file-upload-url"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-mcp-deregister",
+      "destination": "/api-reference/mcp/deregister-a-client-side-mcp-server"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-mcp-heartbeat",
+      "destination": "/api-reference/mcp/update-heartbeat-for-a-client-side-mcp-server"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-mcp-register",
+      "destination": "/api-reference/mcp/register-a-client-side-mcp-server"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-mcp-results",
+      "destination": "/api-reference/mcp/submit-mcp-tool-execution-results"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-pods-podid-files-filepath",
+      "destination": "/api-reference/spaces/upload-a-file-into-a-pod"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-search",
+      "destination": "/api-reference/search/search-for-nodes-in-the-workspace"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-search-tools-upload",
+      "destination": "/api-reference/search/upload-a-tool-file"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-skills",
+      "destination": "/api-reference/skills/import-skills-from-uploaded-files"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-spaces-spaceid-apps-aid-runs",
+      "destination": "/api-reference/apps/create-an-app-run"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-spaces-spaceid-data-sources-dsid-documents-documentid",
+      "destination": "/api-reference/datasources/upsert-a-document-in-a-data-source"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-spaces-spaceid-data-sources-dsid-documents-documentid-parents",
+      "destination": "/api-reference/datasources/update-the-parents-of-a-document"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables",
+      "destination": "/api-reference/datasources/upsert-a-table"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-spaces-spaceid-data-sources-dsid-tables-tid-rows",
+      "destination": "/api-reference/datasources/upsert-rows"
+    },
+    {
+      "source": "/reference/post_api-v1-w-wid-triggers-hooks-webhooksourceid",
+      "destination": "/api-reference/triggers/receive-external-webhook-to-trigger-flows"
+    },
+    {
       "source": "/docs/pods-overview",
       "destination": "/docs/user-documentation/pods/overview"
     },
