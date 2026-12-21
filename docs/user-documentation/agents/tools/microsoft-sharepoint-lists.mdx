@@ -1,0 +1,93 @@
+---
+title: "Microsoft SharePoint Lists"
+description: "Let your agents find SharePoint lists, and search, read, add, update, and delete their items."
+---
+
+With the Microsoft SharePoint Lists tool, your agents can work with your Microsoft Lists, like trackers, registers, or inventories: find a list, read its columns, search its items, and add, update, or delete rows. An admin connects it once, then each person signs in with their own Microsoft account.
+
+## What your agent can do in SharePoint Lists
+
+| Action | What it does | Changes data |
+| --- | --- | --- |
+| **Find lists** | Finds lists by name across all the sites you can access, or in one site. | No |
+| **List the lists of a site** | Lists all the lists of a site (not its document libraries), with their name, description, and URL. | No |
+| **Read list columns** | Reads the columns of a list: their names, types, choices, and which ones are required. | No |
+| **List items** | Lists the items of a list with their column values, filtered and sorted if needed. | No |
+| **Read items** | Reads up to 100 items by ID, with all their column values and who created and last changed them. | No |
+| **Search items** | Searches up to 100 items by keyword, or by when they were created or last changed. Works on lists of any size. | No |
+| **Add items** | Adds up to 100 items to a list. | Yes |
+| **Update items** | Changes the column values of up to 100 items. Columns the agent doesn't set stay as they are. | Yes |
+| **Delete items** | Deletes up to 100 items. They go to the site's recycle bin, where they can be restored. | Yes |
+
+The tools listed in **Tools** > **Microsoft SharePoint Lists** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect SharePoint Lists.
+- **In Microsoft:** the first connection needs a Microsoft Entra admin to consent for your organization. See [Managing Microsoft tools](/docs/user-documentation/admins/tools-management/managing-microsoft-tools).
+
+## Connect SharePoint Lists
+
+<Info>
+Only workspace admins can add SharePoint Lists.
+</Info>
+
+<Steps>
+  <Step title="Add the tool">
+    Go to **Tools**, click **Add tools**, and select **Microsoft SharePoint Lists**.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Sign in with your Microsoft account and approve the permissions Dust asks for.
+  </Step>
+</Steps>
+
+SharePoint Lists uses **Personal accounts**: each person connects their own Microsoft account the first time an agent uses the tool. Agents can only read and change the lists that person can read and change in SharePoint.
+
+## Add SharePoint Lists to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Microsoft SharePoint Lists**.
+  </Step>
+  <Step title="Say which lists to work with">
+    In the instructions, name the SharePoint site and the list the agent should use, and say whether it can change items or only read them.
+  </Step>
+</Steps>
+
+By default, tools that read lists and items run without asking (**Never ask**). Adding and updating items asks for approval, and users can turn that off (**Low**). Deleting items asks for approval every time (**High**). Admins can change the level of each tool in **Tools** > **Microsoft SharePoint Lists** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Example instructions
+
+```text
+When I share new suppliers, add one item per supplier to the "Supplier register" list on the "Procurement" SharePoint site, with the name, country, and contact email. Search the list first and skip any supplier that's already in it.
+```
+
+## SharePoint Lists permissions
+
+| Feature | Scopes |
+| --- | --- |
+| Read lists and items | `Sites.Read.All` |
+| Add, update, and delete items | `Sites.ReadWrite.All` |
+| Sign in | `User.Read`, `offline_access` |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Managing Microsoft tools" icon="microsoft" href="/docs/user-documentation/admins/tools-management/managing-microsoft-tools">
+    Set up Microsoft tools and admin consent.
+  </Card>
+  <Card title="Microsoft SharePoint Pages" icon="newspaper" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-pages">
+    Find, create, edit, and publish site pages.
+  </Card>
+  <Card title="Microsoft SharePoint and OneDrive" icon="cloud" href="/docs/user-documentation/agents/tools/microsoft-sharepoint-and-onedrive">
+    Search, read, and upload files.
+  </Card>
+</CardGroup>
