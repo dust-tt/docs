@@ -86,6 +86,7 @@
             "group": "Agents",
             "pages": [
               "docs/user-documentation/agents/create-your-first-agent",
+              "docs/user-documentation/agents/share-agents-and-skills",
               "docs/user-documentation/agents/conversational-building",
               "docs/user-documentation/agents/default-agents/agent-builder-sidekick",
               "docs/user-documentation/agents/templates",
