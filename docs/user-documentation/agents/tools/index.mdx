@@ -1,6 +1,6 @@
 ---
 title: "Tools"
-description: "See which tools your agents can use, how admins add them, and how to add them to an agent."
+description: "See which tools your agents can use, how admins add and share them, and how to add them to an agent."
 ---
 
 Tools let an agent do more than answer from the model: search the web, run code, or read and update the other services your team uses. You add tools to an agent in the Agent Builder, and the agent picks the ones it needs for each request.
@@ -10,9 +10,9 @@ Tools let an agent do more than answer from the model: search the web, run code,
 | Type | What it is | Who sets it up |
 | --- | --- | --- |
 | [Default](/docs/user-documentation/agents/tools/default-tools) | Built by Dust and ready in every workspace, like Web Search & Browse or Computer. | Nobody: add it to an agent. |
-| [Connected](/docs/user-documentation/agents/tools/connected-tools) | Built by Dust and connected to another service, like GitHub or Slack. | An admin, in **Spaces** > **Tools**. |
-| [Third-party](/docs/user-documentation/agents/tools/preconfigured-mcp-servers) | An MCP server built and maintained by another company, like Linear or Notion. | An admin, in **Spaces** > **Tools**. |
-| [Custom](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) | An MCP server your team adds by URL. | An admin, in **Spaces** > **Tools**. |
+| [Connected](/docs/user-documentation/agents/tools/connected-tools) | Built by Dust and connected to another service, like GitHub or Slack. | An admin, in **Tools**. |
+| [Third-party](/docs/user-documentation/agents/tools/preconfigured-mcp-servers) | An MCP server built and maintained by another company, like Linear or Notion. | An admin, in **Tools**. |
+| [Custom](/docs/user-documentation/admins/tools-management/adding-an-mcp-server) | An MCP server your team adds by URL. | An admin, in **Tools**. |
 
 ## Default tools
 
@@ -36,7 +36,7 @@ Only workspace admins can add tools to the workspace.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    In the left sidebar, click **Tools**, then click **Add tools**.
   </Step>
   <Step title="Pick the tool">
     Select the tool. To add a server that isn't in the list, click **Add MCP server**.
@@ -46,9 +46,28 @@ Only workspace admins can add tools to the workspace.
   </Step>
 </Steps>
 
-Tools in Company Space are available to everyone in the workspace, so they don't show up again in the **Add tools** list of other Spaces. To limit who can use a tool, remove it from Company Space and add it to a restricted Space instead.
+A tool you add is shared with everyone in the workspace, with **All access**. To limit who can use it, see [Share a tool](#share-a-tool).
 
-For each tool, admins also set whether the agent asks for approval before it runs an action, in **Spaces** > **Tools** > the tool > **Tools & stakes**.
+For each tool, admins also set whether the agent asks for approval before it runs an action, in **Tools** > the tool > **Tools & stakes**.
+
+## Share a tool
+
+Admins choose who can use each tool, in **Tools** > the tool > **Access**. Under **Share this tool**, add people or groups, pick their access, and click **Save**:
+
+| Access | What people can do |
+| --- | --- |
+| **All access** | See the tool, add it to the agents, skills, and Frames they build, and use it. |
+| **Only via skills and agents** | Use the tool through the agents, skills, and Frames others built, without seeing it or adding it to their own. |
+
+To share a tool with everyone, add **All workspace members**. A tool shared with nobody can only be managed by admins, and nobody can use it.
+
+The **Access** column of **Tools** sums up each tool's sharing: **Everyone · All access**, **Everyone · Via agents only**, **Restricted** for a tool shared with some people or groups, or **Admins only**.
+
+## Who can use a tool
+
+A tool doesn't limit who can see or use an agent: sharing the agent does. When someone talks to an agent, each tool call is checked against that person's access. If the tool isn't shared with them, the call is refused, and the agent answers without it. The Agent Builder warns when an agent is shared with people who can't use some of its tools. See [Share agents and skills](/docs/user-documentation/agents/share-agents-and-skills#what-people-need-to-use-what-you-share).
+
+To add a tool to an agent, a skill, or a Frame you publish, you need **All access** to it. People who run a Frame only need **Only via skills and agents**.
 
 ## Add a tool to an agent
 
@@ -93,6 +112,6 @@ Give each tool only the data it needs. A small, well-described set of sources gi
     All the third-party MCP servers you can connect.
   </Card>
   <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
-    Add tools to your workspace and choose who can use them.
+    Add a custom MCP server to your workspace.
   </Card>
 </CardGroup>

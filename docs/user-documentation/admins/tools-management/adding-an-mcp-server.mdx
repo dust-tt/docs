@@ -7,22 +7,13 @@ Admins can connect any remote MCP server to the workspace so agents can use its 
 
 ## Add a remote MCP server
 
-Go to **Spaces** > **Tools** and click **Add tools**. The list shows the MCP servers built by Dust, and an **Add MCP server** button for any other server.
+In the left sidebar, click **Tools**, then click **Add tools**. The list shows the MCP servers built by Dust, and an **Add MCP server** button for any other server.
 
-### Restricting an MCP server to skills
+### Choose who can use the server
 
-When configuring an MCP server in Spaces > Tools, enable the **Restrict this tool to skills** checkbox to make its tools available only through skills that reference them. Restricted tools are hidden from direct selection in the agent builder and input bar, cannot be added directly to conversations or agents, and are excluded from just-in-time tool discovery.
+A server you add is shared with everyone in the workspace, with **All access**. To change that, open the server in **Tools** and go to its **Access** tab.
 
-To use a restricted tool, add it to a skill: in the skill editor, type `/` in the instructions and select the tool. See [Creating a skill](/docs/user-documentation/agents/skills/skills-overview#create-a-skill). Agents get the tool when they use that skill.
-
-Who can use the tool through a skill depends on the spaces involved:
-
-- If the tool is in a space that everyone in the workspace can access, such as Company Data, any builder can add it to a skill, and every member can use that skill.
-- If the tool is in a restricted space, or the skill also uses knowledge or tools from other spaces, only people with access to all of those spaces can use the skill.
-
-<Warning>
-**Restrict this tool to skills** controls how a tool is used, not who can use it. To limit who can use a tool, add it to a restricted space.
-</Warning>
+To let people use a server only through the agents and skills others build, without adding it to their own, share it with them with **Only via skills and agents**. Give **All access** only to the people who build with it. See [Share a tool](/docs/user-documentation/agents/tools/index#share-a-tool).
 
 
 ## Publicly available MCP servers
@@ -55,7 +46,7 @@ Alternatively, you can use a **Bearer token** while setting up the connection to
 <Info>
 Connecting with a Bearer token will often link the Dust connection with a single account on the third party service. This means that using them in Dust will do all the calls with the account authenticated to the server.
 
-One way to circumvent it is to create one server per person, and to add them to some restricted spaces. This way, the authentication for a person will only be usable inside their own restricted space.
+One way to circumvent it is to create one server per person, and to share each server with its person only. This way, the authentication for a person can only be used by them.
 </Info>
 
 
@@ -125,7 +116,7 @@ GitHub explains how to [create an OAuth app](https://docs.github.com/en/apps/oau
    2. Add the callback URL for your workspace's region. A GitHub OAuth app accepts only one.
       - US: `https://dust.tt/oauth/mcp_static/finalize`
       - EU: `https://eu.dust.tt/oauth/mcp_static/finalize`
-2. In Dust, go to **Spaces** > **Tools** > **Add tools** > **Add MCP server** and use these settings:
+2. In Dust, go to **Tools** > **Add tools** > **Add MCP server** and use these settings:
    1. Static OAuth URL: [https://api.githubcopilot.com/mcp](https://api.githubcopilot.com/mcp)
    2. **OAuth Token Endpoint**: [https://github.com/login/oauth/access_token](https://github.com/login/oauth/access_token)
    3. **OAuth Authorization Endpoint**: [https://github.com/login/oauth/authorize](https://github.com/login/oauth/authorize)
