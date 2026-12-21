@@ -97,6 +97,24 @@ The restriction comes from the provider, not from Dust. To connect the server, d
 
 If you approve access on the provider's screen but the server still isn't connected in Dust, check whether the provider publishes a newer MCP URL. Add the server again with that URL, then connect. For example, the Atlassian Rovo MCP server needs `https://mcp.atlassian.com/v1/mcp/authv2`.
 
+### Google Workspace MCP servers
+
+Google Workspace MCP servers, such as Docs, Sheets, Slides, and Drive, only accept OAuth clients marked for AI agents. When you create the Google OAuth client for **Static OAuth**, select **Use this client for an AI-powered agent** in the Google Cloud console, under **Google Auth Platform** > **Clients**. Google explains the full setup in [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
+
+Without this setting, Google rejects Dust's calls even though the connection is valid. Dust then shows an error that hides the real cause: **Incompatible auth server: does not support dynamic client registration**. To fix it:
+
+<Steps>
+  <Step title="Turn on the setting in Google">
+    In **Google Auth Platform** > **Clients**, open the OAuth client you use in Dust and select **Use this client for an AI-powered agent**.
+  </Step>
+  <Step title="Sync each Google MCP server">
+    In Dust, open each Google MCP server and click **Sync** next to its URL.
+  </Step>
+  <Step title="Reconnect personal accounts">
+    If the error persists for people who connected with their own account, ask them to disconnect and reconnect it. See [Manage your personal credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials#manage-your-personal-credentials).
+  </Step>
+</Steps>
+
 
 ### Example: set up the official GitHub MCP server with Static OAuth
 
