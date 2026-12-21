@@ -1,0 +1,69 @@
+---
+title: "Microsoft Ads"
+description: "Let your agents read your Microsoft Advertising accounts, campaigns, ads, keywords, and performance."
+---
+
+With the Microsoft Ads tool, your agents can read your Microsoft Advertising accounts (formerly Bing Ads): campaigns, ad groups, ads, keywords, Performance Max asset groups and assets, audience and targeting criteria, conversion goals, change history, policy reviews, and performance trends. The tool is read-only: it can't change your campaigns. Microsoft builds and maintains this MCP server: an admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in Microsoft Ads
+
+Microsoft maintains the list of actions, and it can change at any time. See [Microsoft's MCP server documentation](https://learn.microsoft.com/en-us/advertising/guides/mcp-tools?view=bingads-13) for the current list. The tools listed in **Tools** > **Microsoft Ads** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect Microsoft Ads.
+- **In Microsoft Advertising:** you need a Microsoft account with access to the ad accounts you want to use. The tool can only reach the ad accounts your Microsoft account can already access.
+
+## Connect Microsoft Ads
+
+<Info>
+Only workspace admins can connect Microsoft Ads.
+</Info>
+
+<Steps>
+  <Step title="Open the tools of your workspace">
+    Go to **Tools** and click **Add tools**.
+  </Step>
+  <Step title="Pick Microsoft Ads">
+    Select **Microsoft Ads**.
+  </Step>
+  <Step title="Sign in">
+    Keep **Personal accounts**, selected by default, or pick **Shared account**. Click **Setup connection**, then sign in with the Microsoft account you use for Microsoft Advertising.
+  </Step>
+</Steps>
+
+## Add Microsoft Ads to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **Microsoft Ads**.
+  </Step>
+  <Step title="Say which accounts and campaigns to use">
+    In the instructions, say which ad account and campaigns the agent should look at, and what to report, like spend, clicks, or conversions over a period.
+  </Step>
+</Steps>
+
+By default, every Microsoft Ads tool runs without asking (**Never ask**), since they only read data. Admins can change the level of each tool in **Tools** > **Microsoft Ads** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+Tools that Microsoft adds later start at **High** until an admin changes them.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Third-party MCP servers" icon="plug-circle-plus" href="/docs/user-documentation/agents/tools/preconfigured-mcp-servers">
+    All the third-party MCP servers you can connect.
+  </Card>
+  <Card title="Personal vs Shared Credentials" icon="user-lock" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    How each connection type works for tools.
+  </Card>
+  <Card title="Adding an MCP server" icon="server" href="/docs/user-documentation/admins/tools-management/adding-an-mcp-server">
+    Add tools to your workspace and choose who can use them.
+  </Card>
+</CardGroup>
