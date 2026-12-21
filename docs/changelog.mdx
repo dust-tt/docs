@@ -208,25 +208,27 @@ Exports used to list every group a member belongs to, so spend from a member in 
 Learn more: [Analytics](/analytics)
 </Update>
 
-<Update label="December 11th, 2026" tags={["Added"]} rss={{ title: "Create a brand image skill for decks and Frames", description: "Dust collects your logo, template, colors, and fonts and builds a skill that keeps your PowerPoint decks and Frames on brand." }}>
+<Update label="December 11th, 2026" tags={["Skills", "Frames"]} rss={{ title: "Create a brand image skill for decks and Frames", description: "Dust collects your logo, template, colors, and fonts and builds a skill that keeps your PowerPoint decks and Frames on brand." }}>
 ## Create a brand image skill for decks and Frames
 
 Ask Dust to "help me create a brand image skill for my company" and it asks for your brand material: logo, template, colors, and fonts. It then creates a skill that applies them to PowerPoint decks and Frames, so every deck or Frame made with that skill follows your visual identity.
 
 This builds on creating skills from conversations and starts automatically when your request calls for it, so there is nothing to turn on. Available in every workspace.
 
+Learn more: [Skills management](/docs/user-documentation/agents/skills/skills-management)
 </Update>
 
-<Update label="December 10th, 2026" tags={["Added"]} rss={{ title: "Skip email verification on public Frames with backends", description: "Visitors to a publicly shared Frame with a backend can now use it without a one-time email code, once an admin allows it." }}>
+<Update label="December 10th, 2026" tags={["Frames", "Admins"]} rss={{ title: "Skip email verification on public Frames with backends", description: "Visitors to a publicly shared Frame with a backend can now use it without a one-time email code, once an admin allows it." }}>
 ## Skip email verification on public Frames with backends
 
 Frames with backends shared with "Anyone with the link" now have a "Require email verification" toggle in the Share menu, on by default. Turn it off and visitors use the Frame right away without a one-time code, which suits an event RSVP or a quick poll. Unsharing turns verification back on.
 
 Admins must first turn on the "Public Frames with backends without email verification" switch, off by default, under Frames on the Governance page. A separate "External sharing of Frames with backends" switch, when turned off, keeps these Frames workspace-only.
 
+Learn more: [Build apps with Frames](/docs/user-documentation/agents/frames/apps)
 </Update>
 
-<Update label="December 10th, 2026" tags={["Deprecated"]} rss={{ title: "New workspaces no longer include Deep Dive", description: "Workspaces created from December 10th, 2026 run in-depth research through @dust and the Go Deep skill, while existing workspaces keep Deep Dive for now." }}>
+<Update label="December 10th, 2026" tags={["Agents"]} rss={{ title: "New workspaces no longer include Deep Dive", description: "Workspaces created from December 10th, 2026 run in-depth research through @dust and the Go Deep skill, while existing workspaces keep Deep Dive for now." }}>
 ## New workspaces no longer include Deep Dive
 
 Workspaces created from December 10th, 2026 don't include the Deep Dive agent: it doesn't appear in the agent list and can't be mentioned. Go Deep replaces it. For in-depth research, ask @dust to go deep and it turns on the [Go Deep](/docs/user-documentation/agents/go-deep) skill, which runs the same research engine as Deep Dive.
@@ -235,61 +237,67 @@ Existing workspaces keep Deep Dive for now, and no action is required.
 
 </Update>
 
-<Update label="December 9th, 2026" tags={["Added"]} rss={{ title: "Connect your agents to Microsoft Ads", description: "Microsoft Ads' official MCP server gives your agents read-only access to campaign performance, ads, keywords, audiences, and change history." }}>
+<Update label="December 9th, 2026" tags={["Tools"]} rss={{ title: "Connect your agents to Microsoft Ads", description: "Microsoft Ads' official MCP server gives your agents read-only access to campaign performance, ads, keywords, audiences, and change history." }}>
 ## Connect your agents to Microsoft Ads
 
 Agents can now use Microsoft Ads' official MCP server to read your campaign performance, ads, keywords, audiences, and change history. Ask an agent to analyze campaign results or answer questions about your account directly in Dust, without switching to Microsoft Advertising. The integration is read-only, so agents can't make changes to your campaigns.
 
 To get started, an admin adds Microsoft Ads from Spaces > Tools, then you connect your Microsoft account. Available to anyone with access to a Microsoft Advertising account.
 
+Learn more: [Third-party MCP servers](/docs/user-documentation/agents/tools/preconfigured-mcp-servers)
 </Update>
 
-<Update label="December 9th, 2026" tags={["Improved"]} rss={{ title: "Use your restricted Spaces with @dust and Deep Dive", description: "The @dust agent and Deep Dive now draw on company data and tools from every Space you belong to, with permissions checked for whoever sends each message." }}>
+<Update label="December 9th, 2026" tags={["Agents", "Admins"]} rss={{ title: "Use your restricted Spaces with @dust and Deep Dive", description: "The @dust agent and Deep Dive now draw on company data and tools from open Spaces and the restricted Spaces you're a member of, with permissions checked for whoever sends each message." }}>
 ## Use your restricted Spaces with @dust and Deep Dive
 
-The @dust agent and Deep Dive now search the company data of every Space you're a member of, not only the Company Space. The tool picker also lists the tools from your restricted Spaces, so you can add them to a conversation. No setup is required.
+The @dust agent and Deep Dive now search the company data of open Spaces and of the restricted Spaces you're a member of, not only the Company Data Space. The tool picker also lists the tools from your restricted Spaces, so you can add them to a conversation. No setup is required.
 
 In shared conversations, Dust checks the permissions of the person who sends each message. A teammate outside a restricted Space can't make Dust run that Space's tools by posting in the conversation.
 
+Learn more: [@dust Agent](/docs/user-documentation/agents/default-agents/dust)
 </Update>
 
-<Update label="December 9th, 2026" tags={["Improved"]} rss={{ title: "Connect several workspaces to one Microsoft Teams tenant", description: "Dust workspaces that share a Microsoft 365 tenant can each connect the Teams bot, and messages go to the workspace each user belongs to." }}>
+<Update label="December 9th, 2026" tags={["Integrations"]} rss={{ title: "Connect several workspaces to one Microsoft Teams tenant", description: "Dust workspaces that share a Microsoft 365 tenant can each connect the Teams bot, and messages go to the workspace each user belongs to." }}>
 ## Connect several workspaces to one Microsoft Teams tenant
 
 The Dust app for Microsoft Teams can now be installed by several Dust workspaces on the same Microsoft 365 tenant, so subsidiaries, business units, or a pilot running next to production each get their own connection.
 
 When someone messages the bot, Dust routes the message to the workspace they belong to, and ongoing threads stay where they started. If you belong to several workspaces on the tenant, new conversations go to the most recently connected one. Existing setups are unchanged, and no action is required.
 
+Learn more: [Dust in Teams](/docs/user-documentation/agents/integrations/dust-in-teams)
 </Update>
 
-<Update label="December 9th, 2026" tags={["Improved"]} rss={{ title: "Get upgrade request emails only for groups you manage", description: "Admins and managers can now limit upgrade request emails to members of the groups they manage, from Personal settings > Notifications." }}>
+<Update label="December 9th, 2026" tags={["Admins"]} rss={{ title: "Get upgrade request emails only for groups you manage", description: "Admins and managers can now limit upgrade request emails to members of the groups they manage, from Personal settings > Notifications." }}>
 ## Get upgrade request emails only for groups you manage
 
 Admins and managers can now limit upgrade request emails to members of the groups they manage. Until now, each of them got an email for every upgrade request in the workspace. To switch, open Personal settings > Notifications and choose "Groups I manage" instead of "All members".
 
 The default stays "All members", so nothing changes until you switch. Group managers who aren't admins or managers still get requests for higher limits from their groups. Available in workspaces that use credits, while upgrade request emails are turned on.
 
+Learn more: [Credit management](/docs/user-documentation/admins/usage-seats-and-credits/credit-management)
 </Update>
 
-<Update label="December 8th, 2026" tags={["Added"]} rss={{ title: "Export tool settings to CSV", description: "Workspace admins can download a CSV listing each tool function's enabled status, stake level, and available Spaces." }}>
+<Update label="December 8th, 2026" tags={["Admins", "Tools"]} rss={{ title: "Export tool settings to CSV", description: "Workspace admins can download a CSV listing each tool function's enabled status, stake level, and available Spaces." }}>
 ## Export tool settings to CSV
 
 Workspace admins can now download every tool function's settings as a CSV from the new Tools button in Analytics > Export. Each row covers one function, such as Gmail's `send_mail`, with its enabled status, the stake level your agents run it at (high, medium, low, or `never_ask`), and the Spaces where the tool is available.
 
 You can see in one file which write functions run without asking, instead of opening each tool. Always-on tools like Search are not included. Each download is recorded in the workspace audit log.
 
+Learn more: [Analytics](/analytics)
 </Update>
 
-<Update label="December 3rd, 2026" tags={["Added"]} rss={{ title: "Link to a specific view in a shared Frame", description: "Frame share links can now open on a specific record, tab, or filter, and the URL updates as you move through the Frame." }}>
+<Update label="December 3rd, 2026" tags={["Frames"]} rss={{ title: "Link to a specific view in a shared Frame", description: "Frame share links can now open on a specific record, tab, or filter, and the URL updates as you move through the Frame." }}>
 ## Link to a specific view in a shared Frame
 
 A Frame share link can now include a `#` fragment, and the Frame opens on that view instead of its first screen. As you move between views, the URL updates to match, so you can copy it and send someone exactly what is on your screen.
 
 Agents build new Frames this way when they contain records, tabs, or filters worth linking to. To add it to an older Frame, ask the agent to keep the view in the URL hash.
 
+Learn more: [Frames overview](/docs/user-documentation/agents/frames/overview)
 </Update>
 
-<Update label="December 2nd, 2026" tags={["Added"]} rss={{ title: "Manage SharePoint Lists with your agents", description: "A new Microsoft SharePoint Lists tool, in beta, lets agents search and read lists and list items, and create, update, and delete items." }}>
+<Update label="December 2nd, 2026" tags={["Tools"]} rss={{ title: "Manage SharePoint Lists with your agents", description: "A new Microsoft SharePoint Lists tool, in beta, lets agents search and read lists and list items, and create, update, and delete items." }}>
 ## Manage SharePoint Lists with your agents
 
 Your agents can now search and read Microsoft SharePoint Lists and their items, and create, update, or delete items, through the new SharePoint Lists tool. Find an entry or change an item from a Dust conversation instead of switching to SharePoint.
@@ -298,16 +306,17 @@ To get started, connect your Microsoft account to the SharePoint Lists tool. The
 
 </Update>
 
-<Update label="December 1st, 2026" tags={["Added"]} rss={{ title: "Connect your agents to X Ads", description: "The new X Ads tool lets your agents analyze campaign performance, run reports, and create and manage your X ad campaigns in natural language." }}>
+<Update label="December 1st, 2026" tags={["Tools"]} rss={{ title: "Connect your agents to X Ads", description: "The new X Ads tool lets your agents analyze campaign performance, run reports, and create and manage your X ad campaigns in natural language." }}>
 ## Connect your agents to X Ads
 
 A new X Ads tool lets your agents analyze campaign data, run performance reports, and create and manage campaigns from a conversation. Ask an agent how your campaigns performed this month, then act on the answer without switching to X Ads.
 
 To get started, an admin adds X Ads from Spaces > Tools, then you connect your X Ads account. Available in all workspaces to anyone with access to an X Ads account.
 
+Learn more: [X Ads](/docs/user-documentation/agents/tools/x-ads)
 </Update>
 
-<Update label="November 30th, 2026" tags={["Improved"]} rss={{ title: "Zendesk connector moves off deprecated endpoints", description: "The Zendesk connector now syncs without the incremental and bulk endpoints that Zendesk deprecates on December 10, 2026." }}>
+<Update label="November 30th, 2026" tags={["Knowledge", "Admins"]} rss={{ title: "Zendesk connector moves off deprecated endpoints", description: "The Zendesk connector now syncs without the incremental and bulk endpoints that Zendesk deprecates on December 10, 2026." }}>
 ## Zendesk connector moves off deprecated endpoints
 
 The Zendesk connector no longer relies on Zendesk's incremental and bulk endpoints. Zendesk deprecates them on December 10, 2026, so this change was necessary to keep your Zendesk data syncing to Dust after that date.
@@ -318,7 +327,7 @@ No action is required. The update is already live for every workspace using the 
 
 </Update>
 
-<Update label="November 26th, 2026" tags={["Added"]} rss={{ title: "Edit Dust documents from external MCP clients", description: "A new Dust MCP server tool lets Claude Code and other MCP clients edit Dust documents, with live updates for readers and before-and-after text in version history." }}>
+<Update label="November 26th, 2026" tags={["Tools"]} rss={{ title: "Edit Dust documents from external MCP clients", description: "A new Dust MCP server tool lets Claude Code and other MCP clients edit Dust documents, with live updates for readers and before-and-after text in version history." }}>
 ## Edit Dust documents from external MCP clients
 
 You can now edit Dust documents from external MCP clients such as Claude Code, through the Dust MCP server. This is useful when the context for a document lives outside Dust, for example in a coding session. Anyone with the document open in Dust sees the edit appear live, and the document's version history keeps the text from before and after each edit.
@@ -327,16 +336,17 @@ To get the new tool, reconnect or refresh your MCP client. Available to everyone
 
 </Update>
 
-<Update label="November 26th, 2026" tags={["Improved"]} rss={{ title: "SharePoint Pages tool now generally available", description: "Every workspace can now connect the SharePoint Pages tool, letting agents manage modern SharePoint pages, including deletion and custom page columns." }}>
+<Update label="November 26th, 2026" tags={["Tools"]} rss={{ title: "SharePoint Pages tool now generally available", description: "Every workspace can now connect the SharePoint Pages tool, letting agents manage modern SharePoint pages, including deletion and custom page columns." }}>
 ## SharePoint Pages tool now generally available
 
 Every workspace can now use the SharePoint Pages tool. Connect your Microsoft account and your agents can search, read, create, update, publish, and delete modern SharePoint pages, and manage their blocks and sections.
 
 Agents can also read and set a page's custom columns, such as text, choice, or date values. Deleting a page always asks for your approval and moves it to the site recycle bin, where you can restore it. A Microsoft admin must first consent to the `Sites.ReadWrite.All` permission for your tenant.
 
+Learn more: [Microsoft SharePoint Pages](/docs/user-documentation/agents/tools/microsoft-sharepoint-pages)
 </Update>
 
-<Update label="November 26th, 2026" tags={["Improved"]} rss={{ title: "Detect paused agents in the Dust MCP server", description: "The get_conversation_messages tool now lists the approvals, sign-ins, and questions blocking an agent, so polling clients can tell a paused agent from a working one." }}>
+<Update label="November 26th, 2026" tags={["Tools"]} rss={{ title: "Detect paused agents in the Dust MCP server", description: "The get_conversation_messages tool now lists the approvals, sign-ins, and questions blocking an agent, so polling clients can tell a paused agent from a working one." }}>
 ## Detect paused agents in the Dust MCP server
 
 The Dust MCP server's `get_conversation_messages` tool now returns `blockedActions`: the tool calls an agent is waiting on, such as an approval, a sign-in, or an answer to a question. The agent stays paused until the user handles each one in Dust, then the list empties.
@@ -345,7 +355,7 @@ Previously, a paused agent returned only an empty message, the same as an agent 
 
 </Update>
 
-<Update label="November 25th, 2026" tags={["Added"]} rss={{ title: "Inference hooks with custom webhooks", description: "Workspace admins can send signed agent events, from user requests to final answers, to their own HTTPS endpoint for security monitoring or tracing." }}>
+<Update label="November 25th, 2026" tags={["Admins"]} rss={{ title: "Inference hooks with custom webhooks", description: "Workspace admins can send signed agent events, from user requests to final answers, to their own HTTPS endpoint for security monitoring or tracing." }}>
 ## Inference hooks with custom webhooks
 
 You can now send signed agent events to your own HTTPS endpoint and verify each delivery. Pick which events to receive (user requests, proposed tool calls, tool results, or final answers) and route them to the security or tracing system your team already uses.
