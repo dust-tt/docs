@@ -1,6 +1,6 @@
 ---
 title: "Create your first agent"
-description: "Create an agent, give it instructions, tools, and knowledge, test it, and share it with your workspace."
+description: "Create an agent, give it instructions, tools, and knowledge, test it, and share it with the people who need it."
 ---
 
 An agent is an AI assistant you set up for a specific job, like answering sales questions from your Notion pages or preparing meeting briefs. You give it instructions, then add the tools, skills, and knowledge it needs. This page walks through creating one in the Agent Builder.
@@ -44,7 +44,7 @@ In **Capabilities and knowledge**:
 
 Give the agent only the data it needs. The more data an agent can search, the harder it gets to find the right document.
 
-**Data and access** lists the Spaces and Pods the agent uses data from. Only members of all of them can use the agent.
+**Data and access** lists the Spaces and Pods the agent uses data from. When someone uses the agent, it only searches the ones they're a member of.
 
 ## Run the agent automatically
 
@@ -62,19 +62,14 @@ In **Settings**:
 - **Description**: explain what the agent does and when to use it. It helps members pick the right agent, and helps **@dust** point people to it.
 - **Tags**: tags group agents so members can find them. Click **Add** under **Tags**. Once the instructions are written, the list shows **Suggested tags** picked from the tags that already exist. Only admins can create new tags.
 
-## Publish the agent and choose editors
+## Share the agent
 
-In **Settings** > **Editors & access**, choose who can use the agent:
-
-- **Published**: visible and usable by all members of the workspace. Members still need access to the data and tools the agent uses.
-- **Unpublished**: visible and usable by editors only.
-
-Publishing needs the **Publish agents** permission, which every member has by default. Click **Add editors** to let other people change the agent.
+By default, only you can use and edit your agent. To give others access, see [Share an agent](/docs/user-documentation/agents/share-agents-and-skills#share-an-agent).
 
 ## Use your agent
 
 - **In Dust**: type `@` followed by the agent's name at the start of your message.
-- **In Slack**: type `@dust +agentname` before your message. Admins can also choose Slack channels where a published agent answers by default: in **Settings** > **Editors & access**, click **Slack preferences**.
+- **In Slack**: type `@dust +agentname` before your message. Admins can also choose Slack channels where an agent shared with **All workspace members** answers by default: in **Settings** > **Editors & access**, click **Slack preferences**.
 - **In Zapier**: see [Using your agent in Zapier](/docs/user-documentation/agents/integrations/zapier).
 
 ## Create an agent from a YAML file
