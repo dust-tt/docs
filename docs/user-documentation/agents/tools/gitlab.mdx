@@ -7,7 +7,7 @@ With the GitLab tool, your agents can search and read projects, code, merge requ
 
 ## What your agent can do in GitLab
 
-GitLab maintains the list of actions, and it can change at any time. See [GitLab's MCP server documentation](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) for the current list. The tools listed in **Spaces** > **Tools** > **GitLab Cloud** (or **GitLab Self-Managed**) are the ones your agents can use.
+GitLab maintains the list of actions, and it can change at any time. See [GitLab's MCP server documentation](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) for the current list. The tools listed in **Tools** > **GitLab Cloud** (or **GitLab Self-Managed**) are the ones your agents can use.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Only workspace admins can connect GitLab.
 
 <Steps>
   <Step title="Open the tools of your workspace">
-    Go to **Spaces** > **Tools** and click **Add tools**.
+    Go to **Tools** and click **Add tools**.
   </Step>
   <Step title="Pick GitLab">
     For GitLab.com, select **GitLab Cloud**, then click **Next**. For GitLab Self-Managed and GitLab Dedicated, select **GitLab Self-Managed**, enter your instance's MCP server URL in **URL**, like `https://gitlab.example.com/api/v4/mcp`, then click **Next**.
@@ -46,7 +46,7 @@ Only workspace admins can connect GitLab.
   </Step>
 </Steps>
 
-By default, tools that search and read data run without asking (**Never ask**). Tools that create or update merge requests, reviews, comments, work items, branches, commits, forks, and pipelines, link work items, accept merge requests, or start or continue GitLab Duo sessions ask for approval every time (**High**). Admins can change the level of each tool in **Spaces** > **Tools** > **GitLab Cloud** (or **GitLab Self-Managed**) > **Tools & stakes**:
+By default, tools that search and read data run without asking (**Never ask**). Tools that create or update merge requests, reviews, comments, work items, branches, commits, forks, and pipelines, link work items, accept merge requests, or start or continue GitLab Duo sessions ask for approval every time (**High**). Admins can change the level of each tool in **Tools** > **GitLab Cloud** (or **GitLab Self-Managed**) > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Low:** users can completely disable confirmations.

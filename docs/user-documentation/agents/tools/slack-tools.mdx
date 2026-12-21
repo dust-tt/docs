@@ -33,7 +33,7 @@ Only workspace admins can add Slack tools to the workspace. Each person then con
 
 The setup process requires **personal Slack authentication** and uses OAuth to connect your individual Slack account to Dust. This ensures that agents only have access to the channels and content that you can personally access.
 
-1. Under **Spaces** > **Tools**, select **Add tools**
+1. Under **Tools**, select **Add tools**
 2. Select **Slack** from the available MCP servers
 3. Complete OAuth authorization with your personal Slack credentials.
 
@@ -60,7 +60,7 @@ When Dust adds new tools, the app sometimes needs new permissions, as it did for
 To fix it:
 
 1. A Slack org admin approves the updated **Dust Slack Tools** app and its new permissions in Slack's app management settings.
-2. A Dust admin goes to **Spaces** > **Tools**, opens **Slack**, and clicks **Refresh** under **Authentication**.
+2. A Dust admin goes to **Tools**, opens **Slack**, and clicks **Refresh** under **Authentication**.
 3. Each user connects Slack again when Dust asks them.
 
 If Dust shows "You must select *workspace* as the team to connect", pick that Slack workspace in the Slack sign-in screen. It's the workspace the tool was set up with.
@@ -206,7 +206,7 @@ Agents are instructed to remove the footer only when explicitly asked, never for
 * Search mode depends on your Slack plan: semantic search when Slack AI is enabled; keyword search otherwise.
 * Scheduled messages cannot include file attachments (Slack API limitation). Use **Post message** to include files.
 
-To have actions come from a bot rather than your personal account, use [Slack Bot](/docs/user-documentation/agents/tools/slack-bot). A workspace admin adds it in **Spaces** > **Tools**, then you can add it to agents in the Agent Builder.
+To have actions come from a bot rather than your personal account, use [Slack Bot](/docs/user-documentation/agents/tools/slack-bot). A workspace admin adds it in **Tools**, then you can add it to agents in the Agent Builder.
 
 ## Related
 

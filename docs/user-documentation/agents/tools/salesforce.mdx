@@ -20,7 +20,7 @@ With the Salesforce tool, your agents can find objects and fields, run read-only
 
 When an agent creates or updates several records at once, it can ask Salesforce to apply all of them or none.
 
-The list in Dust is the source of truth, and it can change before this page does. To see every Salesforce tool, go to **Spaces** > **Tools**, select **Salesforce**, and open **Tools & stakes**.
+The list in Dust is the source of truth, and it can change before this page does. To see every Salesforce tool, go to **Tools**, select **Salesforce**, and open **Tools & stakes**.
 
 ## Before you start
 
@@ -66,7 +66,7 @@ Only workspace admins can add Salesforce.
     Open the **Settings** tab, click **Edit**, open **OAuth Settings**, and click **Consumer Key and Secret**. Copy both values.
   </Step>
   <Step title="Add the tool in Dust">
-    Go to **Spaces** > **Tools**, click **Add tools**, and select **Salesforce**. Enter your **Instance URL** (see below), and paste the consumer key and secret as the client ID and client secret.
+    Go to **Tools**, click **Add tools**, and select **Salesforce**. Enter your **Instance URL** (see below), and paste the consumer key and secret as the client ID and client secret.
   </Step>
   <Step title="Choose how people connect">
     Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
@@ -103,7 +103,7 @@ See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-manag
   </Step>
 </Steps>
 
-By default, tools that read data run without asking (**Never ask**), and creating or updating records is at **Medium**. Admins can change the level of each tool in **Spaces** > **Tools** > **Salesforce** > **Tools & stakes**:
+By default, tools that read data run without asking (**Never ask**), and creating or updating records is at **Medium**. Admins can change the level of each tool in **Tools** > **Salesforce** > **Tools & stakes**:
 
 - **High:** needs explicit user approval.
 - **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session. Only creating and updating records offer it: a saved confirmation applies to the same Salesforce object, so people can allow updates to contacts without allowing updates to accounts.
