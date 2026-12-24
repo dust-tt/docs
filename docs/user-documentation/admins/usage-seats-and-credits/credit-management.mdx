@@ -76,7 +76,7 @@ PAYG is not available on the Business plan. Business customers must purchase wor
 
 Members can draw from the workspace pool up to the workspace default limit. If that default is 0, they have no pool access unless they have a personal spend limit or a limit per member from one of their groups. Admins can set a **personal spend limit** for each member to control how much of the shared pool they can consume.
 
-The personal spend limit applies **on top of** a member's individual seat credits: it restricts access to the workspace pool, not the seat credits themselves.
+The personal spend limit applies **on top of** a member's individual seat credits: it restricts access to the workspace pool, not the seat credits themselves. On the Enterprise Pooled plan, members have no seat credits, so the limit is their whole monthly budget.
 
 * A group's **Limit per member** caps what each member of that group can spend. A personal spend limit takes priority over limits per member. Without a personal limit, the highest limit per member among the member's groups applies, then the workspace default if none of their groups sets one. If the workspace default is 0 and the member has no other limit, they can't use the pool.
 * When a member reaches their cap, they are blocked from further pool usage.
@@ -216,7 +216,7 @@ Each top-up is at least 100 credits, and there is a maximum per billing cycle. T
 
 ### Spending policies
 
-* **Default per-user workspace credit pool monthly limit**: sets the default amount of workspace pool credits each member can consume. This is added on top of each seat's built-in allowance and can be overridden per member in the Members table. Set to 0 to remove pool access for all members by default.
+* **Default per-user workspace credit pool monthly limit**: sets the default amount of workspace pool credits each member can consume. This is added on top of each seat's built-in allowance. On the Enterprise Pooled plan, seats have no built-in allowance, so this limit is each member's whole monthly budget. It can be overridden per member in the Members table. Set to 0 to remove pool access for all members by default.
 * **Group budgets**: when enabled, workspace admins and managers can set a credit budget that a group's members share each billing cycle. Turning it off keeps the budgets but stops enforcing them. Available on the Enterprise Pooled plan. See [Group budgets](#group-budgets).
 * **Upgrade request**: when enabled, members who reach their credit limit can request an upgrade instead of being immediately blocked. Workspace admins and managers can review and act on those requests from the Requests tab in the Members section.
 * **Auto-upgrade seats**: when enabled, members who reach their credit limit are automatically moved to the next seat tier (Free to Pro, Pro to Max) instead of being blocked. This may increase subscription costs.
