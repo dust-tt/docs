@@ -1,0 +1,105 @@
+---
+title: "LinkedIn Ads"
+description: "Let your agents report on your LinkedIn Ads performance, and create and manage campaigns and ads."
+---
+
+With the LinkedIn Ads tool, your agents can work with your LinkedIn Campaign Manager ad accounts: report on performance, read campaign groups, campaigns, ads, and conversions, check how many members a targeting reaches, and create, launch, pause, or update campaigns and ads. Everything an agent creates starts as a draft, so nothing runs or spends until it's activated. An admin connects it once, then anyone can add it to an agent.
+
+## What your agent can do in LinkedIn Ads
+
+| Action | What it does | Changes data |
+| --- | --- | --- |
+| **List ad accounts** | Lists the Campaign Manager ad accounts you can access, with their ID, name, currency, and status. | No |
+| **Get a performance report** | Reports impressions, clicks, spend, click-through rate, cost per click, engagement, and more over a date range, in total, per day, or per month. Breaks it down per account, campaign group, campaign, ad, or conversion action. | No |
+| **List campaign groups** | Lists the campaign groups of an ad account, with their status, objective, total budget, and schedule. | No |
+| **List campaigns** | Lists the campaigns of an ad account, with their status, objective, bid, budgets, and schedule. | No |
+| **List ads** | Lists the ads of an ad account, with their status, review status (approved, or rejected with the reasons), format, headline, text, and landing page. | No |
+| **List company page posts** | Lists the posts of the company page the ad account advertises for, ads-only posts included, to pick one to sponsor. | No |
+| **List conversions** | Lists the conversion tracking rules of an ad account, with their type, status, attribution, and value. | No |
+| **Search targeting options** | Finds locations, job titles, skills, industries, companies, and other targeting options by name. | No |
+| **Estimate audience size** | Estimates how many LinkedIn members a targeting reaches, to check it before creating a campaign. | No |
+| **Create a campaign group** | Creates a campaign group, as a draft. | Yes |
+| **Create a campaign** | Creates a Sponsored Content campaign in a campaign group, as a draft, with its objective, ad format, targeting, budget, bid, and schedule. | Yes |
+| **Create an ad** | Creates an ad in a campaign, as a draft. It sponsors an existing post of the company page, or writes a new one with text and an image, a document, or a carousel from the conversation. It can add a lead gen form. | Yes |
+| **Update a campaign group** | Activates, pauses, archives, or renames a campaign group, or changes its total budget and dates. | Yes |
+| **Update a campaign** | Activates, pauses, archives, or renames a campaign, or changes its budgets, bid, and dates. | Yes |
+| **Update an ad** | Activates, pauses, archives, or renames an ad. LinkedIn doesn't allow changing what an ad shows. | Yes |
+
+The tools listed in **Tools** > **LinkedIn Ads** are the ones your agents can use.
+
+## Before you start
+
+- **In Dust:** you need to be an admin to connect LinkedIn Ads.
+- **In LinkedIn:** you need a LinkedIn account with access to the ad accounts you want to use in Campaign Manager. Agents can only reach the ad accounts the connected LinkedIn account can access.
+
+## Connect LinkedIn Ads
+
+<Info>
+Only workspace admins can add LinkedIn Ads.
+</Info>
+
+<Steps>
+  <Step title="Add the tool">
+    Go to **Tools**, click **Add tools**, and select **LinkedIn Ads**.
+  </Step>
+  <Step title="Choose how people connect">
+    Keep **Personal accounts**, selected by default, or pick **Shared account** (see below).
+  </Step>
+  <Step title="Sign in to LinkedIn">
+    Click **Setup connection**, sign in with your LinkedIn account, and accept the permissions Dust asks for.
+  </Step>
+</Steps>
+
+- **Personal accounts:** each person connects their own LinkedIn account the first time an agent uses LinkedIn Ads, by clicking **Connect** in the conversation. Agents then can only reach the ad accounts that person can access. The admin's account is only used for the setup.
+- **Shared account:** every agent uses the LinkedIn account of the admin who connected it, for everyone who uses it.
+
+See [Personal vs Shared Credentials](/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials) for more on each connection type.
+
+## Add LinkedIn Ads to an agent
+
+<Steps>
+  <Step title="Open your agent in the Agent Builder">
+    Create an agent, or open one you can edit.
+  </Step>
+  <Step title="Add the tool">
+    In **Capabilities and knowledge**, click **Add capabilities** and select **LinkedIn Ads**.
+  </Step>
+  <Step title="Say which ad accounts to work with">
+    In the instructions, name the ad account the agent should use, and say whether it can create and change campaigns or only report on them.
+  </Step>
+</Steps>
+
+By default, tools that read ad accounts, campaigns, ads, and reports run without asking (**Never ask**). Creating campaign groups, campaigns, and ads asks for approval, and users can save it for an ad account and its campaign group or campaign (**Medium**). Updating campaign groups, campaigns, and ads, which includes launching and pausing them, asks for approval every time (**High**). Admins can change the level of each tool in **Tools** > **LinkedIn Ads** > **Tools & stakes**:
+
+- **High:** needs explicit user approval.
+- **Medium:** users can save confirmations for specific tool inputs, or skip them for the rest of a conversation session.
+- **Low:** users can completely disable confirmations.
+- **Never ask:** runs automatically.
+
+## Example instructions
+
+```text
+Every Monday, report last week's spend, impressions, clicks, and click-through rate for each active campaign in the "Acme EMEA" ad account, and flag any ad that LinkedIn rejected. Don't create or change campaigns.
+```
+
+## LinkedIn Ads permissions
+
+| Feature | Scopes |
+| --- | --- |
+| Read and manage ad accounts, campaigns, and ads | `rw_ads` |
+| Read performance reports | `r_ads_reporting` |
+| List the company page posts, and publish the posts of new ads | `r_organization_social`, `w_organization_social` |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Personal vs Shared Credentials" icon="user-lock" href="/docs/user-documentation/admins/tools-management/personal-vs-shared-credentials">
+    Choose how people connect to a tool.
+  </Card>
+  <Card title="Microsoft Ads" icon="rectangle-ad" href="/docs/user-documentation/agents/tools/microsoft-ads">
+    Read Microsoft Advertising accounts and performance.
+  </Card>
+  <Card title="Connected tools" icon="plug" href="/docs/user-documentation/agents/tools/connected-tools">
+    See every tool Dust connects to.
+  </Card>
+</CardGroup>
