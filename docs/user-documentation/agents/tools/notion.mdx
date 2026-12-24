@@ -69,6 +69,18 @@ By default, tools that read data run without asking (**Never ask**), and tools t
 After each customer call, add a page to the "Customer calls" database in Notion with the customer name, the date, a summary of the call, and the next steps.
 ```
 
+## Limits
+
+On Notion plans other than Business or Enterprise with Notion AI, Notion limits how many database queries your agents can run each hour. Everyone in your Notion workspace and every app connected to it share this allowance. When it runs out, the agent gets an error from Notion that says when the allowance resets. On Business and Enterprise plans with Notion AI, database queries have no hourly limit.
+
+To stay within the allowance:
+
+- **Point agents to a saved view**: in the instructions, give the URL of a database view instead of the whole database. Queries on saved views don't count toward the allowance.
+- **Use synced Notion content to look things up**: if the agent only needs to read, add Notion content synced through the [Notion connection](/docs/user-documentation/admins/connections-management/notion) as knowledge. The agent searches it in Dust, without calling Notion.
+- **Spread out scheduled runs**: schedules that start at the same time all use the same hourly allowance.
+
+For details, see [Notion's databases reference](https://developers.notion.com/guides/mcp/tools-databases-reference#query-across-data-sources).
+
 ## Related
 
 <CardGroup cols={2}>
