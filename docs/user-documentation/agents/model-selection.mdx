@@ -49,7 +49,9 @@ You can use a different model for your messages in a conversation, without chang
 
 Your pick stays selected for your next messages in the conversation, even if you mention a different agent. To go back to the agent's model, click **Revert to default** in the picker.
 
-Your pick only applies in the Dust web app. When an agent runs from Slack or from a trigger, it uses the model of the agent.
+When you pick a model in a new conversation, Dust saves it, with its reasoning effort, as your preference in this workspace. Your next new conversations with **@dust** start with this model. If you select another agent in a new conversation, the picker shows that agent's own model and the agent runs on it. Your saved pick doesn't change: select **@dust** again to get it back. To clear your saved pick, click **Revert to default** in a new conversation. In an existing conversation, picking a model or clicking **Revert to default** only changes that conversation.
+
+When an agent runs from Slack, it uses the model of the agent. When it runs from a [trigger](/docs/user-documentation/agents/triggers), it uses the model picked in the trigger's **Model** field, or the agent's own model by default.
 
 ## Reasoning effort
 
