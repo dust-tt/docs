@@ -353,6 +353,13 @@
                 ]
               },
               {
+                "group": "Slide themes",
+                "root": "docs/user-documentation/agents/slide-themes/overview",
+                "pages": [
+                  "docs/user-documentation/agents/slide-themes/create-and-edit"
+                ]
+              },
+              {
                 "group": "Integrations",
                 "root": "docs/user-documentation/agents/integrations/index",
                 "pages": [
