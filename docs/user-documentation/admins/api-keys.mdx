@@ -20,7 +20,7 @@ API keys let your scripts and integrations call the [Dust API](/docs/developer-p
     * **Admin**: can also manage agents, triggers, and data source views, and export workspace analytics. See [API scopes and permissions](/docs/developer-platform/core-concepts/api-scopes-and-permissions) for the calls that need it.
   </Step>
   <Step title="Add Spaces and Pods">
-    Under **Spaces and Pods**, add the Spaces and the Pods where the key needs to write, for example to upload files. Spaces and Pods have separate pickers: **Add spaces** and **Add Pods**. Every key can already read what all workspace members can read, including open Spaces, open Pods, and Company Data.
+    Under **Spaces and Pods**, click **Add** and pick the Spaces and the Pods where the key needs to write, for example to upload files. The dropdown lists Spaces and Pods in separate sections. Every key can already read what all workspace members can read, including open Spaces, open Pods, and Company Data.
   </Step>
   <Step title="Choose analytics access">
     Under **Analytics**, add the groups whose members' analytics the key can read. An Admin key can access all analytics.
@@ -36,7 +36,7 @@ API keys let your scripts and integrations call the [Dust API](/docs/developer-p
   </Step>
 </Steps>
 
-After creation, click a key's row to open its details. There, you can change the key's **Spaces and Pods**, its **Analytics** groups, its **Allowed agents**, and its monthly cap, then click **Save**. A revoked key's details are read-only. To change a key's access scope, create a new key and revoke the old one.
+After creation, click a key's row to open its details. There, you can change the key's **Spaces and Pods** and its monthly cap. For a **Read-only** key, you can also change its **Analytics** groups and its **Allowed agents**. An **Admin** key has no **Allowed agents** section, and its **Analytics** section is read-only because the key can access all analytics. Click **Save** to apply your changes. A revoked key's details are read-only. To change a key's access scope, create a new key and revoke the old one.
 
 ## Review your keys
 
@@ -52,7 +52,7 @@ To revoke a key, click the revoke icon on its row. Revoking can't be undone.
 
 ## Cap what a key can consume
 
-Each key can have its own monthly cap. To change it, open the **···** menu on the key's row and select **Edit monthly cap**.
+Each key can have its own monthly cap. To change it, click the key's row to open its details, edit the cap, then click **Save**.
 
 The cap's unit depends on your plan:
 
