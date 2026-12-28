@@ -1,21 +1,27 @@
 ---
 title: "Wake-ups"
-description: "Let an agent come back to a conversation later, once or on a repeating schedule, for reminders, follow-ups, and checks."
+description: "Let an agent come back to a conversation once, at a set time, for reminders, follow-ups, and checks."
 ---
 
-Wake-ups let an agent come back to a conversation later and keep working, once at a set time or on a repeating schedule. Use them for repeated tasks, like updating a Frame every Monday morning, or to check later for an answer someone gives on Slack.
+Wake-ups let an agent come back to a conversation once, at a set time, and keep working. Use them for reminders and follow-ups, like checking tomorrow for an answer someone gives on Slack.
 
 ## What your agent can do with Wake-ups
 
 | Action | What it does | Changes data |
 | --- | --- | --- |
-| Schedule a wake-up | Sets a wake-up for a date and time, or on a repeating schedule, with the message the agent reads when it wakes up. | Yes |
-| List wake-ups | Lists the conversation's wake-ups, active and past, with their schedule, status, and reason. | No |
+| Schedule a wake-up | Sets a wake-up for a date and time, or after a delay like 2 hours, with the message the agent reads when it wakes up. | Yes |
+| List wake-ups | Lists the conversation's wake-ups, active and past, with when they run, their status, and their reason. | No |
 | Cancel a wake-up | Cancels the active wake-up. | Yes |
 
 The list in Dust is the source of truth: it can change before this page does.
 
 Once a wake-up is set, it appears above the message box. To see all your upcoming wake-ups, open [Automations](/docs/user-documentation/getting-started/inbox#automations) in the sidebar and click **Wake-ups**. When a wake-up runs, the agent works with the access of the person whose message set it.
+
+## When to use Wake-ups
+
+Use a wake-up when the agent needs to pick up the same conversation later, with everything already said in it: a reminder, a follow-up, or a check on something that isn't ready yet. Each wake-up runs once. To check again, the agent can set a new wake-up when it runs.
+
+For a task that repeats, like a weekly report or updating a Frame every Monday morning, create a [schedule](/docs/user-documentation/agents/triggers/schedules) instead. A schedule runs at the times you set, and each run starts a new conversation, either in your own conversations or in a Pod you pick.
 
 ## Add Wake-ups to an agent
 
@@ -32,12 +38,12 @@ Once a wake-up is set, it appears above the message box. To see all your upcomin
 
 To use Wake-ups in one conversation only, add it from the message box with [JIT tools](/docs/user-documentation/agents/tools/jit-tools).
 
-Scheduling a wake-up is set to **Low** on credit-priced plans and **High** on legacy plans. Listing and canceling wake-ups are set to **Never ask**. Wake-ups isn't listed in **Tools**, so admins can't change these levels.
+Scheduling a wake-up is set to **Low** on credit-priced plans and **High** on legacy plans, where you approve each wake-up the agent sets. Listing and canceling wake-ups are set to **Never ask**. Wake-ups isn't listed in **Tools**, so admins can't change these levels.
 
 ## Example instructions
 
 ```text
-Every Monday at 9am, update the sales Frame in this conversation with last week's numbers.
+Remind me on Friday at 4pm to send the weekly update, with a draft based on this conversation.
 ```
 
 ```text
@@ -47,8 +53,7 @@ If the reviewer hasn't answered on Slack, check again tomorrow morning and remin
 ## Limits
 
 - **One at a time:** a conversation can have one active wake-up.
-- **One-time wake-ups:** up to 31 days ahead.
-- **Repeating wake-ups:** at most every 5 minutes, and they stop after 32 runs. The agent knows when it runs for the last time, so it can set a new one.
+- **One run each:** a wake-up runs once, up to 31 days ahead. For a task that repeats, use a [schedule](/docs/user-documentation/agents/triggers/schedules).
 - **Other people:** while a wake-up is active, only the person who set it can send messages in the conversation.
 - **Pods:** archiving a Pod cancels the active wake-ups in its conversations, and they stay canceled if you unarchive it. See [Archive a Pod](/docs/user-documentation/pods/members-and-roles#archive-a-pod).
 - **Credits:** scheduling a wake-up costs 1 credit. Listing and canceling wake-ups are free. Each time the agent wakes up, its work uses credits like any other message. See [Action credits](/docs/user-documentation/admins/usage-seats-and-credits/credits#action-credits).
@@ -59,11 +64,16 @@ If the reviewer hasn't answered on Slack, check again tomorrow morning and remin
 | --- | --- |
 | The agent says the conversation already has an active wake-up | Ask the agent to cancel the current wake-up, then set the new one. |
 | You see "You cannot send a message to an agent awaiting a wake-up set by another user" | Another person set the active wake-up in this conversation. Ask them to cancel it, or start a new conversation. |
-| The agent can't set a wake-up more than 31 days ahead | Pick a date within 31 days, or ask for a repeating wake-up instead. |
+| The agent can't set a wake-up that repeats, like every weekday at 9am | A wake-up runs once. Create a [schedule](/docs/user-documentation/agents/triggers/schedules) for the task: it runs at the times you set, and each run starts a new conversation. |
+| The agent asks for your approval each time it sets a wake-up | On legacy plans, scheduling a wake-up is set to **High**, and admins can't change it. For a task that repeats, create a [schedule](/docs/user-documentation/agents/triggers/schedules) instead. |
+| The agent can't set a wake-up more than 31 days ahead | Pick a date within 31 days. |
 
 ## Related
 
 <CardGroup cols={2}>
+  <Card title="Schedules" icon="clock" href="/docs/user-documentation/agents/triggers/schedules">
+    Run an agent at set times.
+  </Card>
   <Card title="Default tools" icon="toolbox" href="/docs/user-documentation/agents/tools/default-tools">
     Tools built into every workspace, with no setup.
   </Card>
