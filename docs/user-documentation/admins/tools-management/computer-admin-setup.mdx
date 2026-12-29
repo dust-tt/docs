@@ -58,7 +58,7 @@ When you turn the toggle on, Dust asks you to confirm that members will be able 
 
 When Computer is turned on for your workspace, workspace admins can set egress domains and environment variables for one Pod from its **Settings** > **Advanced** tab. Pod domains apply in addition to the workspace allowlist, and workspace settings don't change. The **Network** tab can also apply network policies to selected Pods.
 
-Pod members can see the Pod's egress domains and the names, types, and allowed domains of its environment variables. Only workspace admins can add, edit, or remove them. Values are write-only and never shown.
+Pod members can see the Pod's egress domains and the names, types, and allowed domains of its environment variables. Only workspace admins can add, edit, or remove them. Workspace admins can see and edit configuration variable values. Dust never shows HTTPS secret values.
 
 ## Add configuration variables
 
@@ -106,7 +106,7 @@ Running Computers keep the old plain value until they restart. New Computers onl
 
 ## Rotate or delete variables
 
-You can't see a saved value. To change it, replace it. To remove it, delete it.
+You can see and edit the value of a configuration variable. You can't see the value of an HTTPS secret: to change it, replace it. To remove a variable, delete it.
 
 A Computer loads environment variables when it starts. Running Computers keep the values they started with, and new Computers get the latest ones.
 
