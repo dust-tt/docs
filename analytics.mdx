@@ -166,6 +166,41 @@ The active Attribution tab, table search, and table sort order do not restrict t
 Analytics and raw-data exports do not include message content.
 </Info>
 
+## Export usage data
+
+You can download usage statistics for your workspace as CSV files, one dataset at a time.
+
+<Steps>
+  <Step title="Open the Export tab">
+    Go to **Admin** > **Analytics**, then select the **Export** tab.
+  </Step>
+  <Step title="Choose a period and a dataset">
+    Under **Export usage data**, pick **7 days**, **14 days**, **30 days**, or **90 days**, then pick a dataset.
+  </Step>
+  <Step title="Download the file">
+    Select the download icon (**Download CSV**) next to the dataset.
+  </Step>
+</Steps>
+
+The period ends today and defaults to **30 days**. It doesn't follow the period selector at the top of the page, and Explore filters don't apply.
+
+| Dataset | What it contains |
+| --- | --- |
+| **Usage metrics** | Messages, conversations, and active users over time |
+| **Active users** | Daily, weekly, and monthly active user counts |
+| **Message source** | Message volume by origin, such as the web app or Slack |
+| **Agent usage** | Agents ranked by message count, with their credits |
+| **Users** | Members ranked by message count, with their credits, last login date, and membership status |
+| **Frames** | Frames with hosting spend, with their name, description, Pod ID, credits, and number of function runs |
+| **Skill usage** | Skill executions and unique users over time |
+| **Tool usage** | Tool executions and unique users over time |
+| **Messages** | Message-level logs, with the Space each conversation belongs to, the tools and skills used, and the credits of each message |
+| **Feedback** | Message-level feedback, with the thumbs up or down, the feedback text, and the conversation URL |
+
+<Note>
+**Agent usage** leaves out agents marked **Not published**. To include them, use the [analytics API export](#export-analytics-through-the-api) with a workspace admin API key.
+</Note>
+
 ## Export agent, skill, Pod, and tool lists
 
 <Info>
