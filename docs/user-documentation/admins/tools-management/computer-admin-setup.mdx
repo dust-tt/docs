@@ -102,13 +102,13 @@ Values are write-only after saving. Admins can replace or delete them, but can't
 
 If a configuration variable holds a credential, promote it to an HTTPS secret by adding allowed domains to it. Promotion can't be undone.
 
-Running Computers keep the old plain value until they restart. New Computers only get the secret as a placeholder.
+From the next command or Frame function call, Computer gets a placeholder instead of the plain value. Running Computers can use the secret in HTTPS requests to its allowed domains after their next wake.
 
 ## Rotate or delete variables
 
 You can see and edit the value of a configuration variable. You can't see the value of an HTTPS secret: to change it, replace it. To remove a variable, delete it.
 
-A Computer loads environment variables when it starts. Running Computers keep the values they started with, and new Computers get the latest ones.
+Running Computers get changes to configuration variables from their next command or Frame function call. Changes to HTTPS secrets apply after a Computer's next wake.
 
 ## Troubleshooting
 
@@ -128,9 +128,9 @@ Dust doesn't publish fixed IP addresses for Computer traffic, so allowing Dust b
 
 Wait about 60 seconds and try again.
 
-### A new environment variable doesn't show in an existing conversation
+### A new or changed HTTPS secret doesn't work in an existing conversation
 
-Computer loads environment variables when it starts. Start a new conversation or restart Computer.
+Running Computers get changes to HTTPS secrets after their next wake. To use the secret right away, start a new conversation.
 
 ### A secret can't be added
 
