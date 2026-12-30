@@ -15,8 +15,8 @@ Google maintains the list of actions, and it can change at any time. See [Google
 
 - **In Dust:** you need to be an admin to connect BigQuery.
 - **In Google Cloud:** you need permission to enable APIs and manage OAuth clients in the project that holds your BigQuery data.
-- **For each person who connects:** these IAM roles on the projects they query:
-  - MCP Tool User (`roles/mcp.toolUser`)
+- **For each Google account that connects:** these IAM roles on the projects it queries. With **Personal accounts**, that's each person's account. With **Shared account**, it's the Google account used to set up the connection.
+  - MCP Tool User (`roles/mcp.toolUser`): Google checks it before any BigQuery tool runs, so the BigQuery roles alone aren't enough.
   - BigQuery Job User (`roles/bigquery.jobUser`)
   - BigQuery Data Viewer (`roles/bigquery.dataViewer`)
 
@@ -109,7 +109,8 @@ Tools that Google adds later start at **High** until an admin changes them.
 | --- | --- |
 | `redirect_uri_mismatch` | The OAuth client's redirect URIs don't match Dust's. Copy both URIs for your region again, with no trailing slash. |
 | `Error 403: access_denied` at sign-in | The consent screen is External and unpublished. Add the person as a test user, or switch the consent screen to Internal. |
-| Permission errors when a query runs | The connected Google account is missing one of the IAM roles above on that project. |
+| `User does not have mcp.tools.call permission` on every call | The connected Google account is missing the MCP Tool User role (`roles/mcp.toolUser`) on that project. Grant it in Google Cloud, on top of the BigQuery roles. |
+| Other permission errors when a query runs | The connected Google account is missing one of the IAM roles above on that project. |
 
 ## Related
 
