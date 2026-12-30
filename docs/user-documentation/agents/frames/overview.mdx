@@ -121,9 +121,18 @@ People who don't see the Frame right away get one of these pages:
 
 If some people can open a Frame and others can't, check the Frame's share option and the people you invited first.
 
-<Note>
-  People who can open a shared Frame also see the data it reads from files, even if they can't access those files in Dust.
-</Note>
+### Share a Frame that reads files
+
+People who can open a shared Frame also see the data it reads from files, even if they can't access those files in Dust. For viewers who can't access the conversation or Pod, Dust loads these files ahead of time, with two rules:
+
+- **Size**: up to 20 MiB per file and 50 MiB in total. Dust leaves out a file past these limits, and the Frame opens without that file's data. Use smaller or fewer files for Frames you share outside the conversation or Pod.
+- **Access**: Dust reads the files with the access of the person who last published the Frame, not the viewer's. If that person loses access to the conversation or Pod, or leaves the workspace, the Frame still opens, but its file data stops loading for viewers without access.
+
+Members who can access the conversation or Pod read the files with their own access.
+
+To restore the data, a member who still has access to the conversation or Pod asks the agent for a change to the Frame. The new version then loads files with that member's access. For a Frame you'll share for a long time, keep it in a Pod, so the team can still update it when someone leaves. See [Frames in Pods](/docs/user-documentation/pods/frames).
+
+To check what other people see, keep your own access and open the link as another user, or in a private window for a public link. Don't remove your own access to test: if you published the Frame last, the data stops loading for everyone without access.
 
 ### Manage Frame sharing
 
