@@ -15,7 +15,7 @@ Google maintains the list of actions, and it can change at any time. See [Google
 
 - **In Dust:** you need to be an admin to connect BigQuery.
 - **In Google Cloud:** you need permission to enable APIs and manage OAuth clients in the project that holds your BigQuery data.
-- **For each Google account that connects:** these IAM roles on the projects it queries. With **Personal accounts**, that's each person's account. With **Shared account**, it's the admin's account.
+- **For each Google account that connects:** these IAM roles on the projects it queries. With **Personal accounts**, that's each person's account. With **Shared account**, it's the Google account used to set up the connection.
   - MCP Tool User (`roles/mcp.toolUser`): Google checks it before any BigQuery tool runs, so the BigQuery roles alone aren't enough.
   - BigQuery Job User (`roles/bigquery.jobUser`)
   - BigQuery Data Viewer (`roles/bigquery.dataViewer`)
