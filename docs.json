@@ -117,6 +117,7 @@
                   "docs/user-documentation/agents/steering-conversations",
                   "docs/user-documentation/agents/branch-a-conversation",
                   "docs/user-documentation/agents/context-compaction",
+                  "docs/user-documentation/agents/conversation-retention",
                   "docs/user-documentation/agents/tools/jit-tools"
                 ]
               }
