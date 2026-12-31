@@ -1,0 +1,98 @@
+---
+title: "Dust Meetings"
+description: "Record calls and in-person meetings, review your notes and transcript in Dust, and ask an agent to draft a follow-up."
+---
+
+Dust Meetings captures your microphone and the audio playing on your computer. You choose when to start recording. No bot joins the call.
+
+Each meeting gets its own Dust conversation. Open it to review your notes and transcript, check who agreed to do what, or ask an agent to draft a follow-up.
+
+## Install and sign in
+
+Your workspace needs both **Voice transcription** and **Dust Meetings** turned on. If you can't record, ask an admin to check **Admin** > **Governance** > **Features**. They can turn on **Voice transcription** first, then **Dust Meetings**.
+
+<Info>
+  Dust Meetings is off by default on Enterprise plans. Bring-your-own-key (BYOK) plans don't support audio transcription.
+</Info>
+
+- **Mac** (Apple silicon, macOS 14.4 or later). [Download for Mac](https://dust.tt/api/dust-meetings/download/mac), open the `.dmg`, and drag **Dust Meetings** to **Applications**. Open the app and click the Dust icon in the menu bar.
+- **Windows 10 or 11** (x64). [Download for Windows](https://dust.tt/api/dust-meetings/download/windows), run the `.exe` file, and follow the installation steps. Open the app and click the Dust icon near the clock. If you don't see it, expand the hidden icons.
+
+1. Click **Sign in to record** and follow the steps in your browser. If prompted, choose the workspace where you want to save your meetings.
+2. Give Dust Meetings access to your microphone and system audio. The microphone captures voices in the room. System audio captures the other side of the call.
+
+To switch workspaces before recording, click your email address in Dust Meetings and select a workspace.
+
+### Connect your calendar (optional)
+
+Connect your calendar to join calls from **Next up** and get a reminder a minute before each meeting. Dust can also add the event title, invitees, and agenda to your notes. The invitee list helps Dust identify speakers.
+
+Click **Connect calendar** and follow the steps in your browser. If you've already connected your own [Google Calendar](/docs/user-documentation/agents/tools/google-calendar) or [Outlook Calendar](/docs/user-documentation/agents/tools/microsoft-outlook) account in Dust, your upcoming meetings appear under **Next up**.
+
+## Record a meeting
+
+<Warning>
+  Get everyone's permission before recording. **Join & record** starts recording immediately. To ask on the call, select the meeting under **Next up** and choose **Join**. Start recording once everyone agrees.
+</Warning>
+
+| When | How to start |
+| --- | --- |
+| Dust detects a call in Zoom, Teams, Google Meet, or another browser-based app | Click **Record** in the prompt or **Not now** to dismiss it. |
+| You have a calendar event | Select it under **Next up**. Choose **Join & record** if there's a call link, or **Record** if there isn't. |
+| You're meeting in person or missed the prompt | Click the Dust icon and use the record button next to **Quick recording**. |
+
+The floating timer shows that you're recording. Use its controls to switch microphones or take notes.
+
+<Tip>
+  Click the note icon to capture a decision, such as “Maya will send the revised quote by Friday.” Press **Enter** to save the note. Dust adds a timestamp so you can find that moment in the transcript.
+</Tip>
+
+Click **Stop recording** when you're done. For in-person meetings, always stop the recording yourself. When Dust detects the end of a call, it stops recording after five seconds unless you choose **Keep recording**.
+
+**Back-to-back calls?** Stop the first recording before you join the next call. Your meeting app may keep the microphone active between calls. Start a new recording so each meeting gets its own transcript.
+
+## Review and share the notes
+
+Open the **Transcript ready** notification in your [Inbox](/docs/user-documentation/getting-started/inbox). For your latest meeting, you can also click **Open notes in Dust** in the desktop app.
+
+Click **Open full transcript** to see who said what and when. To correct a speaker's name, click it and select a member or type a name. If two labels refer to the same person, select the matching name marked **Merge**.
+
+Calendar invitees don't automatically get access. Click **Share** to [invite teammates to the conversation](/docs/user-documentation/getting-started/use-cases-and-guides/collaboration#2-share-conversations-with-your-team). They'll see the full conversation, including your notes and transcript. To share just a few decisions, copy them into a separate message.
+
+## Draft a follow-up
+
+After a customer call, use the meeting conversation to check what you promised before you write to the customer.
+
+> Which dates did we commit to, and which were just suggestions? Quote the line from the transcript that supports each answer.
+
+Then ask the agent for a draft.
+
+> Write a short email to the customer. Start with what we agreed to, then list each next step with its owner and deadline. Put anything we still need to confirm under “Open questions.” Leave out my internal notes.
+
+To get a draft automatically when each transcript is ready, [create a trigger](/docs/user-documentation/agents/triggers/index).
+
+1. Go to **Work** > **Automations**, click **Create trigger**, and choose **Dust**.
+2. Name the trigger and select **My meetings** under **Listen for**.
+3. Use **Change agent** to pick an agent, enter your instructions under **Message**, and click **Save**.
+
+The agent replies in the meeting conversation. If you [share the trigger](/docs/user-documentation/agents/triggers/sharing-and-subscribers), each subscriber gets follow-ups only for meetings they recorded.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| No calendar or connection option | Ask an admin to give you access to Google Calendar or Outlook Calendar with **Personal accounts**. You can still use **Quick recording**. |
+| Your voice is missing | Check microphone permissions and select the right input using the microphone icon on the timer. |
+| Dust can't hear other participants | Click **Settings** in the warning. On Mac, allow system audio capture. On Windows, check your sound output device. |
+| **Couldn't upload the recording** | Click **Show** to find the recording on your computer. |
+| **Couldn't confirm transcription** or **No speech recognized** | Click **Open notes** to check the meeting in Dust. |
+
+### Recover a failed or incomplete transcript
+
+If live transcription falls behind, Dust keeps recording while it reconnects. If you see **Part of the transcript is missing** or **Live transcription stopped**, finish the meeting as usual.
+
+After you stop recording, click **Retry** in the **Transcription failed** or **Transcript incomplete** notification. Retrying may use credits.
+
+To retry later, use the same computer, account, and workspace you used to record the meeting. Click the Dust icon, open **Recent recordings**, and click **Retry** next to the meeting. **Recent recordings** only appears when a meeting needs a retry.
+
+When you see **Transcript ready**, click **Open transcript**. Dust updates the transcript in the original conversation and keeps your notes.
